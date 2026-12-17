@@ -85,3 +85,15 @@
     font-size: 16px;
   }
 }
+
+/* Forced colours take the shadow away, and the colour of the line with it. */
+@media (forced-colors: active) {
+  .ink-input[aria-invalid="true"] {
+    border-width: var(--ink-border-focus);
+  }
+
+  .ink-input:disabled {
+    border-color: GrayText;
+    color: GrayText;
+  }
+}

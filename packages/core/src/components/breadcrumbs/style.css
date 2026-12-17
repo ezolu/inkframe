@@ -77,3 +77,11 @@
     text-underline-offset: 0.2em;
   }
 }
+
+/* Where every link has one colour, a line tells this page from those that lead to it. */
+@media (forced-colors: active) {
+  .ink-breadcrumb[aria-current]:not([aria-current="false"]) {
+    text-decoration: underline 3px;
+    text-underline-offset: 0.3em;
+  }
+}

@@ -121,3 +121,15 @@
     color: var(--ink-color-primary-soft-foreground);
   }
 }
+
+/* Forced colours draw a transparent line too, and take the fill away. The line then goes
+   round the open page alone. */
+@media (forced-colors: active) {
+  .ink-pagination-link {
+    border-color: Canvas;
+  }
+
+  .ink-pagination-link[aria-current]:not([aria-current="false"]) {
+    border-color: CanvasText;
+  }
+}

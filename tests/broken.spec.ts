@@ -91,6 +91,25 @@ const broken: Record<Kind, Broken[]> = {
       says: /example, light: - button "Save changes".* changes 0 of/,
     },
   ],
+  "keeps its states in forced colours": [
+    {
+      how: "a current link that only a fill shows",
+      html: `${button}<style>a[aria-current] { background: #ffd9d2; color: #8a2a1c }</style>
+        <a href="#beds">Beds</a> <a href="#seeds" aria-current="page">Seeds</a>`,
+      says: /example: <a href="#seeds" aria-current="page"> is current, which changes 0 pixels/,
+    },
+    {
+      how: "an invalid field that only a shadow shows",
+      html: `${button}<style>[aria-invalid] { box-shadow: inset 0 0 0 2px #a8203f }</style>
+        <input aria-label="Name" aria-invalid="true" />`,
+      says: /<input aria-label="Name" aria-invalid="true".*> is invalid, which changes 0 pixels/,
+    },
+    {
+      how: "focus that only a shadow shows",
+      html: styled(".ink-button:focus-visible { outline: none; box-shadow: 0 0 0 4px #c4402f }"),
+      says: /focus that they take away[^]*button "Save changes".* changes 0 of/,
+    },
+  ],
   "is hit within 44px": [
     {
       how: "nothing around it to hit",
@@ -149,8 +168,12 @@ for (const [kind, examples] of Object.entries(broken) as [Kind, Broken[]][]) {
 
         const error = await run(page, kind).then(
           () => undefined,
-          // Without the colours, and the marks that a printed list puts around each text.
-          (thrown: Error) => stripVTControlCharacters(thrown.message).replaceAll("\\", ""),
+          (thrown: Error) => {
+            // The check is not for this browser.
+            if (test.info().expectedStatus === "skipped") throw thrown;
+            // Without the colours, and the marks that a printed list puts around each text.
+            return stripVTControlCharacters(thrown.message).replaceAll("\\", "");
+          },
         );
 
         expect(error, "what the check said").toMatch(says);

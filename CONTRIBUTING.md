@@ -25,7 +25,7 @@ A component can merge when all of this is true. Copy the button's folders to sta
 
 **It is described.** `examples/components/<name>/record.ts` holds its properties, events, states, keyboard behaviour, accessibility guidance, recommended uses and common mistakes. `examples/component-record.ts` says what each field is for. The record has an HTML and a React example, `example.html` and `example.tsx`, and one more pair for each state that needs other markup, such as `disabled.html` and `disabled.tsx`. Each text of the examples is there in Arabic and Urdu, and at least one has a long form.
 
-**It passes every check, in HTML and in React, in Chromium, Firefox and WebKit.** Nothing has to be added for the checks to find it. Whether it is clear and shows its focus is also tried in the accents of two apps:
+**It passes every check, in HTML and in React, in Chromium, Firefox and WebKit.** Nothing has to be added for the checks to find it. Forced colours are tried in Chromium and Firefox alone, since Safari has none. Whether it is clear and shows its focus is also tried in the accents of two apps:
 
 | It must                               | Which means                                                                                                 |
 | ------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
@@ -35,6 +35,7 @@ A component can merge when all of this is true. Copy the button's folders to sta
 | Be clear in every state               | On the screen, text has 4.5:1 (large text 3:1), icons and the outline of a field 3:1. Disabled controls too |
 | Keep a saved Light or Dark            | Once a person has chosen one, the system's setting changes nothing                                          |
 | Show where the focus is               | Tab changes as much around a control as a 1px line would, by 3:1                                            |
+| Keep its states in forced colours     | What is current, selected, invalid, disabled or has focus still shows when a person chooses every colour    |
 | Be hit within 44px                    | Whatever its height. A link in a sentence is let off                                                        |
 | Fit a narrow screen in every language | Nothing is wider than 320px or leaves its control, in English, Arabic and Urdu, with long text too          |
 | Look the same in HTML and React       | Pixel for pixel, in each browser                                                                            |

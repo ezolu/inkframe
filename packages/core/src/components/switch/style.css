@@ -89,3 +89,15 @@
     linear-gradient(#000 0 0) center / calc(100% - 4px) calc(100% - 4px) no-repeat,
     repeating-conic-gradient(from -4.5deg, #000 0 9deg, transparent 0 15deg);
 }
+
+/* Forced colours take the shadow away, and the colour of the line with it. */
+@media (forced-colors: active) {
+  .ink-switch[aria-invalid="true"] {
+    border-width: var(--ink-border-focus);
+  }
+
+  /* In the middle of the room that is left. */
+  .ink-switch[aria-invalid="true"]::before {
+    margin-block-start: -1px;
+  }
+}

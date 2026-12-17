@@ -86,3 +86,10 @@
     linear-gradient(#000 0 0) center / calc(100% - 4px) calc(100% - 4px) no-repeat,
     repeating-conic-gradient(from -6.75deg, #000 0 13.5deg, transparent 0 22.5deg);
 }
+
+/* Forced colours take the shadow away, and the colour of the line with it. */
+@media (forced-colors: active) {
+  .ink-field[aria-invalid="true"] > .ink-choice > .ink-radio {
+    border-width: var(--ink-border-focus);
+  }
+}

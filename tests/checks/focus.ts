@@ -1,6 +1,7 @@
 import { expect, type Page } from "@playwright/test";
+import type { GeneratedRecord } from "../../examples/component-record.ts";
 import { usedArea } from "../support/areas.ts";
-import { appearances, openExample } from "../support/example.ts";
+import { type Appearance, appearances, openExample, type Version } from "../support/example.ts";
 import { type Area, contrast, Picture } from "../support/pixels.ts";
 import { press } from "../support/steps.ts";
 import type { Check } from "./index.ts";
@@ -9,31 +10,42 @@ import type { Check } from "./index.ts";
 const outside = 8;
 const inside = 4;
 
+export const focusCheck: Check = async (page, record, version) => {
+  const hidden: string[] = [];
+  for (const appearance of appearances) {
+    hidden.push(...(await hiddenFocus(page, record, version, appearance)));
+  }
+  expect(hidden, "focus that cannot be seen").toEqual([]);
+};
+
 /**
  * Tabs through each example, and compares each control with what it was before:
  * as much must change, by 3:1 or more, as a line of 1px around it.
  */
-export const focusCheck: Check = async (page, { name, examples }, version) => {
+export async function hiddenFocus(
+  page: Page,
+  { name, examples }: GeneratedRecord,
+  version: Version,
+  appearance: Appearance,
+): Promise<string[]> {
   const hidden: string[] = [];
-  for (const appearance of appearances) {
-    for (const { id } of examples) {
-      await openExample(page, name, version, { example: id, appearance });
-      // What is past the used area is as blank as its edge, which is what Picture gives there.
-      const before = await Picture.of(page, await usedArea(page));
-      const screen = { x: 0, y: 0, ...page.viewportSize()! };
-      for (let stop = await nextStop(page); stop; stop = await nextStop(page)) {
-        const area = stop.area;
-        const shown = changed(before, await Picture.of(page, grown(area, screen)), area);
-        const needed = 2 * (area.width + area.height);
-        if (shown >= needed) continue;
-        hidden.push(
-          `${id}, ${appearance}: ${stop.what} changes ${Math.round(shown)} of ${Math.round(needed)} pixels`,
-        );
-      }
+  for (const { id } of examples) {
+    await openExample(page, name, version, { example: id, appearance });
+    // What is past the used area is as blank as its edge, which is what Picture gives there.
+    const before = await Picture.of(page, await usedArea(page));
+    const screen = { x: 0, y: 0, ...page.viewportSize()! };
+    for (let stop = await nextStop(page); stop; stop = await nextStop(page)) {
+      const area = stop.area;
+      const shown = changed(before, await Picture.of(page, grown(area, screen)), area);
+      const needed = 2 * (area.width + area.height);
+      if (shown >= needed) continue;
+      hidden.push(
+        `${id}, ${appearance}: ${stop.what} changes ${Math.round(shown)} of ${Math.round(needed)} pixels`,
+      );
     }
   }
-  expect(hidden, "focus that cannot be seen").toEqual([]);
-};
+  return hidden;
+}
 
 /** Moves on with Tab. Nothing when it has left the page, or come round again. */
 async function nextStop(page: Page): Promise<{ what: string; area: Area } | undefined> {

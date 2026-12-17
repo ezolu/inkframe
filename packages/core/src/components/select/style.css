@@ -96,4 +96,14 @@
     background-image: none;
     appearance: auto;
   }
+
+  /* They take the shadow away, and the colour of the line with it. */
+  .ink-select[aria-invalid="true"] {
+    border-width: var(--ink-border-focus);
+  }
+
+  .ink-select:disabled {
+    border-color: GrayText;
+    color: GrayText;
+  }
 }

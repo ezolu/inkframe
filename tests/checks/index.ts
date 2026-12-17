@@ -5,6 +5,7 @@ import { choiceCheck } from "./choice.ts";
 import { contrastCheck } from "./contrast.ts";
 import { fitCheck } from "./fit.ts";
 import { focusCheck } from "./focus.ts";
+import { forcedColoursCheck } from "./forced-colours.ts";
 import { outcomesCheck } from "./outcomes.ts";
 import { samenessCheck } from "./sameness.ts";
 import { touchCheck } from "./touch.ts";
@@ -25,6 +26,7 @@ export const checks = {
   "is clear in every state": contrastCheck,
   "keeps a saved Light or Dark": choiceCheck,
   "shows where the focus is": focusCheck,
+  "keeps its states in forced colours": forcedColoursCheck,
   "is hit within 44px": touchCheck,
   "fits a narrow screen in every language": fitCheck,
 } satisfies Record<string, Check>;
@@ -39,4 +41,5 @@ export const checksOfBoth = {
 export const closeUp: Partial<Record<string, number>> = {
   "is clear in every state": 4,
   "shows where the focus is": 2,
+  "keeps its states in forced colours": 2,
 };
