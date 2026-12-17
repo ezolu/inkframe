@@ -4,7 +4,7 @@ import { pairs } from "./pairs.ts";
 import { readTokens } from "./read.ts";
 
 /** Nothing is learnt from these alone, or WCAG asks nothing of them. */
-const exempt = ["border", "sidebar-border", "scrim", "disabled", "disabled-foreground"];
+const exempt = ["border", "sidebar-border", "scrim"];
 
 const colours = readTokens().find(({ name }) => name === "color")!.tokens;
 

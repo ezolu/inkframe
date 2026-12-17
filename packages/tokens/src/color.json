@@ -151,16 +151,6 @@
       "light": "#ffffff",
       "dark": "#151513"
     },
-    "disabled": {
-      "use": "A filled control that cannot be used",
-      "light": "#efe7dc",
-      "dark": "#2d2b28"
-    },
-    "disabled-foreground": {
-      "use": "Text of a control that cannot be used",
-      "light": "#8a8279",
-      "dark": "#7d766d"
-    },
     "success": {
       "use": "It worked: text, an icon or a fill",
       "light": "#1d7348",
