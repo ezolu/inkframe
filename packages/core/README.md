@@ -1,6 +1,6 @@
 # @ezolu/inkframe
 
-InkFrame for HTML: the tokens, the prebuilt styles, the fonts, the icons and the optional scripts. It holds the tokens, themes, the icons, a button, form fields, an app's name and the appearance switch so far.
+InkFrame for HTML: the tokens, the prebuilt styles, the fonts, the icons and the optional scripts. It holds the tokens, themes, the icons, a button, form fields, layout parts, an app's name and the appearance switch so far.
 
 | File                    | Holds                                                               |
 | ----------------------- | ------------------------------------------------------------------- |
@@ -127,6 +127,33 @@ A server that finds something wrong writes the same markup as the script does. I
 <input class="ink-input" id="email" aria-invalid="true" aria-describedby="email-help email-error" />
 <p class="ink-field-help" id="email-help">We send your receipts here</p>
 <p class="ink-field-error" id="email-error" role="alert">We do not know this address</p>
+```
+
+## Layout
+
+Six classes arrange a page, with no script and no spacing of your own. Each looks at the room it has and not at the screen, so the same markup works across a page and in a narrow column.
+
+| Class             | Does                                                        | Options                                                                                                                           |
+| ----------------- | ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| `ink-container`   | Keeps a page's content to 768px, at the middle of its place | `data-size`: `narrow` (480px), `wide` (1152px)                                                                                    |
+| `ink-stack`       | Puts parts under each other, or in a row that wraps         | `data-direction="row"`, `data-gap`, `data-align`: `start`, `center`, `end`, `stretch`, `data-justify`: `center`, `end`, `between` |
+| `ink-grid`        | Lines up parts in as many columns as fit, of 240px or more  | `data-size`: `narrow` (160px), `wide` (320px), `data-gap`                                                                         |
+| `ink-card`        | A surface with a fine line round it                         |                                                                                                                                   |
+| `ink-divider`     | A fine line, on an `hr`                                     | `aria-orientation="vertical"`, in a row                                                                                           |
+| `ink-split-panel` | Two panes side by side, or stacked under 640px              | `data-wider`: `start`, `end`, `data-gap`                                                                                          |
+
+`data-gap` is 1, 2, 3, 4, 6, 8 or 12, in steps of 4px, and 4 (16px) when it is left out. It is all the space between two parts: their own margins above and below are taken away.
+
+```html
+<main class="ink-container" data-size="wide">
+  <div class="ink-stack" data-gap="6">
+    <h1>Beds</h1>
+    <ul class="ink-grid" role="list">
+      <li class="ink-card">Tomatoes</li>
+      <li class="ink-card">Beans</li>
+    </ul>
+  </div>
+</main>
 ```
 
 ## Light, Dark and System

@@ -1,6 +1,6 @@
 # @ezolu/inkframe-react
 
-InkFrame for React: typed components over the styles of `@ezolu/inkframe`. It holds the icons, a button, form fields, an app's name and the appearance switch so far. Install both packages, at the same version.
+InkFrame for React: typed components over the styles of `@ezolu/inkframe`. It holds the icons, a button, form fields, layout parts, an app's name and the appearance switch so far. Install both packages, at the same version.
 
 ```css
 @import "tailwindcss";
@@ -65,6 +65,28 @@ import { Button, Field, Form, Input } from "@ezolu/inkframe-react";
 - `messages` has the words for each reason that `ValidityState` names. The browser's own are used where there are none.
 - `errors` of `Form` is what a server found wrong, by the name of each control. Give it a new object after each answer. An error in it goes when the value changes.
 - `error` of `Field` is for an app that checks its own values, as form libraries do. It stays, and stops the form, until the app takes it away.
+
+## Layout
+
+`<Container>`, `<Stack>`, `<Grid>`, `<Card>`, `<Divider>` and `<SplitPanel>` arrange a page without spacing of your own. Each looks at the room it has and not at the screen, so the same part works across a page and in a narrow column.
+
+```tsx
+import { Card, Container, Grid, Stack } from "@ezolu/inkframe-react";
+
+<Container size="wide" render={<main />}>
+  <Stack gap={6}>
+    <h1>Beds</h1>
+    <Grid render={<ul role="list" />}>
+      <Card render={<li />}>Tomatoes</Card>
+      <Card render={<li />}>Beans</Card>
+    </Grid>
+  </Stack>
+</Container>;
+```
+
+- `gap` is in steps of 4px, and 4 (16px) when it is left out. It is all the space between two parts: their own margins above and below are taken away.
+- `render` makes a part another element than a `div`, such as a list, a form or the main part of a page.
+- `<SplitPanel>` takes two panes, side by side from 640px, and `wider` makes one twice as wide as the other.
 
 ## Light, Dark and System
 
