@@ -1,6 +1,7 @@
 // Writes inkframe.css, all that an app without Node.js loads, from the tokens
-// and every component's folder. Beside it go the tokens' other forms.
-import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+// and every component's folder. Beside it go the tokens' other forms and the icons.
+import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { iconSvg, licence, readIcons } from "@ezolu/inkframe-icons";
 import { componentsWith } from "../../../scripts/component-folders.ts";
 import { inLayer } from "./layers.ts";
 
@@ -21,3 +22,10 @@ writeFileSync(new URL("inkframe.css", out), [tokensCss, ...styles].join("\n"));
 for (const file of ["tailwind.css", "tokens.ts"]) {
   copyFileSync(new URL(file, tokens), new URL(file, out));
 }
+
+// Made anew, so that an icon that has gone from Lucide goes from here.
+const icons = new URL("icons/", out);
+rmSync(icons, { recursive: true, force: true });
+mkdirSync(icons);
+for (const icon of readIcons()) writeFileSync(new URL(`${icon.name}.svg`, icons), iconSvg(icon));
+writeFileSync(new URL("LICENSE", icons), licence);

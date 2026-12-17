@@ -14,6 +14,7 @@
     "./appearance-head.js": "./src/appearance-head.js",
     "./components/*": "./src/components/*/script.ts",
     "./components/*.css": "./src/components/*/style.css",
+    "./icons/*.svg": "./src/generated/icons/*.svg",
     "./*.css": "./src/generated/*.css"
   },
   "publishConfig": {
@@ -32,6 +33,7 @@
         "default": "./dist/components/*/script.js"
       },
       "./components/*.css": "./dist/components/*/style.css",
+      "./icons/*.svg": "./dist/icons/*.svg",
       "./*.css": "./dist/*.css"
     }
   },
@@ -40,6 +42,7 @@
     "build": "node scripts/build.ts"
   },
   "devDependencies": {
+    "@ezolu/inkframe-icons": "workspace:*",
     "@ezolu/inkframe-tokens": "workspace:*",
     "@types/node": "catalog:",
     "typescript": "catalog:",

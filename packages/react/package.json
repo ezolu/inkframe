@@ -8,8 +8,10 @@
     "dist"
   ],
   "type": "module",
+  "sideEffects": false,
   "exports": {
     ".": "./src/generated/index.ts",
+    "./icons": "./src/generated/icons/index.ts",
     "./components/*": "./src/components/*/index.tsx"
   },
   "publishConfig": {
@@ -17,6 +19,10 @@
       ".": {
         "types": "./dist/generated/index.d.ts",
         "default": "./dist/generated/index.js"
+      },
+      "./icons": {
+        "types": "./dist/generated/icons/index.d.ts",
+        "default": "./dist/generated/icons/index.js"
       },
       "./components/*": {
         "types": "./dist/components/*/index.d.ts",
@@ -26,13 +32,14 @@
   },
   "scripts": {
     "generate": "node scripts/generate.ts",
-    "build": "rm -rf dist && tsc -p tsconfig.build.json"
+    "build": "rm -rf dist && tsc -p tsconfig.build.json && cp src/generated/icons/LICENSE dist/generated/icons/"
   },
   "dependencies": {
     "@base-ui/react": "catalog:"
   },
   "devDependencies": {
     "@ezolu/inkframe": "workspace:*",
+    "@ezolu/inkframe-icons": "workspace:*",
     "@types/node": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",

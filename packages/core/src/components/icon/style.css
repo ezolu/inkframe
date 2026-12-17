@@ -1,0 +1,33 @@
+/* The colour is that of the text around it, by the drawing's own currentColor. */
+.ink-icon {
+  box-sizing: content-box;
+  display: inline-block;
+  flex: none;
+  width: var(--ink-size-icon);
+  height: var(--ink-size-icon);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  /* Its middle is at the middle of a capital letter. */
+  vertical-align: calc(0.5cap - var(--ink-size-icon) / 2);
+}
+
+.ink-icon[data-size="compact"] {
+  width: var(--ink-size-icon-compact);
+  height: var(--ink-size-icon-compact);
+  vertical-align: calc(0.5cap - var(--ink-size-icon-compact) / 2);
+}
+
+.ink-icon[data-size="comfortable"] {
+  width: var(--ink-size-icon-comfortable);
+  height: var(--ink-size-icon-comfortable);
+  vertical-align: calc(0.5cap - var(--ink-size-icon-comfortable) / 2);
+}
+
+/* It points along the line, which may run the other way in one part of a page.
+   Not :dir(rtl): a build for older browsers turns that into a list of languages,
+   and is then wrong where a part has a direction of its own. */
+.ink-icon[data-directional]:where([dir="rtl"] *):not(:where([dir="rtl"] [dir="ltr"] *)) {
+  transform: scaleX(-1);
+}

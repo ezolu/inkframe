@@ -16,6 +16,18 @@
     "touch": {
       "use": "The least a finger can hit, either way",
       "value": "44px"
+    },
+    "icon-compact": {
+      "use": "An icon in a compact control",
+      "value": "14px"
+    },
+    "icon": {
+      "use": "An icon in a control of the default height, or in text",
+      "value": "16px"
+    },
+    "icon-comfortable": {
+      "use": "An icon in a comfortable control",
+      "value": "20px"
     }
   }
 }
