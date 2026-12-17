@@ -10,7 +10,7 @@ export default {
       name: "children",
       type: "ReactNode",
       use: "Three to five of DockItem, each an icon and a name",
-      html: "a list item for each, in the ul of a nav element",
+      html: 'a list item for each, in the ul of a nav element, with role="list"',
     },
     {
       name: "aria-label",

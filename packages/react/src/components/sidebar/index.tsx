@@ -2,6 +2,7 @@ import { useRender } from "@base-ui/react/use-render";
 import type { ComponentProps, ReactElement } from "react";
 import { classNames } from "../../class-names.ts";
 import type { Named } from "../../named.ts";
+import { NavigationLink, type NavigationLinkProps } from "../../navigation-link.tsx";
 
 export type SidebarProps = useRender.ComponentProps<"header">;
 
@@ -20,33 +21,15 @@ export type SidebarNavProps = Omit<ComponentProps<"nav">, keyof Named> & Named;
 export function SidebarNav({ className, children, ...props }: SidebarNavProps): ReactElement {
   return (
     <nav {...props} className={classNames("ink-sidebar-nav", className)}>
-      <ul>{children}</ul>
+      {/* Safari passes by a list without marks, unless it is told that it is one. */}
+      <ul role="list">{children}</ul>
     </nav>
   );
 }
 
-export interface SidebarItemProps extends useRender.ComponentProps<"a"> {
-  /** The page that is open is in this section. */
-  current?: boolean;
-}
+export type SidebarItemProps = NavigationLinkProps;
 
 /** One section: an icon and its name. With render, through the app's router. */
-export function SidebarItem({
-  current = false,
-  render,
-  ref,
-  className,
-  ...props
-}: SidebarItemProps): ReactElement {
-  const item = useRender({
-    defaultTagName: "a",
-    render,
-    ref,
-    props: {
-      "aria-current": current ? "page" : undefined,
-      ...props,
-      className: classNames("ink-sidebar-item", className),
-    },
-  });
-  return <li>{item}</li>;
+export function SidebarItem(props: SidebarItemProps): ReactElement {
+  return <NavigationLink {...props} own="ink-sidebar-item" />;
 }

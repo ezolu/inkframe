@@ -61,7 +61,7 @@
   inset: min(0px, (100% - var(--ink-size-touch)) / 2);
 }
 
-.ink-breadcrumb[aria-current] {
+.ink-breadcrumb[aria-current]:not([aria-current="false"]) {
   color: var(--ink-color-foreground);
 }
 

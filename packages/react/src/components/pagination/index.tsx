@@ -1,8 +1,8 @@
-import { useRender } from "@base-ui/react/use-render";
-import type { ComponentProps, ReactElement, ReactNode } from "react";
+import type { ComponentProps, ReactElement } from "react";
 import { classNames } from "../../class-names.ts";
 import { ChevronLeftIcon, ChevronRightIcon } from "../../generated/icons/index.ts";
 import type { Named } from "../../named.ts";
+import { NavigationLink, type NavigationLinkProps } from "../../navigation-link.tsx";
 
 export interface PaginationLabels {
   previous: string;
@@ -73,7 +73,7 @@ export function Pagination({
             <PageLink
               key={choice}
               to={link(choice)}
-              aria-current={choice === page ? "page" : undefined}
+              current={choice === page}
               aria-label={choice === page ? labels.current(page, pages) : labels.page(choice)}
             >
               <span>{choice}</span>
@@ -91,21 +91,11 @@ export function Pagination({
   );
 }
 
-interface PageLinkProps extends ComponentProps<"a"> {
+interface PageLinkProps extends NavigationLinkProps {
   to: string | ReactElement;
-  children: ReactNode;
 }
 
 function PageLink({ to, ...props }: PageLinkProps): ReactElement {
-  const isAddress = typeof to === "string";
-  const link = useRender({
-    defaultTagName: "a",
-    render: isAddress ? undefined : to,
-    props: {
-      ...props,
-      ...(isAddress && { href: to }),
-      className: "ink-pagination-link",
-    },
-  });
-  return <li>{link}</li>;
+  const address = typeof to === "string" ? { href: to } : { render: to };
+  return <NavigationLink {...props} {...address} own="ink-pagination-link" />;
 }

@@ -13,7 +13,7 @@ export default {
       name: "children",
       type: "ReactNode",
       use: "The app's name, a SidebarNav with a SidebarItem for each section, and then what goes at the bottom",
-      html: "a header element with those in it, where each section is a list item in nav.ink-sidebar-nav > ul",
+      html: 'a header element with those in it, where each section is a list item in nav.ink-sidebar-nav > ul, with role="list"',
     },
     {
       name: "SidebarNav: aria-label",

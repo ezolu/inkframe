@@ -82,12 +82,12 @@
   }
 }
 
-.ink-top-navigation-link[aria-current] {
+.ink-top-navigation-link[aria-current]:not([aria-current="false"]) {
   color: var(--ink-color-sidebar-accent-foreground);
 }
 
 /* A border, which forced colours still show. */
-.ink-top-navigation-link[aria-current]::after {
+.ink-top-navigation-link[aria-current]:not([aria-current="false"])::after {
   content: "";
   position: absolute;
   inset: auto var(--ink-space-3) var(--ink-space-1);

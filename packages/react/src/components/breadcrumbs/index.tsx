@@ -1,7 +1,7 @@
-import { useRender } from "@base-ui/react/use-render";
 import type { ComponentProps, ReactElement } from "react";
 import { classNames } from "../../class-names.ts";
 import type { Named } from "../../named.ts";
+import { NavigationLink, type NavigationLinkProps } from "../../navigation-link.tsx";
 
 export type BreadcrumbsProps = Omit<ComponentProps<"nav">, keyof Named> & Named;
 
@@ -15,28 +15,9 @@ export function Breadcrumbs({ className, children, ...props }: BreadcrumbsProps)
   );
 }
 
-export interface BreadcrumbProps extends useRender.ComponentProps<"a"> {
-  /** It is the page that is open, which is the last one. */
-  current?: boolean;
-}
+export type BreadcrumbProps = NavigationLinkProps;
 
-/** One page on the way. With render, through the app's router. */
-export function Breadcrumb({
-  current = false,
-  render,
-  ref,
-  className,
-  ...props
-}: BreadcrumbProps): ReactElement {
-  const link = useRender({
-    defaultTagName: "a",
-    render,
-    ref,
-    props: {
-      "aria-current": current ? "page" : undefined,
-      ...props,
-      className: classNames("ink-breadcrumb", className),
-    },
-  });
-  return <li>{link}</li>;
+/** One page on the way, where the last one is current. With render, through the app's router. */
+export function Breadcrumb(props: BreadcrumbProps): ReactElement {
+  return <NavigationLink {...props} own="ink-breadcrumb" />;
 }

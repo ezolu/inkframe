@@ -304,7 +304,7 @@ A whole page: the app's navigation on ink around a rounded sheet. From 768px it 
     <header class="ink-sidebar">
       <a class="ink-app-name" href="/"><span class="ink-app-name-logo"></span>Tansy Lane</a>
       <nav class="ink-sidebar-nav" aria-label="Main">
-        <ul>
+        <ul role="list">
           <li>
             <a class="ink-sidebar-item" href="/beds" aria-current="page"
               ><svg class="ink-icon" aria-hidden="true" ...>...</svg>Beds</a
@@ -320,7 +320,7 @@ A whole page: the app's navigation on ink around a rounded sheet. From 768px it 
       <div class="ink-container" data-size="wide">...</div>
     </main>
     <nav class="ink-dock" aria-label="Main">
-      <ul>
+      <ul role="list">
         <li>
           <a class="ink-dock-item" href="/beds" aria-current="page"
             ><svg class="ink-icon" aria-hidden="true" ...>...</svg>Beds</a

@@ -31,7 +31,7 @@
   text-align: center;
 }
 
-.ink-pagination li:has(> [aria-current], > [rel]) {
+.ink-pagination li:has(> [aria-current]:not([aria-current="false"]), > [rel]) {
   display: block;
 }
 
@@ -41,7 +41,7 @@
   justify-self: start;
 }
 
-.ink-pagination li:has(> [aria-current]) {
+.ink-pagination li:has(> [aria-current]:not([aria-current="false"])) {
   grid-column: 2;
 }
 
@@ -96,11 +96,11 @@
 
 /* Where it stands alone its name is written out, which says how many pages there are. */
 @container (width < 560px) {
-  .ink-pagination-link[aria-current]::after {
+  .ink-pagination-link[aria-current]:not([aria-current="false"])::after {
     content: attr(aria-label);
   }
 
-  .ink-pagination-link[aria-current] > span {
+  .ink-pagination-link[aria-current]:not([aria-current="false"]) > span {
     display: none;
   }
 }
@@ -115,7 +115,7 @@
     display: block;
   }
 
-  .ink-pagination-link[aria-current] {
+  .ink-pagination-link[aria-current]:not([aria-current="false"]) {
     border-color: var(--ink-color-primary);
     background: var(--ink-color-primary-soft);
     color: var(--ink-color-primary-soft-foreground);

@@ -1,7 +1,7 @@
-import { useRender } from "@base-ui/react/use-render";
 import type { ComponentProps, ReactElement } from "react";
 import { classNames } from "../../class-names.ts";
 import type { Named } from "../../named.ts";
+import { NavigationLink, type NavigationLinkProps } from "../../navigation-link.tsx";
 
 export type DockProps = Omit<ComponentProps<"nav">, keyof Named> & Named;
 
@@ -9,33 +9,15 @@ export type DockProps = Omit<ComponentProps<"nav">, keyof Named> & Named;
 export function Dock({ className, children, ...props }: DockProps): ReactElement {
   return (
     <nav {...props} className={classNames("ink-dock", className)}>
-      <ul>{children}</ul>
+      {/* Safari passes by a list without marks, unless it is told that it is one. */}
+      <ul role="list">{children}</ul>
     </nav>
   );
 }
 
-export interface DockItemProps extends useRender.ComponentProps<"a"> {
-  /** The page that is open is in this section. */
-  current?: boolean;
-}
+export type DockItemProps = NavigationLinkProps;
 
 /** One section: an icon and its name. With render, through the app's router. */
-export function DockItem({
-  current = false,
-  render,
-  ref,
-  className,
-  ...props
-}: DockItemProps): ReactElement {
-  const item = useRender({
-    defaultTagName: "a",
-    render,
-    ref,
-    props: {
-      "aria-current": current ? "page" : undefined,
-      ...props,
-      className: classNames("ink-dock-item", className),
-    },
-  });
-  return <li>{item}</li>;
+export function DockItem(props: DockItemProps): ReactElement {
+  return <NavigationLink {...props} own="ink-dock-item" />;
 }

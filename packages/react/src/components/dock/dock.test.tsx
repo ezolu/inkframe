@@ -13,7 +13,7 @@ test("an item is a link in the list of a dock that has a name", () => {
       </Dock>,
     ),
   ).toBe(
-    '<nav aria-label="Main" class="ink-dock"><ul><li>' +
+    '<nav aria-label="Main" class="ink-dock"><ul role="list"><li>' +
       '<a aria-current="page" href="/beds" class="ink-dock-item">Beds</a></li></ul></nav>',
   );
 });

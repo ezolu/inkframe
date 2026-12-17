@@ -1,7 +1,7 @@
-import { useRender } from "@base-ui/react/use-render";
 import type { ComponentProps, ReactElement, ReactNode } from "react";
 import { classNames } from "../../class-names.ts";
 import type { Named } from "../../named.ts";
+import { NavigationLink, type NavigationLinkProps } from "../../navigation-link.tsx";
 
 export type TopNavigationProps = Omit<ComponentProps<"header">, keyof Named> &
   Named & {
@@ -35,28 +35,9 @@ export function TopNavigation({
   );
 }
 
-export interface TopNavigationLinkProps extends useRender.ComponentProps<"a"> {
-  /** The page that is open is in this section. */
-  current?: boolean;
-}
+export type TopNavigationLinkProps = NavigationLinkProps;
 
 /** One section. With render, through the app's router. */
-export function TopNavigationLink({
-  current = false,
-  render,
-  ref,
-  className,
-  ...props
-}: TopNavigationLinkProps): ReactElement {
-  const link = useRender({
-    defaultTagName: "a",
-    render,
-    ref,
-    props: {
-      "aria-current": current ? "page" : undefined,
-      ...props,
-      className: classNames("ink-top-navigation-link", className),
-    },
-  });
-  return <li>{link}</li>;
+export function TopNavigationLink(props: TopNavigationLinkProps): ReactElement {
+  return <NavigationLink {...props} own="ink-top-navigation-link" />;
 }

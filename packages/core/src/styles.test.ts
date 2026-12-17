@@ -41,6 +41,16 @@ test("on the page itself a component sets only how far it scrolls past what has 
   expect([...new Set(ofTheLayouts)]).toEqual(["scroll-padding-block"]);
 });
 
+// An app's router may write it out, as React does with aria-current={false}.
+test("a link is not shown as the current one when it says that it is not", () => {
+  const css = read("inkframe.css");
+
+  expect(css).toContain("[aria-current]");
+  expect(css.replaceAll('[aria-current]:not([aria-current="false"])', "")).not.toContain(
+    "[aria-current",
+  );
+});
+
 // A layout that is a whole page says in its own page.css what it asks of the page.
 const components = new URL("components/", import.meta.url);
 const wholePages = componentsWith("style.css", components).filter((name) =>
