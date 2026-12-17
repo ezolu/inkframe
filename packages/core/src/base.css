@@ -18,3 +18,8 @@ body {
   color: var(--ink-color-foreground);
   font-family: var(--ink-font-body);
 }
+
+/* The Ink Frame goes up to the edges of the window. */
+body:has(.ink-app-frame) {
+  margin: 0;
+}

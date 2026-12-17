@@ -70,6 +70,18 @@ _Avoid_: shell, app shell
 The rounded surface of the Ink Frame that holds an app's content.
 _Avoid_: panel, canvas
 
+**Sidebar**
+The column of ink with an app's navigation, beside the sheet of the Ink Frame.
+_Avoid_: side menu, drawer, navigation rail
+
+**Top bar**
+The bar of ink over the sheet of the Ink Frame on phones. It says which app or page this is.
+_Avoid_: app bar, navbar
+
+**Section**
+One of the places that an app's navigation leads to. The one that is open is the current section.
+_Avoid_: tab, menu item
+
 **Dock**
 The floating navigation at the bottom of the Ink Frame on phones.
 _Avoid_: tab bar, bottom bar

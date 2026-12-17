@@ -4,3 +4,8 @@
 @import "@ezolu/inkframe/tailwind.css";
 
 @source "../components";
+
+/* A layout that is a whole page has no room around it. */
+body:has(.ink-app-frame) {
+  padding: 0;
+}

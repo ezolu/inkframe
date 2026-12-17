@@ -1,6 +1,6 @@
 # @ezolu/inkframe-react
 
-InkFrame for React: typed components over the styles of `@ezolu/inkframe`. It holds the icons, headings, text, links, code in a sentence, buttons, form fields, layout parts, an app's name and the appearance switch so far. Install both packages, at the same version.
+InkFrame for React: typed components over the styles of `@ezolu/inkframe`. It holds the icons, headings, text, links, code in a sentence, buttons, form fields, layout parts, the Ink Frame, an app's name and the appearance switch so far. Install both packages, at the same version.
 
 ```css
 @import "tailwindcss";
@@ -131,6 +131,57 @@ import { Card, Container, Grid, Stack } from "@ezolu/inkframe-react";
 - `gap` is in steps of 4px, and 4 (16px) when it is left out. It is all the space between two parts: their own margins above and below are taken away.
 - `render` makes a part another element than a `div`, such as a list, a form or the main part of a page.
 - `<SplitPanel>` takes two panes, side by side from 640px, and `wider` makes one twice as wide as the other.
+
+## The Ink Frame
+
+`<AppFrame>` is a whole page. From 768px it shows its `sidebar` beside a rounded sheet, and below that its `topBar` and its `dock`. What is in it goes on the sheet, which is the page's `main`.
+
+```tsx
+import {
+  AppFrame,
+  AppName,
+  Container,
+  Dock,
+  DockItem,
+  Sidebar,
+  SidebarItem,
+  SidebarNav,
+  TopBar,
+} from "@ezolu/inkframe-react";
+import { SproutIcon } from "@ezolu/inkframe-react/icons";
+
+<AppFrame
+  skipLabel="Skip to content"
+  sidebar={
+    <Sidebar>
+      <AppName href="/">Tansy Lane</AppName>
+      <SidebarNav aria-label="Main">
+        <SidebarItem render={<RouterLink to="/beds" />} aria-current="page">
+          <SproutIcon />
+          Beds
+        </SidebarItem>
+      </SidebarNav>
+    </Sidebar>
+  }
+  topBar={
+    <TopBar>
+      <AppName href="/">Tansy Lane</AppName>
+    </TopBar>
+  }
+  dock={
+    <Dock aria-label="Main">
+      <DockItem render={<RouterLink to="/beds" />} aria-current="page">
+        <SproutIcon />
+        Beds
+      </DockItem>
+    </Dock>
+  }
+>
+  <Container size="wide">...</Container>
+</AppFrame>;
+```
+
+It knows nothing of your routes or of who may open them: give it the sections a person has, with `aria-current` on the open one. `packages/core/README.md` in InkFrame's repo says what else a page needs.
 
 ## Light, Dark and System
 

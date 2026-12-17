@@ -1,0 +1,208 @@
+/* The Ink Frame, which is a whole page. From 768px the sidebar is beside a rounded
+   sheet. Below that the top bar is over the sheet and the dock is at its end. The page
+   itself scrolls, so a link to a part of it, Back and find work as on any page. */
+.ink-app-frame {
+  box-sizing: border-box;
+  display: grid;
+  grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr);
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+  /* Under the dock too, which takes up room after the content and so never hides it. */
+  background: var(--ink-color-background);
+}
+
+/* What is past the ends of the page, and what must stay clear of the bars when the
+   browser brings it into view. */
+:root:has(.ink-app-frame) {
+  background: var(--ink-color-sidebar);
+  scroll-padding-block: calc(72px + env(safe-area-inset-top, 0px))
+    calc(112px + env(safe-area-inset-bottom, 0px));
+}
+
+.ink-app-frame-sheet {
+  /* Nothing in the content can be over the navigation, whatever its z-index. */
+  isolation: isolate;
+  box-sizing: border-box;
+  grid-area: 2 / 1;
+  min-width: 0;
+  margin: 0;
+  padding-block: var(--ink-space-6);
+  padding-inline: max(env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+  background: var(--ink-color-background);
+  color: var(--ink-color-foreground);
+  /* It has focus only to say where Tab goes on from. */
+  outline: none;
+  overflow-wrap: break-word;
+}
+
+.ink-app-frame > .ink-sidebar {
+  display: none;
+}
+
+.ink-app-frame > .ink-top-bar {
+  position: sticky;
+  z-index: 1;
+  inset-block-start: 0;
+  grid-area: 1 / 1;
+}
+
+/* The upper corners of the sheet, which stay while the content goes under the bar. */
+.ink-app-frame > .ink-top-bar::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline: 0;
+  height: var(--ink-radius-sheet);
+  border-start-start-radius: var(--ink-radius-sheet);
+  border-start-end-radius: var(--ink-radius-sheet);
+  box-shadow: 0 0 0 var(--ink-radius-sheet) var(--ink-color-sidebar);
+  clip-path: inset(0);
+  pointer-events: none;
+}
+
+.ink-app-frame > .ink-dock {
+  position: sticky;
+  z-index: 1;
+  inset-block-end: 0;
+  grid-area: 3 / 1;
+}
+
+/* The bars are always in view, so the page need not move when the focus is in them.
+   This takes away the room that it keeps clear for what is in the sheet. */
+.ink-app-frame > .ink-top-bar * {
+  scroll-margin-block-start: calc(-72px - env(safe-area-inset-top, 0px));
+}
+
+.ink-app-frame > .ink-dock * {
+  scroll-margin-block-end: calc(-112px - env(safe-area-inset-bottom, 0px));
+}
+
+/* Not there until the keyboard is on it, which is first of all. */
+.ink-app-frame-skip {
+  position: fixed;
+  z-index: 2;
+  inset-block-start: calc(var(--ink-space-3) + env(safe-area-inset-top, 0px));
+  inset-inline-start: calc(
+    var(--ink-space-3) + max(env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px))
+  );
+  box-sizing: border-box;
+  max-width: calc(100% - 2 * var(--ink-space-3));
+  min-height: var(--ink-size-touch);
+  margin: 0;
+  padding: var(--ink-space-3) var(--ink-space-5);
+  border-radius: var(--ink-radius-pill);
+  background: var(--ink-color-sidebar-primary);
+  color: var(--ink-color-sidebar-primary-foreground);
+  font: 600 14px/20px var(--ink-font-body);
+  letter-spacing: normal;
+  text-align: start;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.ink-app-frame-skip:not(:focus) {
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Two lines, so that one of them is clear on the sheet and the other on the ink. */
+.ink-app-frame-skip:focus-visible {
+  outline: var(--ink-border-focus) solid var(--ink-color-sidebar-accent-foreground);
+  outline-offset: var(--ink-border-focus);
+  box-shadow: 0 0 0 6px var(--ink-color-sidebar);
+}
+
+@media (min-width: 768px) {
+  .ink-app-frame {
+    grid-template: minmax(0, 1fr) / auto minmax(0, 1fr);
+    padding-inline: max(env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+    background: var(--ink-color-sidebar);
+  }
+
+  :root:has(.ink-app-frame) {
+    /* No more than the space under the last part of the sidebar, or the page would move
+       when that has focus. */
+    scroll-padding-block: var(--ink-space-6)
+      max(var(--ink-space-4), env(safe-area-inset-bottom, 0px));
+  }
+
+  .ink-app-frame > .ink-sidebar {
+    position: sticky;
+    z-index: 1;
+    inset-block-start: 0;
+    display: flex;
+    grid-area: 1 / 1;
+    height: 100vh;
+    height: 100dvh;
+    padding-block-end: max(var(--ink-space-4), env(safe-area-inset-bottom, 0px));
+    overflow-y: auto;
+    /* So that the outline of what has focus is not cut off. */
+    scroll-padding-block: var(--ink-space-4);
+    overscroll-behavior: contain;
+  }
+
+  .ink-app-frame > .ink-top-bar,
+  .ink-app-frame > .ink-dock {
+    display: none;
+  }
+
+  .ink-app-frame-sheet {
+    grid-area: 1 / 2;
+    margin-block: var(--ink-space-2) max(var(--ink-space-2), env(safe-area-inset-bottom, 0px));
+    margin-inline: 0 var(--ink-space-2);
+    padding: var(--ink-space-8) 0;
+    border-radius: var(--ink-radius-sheet);
+  }
+
+  /* The edge of the sheet, which stays while the content goes under the ink around it.
+     The shadow is wide enough for the corner of the window, and is under the sidebar. */
+  .ink-app-frame::after {
+    content: "";
+    position: sticky;
+    inset-block-start: var(--ink-space-2);
+    box-sizing: border-box;
+    grid-area: 1 / 2;
+    align-self: start;
+    height: calc(
+      100dvh - var(--ink-space-2) - max(var(--ink-space-2), env(safe-area-inset-bottom, 0px))
+    );
+    margin-block-start: var(--ink-space-2);
+    margin-inline-end: var(--ink-space-2);
+    border: var(--ink-border-fine) solid var(--ink-color-sidebar-border);
+    border-radius: var(--ink-radius-sheet);
+    box-shadow: 0 0 0 100px var(--ink-color-sidebar);
+    pointer-events: none;
+  }
+}
+
+/* On paper there is the content alone. */
+@media print {
+  .ink-app-frame {
+    display: block;
+    min-height: 0;
+    padding: 0;
+    background: none;
+  }
+
+  .ink-app-frame::after,
+  .ink-app-frame > :is(.ink-sidebar, .ink-top-bar, .ink-dock),
+  .ink-app-frame-skip {
+    display: none;
+  }
+
+  :root:has(.ink-app-frame) {
+    background: none;
+  }
+
+  .ink-app-frame-sheet {
+    margin: 0;
+    padding: 0;
+    border-radius: 0;
+  }
+}
