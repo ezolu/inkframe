@@ -18,7 +18,15 @@ export default defineConfig({
   forbidOnly: ci,
   workers: Number(process.env.WORKERS || 2),
   reporter: "list",
-  use: { baseURL: `http://127.0.0.1:${port}`, trace: "retain-on-failure" },
+  // A trace takes up to a third of the time, so only what has failed gets one, by being
+  // run again. It has failed all the same, also when it then passes.
+  retries: 1,
+  failOnFlakyTests: true,
+  use: {
+    baseURL: `http://127.0.0.1:${port}`,
+    trace: "on-first-retry",
+    screenshot: "only-on-failure",
+  },
   projects: [
     {
       name: "chromium",

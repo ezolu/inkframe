@@ -59,14 +59,23 @@ export async function openExample(
   // Whatever the last check left pressed or pointed at.
   await page.mouse.move(0, 0);
   await page.mouse.up();
-  // And whatever Light or Dark was chosen there.
-  if (page.url() !== "about:blank") await page.evaluate(() => localStorage.clear());
+  // And whatever Light or Dark was chosen there, with this choice in its place. A first
+  // page has nowhere to keep one before it is open, so that one is opened twice.
+  const first = page.url() === "about:blank";
+  const choose = () =>
+    page.evaluate((choice) => {
+      localStorage.clear();
+      if (choice) localStorage.setItem("ink-appearance", choice);
+    }, chosen);
+  if (!first) await choose();
   await page.setViewportSize({ width: width ?? usual, height });
   await setAppearance(page, appearance);
   await addTranslations(page, component);
   await page.goto(exampleUrl(component, version, view));
-  if (chosen) {
-    await page.evaluate((choice) => localStorage.setItem("ink-appearance", choice), chosen);
+  if (first && chosen) {
+    // Left while its script still loads, it would have an error.
+    await settled(page);
+    await choose();
     await page.reload();
   }
   await settled(page);
@@ -92,8 +101,11 @@ export async function addTranslations(page: Page, component: string): Promise<vo
 
 /** Waits until a page, or a frame of one, has its example and its fonts, and ends its transitions. */
 export async function settled(page: Page | Frame): Promise<void> {
-  await page.waitForFunction(() => document.querySelector("#root")?.childElementCount !== 0);
+  // One call for it all: each is a trip to the browser, and this is made for every page.
   await page.evaluate(async () => {
+    while (document.querySelector("#root")?.childElementCount === 0) {
+      await new Promise(requestAnimationFrame);
+    }
     await document.fonts.ready;
     for (const animation of document.getAnimations()) {
       if (animation.effect?.getComputedTiming().endTime !== Infinity) animation.finish();

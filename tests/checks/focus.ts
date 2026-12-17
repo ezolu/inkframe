@@ -1,4 +1,5 @@
 import { expect, type Page } from "@playwright/test";
+import { usedArea } from "../support/areas.ts";
 import { appearances, openExample } from "../support/example.ts";
 import { type Area, contrast, Picture } from "../support/pixels.ts";
 import { press } from "../support/steps.ts";
@@ -17,10 +18,12 @@ export const focusCheck: Check = async (page, { name, examples }, version) => {
   for (const appearance of appearances) {
     for (const { id } of examples) {
       await openExample(page, name, version, { example: id, appearance });
-      const before = await Picture.of(page);
+      // What is past the used area is as blank as its edge, which is what Picture gives there.
+      const before = await Picture.of(page, await usedArea(page));
+      const screen = { x: 0, y: 0, ...page.viewportSize()! };
       for (let stop = await nextStop(page); stop; stop = await nextStop(page)) {
         const area = stop.area;
-        const shown = changed(before, await Picture.of(page, grown(area, before.area)), area);
+        const shown = changed(before, await Picture.of(page, grown(area, screen)), area);
         const needed = 2 * (area.width + area.height);
         if (shown >= needed) continue;
         hidden.push(
@@ -60,13 +63,15 @@ function grown({ x, y, width, height }: Area, window: Area): Area {
 /** How much changed near the edge of an area, in CSS pixels. Text that is selected does not count. */
 function changed(before: Picture, after: Picture, { x, y, width, height }: Area): number {
   let dots = 0;
-  for (const [across, down] of after.dots(after.area)) {
+  after.eachDot(after.area, (colour, across, down) => {
+    const was = before.at(across, down);
+    if (colour === was) return;
     const within =
       across > x + inside &&
       across < x + width - inside &&
       down > y + inside &&
       down < y + height - inside;
-    if (!within && contrast(before.at(across, down), after.at(across, down)) >= 3) dots++;
-  }
+    if (!within && contrast(was, colour) >= 3) dots++;
+  });
   return dots / after.scale ** 2;
 }

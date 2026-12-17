@@ -23,6 +23,14 @@ export async function perform(page: Page, steps: Step[]): Promise<void> {
       await find(page, step.hold).hover();
       await page.mouse.down();
     }
+    await drawn(page);
     await settled(page);
   }
+}
+
+/** Waits for two frames. Firefox scrolls to where a key has put the cursor in the next one. */
+async function drawn(page: Page): Promise<void> {
+  await page.evaluate(
+    () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))),
+  );
 }

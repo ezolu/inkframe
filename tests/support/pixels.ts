@@ -42,11 +42,11 @@ export class Picture {
     return (data[from]! << 16) | (data[from + 1]! << 8) | data[from + 2]!;
   }
 
-  /** Every dot's middle in an area, as CSS pixels. */
-  *dots(area: Area): Generator<[x: number, y: number]> {
+  /** Every dot of an area in turn, row by row: its colour, and its middle as CSS pixels. */
+  eachDot(area: Area, see: (colour: number, x: number, y: number) => void): void {
     const step = 1 / this.scale;
     for (let y = area.y + step / 2; y < area.y + area.height; y += step) {
-      for (let x = area.x + step / 2; x < area.x + area.width; x += step) yield [x, y];
+      for (let x = area.x + step / 2; x < area.x + area.width; x += step) see(this.at(x, y), x, y);
     }
   }
 
@@ -57,10 +57,17 @@ export class Picture {
    */
   colours(area: Area): RenderedColours {
     const counts = new Map<number, number>();
-    for (const [x, y] of this.dots(area)) {
-      const colour = this.at(x, y);
-      counts.set(colour, (counts.get(colour) ?? 0) + 1);
-    }
+    // Most dots have the colour of the one before, so they are counted a run at a time.
+    let [last, run] = [-1, 0];
+    const count = () => run > 0 && counts.set(last, (counts.get(last) ?? 0) + run);
+    this.eachDot(area, (colour) => {
+      if (colour !== last) {
+        count();
+        [last, run] = [colour, 0];
+      }
+      run++;
+    });
+    count();
     let [fill, most] = [0, 0];
     for (const [colour, count] of counts) if (count > most) [fill, most] = [colour, count];
     let [text, best] = [fill, 1];
@@ -79,7 +86,10 @@ export function pixelsThatDiffer(first: Buffer, second: Buffer): number {
   const [{ width, height }, size] = [one.area, other.area];
   if (width !== size.width || height !== size.height) return width * height;
   let dots = 0;
-  for (const [x, y] of one.dots(one.area)) if (distance(one.at(x, y), other.at(x, y)) > 2) dots++;
+  one.eachDot(one.area, (colour, x, y) => {
+    const also = other.at(x, y);
+    if (colour !== also && distance(colour, also) > 2) dots++;
+  });
   return dots;
 }
 
@@ -119,12 +129,15 @@ function channels(colour: string | number): [number, number, number] {
   return [value >> 16, (value >> 8) & 255, value & 255];
 }
 
+/** Each of the 256 steps of a channel, as WCAG counts its light. */
+const linear = Array.from({ length: 256 }, (_, channel) => {
+  const part = channel / 255;
+  return part <= 0.04045 ? part / 12.92 : ((part + 0.055) / 1.055) ** 2.4;
+});
+
 function luminance(colour: string | number): number {
-  const [r, g, b] = channels(colour).map((channel) => {
-    const part = channel / 255;
-    return part <= 0.04045 ? part / 12.92 : ((part + 0.055) / 1.055) ** 2.4;
-  }) as [number, number, number];
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  const [r, g, b] = channels(colour);
+  return 0.2126 * linear[r]! + 0.7152 * linear[g]! + 0.0722 * linear[b]!;
 }
 
 function clamp(value: number, size: number): number {

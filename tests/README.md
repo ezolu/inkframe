@@ -13,6 +13,8 @@ Checks that use InkFrame from the outside, as an app would:
 
 `make e2e-spec SPEC=button` runs the checks of that record and the component's own spec. Open an example with `openExample` of `support/example.ts`, which takes the size, the appearance, the language and long text. Its `appearance` is the system's setting, which most checks use, and `chosen` is a Light or Dark that the person saved.
 
-Each run has its own container, with no network and none of the computer's ports, named after the clone's folder and what it runs. Several runs fit side by side: make the apps once, then give each run `BUILT=1`, as in `make e2e BUILT=1 ENGINE=firefox`. Traces of what failed are in `test-results/<container>/`.
+Each run has its own container, with no network and none of the computer's ports, named after the clone's folder and what it runs. Several runs fit side by side: make the apps once, then give each run `BUILT=1`, as in `make e2e BUILT=1 ENGINE=firefox`. What failed is run once more, to leave a trace in `test-results/<container>/`. The run has failed all the same, also when the second time passes: that is a bug to find, in the component or in the check.
+
+These runs take all the processor they get, so more of them at once is not faster than one with more `WORKERS`. The default of 2 leaves room for other work. On a computer with nothing else to do, give one run as many as it has threads, as in `make e2e WORKERS=8`.
 
 A test of one package sits beside that package's code, named `*.test.ts` or `*.test.tsx`.
