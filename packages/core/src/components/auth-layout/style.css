@@ -60,15 +60,3 @@
     border-radius: var(--ink-radius-sheet);
   }
 }
-
-/* On paper there is the sheet alone. */
-@media print {
-  .ink-auth-layout,
-  :root:has(.ink-auth-layout) {
-    background: none;
-  }
-
-  .ink-auth-layout > .ink-top-bar {
-    display: none;
-  }
-}

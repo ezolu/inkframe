@@ -218,14 +218,6 @@ for (const version of versions) {
     expect(bottom(await boxOf(dock(page)))).toBe(784);
   });
 
-  test(`${version}: on paper there is the content alone`, async ({ page }) => {
-    await open(page, version, [1280, 800]);
-    await page.emulateMedia({ media: "print" });
-    await expect(page.getByRole("banner")).toBeHidden();
-    await expect(page.getByRole("navigation")).toBeHidden();
-    expect(await boxOf(sheet(page))).toMatchObject({ x: 0, y: 0, width: 1280 });
-  });
-
   // Only Chromium can be given the edges of a phone.
   test(`${version}: it keeps clear of a phone's notch and of its line at the bottom`, async ({
     page,

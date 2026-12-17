@@ -180,29 +180,3 @@
     pointer-events: none;
   }
 }
-
-/* On paper there is the content alone. */
-@media print {
-  .ink-app-frame {
-    display: block;
-    min-height: 0;
-    padding: 0;
-    background: none;
-  }
-
-  .ink-app-frame::after,
-  .ink-app-frame > :is(.ink-sidebar, .ink-top-bar, .ink-dock),
-  .ink-app-frame-skip {
-    display: none;
-  }
-
-  :root:has(.ink-app-frame) {
-    background: none;
-  }
-
-  .ink-app-frame-sheet {
-    margin: 0;
-    padding: 0;
-    border-radius: 0;
-  }
-}
