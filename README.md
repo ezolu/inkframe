@@ -1,6 +1,6 @@
 # InkFrame
 
-InkFrame is a design system for web apps: one design, for plain HTML and for React. It is at its very start: the design tokens, themes, the fonts, the icons, headings, text, links, code in a sentence, buttons (with icon buttons and button groups), form fields (input, textarea and select), what arranges a page (container, stack, grid, card, divider and split panel), an app's name and a switch for Light, Dark and System, in HTML and in React, with the checks that every later component goes through. Its design is awaiting approval. There is no release yet. A maintainer can package a private version, which you can [try in an app](#try-a-private-version).
+InkFrame is a design system for web apps: one design, for plain HTML and for React. It is at its very start: the design tokens, themes, the fonts, the icons, headings, text, links, code in a sentence, buttons (with icon buttons and button groups), form fields (input, textarea and select), what arranges a page (container, stack, grid, card, divider and split panel), a simple layout with its top navigation, tabs, breadcrumbs, pagination, an app's name and a switch for Light, Dark and System, in HTML and in React, with the checks that every later component goes through. Its design is awaiting approval. There is no release yet. A maintainer can package a private version, which you can [try in an app](#try-a-private-version).
 
 ## Work on it
 

@@ -1,6 +1,6 @@
 # @ezolu/inkframe
 
-InkFrame for HTML: the tokens, the prebuilt styles, the fonts, the icons and the optional scripts. It holds the tokens, themes, the fonts, the icons, headings, text, links, code in a sentence, buttons, form fields, layout parts, an app's name and the appearance switch so far.
+InkFrame for HTML: the tokens, the prebuilt styles, the fonts, the icons and the optional scripts. It holds the tokens, themes, the fonts, the icons, headings, text, links, code in a sentence, buttons, form fields, layout parts, a simple layout with its top navigation, tabs, breadcrumbs, pagination, an app's name and the appearance switch so far.
 
 | File                    | Holds                                                               |
 | ----------------------- | ------------------------------------------------------------------- |
@@ -243,6 +243,77 @@ Six classes arrange a page, with no script and no spacing of your own. Each look
   </div>
 </main>
 ```
+
+## Simple layout
+
+For an app with few sections: the navigation at the top, and the content under it. The content is up to 1152px wide and at the middle of the page. With `data-content="full"` on the layout it goes from edge to edge, and the navigation lines up with it either way.
+
+```html
+<div class="ink-simple-layout">
+  <a class="ink-simple-layout-skip" href="#content">Skip to content</a>
+  <header class="ink-top-navigation">
+    <a class="ink-app-name" href="/"><span class="ink-app-name-logo"></span>Tansy Lane</a>
+    <nav aria-label="Main">
+      <ul role="list">
+        <li><a class="ink-top-navigation-link" href="/beds" aria-current="page">Beds</a></li>
+        <li><a class="ink-top-navigation-link" href="/seeds">Seeds</a></li>
+      </ul>
+    </nav>
+    <div class="ink-top-navigation-end">...</div>
+  </header>
+  <main id="content" tabindex="-1" class="ink-simple-layout-content">...</main>
+</div>
+```
+
+- **The first link** goes past the navigation, and is seen only while the keyboard is on it.
+- **The navigation** needs no script and works in a layout of your own too. In a place of less than 640px the sections stand under the name, all of them in sight. `--ink-top-navigation-width` says how wide what is in it gets.
+- **The logo** is the theme's one for dark surfaces, also in Light, since the navigation is ink in both.
+
+## Tabs, breadcrumbs and pagination
+
+Each works in any layout, and changes by the room it has. `aria-current="page"` marks the page that is open.
+
+```html
+<div class="ink-tabs">
+  <div role="group" aria-label="Bed 12" class="ink-tab-list">
+    <a class="ink-tab" href="#about">About</a>
+    <a class="ink-tab" href="#notes">Notes</a>
+  </div>
+  <section id="about" class="ink-tab-panel">...</section>
+  <section id="notes" class="ink-tab-panel">...</section>
+</div>
+```
+
+Tabs are links to parts of the page, and `components/tabs/script.js`, as a module, makes them tabs with their arrow keys. Without scripts every part is there to be read. The address may name the part that is shown first, as in `/beds/12#notes`. Call `setUpTabs(element)` of that module for tabs that you add later.
+
+```html
+<nav aria-label="Breadcrumbs" class="ink-breadcrumbs">
+  <ol role="list">
+    <li><a class="ink-breadcrumb" href="/beds">Beds</a></li>
+    <li><a class="ink-breadcrumb" href="/beds/12" aria-current="page">Bed 12</a></li>
+  </ol>
+</nav>
+```
+
+```html
+<nav aria-label="Pages" class="ink-pagination">
+  <ul role="list">
+    <li><a class="ink-pagination-link" href="?page=5" rel="prev">...Previous</a></li>
+    <li>
+      <a class="ink-pagination-link" href="?page=1" aria-label="Page 1"><span>1</span></a>
+    </li>
+    <li aria-hidden="true">…</li>
+    <li>
+      <a class="ink-pagination-link" href="?page=6" aria-current="page" aria-label="Page 6 of 12"
+        ><span>6</span></a
+      >
+    </li>
+    <li><a class="ink-pagination-link" href="?page=7" rel="next">Next...</a></li>
+  </ul>
+</nav>
+```
+
+Pagination in a place of less than 560px shows the page before, the one after and, between them, the `aria-label` of the open one. The arrows are the icons `chevron-left` and `chevron-right`.
 
 ## Light, Dark and System
 

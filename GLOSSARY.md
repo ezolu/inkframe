@@ -74,6 +74,18 @@ _Avoid_: panel, canvas
 The floating navigation at the bottom of the Ink Frame on phones.
 _Avoid_: tab bar, bottom bar
 
+**Simple layout**
+The layout of an app with few sections: a top navigation, and centred or full content under it.
+_Avoid_: basic layout, page shell
+
+**Top navigation**
+The line of sections at the top of a simple layout, on ink. The Ink Frame's own bar on phones is its top bar.
+_Avoid_: navbar, menu bar
+
+**Section**
+A main part of an app, which a navigation leads to.
+_Avoid_: menu item, module
+
 **Private version**
 A version packaged to be handed to people who try it, and published nowhere.
 _Avoid_: snapshot, beta, pre-release
