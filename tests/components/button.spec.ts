@@ -1,5 +1,6 @@
-import type { Page } from "@playwright/test";
-import { expect, openExample, test, versions } from "../support/example.ts";
+import type { Locator, Page } from "@playwright/test";
+import { expect, languages, openExample, test, versions } from "../support/example.ts";
+import { addLongWords, giveRoom, misplaced } from "../support/layout.ts";
 import { distance, renderedColours } from "../support/pixels.ts";
 
 // From the design, not from the tokens: a token changed by mistake fails here.
@@ -52,6 +53,22 @@ for (const version of versions) {
       ] as const) {
         const box = await page.getByRole("button", { name }).boundingBox();
         expect(box!.height, name).toBe(height);
+      }
+    });
+
+    test("a word wider than its place goes on under itself, inside the button", async ({
+      page,
+    }) => {
+      for (const language of languages) {
+        for (const example of ["sizes", "loading", "form"]) {
+          await openExample(page, "button", version, { example, language });
+          await addLongWords(page);
+          await giveRoom(page, 240);
+          expect(await misplaced(page), `${example}, ${language}`).toEqual([]);
+          for (const button of await page.getByRole("button").all()) {
+            expect(await spills(button), `${example}, ${language}`).toBe(false);
+          }
+        }
       }
     });
 
@@ -163,4 +180,21 @@ async function sentForms(page: Page): Promise<string[]> {
     return route.fulfill({ status: 204 });
   });
   return sent;
+}
+
+/** Whether its label goes past the space inside its edges. */
+function spills(button: Locator): Promise<boolean> {
+  return button.evaluate((element) => {
+    const box = element.getBoundingClientRect();
+    const style = getComputedStyle(element);
+    const label = document.createRange();
+    label.selectNodeContents(element);
+    return [...label.getClientRects()].some(
+      ({ left, right, top, bottom }) =>
+        left < box.left + parseFloat(style.paddingLeft) - 1 ||
+        right > box.right - parseFloat(style.paddingRight) + 1 ||
+        top < box.top - 1 ||
+        bottom > box.bottom + 1,
+    );
+  });
 }

@@ -24,12 +24,12 @@ export function partsIn(layout: Locator): Promise<Area[]> {
   );
 }
 
-/** Puts a word that no line can hold at the end of every text. How a button fits its label is its own affair. */
+/** Puts a word that no line can hold at the end of every text. */
 export async function addLongWords(page: Page): Promise<void> {
   await page.evaluate(() => {
     const texts = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     for (let node = texts.nextNode(); node; node = texts.nextNode()) {
-      if (node.nodeValue!.trim() && !node.parentElement!.closest("script, style, button")) {
+      if (node.nodeValue!.trim() && !node.parentElement!.closest("script, style")) {
         node.nodeValue += ` ${"Gartenbewässerung".repeat(8)}`;
       }
     }

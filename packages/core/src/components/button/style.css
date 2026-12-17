@@ -23,10 +23,11 @@
   font: 600 14px/20px var(--ink-font-body);
   letter-spacing: normal;
   text-decoration: none;
-  /* A label too long for its place takes another line. */
+  /* A label too long for its place takes another line, and so does a word. It has
+     to be anywhere: break-word leaves the button as wide as its longest word. */
   text-align: center;
   white-space: normal;
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
   appearance: none;
   cursor: pointer;
   transition: background-color var(--ink-motion-feedback);
