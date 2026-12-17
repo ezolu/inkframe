@@ -12,7 +12,10 @@ function outside(selector: string): string {
 // An app adds InkFrame beside styles of its own. What styles a whole page is in
 // base.css, which an app loads only if it wants it.
 test("InkFrame's styles touch no element that does not carry one of its classes", () => {
-  const css = read("inkframe.css").replace(/\/\*.*?\*\//gs, "");
+  // A step of an animation, such as "to", is not an element.
+  const css = read("inkframe.css")
+    .replace(/\/\*.*?\*\//gs, "")
+    .replace(/@keyframes ink-[\w-]+ \{(?:[^{}]*\{[^{}]*\})*\s*\}/g, "");
   const selectors = [...css.matchAll(/(?<=[{};]\s*)([^@{};\s][^{};]*)\{/g)].flatMap((found) =>
     outside(found[1]!)
       .split(",")

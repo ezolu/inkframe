@@ -11,6 +11,7 @@
   "exports": {
     "./tokens": "./src/generated/tokens.ts",
     "./appearance": "./src/appearance.ts",
+    "./announce": "./src/announce.ts",
     "./appearance-head.js": "./src/appearance-head.js",
     "./theme": "./src/theme.ts",
     "./components/*": "./src/components/*/script.ts",
@@ -30,6 +31,10 @@
       "./appearance": {
         "types": "./dist/appearance.d.ts",
         "default": "./dist/appearance.js"
+      },
+      "./announce": {
+        "types": "./dist/announce.d.ts",
+        "default": "./dist/announce.js"
       },
       "./appearance-head.js": "./dist/appearance-head.js",
       "./theme": {

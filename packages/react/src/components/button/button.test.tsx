@@ -17,3 +17,22 @@ test("an app's own class and attributes are added to the button's", () => {
   expect(html).toContain('class="ink-button mt-4"');
   expect(html).toContain('aria-describedby="note"');
 });
+
+test("a button that is loading keeps its place for the keyboard, unless it is disabled too", () => {
+  const loading = renderToStaticMarkup(
+    <Button loading loadingLabel="Saving">
+      Save
+    </Button>,
+  );
+  expect(loading).toContain('aria-disabled="true"');
+  expect(loading).toContain('aria-description="Saving"');
+  expect(loading).not.toContain(" disabled=");
+
+  expect(
+    renderToStaticMarkup(
+      <Button loading disabled>
+        Save
+      </Button>,
+    ),
+  ).toContain('disabled=""');
+});

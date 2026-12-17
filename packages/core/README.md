@@ -1,6 +1,6 @@
 # @ezolu/inkframe
 
-InkFrame for HTML: the tokens, the prebuilt styles, the fonts, the icons and the optional scripts. It holds the tokens, themes, the icons, a button, form fields, an app's name and the appearance switch so far.
+InkFrame for HTML: the tokens, the prebuilt styles, the fonts, the icons and the optional scripts. It holds the tokens, themes, the icons, buttons, form fields, an app's name and the appearance switch so far.
 
 | File                    | Holds                                                               |
 | ----------------------- | ------------------------------------------------------------------- |
@@ -10,6 +10,7 @@ InkFrame for HTML: the tokens, the prebuilt styles, the fonts, the icons and the
 | `appearance`            | Reads, changes and watches the choice, in JavaScript                |
 | `theme-cli.js`          | Makes an app's styles from its theme. With npm: `inkframe-theme`    |
 | `theme`                 | The same in JavaScript, in Node.js or in a browser                  |
+| `announce`              | Has a screen reader say something, in JavaScript                    |
 | `components/<name>`     | The script of a component that needs one                            |
 | `icons/<name>.svg`      | One icon, to put in the markup (below)                              |
 | `tokens.css`            | The tokens alone                                                    |
@@ -96,6 +97,43 @@ Every icon of [Lucide](https://lucide.dev/icons) is a file in `icons/`, under th
 - **Direction**: an arrow, and any other icon with `data-directional`, is turned round where the nearest `dir` is `rtl`. `dir="auto"` does not turn it.
 
 The page asks for no file, so the folder `icons/` need not be served. If you do serve or copy it, keep `icons/LICENSE` with it.
+
+## Buttons
+
+`data-variant` is `primary`, `quiet` or `destructive`, and `data-size` is `compact`, `default` or `comfortable`: 32px, 36px or 44px. Without them, a button is primary and 36px.
+
+```html
+<button type="button" class="ink-button" data-variant="quiet">Keep as draft</button>
+<button type="button" class="ink-button" data-variant="destructive">Delete page</button>
+```
+
+An icon button is an `ink-button` too. It has to have an `aria-label`, which is all that a screen reader says of it. A button group joins buttons on one line, and has a name as well:
+
+```html
+<div role="group" aria-label="Page" class="ink-button-group">
+  <button type="button" class="ink-button" data-variant="quiet">Copy</button>
+  <button type="button" class="ink-button" data-variant="quiet">Move</button>
+  <button type="button" class="ink-button ink-icon-button" data-variant="quiet" aria-label="Print">
+    <svg class="ink-icon" aria-hidden="true" ...>...</svg>
+  </button>
+</div>
+```
+
+With `components/button/script.js`, as a module, a button shows that what it started is still going on, has a screen reader say so, and cannot be pressed again meanwhile. Where it sends a form, `data-loading-label` is enough, in the page's words:
+
+```html
+<button type="submit" class="ink-button" data-loading-label="Saving">Save changes</button>
+```
+
+It does not start when your own script stops the form with `preventDefault()`. Then, and for anything else, start and end it yourself:
+
+```js
+import { setLoading } from "/inkframe/components/button/script.js";
+
+setLoading(button, true, "Saving");
+await save();
+setLoading(button, false);
+```
 
 ## Fields
 

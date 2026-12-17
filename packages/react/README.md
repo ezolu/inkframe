@@ -1,6 +1,6 @@
 # @ezolu/inkframe-react
 
-InkFrame for React: typed components over the styles of `@ezolu/inkframe`. It holds the icons, a button, form fields, an app's name and the appearance switch so far. Install both packages, at the same version.
+InkFrame for React: typed components over the styles of `@ezolu/inkframe`. It holds the icons, buttons, form fields, an app's name and the appearance switch so far. Install both packages, at the same version.
 
 ```css
 @import "tailwindcss";
@@ -46,6 +46,29 @@ import { ArrowRightIcon, CircleCheckIcon } from "@ezolu/inkframe-react/icons";
 ```
 
 An icon has the colour of the text around it and is 16px, or 14px and 20px with `size="compact"` and `size="comfortable"`. A screen reader passes it by unless it has an `aria-label`, which it needs when it says something that no text does. Arrows, and the other icons with a direction, are turned round where the nearest `dir` is `rtl`.
+
+## Buttons
+
+`variant` is `primary`, `quiet` or `destructive`, and `size` is `compact`, `default` or `comfortable`: 32px, 36px or 44px.
+
+```tsx
+import { Button, ButtonGroup, IconButton } from "@ezolu/inkframe-react";
+import { PrinterIcon } from "@ezolu/inkframe-react/icons";
+
+<Button type="submit" loading={saving} loadingLabel="Saving">
+  Save changes
+</Button>;
+
+<ButtonGroup aria-label="Page">
+  <Button variant="quiet">Copy</Button>
+  <IconButton aria-label="Print">
+    <PrinterIcon />
+  </IconButton>
+</ButtonGroup>;
+```
+
+- A button that is `loading` shows it, has a screen reader say its `loadingLabel`, and does nothing when it is pressed. It keeps the focus, which a `disabled` one loses.
+- An `IconButton` is quiet unless it has another `variant`. It does not compile without an `aria-label` or an `aria-labelledby`, and neither does a `ButtonGroup`.
 
 ## Fields
 
