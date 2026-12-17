@@ -146,7 +146,7 @@ Every icon of [Lucide](https://lucide.dev/icons) is a file in `icons/`, under th
 - **Name**: none, so a screen reader passes it by. An icon that says something no text does needs one: put `role="img" aria-label="Arrived"` in place of `aria-hidden="true"`.
 - **Direction**: an arrow, and any other icon with `data-directional`, is turned round where the nearest `dir` is `rtl`. `dir="auto"` does not turn it.
 
-The page asks for no file, so the folder `icons/` need not be served. If you do serve or copy it, keep `icons/LICENSE` with it.
+The page asks for no file, so the folder `icons/` need not be served. If you do serve or copy it, keep `icons/LICENSE` with it. That licence also covers the icon of an error, which is in `inkframe.css` itself. If your app lists the licences of what it is made from, add it there.
 
 ## Buttons
 

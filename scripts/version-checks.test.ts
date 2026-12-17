@@ -152,3 +152,20 @@ test("a script with icons in it has their maker's licence beside it", () => {
   ).toEqual([]);
   expect(problemsWith({ [script]: 'export const said = "m12 and so on";' })).toEqual([]);
 });
+
+test("a stylesheet with an icon in it says which licence of the archive covers it", () => {
+  const styles = `${html}/inkframe.css`;
+  const icon = ".ink-field-error::before { clip-path: path(evenodd, 'M8 .667a7 7 0 0 1 0 14z'); }";
+  const notice = "/*! Drawn by Lucide. Its licence is in icons/LICENSE. */";
+  const licence = { [`${html}/icons/LICENSE`]: "ISC License" };
+  const missing = [`${styles}: An icon without a notice that names its maker's licence`];
+
+  expect(problemsWith({ [styles]: icon, ...licence })).toEqual(missing);
+  // Most builds keep a comment only if it starts with an exclamation mark.
+  expect(problemsWith({ [styles]: notice.replace("!", "") + icon, ...licence })).toEqual(missing);
+  expect(problemsWith({ [styles]: notice + icon })).toEqual(missing);
+  expect(problemsWith({ [styles]: notice + icon, ...licence })).toEqual([]);
+
+  const inlined = "a { background: url('data:image/svg+xml,%3Csvg viewBox=%220 0 24 24%22/%3E'); }";
+  expect(problemsWith({ [styles]: inlined, ...licence })).toEqual(missing);
+});

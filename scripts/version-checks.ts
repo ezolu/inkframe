@@ -44,6 +44,7 @@ export function checkVersion(
       ...secrets(file),
       ...computerPaths(file, computer),
       ...makersLicence(file, files),
+      ...makersNotice(file, files),
     ]),
   ];
 }
@@ -128,6 +129,25 @@ function makersLicence({ path, text }: VersionFile, files: VersionFile[]): Probl
       path.startsWith(`${posix.dirname(file.path)}/`),
   );
   return licensed ? [] : [problem(path, "No licence of its maker in its folder")];
+}
+
+/** An icon in a stylesheet, as the shape that cuts out a box or as a picture of its own. */
+const drawingInStyles = /\bpath\(\s*(?:(?:evenodd|nonzero)\s*,\s*)?["'][Mm]|image\/svg\+xml/;
+/** Most builds keep a comment that starts with an exclamation mark, and drop the others. */
+const notice = /\/\*![^*]*?([\w-]+\/LICEN[CS]E\b)/;
+
+/**
+ * An app may take a stylesheet into its own and leave the folders beside it, so a
+ * stylesheet with an icon in it says itself where the licence of the icon's maker is.
+ */
+function makersNotice({ path, text }: VersionFile, files: VersionFile[]): Problem[] {
+  if (!path.endsWith(".css") || !drawingInStyles.test(text)) return [];
+  const named = notice.exec(text)?.[1];
+  const [archive] = path.split("/");
+  const licensed = files.some(
+    (file) => named && file.path.startsWith(`${archive}/`) && file.path.endsWith(`/${named}`),
+  );
+  return licensed ? [] : [problem(path, "An icon without a notice that names its maker's licence")];
 }
 
 function problem(path: string, message: string): Problem {

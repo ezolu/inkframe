@@ -6,7 +6,7 @@ InkFrame's icons are Lucide's, all of them, under Lucide's names. HTML has them 
 - **An app has only the icons it uses.** In HTML, those are the ones in its markup. In React, each icon is marked as free of side effects, and the app's build leaves out the rest.
 - **An icon is hidden from a screen reader until it has a name.** Most stand beside a label that says the same.
 - **Which icons are directional is a list kept by hand**, `packages/icons/src/directional.json`: those that point along a line of text, or have a place at one end of it. They carry `data-directional`, and the styles turn them round in a right-to-left page. Clocks, recordings, digits and check marks are the same in every language.
-- **Lucide's licence is in the folder of every file that holds an icon**, also where the icons were compiled into a script. Packaging a version fails without it.
+- **Lucide's licence is in the folder of every file that holds an icon**, also where the icons were compiled into a script. A stylesheet with an icon in it names the licence's file in a comment that most builds keep. Packaging a version fails without it.
 
 ## Considered options
 

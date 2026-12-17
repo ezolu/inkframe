@@ -101,7 +101,8 @@
 }
 
 /* An icon that is there for every error, whether the page, the script or React
-   wrote it: a circle with an exclamation mark, as Lucide draws it. */
+   wrote it: a circle with an exclamation mark. */
+/*! The icon of an error is Lucide's circle-alert (https://lucide.dev), under the licence in icons/LICENSE. */
 .ink-field-error {
   position: relative;
   padding-inline-start: calc(var(--ink-size-icon) + var(--ink-space-1-5));

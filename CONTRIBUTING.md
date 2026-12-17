@@ -49,7 +49,7 @@ What a record cannot say, such as exact colours from the design or the arrow key
 
 Every dependency comes from the public npm registry or from this repo, so that anyone can install a clean clone. `make check-fast` fails on a local folder, a git address or another registry in a `package.json`, in pnpm's settings or in the lockfile, and on a path from someone's computer in any file.
 
-Code, fonts and icons from others that a package ships keep their licence with them: put the maker's licence file in the same folder of `dist/`, such as `dist/fonts/<family>/LICENSE`. `make check` fails on a font, an SVG or a script with icons in it without one.
+Code, fonts and icons from others that a package ships keep their licence with them: put the maker's licence file in the same folder of `dist/`, such as `dist/fonts/<family>/LICENSE`. `make check` fails on a font, an SVG or a script with icons in it without one, and on a stylesheet with an icon in it that does not name the licence's file in a comment.
 
 ## Cutting a version
 

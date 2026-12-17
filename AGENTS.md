@@ -41,7 +41,7 @@ The repo's own rules are in `scripts/repo-checks.ts`:
 - A package's `exports` point at its source, and `publishConfig.exports` at `dist/` once it is packed. Change both together.
 - A package with something to generate or build has a `generate` or `build` script, and `make` runs it. A build goes in `dist/`, the one folder a package ships.
 - `scripts/package-version.ts` makes a version, for `make test-packed` and `make release-private` alike, and `scripts/version-checks.ts` says what one may hold. `.pnpmfile.mjs` takes out of a packed `package.json` what only this repo can use.
-- A font, an SVG or a script with icons in it ships with its maker's licence in its folder of `dist/`, or in one above it. Each package that ships also has its own copy of `LICENSE.md`.
+- A font, an SVG or a script with icons in it ships with its maker's licence in its folder of `dist/`, or in one above it. A stylesheet with an icon in it names that licence file in a comment that starts with `/*!`, which most builds keep. Each package that ships also has its own copy of `LICENSE.md`.
 - The fonts are copied from Fontsource's packages by `packages/core/scripts/fonts.ts`, which says which files, and which characters bring each one to a page (`docs/adr/0010-the-app-serves-every-font.md`).
 - The icons are Lucide's, made from `packages/icons` (`docs/adr/0009-every-lucide-icon-drawn-in-the-page.md`). A style that depends on the reading direction asks for `[dir="rtl"]` and never `:dir(rtl)`, which an app's build may change.
 - The scripts of `tests/package.json` stand behind `make test-packed`, `make e2e` and `make screenshots`.
