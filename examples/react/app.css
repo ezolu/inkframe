@@ -6,6 +6,6 @@
 @source "../components";
 
 /* A layout that is a whole page has no room around it. */
-body:has(.ink-app-frame) {
+body:has(.ink-app-frame, .ink-simple-layout) {
   padding: 0;
 }

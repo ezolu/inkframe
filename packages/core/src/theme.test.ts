@@ -210,7 +210,9 @@ test("the ink has the logo for dark surfaces, in Light too", () => {
   const css = themeCss(named({ logo: { light: "logo.svg", dark: "logo-dark.svg" } }));
   const onInk = css.split("\n\n").at(-1);
 
-  expect(onInk).toMatch(/^:root :is\(\.ink-sidebar, \.ink-top-bar\) \.ink-app-name-logo \{/);
+  expect(onInk).toContain(
+    ":root :is(.ink-sidebar, .ink-top-bar, .ink-top-navigation) .ink-app-name-logo {",
+  );
   expect(onInk).toContain('url("logo-dark.svg")');
   expect(themeCss(named({ logo: "logo.svg" }))).not.toContain(".ink-sidebar");
 });

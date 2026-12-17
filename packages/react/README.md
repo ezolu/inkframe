@@ -1,6 +1,6 @@
 # @ezolu/inkframe-react
 
-InkFrame for React: typed components over the styles of `@ezolu/inkframe`. It holds the icons, headings, text, links, code in a sentence, buttons, form fields, choices, layout parts, the Ink Frame, an app's name and the appearance switch so far. Install both packages, at the same version.
+InkFrame for React: typed components over the styles of `@ezolu/inkframe`. It holds the icons, headings, text, links, code in a sentence, buttons, form fields, choices, layout parts, the Ink Frame, a simple layout with its top navigation, tabs, breadcrumbs, pagination, an app's name and the appearance switch so far. Install both packages, at the same version.
 
 ```css
 @import "tailwindcss";
@@ -207,6 +207,66 @@ import { SproutIcon } from "@ezolu/inkframe-react/icons";
 ```
 
 It knows nothing of your routes or of who may open them: give it the sections a person has, with `aria-current` on the open one. `packages/core/README.md` in InkFrame's repo says what else a page needs.
+
+## Simple layout
+
+For an app with few sections: the navigation at the top, and the content under it.
+
+```tsx
+import { AppName, SimpleLayout, TopNavigation, TopNavigationLink } from "@ezolu/inkframe-react";
+
+<SimpleLayout
+  navigation={
+    <TopNavigation aria-label="Main" name={<AppName href="/">{theme.name}</AppName>} end={account}>
+      <TopNavigationLink href="/beds" current>
+        Beds
+      </TopNavigationLink>
+      <TopNavigationLink render={<RouterLink to="/seeds" />}>Seeds</TopNavigationLink>
+    </TopNavigation>
+  }
+>
+  <Heading level={1}>Beds</Heading>
+</SimpleLayout>;
+```
+
+- The content is the page's `main` element, up to 1152px wide and at the middle of the page. `content="full"` takes it from edge to edge.
+- `skipLabel` is the link past the navigation, in the page's language.
+- `TopNavigation` also works in a layout of your own. In a narrow place the sections stand under the name, all of them in sight.
+
+## Tabs, breadcrumbs and pagination
+
+```tsx
+import {
+  Breadcrumb,
+  Breadcrumbs,
+  Pagination,
+  Tab,
+  TabList,
+  TabPanel,
+  Tabs,
+} from "@ezolu/inkframe-react";
+
+<Breadcrumbs aria-label="Breadcrumbs">
+  <Breadcrumb href="/beds">Beds</Breadcrumb>
+  <Breadcrumb href="/beds/12" current>
+    Bed 12
+  </Breadcrumb>
+</Breadcrumbs>;
+
+<Tabs defaultValue="about">
+  <TabList aria-label="Bed 12">
+    <Tab value="about">About</Tab>
+    <Tab value="notes">Notes</Tab>
+  </TabList>
+  <TabPanel value="about">...</TabPanel>
+  <TabPanel value="notes">...</TabPanel>
+</Tabs>;
+
+<Pagination aria-label="Pages" page={6} pages={12} link={(page) => `?page=${page}`} />;
+```
+
+- An arrow key shows the tab it moves to, in the direction that the page has there. `value` and `onValueChange` keep the open tab in the app, and `keepMounted` keeps a panel that is not shown.
+- `link` of `Pagination` gives an address, or an element such as `<RouterLink to={...} />`. `labels` has its words in the page's language.
 
 ## Light, Dark and System
 

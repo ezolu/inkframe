@@ -92,11 +92,19 @@ _Avoid_: app bar, navbar
 
 **Section**
 One of the places that an app's navigation leads to. The one that is open is the current section.
-_Avoid_: tab, menu item
+_Avoid_: tab, menu item, module
 
 **Dock**
 The floating navigation at the bottom of the Ink Frame on phones.
 _Avoid_: tab bar, bottom bar
+
+**Simple layout**
+The layout of an app with few sections: a top navigation, and centred or full content under it.
+_Avoid_: basic layout, page shell
+
+**Top navigation**
+The line of sections at the top of a simple layout, on ink. The Ink Frame's own bar on phones is its top bar.
+_Avoid_: navbar, menu bar
 
 **Private version**
 A version packaged to be handed to people who try it, and published nowhere.

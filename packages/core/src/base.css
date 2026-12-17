@@ -19,7 +19,7 @@ body {
   font-family: var(--ink-font-body);
 }
 
-/* The Ink Frame goes up to the edges of the window. */
-body:has(.ink-app-frame) {
+/* A layout that is a whole page goes up to the edges of the window. */
+body:has(.ink-app-frame, .ink-simple-layout) {
   margin: 0;
 }

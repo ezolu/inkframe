@@ -1,0 +1,108 @@
+/* Parts of one thing, shown one at a time. Every tab stays on one line, which
+   scrolls in a place too narrow for them all. */
+.ink-tabs {
+  box-sizing: border-box;
+  min-width: 0;
+  margin: 0;
+}
+
+/* Positioned, so that a tab's place is measured from here and not from the page. */
+.ink-tab-list {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  gap: var(--ink-space-1);
+  max-width: 100%;
+  margin: 0 0 var(--ink-space-4);
+  padding: 0;
+  border: 0 solid var(--ink-color-border);
+  border-block-end-width: var(--ink-border-fine);
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+}
+
+.ink-tab {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ink-space-2);
+  min-width: var(--ink-size-touch);
+  /* A longer label takes another line, so that the next tab is never far away. */
+  max-width: min(100%, 220px);
+  min-height: var(--ink-size-touch);
+  margin: 0;
+  padding: var(--ink-space-2) var(--ink-space-3);
+  border: 0;
+  border-radius: var(--ink-space-2);
+  background: none;
+  color: var(--ink-color-muted-foreground);
+  font: 600 14px/20px var(--ink-font-body);
+  letter-spacing: normal;
+  text-align: center;
+  text-decoration: none;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  appearance: none;
+  cursor: pointer;
+  transition: color var(--ink-motion-feedback);
+}
+
+@media (hover: hover) {
+  .ink-tab:hover {
+    color: var(--ink-color-foreground);
+  }
+}
+
+.ink-tab[aria-selected="true"] {
+  color: var(--ink-color-foreground);
+}
+
+/* A border, which forced colours still show. */
+.ink-tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto var(--ink-space-3) 0;
+  border-block-end: 3px solid var(--ink-color-primary);
+}
+
+/* Inside its edge, since the list cuts off what is outside. */
+.ink-tab:focus-visible {
+  outline: var(--ink-border-focus) solid var(--ink-color-ring);
+  outline-offset: calc(-1 * var(--ink-border-focus));
+}
+
+.ink-tab-panel {
+  box-sizing: border-box;
+  min-width: 0;
+  margin: 0;
+  border-radius: var(--ink-space-1);
+}
+
+.ink-tab-panel[hidden] {
+  display: none;
+}
+
+.ink-tab-panel:focus-visible {
+  outline: var(--ink-border-focus) solid var(--ink-color-ring);
+  outline-offset: var(--ink-border-focus);
+}
+
+/* Without scripts the tabs are links, and every panel is there, under each other. */
+.ink-tab-panel:not([role]) + .ink-tab-panel {
+  margin-block-start: var(--ink-space-6);
+}
+
+/* Where scripts run, but this one is not there yet, only the panel that it will show
+   is seen. Should it never come, each link still brings up its own. */
+@media (scripting: enabled) {
+  .ink-tabs:has(> .ink-tab-panel:target) > .ink-tab-panel:not([role], :target),
+  .ink-tabs:not(:has(> .ink-tab-panel:target))
+    > .ink-tab-panel:not([role])
+    ~ .ink-tab-panel:not([role]) {
+    display: none;
+  }
+}

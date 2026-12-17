@@ -1,0 +1,126 @@
+/* The app's name, its few sections and what else is at hand, on ink at the top of a
+   page. The sections have a line to themselves in a place of less than 640px. They
+   never scroll or fold away, so each is in sight with no script. */
+.ink-top-navigation {
+  /* How wide what is in it gets, which lines it up with the content under it. */
+  --ink-top-navigation-width: 100%;
+  /* What shows the focus, on ink. */
+  --ink-color-ring: var(--ink-color-sidebar-ring);
+
+  container-type: inline-size;
+  box-sizing: border-box;
+  display: grid;
+  /* The name has what it needs, as far as what is at the end leaves it room. */
+  grid-template-columns: fit-content(100%) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0 var(--ink-space-4);
+  margin: 0;
+  /* 16px at the edges of a place of up to 640px, and 32px of a wider one. */
+  padding: var(--ink-space-2)
+    max(
+      clamp(var(--ink-space-4), (100% - 640px) * 999, var(--ink-space-8)),
+      (100% - var(--ink-top-navigation-width)) / 2
+    );
+  background: var(--ink-color-sidebar);
+  color: var(--ink-color-sidebar-accent-foreground);
+}
+
+/* Each part gives way to the others, down to its longest word. */
+.ink-top-navigation > * {
+  min-width: 0;
+}
+
+.ink-top-navigation > nav {
+  box-sizing: border-box;
+  grid-area: 2 / 1 / auto / -1;
+  margin: 0;
+}
+
+.ink-top-navigation ul {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--ink-space-1);
+  /* The words of the first one stand under the app's name. */
+  margin: 0 calc(-1 * var(--ink-space-3));
+  padding: 0;
+  list-style: none;
+}
+
+.ink-top-navigation li {
+  box-sizing: border-box;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.ink-top-navigation-link {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--ink-space-2);
+  min-width: var(--ink-size-touch);
+  min-height: var(--ink-size-touch);
+  margin: 0;
+  padding: var(--ink-space-2) var(--ink-space-3);
+  border-radius: var(--ink-space-2);
+  background: none;
+  color: var(--ink-color-sidebar-foreground);
+  font: 600 14px/20px var(--ink-font-body);
+  letter-spacing: normal;
+  text-align: start;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition:
+    background-color var(--ink-motion-feedback),
+    color var(--ink-motion-feedback);
+}
+
+@media (hover: hover) {
+  .ink-top-navigation-link:hover {
+    background: var(--ink-color-sidebar-accent);
+    color: var(--ink-color-sidebar-accent-foreground);
+  }
+}
+
+.ink-top-navigation-link[aria-current] {
+  color: var(--ink-color-sidebar-accent-foreground);
+}
+
+/* A border, which forced colours still show. */
+.ink-top-navigation-link[aria-current]::after {
+  content: "";
+  position: absolute;
+  inset: auto var(--ink-space-3) var(--ink-space-1);
+  border-block-end: 3px solid var(--ink-color-sidebar-primary);
+}
+
+.ink-top-navigation-link:focus-visible {
+  outline: var(--ink-border-focus) solid var(--ink-color-ring);
+  outline-offset: calc(-1 * var(--ink-border-focus));
+}
+
+.ink-top-navigation-end {
+  box-sizing: border-box;
+  display: flex;
+  grid-area: 1 / 3;
+  align-items: center;
+  gap: var(--ink-space-2);
+  min-height: var(--ink-size-touch);
+  margin: 0;
+}
+
+@container (width >= 640px) {
+  .ink-top-navigation > .ink-app-name {
+    max-width: 40cqi;
+  }
+
+  .ink-top-navigation > nav {
+    grid-area: 1 / 2;
+  }
+
+  .ink-top-navigation ul {
+    margin: 0;
+  }
+}

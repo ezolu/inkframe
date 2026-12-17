@@ -162,7 +162,7 @@ function logoCss(logo: string | Pair): string {
   return [
     appearanceCss([shown, image(logo.light)], [image(logo.dark)], place),
     // The navigation is ink in both. As specific as the rules for Dark, and after them.
-    rule(`:root :is(.ink-sidebar, .ink-top-bar) ${place}`, [image(logo.dark)]),
+    rule(`:root :is(.ink-sidebar, .ink-top-bar, .ink-top-navigation) ${place}`, [image(logo.dark)]),
   ].join("\n");
 }
 
