@@ -1,6 +1,6 @@
 # InkFrame
 
-InkFrame is a design system for web apps: one design, for plain HTML and for React. It is at its very start: the design tokens, themes, a button, an app's name and a switch for Light, Dark and System, in HTML and in React, with the checks that every later component goes through. Its design is awaiting approval. There is no release yet. A maintainer can package a private version, which you can [try in an app](#try-a-private-version).
+InkFrame is a design system for web apps: one design, for plain HTML and for React. It is at its very start: the design tokens, themes, the icons, a button, an app's name and a switch for Light, Dark and System, in HTML and in React, with the checks that every later component goes through. Its design is awaiting approval. There is no release yet. A maintainer can package a private version, which you can [try in an app](#try-a-private-version).
 
 ## Work on it
 
@@ -75,7 +75,7 @@ git diff --cached | grep -nE '^\+.*(file:|link:|ezolu-inkframe.*\.tgz)'
 | `packages/tokens` | The design tokens everything else is generated from                   | Working |
 | `packages/core`   | `@ezolu/inkframe`: styles, fonts, icons and optional scripts for HTML | Started |
 | `packages/react`  | `@ezolu/inkframe-react`: typed React components                       | Started |
-| `packages/icons`  | The icons, for React and as SVG                                       | Empty   |
+| `packages/icons`  | The icons, for React and as SVG                                       | Working |
 | `examples`        | Each component, and a small app, in HTML and in React                 | Started |
 | `starters`        | Two apps to copy                                                      | Empty   |
 | `apps/docs`       | The component catalogue                                               | Empty   |

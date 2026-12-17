@@ -26,7 +26,7 @@ The repo's own rules are in `scripts/repo-checks.ts`:
 
 - no path from someone's computer in any file;
 - no dependency from outside npm and this repo, in a `package.json`, pnpm's settings or the lockfile;
-- one version and the MIT licence in every `package.json`;
+- one version and the MIT licence in every `package.json`, and the same `LICENSE.md` in each package that has one;
 - styles say start and end (`margin-inline-start`, `ms-4`), never left and right, since Arabic and Urdu turn the page round.
 
 ## How the repo is laid out
@@ -40,7 +40,8 @@ The repo's own rules are in `scripts/repo-checks.ts`:
 - A package's `exports` point at its source, and `publishConfig.exports` at `dist/` once it is packed. Change both together.
 - A package with something to generate or build has a `generate` or `build` script, and `make` runs it. A build goes in `dist/`, the one folder a package ships.
 - `scripts/package-version.ts` makes a version, for `make test-packed` and `make release-private` alike, and `scripts/version-checks.ts` says what one may hold. `.pnpmfile.mjs` takes out of a packed `package.json` what only this repo can use.
-- A font or an SVG that ships has its maker's licence in its folder of `dist/`, or in one above it.
+- A font, an SVG or a script with icons in it ships with its maker's licence in its folder of `dist/`, or in one above it. Each package that ships also has its own copy of `LICENSE.md`.
+- The icons are Lucide's, made from `packages/icons` (`docs/adr/0009-every-lucide-icon-drawn-in-the-page.md`). A style that depends on the reading direction asks for `[dir="rtl"]` and never `:dir(rtl)`, which an app's build may change.
 - The scripts of `tests/package.json` stand behind `make test-packed`, `make e2e` and `make screenshots`.
 - A unit test sits beside its code, named `*.test.ts` or `*.test.tsx`. Import from `vite-plus` and `vite-plus/test`, not from `vite` or `vitest`.
 

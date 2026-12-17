@@ -111,6 +111,18 @@ test("every package has the repo's version and licence", () => {
   ]);
 });
 
+test("a package's own copy of the licence is the repo's, word for word", () => {
+  const files = [
+    { path: "LICENSE.md", text: "MIT License" },
+    { path: "packages/same/LICENSE.md", text: "MIT License" },
+    { path: "packages/other/LICENSE.md", text: "MIT Licence" },
+  ];
+
+  expect(checkRepo(files)).toEqual([
+    { path: "packages/other/LICENSE.md", line: 1, message: "Not the same as LICENSE.md" },
+  ]);
+});
+
 test("styles that name a side are reported, since Arabic and Urdu turn the page round", () => {
   const css = [
     ".a { margin-left: 4px; }",

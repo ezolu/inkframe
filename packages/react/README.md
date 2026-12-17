@@ -1,6 +1,6 @@
 # @ezolu/inkframe-react
 
-InkFrame for React: typed components over the styles of `@ezolu/inkframe`. It holds a button, an app's name and the appearance switch so far. Install both packages, at the same version.
+InkFrame for React: typed components over the styles of `@ezolu/inkframe`. It holds the icons, a button, an app's name and the appearance switch so far. Install both packages, at the same version.
 
 ```css
 @import "tailwindcss";
@@ -31,6 +31,21 @@ import "./theme/theme.css";
 
 <AppName href="/">{theme.name}</AppName>;
 ```
+
+## Icons
+
+Every icon of [Lucide](https://lucide.dev/icons) is a component: `arrow-right` is `ArrowRightIcon`. Your build keeps only the ones you import.
+
+```tsx
+import { ArrowRightIcon, CircleCheckIcon } from "@ezolu/inkframe-react/icons";
+
+<Button>
+  Next step <ArrowRightIcon />
+</Button>;
+<CircleCheckIcon aria-label="Arrived" />;
+```
+
+An icon has the colour of the text around it and is 16px, or 14px and 20px with `size="compact"` and `size="comfortable"`. A screen reader passes it by unless it has an `aria-label`, which it needs when it says something that no text does. Arrows, and the other icons with a direction, are turned round where the nearest `dir` is `rtl`.
 
 ## Light, Dark and System
 

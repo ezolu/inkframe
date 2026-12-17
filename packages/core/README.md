@@ -1,6 +1,6 @@
 # @ezolu/inkframe
 
-InkFrame for HTML: the tokens, the prebuilt styles, the fonts, the icons and the optional scripts. It holds the tokens, themes, a button, an app's name and the appearance switch so far.
+InkFrame for HTML: the tokens, the prebuilt styles, the fonts, the icons and the optional scripts. It holds the tokens, themes, the icons, a button, an app's name and the appearance switch so far.
 
 | File                    | Holds                                                               |
 | ----------------------- | ------------------------------------------------------------------- |
@@ -11,6 +11,7 @@ InkFrame for HTML: the tokens, the prebuilt styles, the fonts, the icons and the
 | `theme-cli.js`          | Makes an app's styles from its theme. With npm: `inkframe-theme`    |
 | `theme`                 | The same in JavaScript, in Node.js or in a browser                  |
 | `components/<name>`     | The script of a component that needs one                            |
+| `icons/<name>.svg`      | One icon, to put in the markup (below)                              |
 | `tokens.css`            | The tokens alone                                                    |
 | `components/<name>.css` | One component alone, to load beside `tokens.css`                    |
 | `tailwind.css`          | The theme for an app's own Tailwind CSS, which has to be 4 or later |
@@ -77,6 +78,24 @@ The name is text, so a page writes it out, from the theme's file where the serve
 ```
 
 In JavaScript, `@ezolu/inkframe/theme` has the parts of the command: `themeProblems` checks the format, `contrastProblems` the colours, `themeColors` gives the colours and `themeCss` the stylesheet.
+
+## Icons
+
+Every icon of [Lucide](https://lucide.dev/icons) is a file in `icons/`, under the name it has there. Put the file's content in the page, by hand or from your templates:
+
+```html
+<button type="button" class="ink-button">
+  Next step
+  <svg class="ink-icon" data-directional="" aria-hidden="true" ...>...</svg>
+</button>
+```
+
+- **Colour**: that of the text around it. An `<img>` with the file as its source would not have it.
+- **Size**: 16px. `data-size="compact"` makes it 14px and `data-size="comfortable"` 20px.
+- **Name**: none, so a screen reader passes it by. An icon that says something no text does needs one: put `role="img" aria-label="Arrived"` in place of `aria-hidden="true"`.
+- **Direction**: an arrow, and any other icon with `data-directional`, is turned round where the nearest `dir` is `rtl`. `dir="auto"` does not turn it.
+
+The page asks for no file, so the folder `icons/` need not be served. If you do serve or copy it, keep `icons/LICENSE` with it.
 
 ## Light, Dark and System
 

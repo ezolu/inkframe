@@ -18,6 +18,10 @@ _Avoid_: manifest, metadata file
 What every component must have and pass before it can merge, in `CONTRIBUTING.md`.
 _Avoid_: definition of done, checklist
 
+**Directional icon**
+An icon that points along a line of text or has a place at one end of it, such as an arrow or a side panel. It is turned round in a right-to-left page, and no other icon is.
+_Avoid_: mirrored icon, RTL icon
+
 **Theme**
 What an app sets to make InkFrame its own: its name, logo, accent and fonts.
 _Avoid_: skin, brand

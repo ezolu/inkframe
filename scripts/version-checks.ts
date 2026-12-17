@@ -113,10 +113,13 @@ function computerPaths({ path, text }: VersionFile, computer: string[]): Problem
     .map((folder) => problem(path, `Path on this computer: ${folder}`));
 }
 
-const font = /\.(?:woff2?|ttf|otf)$/;
+const fontOrIcon = /\.(?:woff2?|ttf|otf|svg)$/;
+const script = /\.[cm]?js$/;
+/** The outline of a shape, as an icon that was compiled into a script has it. */
+const drawing = /\bd["']?\s*[:=]\s*["'`][Mm]\s*-?[\d.]/;
 
-function makersLicence({ path }: VersionFile, files: VersionFile[]): Problem[] {
-  if (!font.test(path) && !path.endsWith(".svg")) return [];
+function makersLicence({ path, text }: VersionFile, files: VersionFile[]): Problem[] {
+  if (!fontOrIcon.test(path) && !(script.test(path) && drawing.test(text))) return [];
   // The archive's own folder holds our licence, so a maker's has to be deeper.
   const licensed = files.some(
     (file) =>
