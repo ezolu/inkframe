@@ -1,0 +1,103 @@
+/* In HTML it is the browser's own checkbox, which is :checked. In React it is an
+   element with that role, and says so in aria-checked. */
+.ink-checkbox {
+  position: relative;
+  box-sizing: border-box;
+  display: inline-block;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  padding: 0;
+  border: var(--ink-border-fine) solid var(--ink-color-input);
+  border-radius: 6px;
+  background: var(--ink-color-card);
+  color: var(--ink-color-primary-foreground);
+  vertical-align: top;
+  appearance: none;
+  cursor: pointer;
+  transition:
+    background-color var(--ink-motion-feedback),
+    border-color var(--ink-motion-feedback);
+}
+
+/* A finger can hit it just outside its edges. */
+.ink-checkbox::after {
+  content: "";
+  position: absolute;
+  inset: calc((100% - var(--ink-size-touch)) / 2);
+}
+
+@media (hover: hover) {
+  .ink-checkbox:where(:hover:not(:disabled, [data-disabled])) {
+    border-color: var(--ink-color-foreground);
+  }
+}
+
+.ink-checkbox:is(:checked, :indeterminate, [aria-checked="true"], [aria-checked="mixed"]) {
+  border-color: var(--ink-color-primary);
+  background: var(--ink-color-primary);
+}
+
+@media (hover: hover) {
+  .ink-checkbox:is(:checked, :indeterminate, [aria-checked="true"], [aria-checked="mixed"]):where(
+      :hover:not(:disabled, [data-disabled])
+    ) {
+    border-color: var(--ink-color-primary-hover);
+    background: var(--ink-color-primary-hover);
+  }
+}
+
+/* A tick is two sides of a box, turned. Lines are drawn in forced colours too. */
+.ink-checkbox:is(:checked, [aria-checked="true"])::before {
+  content: "";
+  position: absolute;
+  box-sizing: border-box;
+  inset: 0 0 2px;
+  width: 7px;
+  height: 12px;
+  margin: auto;
+  border: solid currentcolor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+/* Partly selected: a dash, whether or not it is selected as well. */
+.ink-checkbox:is(:indeterminate, [aria-checked="mixed"])::before {
+  content: "";
+  position: absolute;
+  box-sizing: border-box;
+  inset: 0;
+  width: 10px;
+  height: 2px;
+  margin: auto;
+  border: solid currentcolor;
+  border-width: 2px 0 0;
+  transform: none;
+}
+
+/* An error thickens the line, inwards. Focus draws another one round it, so both
+   show at once. */
+.ink-checkbox[aria-invalid="true"] {
+  border-color: var(--ink-color-error);
+  box-shadow: inset 0 0 0 var(--ink-border-fine) var(--ink-color-error);
+}
+
+.ink-checkbox:focus-visible {
+  outline: var(--ink-border-focus) solid var(--ink-color-ring);
+  outline-offset: var(--ink-border-focus);
+}
+
+/* No fill behind what it holds, and a broken line, so that it does not take a
+   colour to tell that it cannot be used. The gaps are cut out round the middle:
+   a dashed border has them wherever the browser likes. */
+.ink-checkbox:is(:disabled, [data-disabled]) {
+  border-color: var(--ink-color-input);
+  background: var(--ink-color-muted);
+  color: var(--ink-color-muted-foreground);
+  opacity: 1;
+  cursor: not-allowed;
+  mask:
+    linear-gradient(#000 0 0) center / calc(100% - 4px) calc(100% - 4px) no-repeat,
+    repeating-conic-gradient(from -6.75deg, #000 0 13.5deg, transparent 0 22.5deg);
+}

@@ -15,8 +15,20 @@ A control together with its label, its help and its error.
 _Avoid_: form group, form item
 
 **Help**
-What a person needs to know before they fill in a field. It stands under the control.
+What a person needs to know before they fill in a field. It stands under the control, or under the label of a choice group.
 _Avoid_: hint, description
+
+**Choice**
+One answer of a choice group: a radio or a checkbox with its own label, and help if it needs any.
+_Avoid_: option, item
+
+**Choice group**
+Several choices with one label, one help and one error. A person picks one of its radios, or any number of its checkboxes.
+_Avoid_: fieldset, option list
+
+**Partly selected**
+The state of a checkbox that stands for a list of which some is selected.
+_Avoid_: mixed, tri-state
 
 **Component record**
 The machine-readable description of one component: its properties, states, keyboard behaviour, guidance and both examples.

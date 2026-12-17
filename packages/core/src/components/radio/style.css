@@ -1,0 +1,88 @@
+/* In HTML it is the browser's own radio, which is :checked. In React it is an
+   element with that role, and says so in aria-checked. */
+.ink-radio {
+  position: relative;
+  box-sizing: border-box;
+  display: inline-block;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  padding: 0;
+  border: var(--ink-border-fine) solid var(--ink-color-input);
+  border-radius: 50%;
+  background: var(--ink-color-card);
+  color: var(--ink-color-primary-foreground);
+  vertical-align: top;
+  appearance: none;
+  cursor: pointer;
+  transition:
+    background-color var(--ink-motion-feedback),
+    border-color var(--ink-motion-feedback);
+}
+
+/* A finger can hit it just outside its edges. */
+.ink-radio::after {
+  content: "";
+  position: absolute;
+  inset: calc((100% - var(--ink-size-touch)) / 2);
+}
+
+@media (hover: hover) {
+  .ink-radio:where(:hover:not(:disabled, [data-disabled])) {
+    border-color: var(--ink-color-foreground);
+  }
+}
+
+.ink-radio:is(:checked, [aria-checked="true"]) {
+  border-color: var(--ink-color-primary);
+  background: var(--ink-color-primary);
+}
+
+@media (hover: hover) {
+  .ink-radio:is(:checked, [aria-checked="true"]):where(:hover:not(:disabled, [data-disabled])) {
+    border-color: var(--ink-color-primary-hover);
+    background: var(--ink-color-primary-hover);
+  }
+}
+
+/* The dot is all border, which forced colours draw and a fill they do not. */
+.ink-radio:is(:checked, [aria-checked="true"])::before {
+  content: "";
+  position: absolute;
+  box-sizing: border-box;
+  inset: 0;
+  width: 8px;
+  height: 8px;
+  margin: auto;
+  border: 4px solid currentcolor;
+  border-radius: 50%;
+}
+
+/* It is the group that is not valid, and each of its lines is thicker, inwards. */
+.ink-field[aria-invalid="true"] > .ink-choice > .ink-radio {
+  border-color: var(--ink-color-error);
+  box-shadow: inset 0 0 0 var(--ink-border-fine) var(--ink-color-error);
+}
+
+.ink-radio:focus-visible {
+  outline: var(--ink-border-focus) solid var(--ink-color-ring);
+  outline-offset: var(--ink-border-focus);
+}
+
+/* A broken line, and no fill, for the reason that the checkbox gives. */
+.ink-radio:is(:disabled, [data-disabled]) {
+  border-color: var(--ink-color-input);
+  background: var(--ink-color-muted);
+  color: var(--ink-color-muted-foreground);
+  opacity: 1;
+  cursor: not-allowed;
+}
+
+/* What has focus keeps its outline, which this would cut off. In React that can be a
+   radio that is picked and cannot be changed, among others that can. */
+.ink-radio:is(:disabled, [data-disabled]):not(:focus-visible) {
+  mask:
+    linear-gradient(#000 0 0) center / calc(100% - 4px) calc(100% - 4px) no-repeat,
+    repeating-conic-gradient(from -6.75deg, #000 0 13.5deg, transparent 0 22.5deg);
+}

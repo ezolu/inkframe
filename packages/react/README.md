@@ -1,6 +1,6 @@
 # @ezolu/inkframe-react
 
-InkFrame for React: typed components over the styles of `@ezolu/inkframe`. It holds the icons, headings, text, links, code in a sentence, buttons, form fields, layout parts, an app's name and the appearance switch so far. Install both packages, at the same version.
+InkFrame for React: typed components over the styles of `@ezolu/inkframe`. It holds the icons, headings, text, links, code in a sentence, buttons, form fields, choices, layout parts, an app's name and the appearance switch so far. Install both packages, at the same version.
 
 ```css
 @import "tailwindcss";
@@ -93,7 +93,7 @@ import { PrinterIcon } from "@ezolu/inkframe-react/icons";
 
 ## Fields
 
-`<Field>` gives an `<Input>`, a `<Textarea>` or a `<Select>` its label, its help and its error. Inside `<Form>`, an error appears when the form is sent too early, or when a person leaves a field they have changed, and goes when they correct the value.
+`<Field>` gives an `<Input>`, a `<Textarea>`, a `<Select>`, a `<Checkbox>` or a `<Switch>` its label, its help and its error. Inside `<Form>`, an error appears when the form is sent too early, or when a person leaves a field they have changed, and goes when they correct the value.
 
 ```tsx
 import { Button, Field, Form, Input } from "@ezolu/inkframe-react";
@@ -109,6 +109,31 @@ import { Button, Field, Form, Input } from "@ezolu/inkframe-react";
 - `messages` has the words for each reason that `ValidityState` names. The browser's own are used where there are none.
 - `errors` of `Form` is what a server found wrong, by the name of each control. Give it a new object after each answer. An error in it goes when the value changes.
 - `error` of `Field` is for an app that checks its own values, as form libraries do. It stays, and stops the form, until the app takes it away.
+
+## Choices
+
+`<RadioGroup>` and `<CheckboxGroup>` give several choices one label, help and error, with the same `messages` and `error` as a `<Field>`. Each `<Choice>` has a label, and its own help if it needs any.
+
+```tsx
+import { Choice, Radio, RadioGroup } from "@ezolu/inkframe-react";
+
+<RadioGroup
+  label="How should we send it?"
+  name="delivery"
+  required
+  messages={{ valueMissing: "Pick how we should send it" }}
+>
+  <Choice label="To your door" help="In two or three days">
+    <Radio value="door" />
+  </Choice>
+  <Choice label="To a shop near you">
+    <Radio value="shop" />
+  </Choice>
+</RadioGroup>;
+```
+
+- `name` goes on the group. `defaultValue`, `value` and `onValueChange` have one value for radios, and a list for checkboxes.
+- `<Checkbox indeterminate>` is partly selected until the app says otherwise.
 
 ## Layout
 

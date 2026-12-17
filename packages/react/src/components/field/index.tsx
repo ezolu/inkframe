@@ -2,12 +2,12 @@ import { Field as BaseField } from "@base-ui/react/field";
 import { Form, type FormProps } from "@base-ui/react/form";
 import type { ComponentProps, ReactElement, ReactNode } from "react";
 import { classNames } from "../../class-names.ts";
+import { FieldError, type FieldReason } from "../../field-error.tsx";
 
 /** A form that says in each Field what is wrong with it, and goes to the first one. */
 export { Form, type FormProps };
 
-/** Why a browser does not take a value, as ValidityState names it. */
-export type FieldReason = Exclude<keyof ValidityState, "valid">;
+export type { FieldReason };
 
 export interface FieldProps extends ComponentProps<"div"> {
   label: ReactNode;
@@ -16,7 +16,7 @@ export interface FieldProps extends ComponentProps<"div"> {
   error?: ReactNode;
   /** What to say for each reason the browser finds. Left out, the browser's own words. */
   messages?: Partial<Record<FieldReason, string>>;
-  /** The control: an Input, a Textarea or a Select. */
+  /** The control: an Input, a Textarea, a Select, a Checkbox or a Switch. */
   children: ReactNode;
 }
 
@@ -25,7 +25,7 @@ export function Field({
   label,
   help,
   error,
-  messages = {},
+  messages,
   className,
   children,
   ...props
@@ -41,27 +41,7 @@ export function Field({
       <BaseField.Label className="ink-field-label">{label}</BaseField.Label>
       {children}
       {help && <BaseField.Description className="ink-field-help">{help}</BaseField.Description>}
-      <BaseField.Validity>
-        {({ validity }) => {
-          if (validity.valid !== false) return null;
-          const reason = reasonsIn(messages).find((each) => validity[each]);
-          const message = error || (reason && messages[reason]);
-          return (
-            <BaseField.Error
-              match={error ? true : undefined}
-              role="alert"
-              className="ink-field-error"
-              render={<p />}
-              // Without children it has the form's own error, or the browser's words.
-              {...(message && { children: message })}
-            />
-          );
-        }}
-      </BaseField.Validity>
+      <FieldError error={error} messages={messages} />
     </BaseField.Root>
   );
-}
-
-function reasonsIn(messages: object): FieldReason[] {
-  return Object.keys(messages) as FieldReason[];
 }

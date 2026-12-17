@@ -42,3 +42,88 @@
   color: var(--ink-color-error);
   font-weight: 600;
 }
+
+/* A checkbox, a radio or a switch stands before its label, and what else there is
+   to say under the label. */
+.ink-field:has(> :is(.ink-checkbox, .ink-switch)),
+.ink-choice {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: var(--ink-space-2-5);
+  align-items: start;
+}
+
+.ink-field > :is(.ink-checkbox, .ink-switch),
+.ink-choice > :is(.ink-checkbox, .ink-radio, .ink-switch) {
+  grid-area: 1 / 1;
+}
+
+/* No wider than its words, so that a click far from them changes nothing. */
+.ink-field:has(> :is(.ink-checkbox, .ink-switch)) > .ink-field-label,
+.ink-choice > .ink-field-label {
+  position: relative;
+  grid-area: 1 / 2;
+  justify-self: start;
+  max-width: 100%;
+  padding: 0;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+/* A finger can hit it above and under its words too. */
+.ink-field:has(> :is(.ink-checkbox, .ink-switch)) > .ink-field-label::before,
+.ink-choice > .ink-field-label::before {
+  content: "";
+  position: absolute;
+  inset: min(0px, (100% - var(--ink-size-touch)) / 2) 0;
+}
+
+.ink-field:has(> :is(.ink-checkbox, .ink-switch):is(:disabled, [data-disabled])) > .ink-field-label,
+.ink-choice:has(> :is(:disabled, [data-disabled])) > .ink-field-label {
+  color: var(--ink-color-muted-foreground);
+  cursor: not-allowed;
+}
+
+.ink-field:has(> :is(.ink-checkbox, .ink-switch)) > :is(.ink-field-help, .ink-field-error),
+.ink-choice > .ink-field-help {
+  grid-column: 2;
+}
+
+.ink-field:has(> :is(.ink-checkbox, .ink-switch)) > .ink-field-help,
+.ink-choice > .ink-field-help {
+  margin-top: var(--ink-space-0-5);
+}
+
+/* A link in the help is over what the label adds for a finger. */
+.ink-field-help :is(a, button) {
+  position: relative;
+}
+
+/* An icon that is there for every error, whether the page, the script or React
+   wrote it: a circle with an exclamation mark, as Lucide draws it. */
+.ink-field-error {
+  position: relative;
+  padding-inline-start: calc(var(--ink-size-icon) + var(--ink-space-1-5));
+}
+
+.ink-field-error::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 2px;
+  inset-inline-start: 0;
+  width: 16px;
+  height: 16px;
+  background: currentcolor;
+  clip-path: path(
+    evenodd,
+    "M8 .667a7.333 7.333 0 0 1 0 14.666a7.333 7.333 0 0 1 0-14.666z M8 2a6 6 0 0 0 0 12a6 6 0 0 0 0-12z M7.333 5.333a.667.667 0 0 1 1.334 0v2.667a.667.667 0 0 1-1.334 0z M7.333 10.667a.667.667 0 0 1 1.334 0a.667.667 0 0 1-1.334 0z"
+  );
+}
+
+@media (forced-colors: active) {
+  .ink-field-error::before {
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
+}

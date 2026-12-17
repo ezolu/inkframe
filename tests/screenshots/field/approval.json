@@ -33,35 +33,35 @@
   },
   "invalid-desktop-dark.png": {
     "design": "awaiting design approval",
-    "sha256": "93de17d28b48cbb59d4cd5c446a8405853507b8b79a1bb86a8f66abaec1e8652"
+    "sha256": "3fca44fccf4afbd2804352696e49160b7c27fdd2549a58f0b02f8f0f6aac3263"
   },
   "invalid-desktop-light.png": {
     "design": "awaiting design approval",
-    "sha256": "1d9840f75138a9e2c20922152c9e8fa48b8472c01a969faa13552eff013eb9dc"
+    "sha256": "154d82582a21af97f19b750040dcaba3a29ee37da4787bcd4aacb86ad74034a4"
   },
   "invalid-phone-dark.png": {
     "design": "awaiting design approval",
-    "sha256": "6489e1e1afb542f3325a81088973a6adfcdd31069c584e2e630568c3fa4eaa14"
+    "sha256": "74e6e5418327411b79fd48ed891dd5f994c380b248ecfbc9a211774a1789b9ea"
   },
   "invalid-phone-light.png": {
     "design": "awaiting design approval",
-    "sha256": "3b91d6eeac5c4b70023536e0d2684890022b616033aefdada62d8e542a9ea420"
+    "sha256": "5547a2b1bbef49b9c2ff25fd2173c84e8c69a9a10242f2deafffc454b3dff524"
   },
   "left-to-right-desktop-dark.png": {
     "design": "awaiting design approval",
-    "sha256": "775f68eabbda0caa16ecdf08e08851cebef290f0d200e81f4207cb5489cf235a"
+    "sha256": "0cf400ccf96ec0e3cc60c93a0d9232b6f26089f0ceea4fdbeacc82cd34257558"
   },
   "left-to-right-desktop-light.png": {
     "design": "awaiting design approval",
-    "sha256": "eb72fa7ddddb3a79eb3672a23f67f696d696571b2845121e840d806148604960"
+    "sha256": "608e17539e1beefdd261dca4f7ebaf73f96df6254ffa85d60d670e4157fbfef7"
   },
   "left-to-right-phone-dark.png": {
     "design": "awaiting design approval",
-    "sha256": "a4a5278e6b1279c89692ade3b910ea1cf0290a57a3c3855bc01b1407f0ad22f2"
+    "sha256": "96c76864ab4eb09b282c33a5c0a3544f1c3776ba6444f36ec9c0065557538b1d"
   },
   "left-to-right-phone-light.png": {
     "design": "awaiting design approval",
-    "sha256": "8ddfd6b4f6c75baa6aff946cb06d8a313c2b704aa3130d9cfcce92aa18469efc"
+    "sha256": "018b30a8840225d7e282a84528316c19e0006d8849f0de4c0b307409aecd4b5e"
   },
   "state-corrected-dark.png": {
     "design": "awaiting design approval",
@@ -73,10 +73,10 @@
   },
   "state-sent-too-early-dark.png": {
     "design": "awaiting design approval",
-    "sha256": "e9b1b2ab8d796fbe2bd967222043bc4967e7441931fe0b0587505e1b2dbd7a6c"
+    "sha256": "dadb2fd508000a12aa9c12eda9ece3dbdcfea46c7597fa45da675a55f5aae034"
   },
   "state-sent-too-early-light.png": {
     "design": "awaiting design approval",
-    "sha256": "d994e4433e425152150f4cae4c99e304e435ecf6795bbf4f1f46cb8fc609b5e6"
+    "sha256": "392f3d7ad0425ac81367c0bc96117102ee4bf3eae27f604dd77fb2eeb740c320"
   }
 }

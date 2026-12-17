@@ -35,8 +35,8 @@ export default {
     {
       name: "children",
       type: "ReactNode",
-      use: "The control: an Input, a Textarea or a Select",
-      html: "the control, right after the label",
+      use: "The control: an Input, a Textarea, a Select, a Checkbox or a Switch. The last two stand before their label",
+      html: "the control, right after the label, also for a checkbox or a switch",
     },
     {
       name: "className",
@@ -58,7 +58,7 @@ export default {
     {
       name: "invalid",
       example: "invalid",
-      means: "Something is wrong with the value, and the error says what",
+      means: "Something is wrong with the value, and the error says what, after an icon",
     },
     {
       name: "corrected",
@@ -109,10 +109,10 @@ export default {
     "An error is read out when it appears, and again with the label and the help when the field gets the focus.",
     "The script and React's Form check a field when a person leaves it, or sends the form. While they type, an error can only go.",
     "The star of a required field is not read out, since the control says it already. Say once, above the form, what the star means.",
-    'Give a control its own direction when its value has one in every language: dir="ltr" for an email address, a web address or a phone number.',
+    'An input of type email, tel or url is written from left to right in every language, and stands where the page starts. Give dir="ltr" to another input whose value is such, as a code is.',
   ],
   recommended: [
-    "Around every input, textarea and select.",
+    "Around every input, textarea and select, and around a checkbox or a switch that stands alone.",
     "An error that says how to put it right: Enter a full email address, such as sofia@example.com.",
     "In React, inside Form. It stops a form that is not valid, and its errors property takes what a server found wrong, by the name of each control.",
   ],

@@ -1,0 +1,91 @@
+/* In HTML it is the browser's own checkbox with role="switch", which is :checked.
+   In React it is an element with that role, and says so in aria-checked. */
+.ink-switch {
+  position: relative;
+  box-sizing: border-box;
+  display: inline-block;
+  flex: none;
+  width: 36px;
+  height: 20px;
+  margin: 0;
+  padding: 0;
+  border: var(--ink-border-fine) solid var(--ink-color-input);
+  border-radius: var(--ink-radius-pill);
+  background: var(--ink-color-card);
+  color: var(--ink-color-muted-foreground);
+  vertical-align: top;
+  appearance: none;
+  cursor: pointer;
+  transition:
+    background-color var(--ink-motion-dialog),
+    border-color var(--ink-motion-dialog);
+}
+
+/* What slides. It is all border, which forced colours draw and a fill they do not. */
+.ink-switch::before {
+  content: "";
+  position: absolute;
+  box-sizing: border-box;
+  inset-block-start: 2px;
+  /* From the start of the line, so it goes the other way in a right-to-left page. */
+  inset-inline-start: 2px;
+  width: 14px;
+  height: 14px;
+  border: 7px solid currentcolor;
+  border-radius: 50%;
+  transition: inset-inline-start var(--ink-motion-dialog);
+}
+
+/* A finger can hit it just outside its edges. */
+.ink-switch::after {
+  content: "";
+  position: absolute;
+  inset: calc((100% - var(--ink-size-touch)) / 2) min(0px, (100% - var(--ink-size-touch)) / 2);
+}
+
+@media (hover: hover) {
+  .ink-switch:where(:hover:not(:disabled, [data-disabled])) {
+    border-color: var(--ink-color-foreground);
+  }
+}
+
+.ink-switch:is(:checked, [aria-checked="true"]) {
+  border-color: var(--ink-color-primary);
+  background: var(--ink-color-primary);
+  color: var(--ink-color-primary-foreground);
+}
+
+.ink-switch:is(:checked, [aria-checked="true"])::before {
+  inset-inline-start: calc(100% - 16px);
+}
+
+@media (hover: hover) {
+  .ink-switch:is(:checked, [aria-checked="true"]):where(:hover:not(:disabled, [data-disabled])) {
+    border-color: var(--ink-color-primary-hover);
+    background: var(--ink-color-primary-hover);
+  }
+}
+
+/* An error thickens the line, inwards. Focus draws another one round it, so both
+   show at once. */
+.ink-switch[aria-invalid="true"] {
+  border-color: var(--ink-color-error);
+  box-shadow: inset 0 0 0 var(--ink-border-fine) var(--ink-color-error);
+}
+
+.ink-switch:focus-visible {
+  outline: var(--ink-border-focus) solid var(--ink-color-ring);
+  outline-offset: var(--ink-border-focus);
+}
+
+/* A broken line, and no fill, for the reason that the checkbox gives. */
+.ink-switch:is(:disabled, [data-disabled]) {
+  border-color: var(--ink-color-input);
+  background: var(--ink-color-muted);
+  color: var(--ink-color-muted-foreground);
+  opacity: 1;
+  cursor: not-allowed;
+  mask:
+    linear-gradient(#000 0 0) center / calc(100% - 4px) calc(100% - 4px) no-repeat,
+    repeating-conic-gradient(from -4.5deg, #000 0 9deg, transparent 0 15deg);
+}

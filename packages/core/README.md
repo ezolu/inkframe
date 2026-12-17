@@ -1,6 +1,6 @@
 # @ezolu/inkframe
 
-InkFrame for HTML: the tokens, the prebuilt styles, the fonts, the icons and the optional scripts. It holds the tokens, themes, the fonts, the icons, headings, text, links, code in a sentence, buttons, form fields, layout parts, an app's name and the appearance switch so far.
+InkFrame for HTML: the tokens, the prebuilt styles, the fonts, the icons and the optional scripts. It holds the tokens, themes, the fonts, the icons, headings, text, links, code in a sentence, buttons, form fields, choices, layout parts, an app's name and the appearance switch so far.
 
 | File                    | Holds                                                               |
 | ----------------------- | ------------------------------------------------------------------- |
@@ -216,6 +216,46 @@ A server that finds something wrong writes the same markup as the script does. I
 <p class="ink-field-help" id="email-help">We send your receipts here</p>
 <p class="ink-field-error" id="email-error" role="alert">We do not know this address</p>
 ```
+
+An input of type `email`, `tel` or `url` is written from left to right in every language, and stands at the side where the page starts. `dir="ltr"` does the same for another value, such as a code.
+
+## Choices
+
+A checkbox (`ink-checkbox`) or a switch (`ink-switch`, with `role="switch"`) goes in a field, after its label like any control. It is drawn before the label, and the label is a part of what a finger can hit.
+
+```html
+<div class="ink-field">
+  <label class="ink-field-label" for="summary">Send me a weekly summary</label>
+  <input class="ink-checkbox" type="checkbox" id="summary" name="summary" />
+</div>
+```
+
+Several choices share a label, help and an error: the field is then a `fieldset`, its label a `legend`, and each choice an `ink-choice`. Radios need `role="radiogroup"` on the fieldset. Checkboxes do without it.
+
+```html
+<fieldset
+  class="ink-field"
+  role="radiogroup"
+  aria-required="true"
+  aria-describedby="delivery-help"
+  data-value-missing="Pick how we should send it"
+>
+  <legend class="ink-field-label">How should we send it?</legend>
+  <p class="ink-field-help" id="delivery-help">We pack every order by hand</p>
+  <div class="ink-choice">
+    <label class="ink-field-label" for="door">To your door</label>
+    <input class="ink-radio" type="radio" id="door" name="delivery" value="door" required />
+  </div>
+  <div class="ink-choice">
+    <label class="ink-field-label" for="shop">To a shop near you</label>
+    <input class="ink-radio" type="radio" id="shop" name="delivery" value="shop" required />
+  </div>
+</fieldset>
+```
+
+They are the browser's own controls, and are sent with a form without any script. With `components/field/script.js` the error of a group works as that of a field, and any of its choices takes it away.
+
+HTML has no attribute for a checkbox that is partly selected. Write `data-indeterminate` on it and load `components/checkbox/script.js`, as a module, or set its `indeterminate` property in a script of your own.
 
 ## Layout
 
