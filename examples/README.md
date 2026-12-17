@@ -3,7 +3,7 @@
 - `html/`: an app that uses InkFrame without a build step. It links the folder `inkframe/`, which the archive `inkframe-html-<version>.tar.gz` makes when it is unpacked beside it.
 - `react/`: the same app in React, with Vite and Tailwind CSS.
 - `app/`: what both of those share: the one made-up account, and the words in Arabic and Urdu.
-- `theme/`: the theme that both apps wear, with its logo. Its `theme.css` is made when they are built.
+- `theme/`: the theme that both apps wear, with its logo. Its `theme.css` is made when they are built, and every page takes the app's name from its `theme.json`. A name is the same in every language.
 - `components/<name>/`: one component. `record.ts` describes it (`component-record.ts` says how), and `example.html` (the markup alone) and `example.tsx` show it. A state that needs other markup has a pair of its own, such as `disabled.html` and `disabled.tsx`.
 - `generated/records.json`: every record in one file, with the source of its examples. `make generate` writes it.
 

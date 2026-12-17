@@ -14,6 +14,7 @@ import {
 } from "@ezolu/inkframe-react";
 import type { ReactElement } from "react";
 import account from "../app/account.json" with { type: "json" };
+import theme from "../theme/theme.json" with { type: "json" };
 import { useTitle, useWords } from "./language.ts";
 import { Preferences, show } from "./parts.tsx";
 
@@ -24,7 +25,7 @@ function Settings(): ReactElement {
     <Container size="narrow">
       <Stack gap={8}>
         <header>
-          <AppName>{t("Tansy Lane")}</AppName>
+          <AppName>{theme.name}</AppName>
         </header>
         <main>
           <Stack gap={6}>

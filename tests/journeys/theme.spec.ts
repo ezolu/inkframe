@@ -1,8 +1,10 @@
+import { readFileSync } from "node:fs";
 import type { Locator, Page } from "@playwright/test";
 import {
   type Appearance,
   appearances,
   expect,
+  languages,
   setAppearance,
   settled,
   test,
@@ -10,6 +12,11 @@ import {
 } from "../support/example.ts";
 import { Picture, renderedColours } from "../support/pixels.ts";
 import { accents, themeStyles } from "../support/theme.ts";
+
+/** The one file that the HTML and the React app both take their name from. */
+const theme = JSON.parse(
+  readFileSync(new URL("../../examples/theme/theme.json", import.meta.url), "utf8"),
+) as { name: string };
 
 const button = (page: Page) => page.getByRole("button", { name: "Save changes" });
 const logo = (page: Page) => page.locator("header span span");
@@ -40,7 +47,42 @@ async function pixel(page: Page, part: Locator): Promise<number> {
 
 test.use({ deviceScaleFactor: 4 });
 
+const pages = ["index", "sign-in", "recover", "welcome"];
+const nameIn = (page: Page, name: string) =>
+  page.getByRole("banner").getByText(name, { exact: true });
+
 for (const version of versions) {
+  test(`${version}: every page has the name that the theme gives, in every language`, async ({
+    page,
+  }) => {
+    for (const file of pages) {
+      for (const language of languages) {
+        await page.goto(`/${version}/${file}.html`);
+        await page.evaluate((to) => localStorage.setItem("tansy-lane-language", to), language);
+        await page.reload();
+        await expect(page.locator("html")).toHaveAttribute("lang", language);
+        await expect(nameIn(page, theme.name), `${file}, ${language}`).toBeVisible();
+      }
+    }
+  });
+
+  test(`${version}: another name in the theme is on every page`, async ({ page }) => {
+    const other = "Quince Row";
+    // The HTML app reads the theme itself, and the React app's is in its built script.
+    await page.route(/\/theme\/theme\.json$|\/assets\/.*\.js$/, async (route) => {
+      const body = await (await route.fetch()).text();
+      await route.fulfill({
+        contentType: route.request().url().endsWith("n") ? "application/json" : "text/javascript",
+        body: body.replaceAll(new RegExp(`(name"?:\\s*["'\`])${theme.name}`, "g"), `$1${other}`),
+      });
+    });
+    for (const file of pages) {
+      await page.goto(`/${version}/${file}.html`);
+      await expect(nameIn(page, other), file).toBeVisible();
+      await expect(page.getByText(theme.name, { exact: true })).toHaveCount(0);
+    }
+  });
+
   test(`${version}: the app has its name, its logo and its accent in Light and in Dark`, async ({
     page,
   }) => {
@@ -50,7 +92,7 @@ for (const version of versions) {
     ] as const) {
       await open(page, version, appearance);
 
-      await expect(page.locator("header")).toHaveText("Tansy Lane");
+      await expect(page.locator("header")).toHaveText(theme.name);
       expect((await renderedColours(button(page))).fill).toBe(accent);
       // The middle of the mark's upper leaf, which has another colour in each file.
       expect(await pixel(page, logo(page))).toBe(appearance === "light" ? 0x0f766e : 0x5eead4);
@@ -64,7 +106,7 @@ for (const version of versions) {
       for (const appearance of appearances) {
         await open(page, version, appearance);
         const before = await statusColours(page);
-        const content = await themeStyles(page, { name: "Tansy Lane", accent });
+        const content = await themeStyles(page, { name: theme.name, accent });
         await page.addStyleTag({ content });
 
         if (appearance === "light") {

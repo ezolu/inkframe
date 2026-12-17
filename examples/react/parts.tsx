@@ -12,6 +12,7 @@ import {
 import { type ReactElement, type ReactNode, StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import account from "../app/account.json" with { type: "json" };
+import theme from "../theme/theme.json" with { type: "json" };
 import { type Language, pick, useLanguage, useWords } from "./language.ts";
 import "./app.css";
 import "../theme/theme.css";
@@ -27,12 +28,11 @@ export function answer(): Promise<void> {
 
 /** A page for who is not in yet. */
 export function Entry({ end, children }: { end?: ReactNode; children: ReactNode }): ReactElement {
-  const t = useWords();
   return (
     <AuthLayout
       topBar={
         <TopBar>
-          <AppName>{t("Tansy Lane")}</AppName>
+          <AppName>{theme.name}</AppName>
           {end}
         </TopBar>
       }

@@ -1,6 +1,8 @@
-// Puts each page in the language that the person picked. A real app's server would
-// send the page in that language. This one is files alone, so the page does it itself.
+// Puts the app's name in each page, from its theme, and the page in the language that
+// the person picked. A real app's server would send both with the page. This one is files
+// alone, so the page does it itself.
 import words from "./app/words.json" with { type: "json" };
+import theme from "./theme/theme.json" with { type: "json" };
 
 const place = "tansy-lane-language";
 const attributes = [
@@ -26,8 +28,8 @@ function show(language) {
 
   const texts = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   for (let node = texts.nextNode(); node; node = texts.nextNode()) {
-    // What a person typed, and the name of a language in that language, stay as they are.
-    if (node.parentElement.closest("script, bdi, [lang]:not(html)")) continue;
+    // What a person typed, the app's name, and that of a language in itself stay as they are.
+    if (node.parentElement.closest("script, bdi, .ink-app-name, [lang]:not(html)")) continue;
     translate(node, node.nodeValue, language, (text) => (node.nodeValue = text));
   }
   for (const name of attributes) {
@@ -37,6 +39,8 @@ function show(language) {
     }
   }
 }
+
+for (const name of document.querySelectorAll(".ink-app-name")) name.append(theme.name);
 
 const picked = localStorage.getItem(place) ?? "en";
 show(picked);
