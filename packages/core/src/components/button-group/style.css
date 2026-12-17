@@ -1,0 +1,36 @@
+/* A grid, so that a button gives up room down to its longest word, and no further. */
+.ink-button-group {
+  box-sizing: border-box;
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(min-content, max-content);
+  justify-content: start;
+  gap: var(--ink-space-0-5);
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  vertical-align: top;
+}
+
+/* A finger cannot hit it past its sides, where the next one begins. */
+.ink-button-group > .ink-button {
+  width: auto;
+  min-width: var(--ink-size-touch);
+  border-radius: 0;
+}
+
+.ink-button-group > .ink-button:first-child {
+  border-start-start-radius: var(--ink-radius-pill);
+  border-end-start-radius: var(--ink-radius-pill);
+}
+
+.ink-button-group > .ink-button:last-child {
+  border-start-end-radius: var(--ink-radius-pill);
+  border-end-end-radius: var(--ink-radius-pill);
+}
+
+/* Its outline lies over the buttons beside it. */
+.ink-button-group > .ink-button:focus-visible {
+  z-index: 1;
+}

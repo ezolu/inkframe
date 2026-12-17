@@ -37,6 +37,7 @@ The repo's own rules are in `scripts/repo-checks.ts`:
 - Both versions wear the one `style.css`, under a class and custom properties that start with `ink-` (`docs/adr/0005-react-and-html-wear-the-same-stylesheet.md`).
 - A token is written once, in `packages/tokens/src/<group>.json`. A new colour also goes in a pair of `packages/tokens/src/pairs.ts`, with the contrast it needs. One that follows the accent is also made in `packages/core/src/theme.ts`, which a browser runs too: nothing of Node.js goes in there.
 - Light or Dark is the attribute `data-ink-appearance` on the `html` element (`docs/adr/0006-the-page-itself-holds-the-appearance.md`). A style takes a token and never asks which it is. A transition takes its time from a motion token, which is `0ms` under reduced motion.
+- What only a screen reader should hear goes through `packages/core/src/announce.ts`, in HTML and in React alike.
 - A package's `exports` point at its source, and `publishConfig.exports` at `dist/` once it is packed. Change both together.
 - A package with something to generate or build has a `generate` or `build` script, and `make` runs it. A build goes in `dist/`, the one folder a package ships.
 - `scripts/package-version.ts` makes a version, for `make test-packed` and `make release-private` alike, and `scripts/version-checks.ts` says what one may hold. `.pnpmfile.mjs` takes out of a packed `package.json` what only this repo can use.

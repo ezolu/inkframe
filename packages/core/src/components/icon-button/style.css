@@ -1,0 +1,15 @@
+/* An ink-button too, which gives it its colours and its height. */
+.ink-icon-button {
+  width: var(--ink-size-default);
+  padding: 0;
+}
+
+.ink-icon-button[data-size="compact"] {
+  width: var(--ink-size-compact);
+  padding: 0;
+}
+
+.ink-icon-button[data-size="comfortable"] {
+  width: var(--ink-size-comfortable);
+  padding: 0;
+}

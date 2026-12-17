@@ -1,0 +1,58 @@
+{
+  "example-desktop-dark.png": {
+    "design": "awaiting design approval",
+    "sha256": "a141736b433b9c6d0fb6f045dee9eb1cde33ddefc87f779c2ecf68cd3b0d8062"
+  },
+  "example-desktop-light.png": {
+    "design": "awaiting design approval",
+    "sha256": "18c9e0663531e1428679fa19bcd3b0d18139090651dbdf31303f0dee1afb6f08"
+  },
+  "example-phone-dark.png": {
+    "design": "awaiting design approval",
+    "sha256": "8e0dac3e2d11d993270f80d71e0970994a53ebd5e8febc46670f1aaa61ec9ce3"
+  },
+  "example-phone-light.png": {
+    "design": "awaiting design approval",
+    "sha256": "8f6111617261ac431768595f7bc3dd69bbdfc1131ec1895be34dfeae7e527f79"
+  },
+  "icons-desktop-dark.png": {
+    "design": "awaiting design approval",
+    "sha256": "cae046fba9e514919cbb6f8dfa73e176f6f5682543310309a8cb0507c10c7c64"
+  },
+  "icons-desktop-light.png": {
+    "design": "awaiting design approval",
+    "sha256": "66688056e2617290f0df634365f821b42c8cef9f3b21bbdce340282e6adefad1"
+  },
+  "icons-phone-dark.png": {
+    "design": "awaiting design approval",
+    "sha256": "80f2349ae96fde3fd8889091ac67ac2eaa206d8fee94b3afb279182b23f2131e"
+  },
+  "icons-phone-light.png": {
+    "design": "awaiting design approval",
+    "sha256": "783b6c4aa10518c1c6d503ddfaf9fcfab2f9584067be80f65470c8770ee4b461"
+  },
+  "state-focus-dark.png": {
+    "design": "awaiting design approval",
+    "sha256": "46c6fe07dad9e49b130a97c41b0c078ffe4f36fb671835b6da58d5404f0ffa0b"
+  },
+  "state-focus-light.png": {
+    "design": "awaiting design approval",
+    "sha256": "948b3fcc881b2bad9ab942293ed62767d9a4fb2f0d381a2fbe4452fdf87eb9d9"
+  },
+  "states-desktop-dark.png": {
+    "design": "awaiting design approval",
+    "sha256": "8e06ff69f8defbafa94549fc3baafec1670c631219252caeba47922f189430d3"
+  },
+  "states-desktop-light.png": {
+    "design": "awaiting design approval",
+    "sha256": "7534f005be30fa84669de73de762e332b666acce912f85ebabc1a097c49abeb9"
+  },
+  "states-phone-dark.png": {
+    "design": "awaiting design approval",
+    "sha256": "d2a0797b5fcebefb0cd42e8cb4a8b6ab5aeb3945ed8631799b27e999c6543745"
+  },
+  "states-phone-light.png": {
+    "design": "awaiting design approval",
+    "sha256": "228d98ce7cde8f39caea502160b11a74c1974158d7ca910543063c6441fb2db6"
+  }
+}

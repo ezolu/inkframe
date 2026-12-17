@@ -50,6 +50,18 @@ _Avoid_: theme, mode
 The three heights of a control: 32px, 36px and 44px.
 _Avoid_: small, medium, large
 
+**Primary, quiet, destructive**
+The three variants of a button: the one main action, any action beside it, and one that deletes or cannot be undone.
+_Avoid_: secondary, ghost, danger
+
+**Loading**
+The state of a button while what it started goes on. It keeps the focus and does nothing, where a disabled one cannot be reached.
+_Avoid_: busy, pending
+
+**Button group**
+Two or more buttons joined on one line, because they do something to the same thing.
+_Avoid_: toolbar, split button
+
 **Ink Frame**
 The layout with a dark navigation column beside a rounded sheet, and a top bar and dock on phones. Two words for the layout, one word (InkFrame) for the library.
 _Avoid_: shell, app shell
