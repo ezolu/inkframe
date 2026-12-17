@@ -1,6 +1,6 @@
 // Writes the package's entry file from its components' folders, and the one that
 // has an icon for each of packages/icons.
-import { mkdirSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { licence, notice, readIcons } from "@ezolu/inkframe-icons";
 import { componentsWith } from "../../../scripts/component-folders.ts";
 
@@ -11,6 +11,9 @@ writeFileSync(
   new URL("index.ts", out),
   names.map((name) => `export * from "../components/${name}/index.tsx";\n`).join(""),
 );
+
+// What the field's script in HTML uses as well. It is no part of what an app is offered.
+copyFileSync(new URL("../../core/src/press.ts", import.meta.url), new URL("press.ts", out));
 
 /** `arrow-down-0-1` is ArrowDown01Icon. */
 const componentName = (name: string) =>

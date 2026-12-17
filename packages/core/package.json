@@ -12,7 +12,6 @@
     "./tokens": "./src/generated/tokens.ts",
     "./appearance": "./src/appearance.ts",
     "./announce": "./src/announce.ts",
-    "./press": "./src/press.ts",
     "./appearance-head.js": "./src/appearance-head.js",
     "./theme": "./src/theme.ts",
     "./components/*": "./src/components/*/script.ts",
@@ -37,10 +36,6 @@
       "./announce": {
         "types": "./dist/announce.d.ts",
         "default": "./dist/announce.js"
-      },
-      "./press": {
-        "types": "./dist/press.d.ts",
-        "default": "./dist/press.js"
       },
       "./appearance-head.js": "./dist/appearance-head.js",
       "./theme": {

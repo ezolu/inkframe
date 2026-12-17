@@ -11,7 +11,6 @@ InkFrame for HTML: the tokens, the prebuilt styles, the fonts, the icons and the
 | `theme-cli.js`          | Makes an app's styles from its theme. With npm: `inkframe-theme`    |
 | `theme`                 | The same in JavaScript, in Node.js or in a browser                  |
 | `announce`              | Has a screen reader say something, in JavaScript                    |
-| `press`                 | Puts off what moves the page until a click has come, in JavaScript  |
 | `components/<name>`     | The script of a component that needs one                            |
 | `icons/<name>.svg`      | One icon, to put in the markup (below)                              |
 | `fonts.css`             | The fonts alone, whose files are in `fonts/`                        |

@@ -1,5 +1,5 @@
 import { Field } from "@base-ui/react/field";
-import { afterPress, isPressing } from "@ezolu/inkframe/press";
+import { afterPress, isPressing } from "./generated/press.ts";
 import { type ReactElement, type ReactNode, useEffect, useState } from "react";
 
 /** Why a browser does not take a value, as ValidityState names it. */
