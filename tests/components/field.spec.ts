@@ -1,0 +1,154 @@
+import type { Page } from "@playwright/test";
+import { expect, openExample, test, versions } from "../support/example.ts";
+import { Picture } from "../support/pixels.ts";
+
+const field = (page: Page, name: string) => page.getByRole("textbox", { name, exact: true });
+const name = (page: Page) => field(page, "Full name");
+const email = (page: Page) => field(page, "Email address");
+const submit = (page: Page) => page.getByRole("button", { name: "Continue" }).click();
+
+const help = "We send your receipts here";
+const noName = "Enter your full name";
+const noEmail = "Enter your email address";
+const halfEmail = "Enter a full email address, such as sofia@example.com";
+
+for (const version of versions) {
+  test.describe(version, () => {
+    test("a form sent too early says what is wrong, and goes to the first of it", async ({
+      page,
+    }) => {
+      await openExample(page, "field", version, { example: "form" });
+      await expect(email(page)).toHaveAccessibleDescription(help);
+      await expect(page.getByRole("alert")).toHaveCount(0);
+
+      await submit(page);
+
+      await expect(page.getByRole("alert")).toHaveText([noName, noEmail]);
+      await expect(name(page)).toBeFocused();
+      await expect(name(page)).toHaveAttribute("aria-invalid", "true");
+      await expect(name(page)).toHaveAccessibleDescription(noName);
+      await expect(email(page)).toHaveAttribute("aria-invalid", "true");
+      await expect(email(page)).toHaveAccessibleDescription(`${help} ${noEmail}`);
+    });
+
+    test("a correction takes away the message, the link to it and the invalid state", async ({
+      page,
+    }) => {
+      await openExample(page, "field", version, { example: "form" });
+      await submit(page);
+
+      await name(page).pressSequentially("Sofia Marin");
+      await email(page).pressSequentially("sofia@example.com");
+      await email(page).blur();
+
+      await expect(page.getByRole("alert")).toHaveCount(0);
+      await expect(name(page)).not.toHaveAttribute("aria-invalid");
+      await expect(name(page)).not.toHaveAttribute("aria-describedby");
+      await expect(email(page)).not.toHaveAttribute("aria-invalid");
+      await expect(email(page)).toHaveAccessibleDescription(help);
+
+      const sent = /[?&]email=sofia%40example\.com/;
+      await page.route(sent, (route) => route.fulfill({ body: "Thank you" }));
+      await submit(page);
+      await expect(page).toHaveURL(sent);
+    });
+
+    test("nothing is called wrong while it is being typed, only after", async ({ page }) => {
+      await openExample(page, "field", version, { example: "form" });
+
+      await email(page).pressSequentially("sofia@");
+      await expect(page.getByRole("alert")).toHaveCount(0);
+      await email(page).blur();
+      await expect(page.getByRole("alert")).toHaveText([halfEmail]);
+
+      await email(page).pressSequentially("e");
+      await expect(page.getByRole("alert")).toHaveCount(0);
+    });
+
+    test("a field that a person only passes through is not called wrong", async ({ page }) => {
+      await openExample(page, "field", version, { example: "form" });
+
+      await name(page).focus();
+      await email(page).focus();
+      await name(page).focus();
+
+      await expect(page.getByRole("alert")).toHaveCount(0);
+    });
+
+    test("an error that came with the page is linked, and goes when it is corrected", async ({
+      page,
+    }) => {
+      await openExample(page, "field", version, { example: "invalid" });
+      await expect(email(page)).toHaveAccessibleDescription(`${help} ${halfEmail}`);
+
+      await email(page).fill("sofia@example.com");
+
+      await expect(page.getByRole("alert")).toHaveCount(0);
+      await expect(email(page)).not.toHaveAttribute("aria-invalid");
+      await expect(email(page)).toHaveAccessibleDescription(help);
+    });
+  });
+}
+
+// From the design, not from the tokens: the line at rest, and what is drawn over
+// it or round it. The same for all three, whose styles are in three files.
+const colours = {
+  light: { rest: "#827a71", invalid: "#a8203f", focus: "#e65343" },
+  dark: { rest: "#827a71", invalid: "#ff7a95", focus: "#ff7868" },
+};
+const heights = { Compact: 32, Default: 36, Comfortable: 44 };
+
+for (const component of ["input", "textarea", "select"]) {
+  test.describe(component, () => {
+    test.use({ deviceScaleFactor: 2 });
+
+    for (const version of versions) {
+      for (const appearance of ["light", "dark"] as const) {
+        test(`${version}, ${appearance}: rest, invalid and focus are drawn differently`, async ({
+          page,
+        }) => {
+          /** The colour of each pixel down from 5px above the control's top, to 4px inside it. */
+          const edge = async () => {
+            const { x, y, width } = (await page.locator(".ink-" + component).boundingBox())!;
+            const picture = await Picture.of(page);
+            return Array.from(
+              { length: 9 },
+              (_, at) =>
+                `#${picture
+                  .at(x + width / 2, y - 5 + at + 0.5)
+                  .toString(16)
+                  .padStart(6, "0")}`,
+            );
+          };
+          const expected = colours[appearance];
+
+          await openExample(page, component, version, { appearance });
+          const rest = await edge();
+          expect(rest[5], "the line at rest").toBe(expected.rest);
+          expect(rest).not.toContain(expected.focus);
+
+          await page.locator(".ink-" + component).focus();
+          const focused = await edge();
+          expect(focused.slice(1, 3), "2px round it").toEqual([expected.focus, expected.focus]);
+          expect(focused[4], "a gap before the line").toBe(rest[4]);
+
+          await openExample(page, component, version, { appearance, example: "invalid" });
+          const invalid = await edge();
+          expect(invalid.slice(5, 7), "a line of 2px").toEqual([
+            expected.invalid,
+            expected.invalid,
+          ]);
+          expect(invalid.slice(0, 5), "nothing round it").toEqual(rest.slice(0, 5));
+        });
+      }
+
+      test(`${version}: comes in the three heights of a control`, async ({ page }) => {
+        await openExample(page, component, version, { example: "sizes" });
+        for (const [label, height] of Object.entries(heights)) {
+          const box = await page.getByLabel(label, { exact: true }).boundingBox();
+          expect(box?.height, label).toBe(height);
+        }
+      });
+    }
+  });
+}

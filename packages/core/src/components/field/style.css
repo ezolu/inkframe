@@ -1,0 +1,44 @@
+/* A control with its label above it, and its help and error under it. */
+.ink-field {
+  box-sizing: border-box;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* It touches the control, so that a finger on either one hits the field. */
+.ink-field-label {
+  display: block;
+  margin: 0;
+  padding: 0 0 var(--ink-space-1-5);
+  color: var(--ink-color-foreground);
+  font: 600 14px/20px var(--ink-font-body);
+  letter-spacing: normal;
+  overflow-wrap: break-word;
+}
+
+/* A screen reader already says that the control is required. */
+.ink-field:has(:required) > .ink-field-label::after {
+  content: " *";
+  content: " *" / "";
+  color: var(--ink-color-error);
+}
+
+.ink-field-help,
+.ink-field-error {
+  margin: var(--ink-space-1-5) 0 0;
+  padding: 0;
+  font: 400 13px/20px var(--ink-font-body);
+  letter-spacing: normal;
+  overflow-wrap: break-word;
+}
+
+.ink-field-help {
+  color: var(--ink-color-muted-foreground);
+}
+
+.ink-field-error {
+  color: var(--ink-color-error);
+  font-weight: 600;
+}

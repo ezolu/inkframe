@@ -44,7 +44,8 @@ export function translate(texts: Record<string, Translation>): void {
 
     const nodes = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     for (let node = nodes.nextNode(); node; node = nodes.nextNode()) {
-      if (node.parentElement?.closest("script, style")) continue;
+      // What is written in a field is its value. It stays as it was typed, as an input's does.
+      if (node.parentElement?.closest("script, style, textarea")) continue;
       const text = node.nodeValue ?? "";
       const result = inLanguage(text);
       if (result !== text) node.nodeValue = result;

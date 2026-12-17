@@ -1,6 +1,6 @@
 # @ezolu/inkframe
 
-InkFrame for HTML: the tokens, the prebuilt styles, the fonts, the icons and the optional scripts. It holds the tokens, a button and the appearance switch so far.
+InkFrame for HTML: the tokens, the prebuilt styles, the fonts, the icons and the optional scripts. It holds the tokens, a button, form fields and the appearance switch so far.
 
 | File                    | Holds                                                               |
 | ----------------------- | ------------------------------------------------------------------- |
@@ -19,6 +19,38 @@ Without Node.js, unpack `inkframe-html-<version>.tar.gz` beside the page. It mak
 ```html
 <link rel="stylesheet" href="inkframe/inkframe.css" />
 <button type="button" class="ink-button">Save changes</button>
+```
+
+## Fields
+
+A field holds a label, a control, and its help and error when it has any. The control is an `ink-input`, an `ink-textarea` or an `ink-select`, and `data-size` is `compact`, `default` or `comfortable`.
+
+```html
+<div class="ink-field">
+  <label class="ink-field-label" for="email">Email address</label>
+  <input
+    class="ink-input"
+    id="email"
+    name="email"
+    type="email"
+    required
+    data-size="comfortable"
+    data-value-missing="Enter your email address"
+    data-type-mismatch="Enter a full email address, such as sofia@example.com"
+    aria-describedby="email-help"
+  />
+  <p class="ink-field-help" id="email-help">We send your receipts here</p>
+</div>
+```
+
+With `components/field/script.js`, as a module, an error appears under the control instead of in the browser's bubble: when the form is sent too early, or when a person leaves a field they have changed. It goes when they correct the value. The words are in an attribute for each reason that `ValidityState` names, and the browser's own are used where there is none.
+
+A server that finds something wrong writes the same markup as the script does. It also works without the script, until the form is sent again:
+
+```html
+<input class="ink-input" id="email" aria-invalid="true" aria-describedby="email-help email-error" />
+<p class="ink-field-help" id="email-help">We send your receipts here</p>
+<p class="ink-field-error" id="email-error" role="alert">We do not know this address</p>
 ```
 
 ## Light, Dark and System
