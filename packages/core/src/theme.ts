@@ -159,7 +159,9 @@ function logoCss(logo: string | Pair): string {
   ];
   const shown: Declaration = ["display", "inline-block"];
   if (typeof logo === "string") return rule(place, [shown, image(logo)]);
-  return appearanceCss([shown, image(logo.light)], [image(logo.dark)], place);
+  // The navigation is ink in both appearances, so it always has the one for dark surfaces.
+  const onInk = rule(`:root .ink-top-navigation ${place}`, [image(logo.dark)]);
+  return `${appearanceCss([shown, image(logo.light)], [image(logo.dark)], place)}\n${onInk}`;
 }
 
 const escaped = (address: string) =>

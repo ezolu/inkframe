@@ -205,3 +205,11 @@ test("a logo's address cannot end its declaration, or the page's style element",
     String.raw`url("a\22 ); } \3c /style><b x=\22 \5c .svg")`.replace("<b", String.raw`\3c b`),
   );
 });
+
+test("on the ink of the navigation the logo is always the one for dark surfaces", () => {
+  const css = themeCss(named({ logo: { light: "logo.svg", dark: "logo-dark.svg" } }));
+
+  expect(css).toMatch(
+    /:root \.ink-top-navigation \.ink-app-name-logo \{\s*background-image: url\("logo-dark\.svg"\);/,
+  );
+});
