@@ -5,7 +5,18 @@
   "description": "InkFrame's design tokens, the one source of its colours, type, spacing and motion",
   "license": "MIT",
   "files": [
-    "dist"
+    "generated"
   ],
-  "type": "module"
+  "type": "module",
+  "exports": {
+    "./*": "./generated/*"
+  },
+  "scripts": {
+    "generate": "node scripts/generate.ts"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "tailwindcss": "catalog:",
+    "vite-plus": "catalog:"
+  }
 }

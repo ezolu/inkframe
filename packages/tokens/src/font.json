@@ -1,0 +1,6 @@
+{
+  "tailwind": "font",
+  "tokens": {
+    "body": { "use": "Text and controls", "value": "system-ui, sans-serif" }
+  }
+}

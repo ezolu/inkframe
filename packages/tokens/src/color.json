@@ -1,0 +1,19 @@
+{
+  "tailwind": "color",
+  "tokens": {
+    "background": { "use": "The page", "light": "#fff9f3", "dark": "#20201e" },
+    "foreground": { "use": "Text on the page", "light": "#20201e", "dark": "#fff9f3" },
+    "primary": { "use": "The main action", "light": "#c4402f", "dark": "#ff7868" },
+    "primary-hover": {
+      "use": "The main action under the pointer",
+      "light": "#a13424",
+      "dark": "#ff9385"
+    },
+    "primary-foreground": {
+      "use": "Text on the main action",
+      "light": "#ffffff",
+      "dark": "#151513"
+    },
+    "ring": { "use": "The outline of what has focus", "light": "#e65343", "dark": "#ff7868" }
+  }
+}

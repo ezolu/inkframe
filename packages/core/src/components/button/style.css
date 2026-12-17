@@ -1,0 +1,43 @@
+/* Every property a browser or Tailwind's reset would set is set here, so that
+   the button looks the same with that reset and without it. */
+.ink-button {
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: var(--ink-size-default);
+  margin: 0;
+  padding: 0 16px;
+  /* Seen only in forced colours, where a background is not. */
+  border: 1px solid transparent;
+  border-radius: var(--ink-radius-pill);
+  background: var(--ink-color-primary);
+  color: var(--ink-color-primary-foreground);
+  font: 600 14px/20px var(--ink-font-body);
+  letter-spacing: normal;
+  text-decoration: none;
+  white-space: nowrap;
+  appearance: none;
+  cursor: pointer;
+  transition: background-color var(--ink-motion-feedback);
+}
+
+/* A finger can hit it just outside its edges. */
+.ink-button::before {
+  content: "";
+  position: absolute;
+  inset: min(0px, (100% - var(--ink-size-touch)) / 2);
+}
+
+.ink-button:focus-visible {
+  outline: 2px solid var(--ink-color-ring);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .ink-button:hover {
+    background: var(--ink-color-primary-hover);
+  }
+}

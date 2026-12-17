@@ -3,8 +3,19 @@
 VP := node_modules/.bin/vp
 TESTS := pnpm --silent --dir tests run
 
+# What a browser check is given, each of them optional:
+#   ENGINE=webkit          one engine, or several with commas; all three if left out
+#   SHARD=1/3              one part of the tests
+#   WORKERS=2              how many tests run at once
+#   BUILT=1                use the apps that make test-packed left, without making them
+#                          again: for several runs at once in one clone
+#   CONTAINER=name         the container's name; from the clone's folder if left out
+# PORT is where make examples serves them. A browser check needs none of the computer's.
+export ENGINE SHARD WORKERS CONTAINER PORT
+SITE := $(if $(BUILT),,test-packed)
+
 .DEFAULT_GOAL := help
-.PHONY: help check-fast check fix generate build test test-pkg test-packed e2e e2e-spec screenshots screenshots-update release-private
+.PHONY: help check-fast check fix generate build test test-pkg test-packed examples e2e e2e-spec screenshots screenshots-update release-private
 
 help: ## List the commands
 	@sed -n 's/^\([a-z0-9-]*\):.*## \(.*\)/\1|\2/p' $(MAKEFILE_LIST) | awk -F'|' '{ printf "make %-20s %s\n", $$1, $$2 }'
@@ -16,7 +27,7 @@ check-fast: generate ## Format, lint, types and the repo's own rules, in seconds
 	@$(VP) check --deny-warnings
 	@node scripts/check-repo.ts
 
-check: check-fast test build ## Everything CI runs: check-fast, every unit test, every build
+check: check-fast test test-packed ## Everything CI runs: check-fast, every unit test, every build, the packed packages
 
 fix: $(VP) ## Format, and fix what the linter can
 	@$(VP) check --fix
@@ -24,8 +35,9 @@ fix: $(VP) ## Format, and fix what the linter can
 generate: $(VP) ## Run every package's generate script
 	@pnpm --silent --recursive --if-present run generate
 
+# The React example is built in a clean copy alone, by test-packed.
 build: generate ## Run every package's build script
-	@pnpm --silent --recursive --if-present run build
+	@pnpm --silent --recursive --if-present --filter '!inkframe-examples' run build
 
 test: generate ## Run every unit test
 	@$(VP) test run
@@ -34,13 +46,16 @@ test-pkg: generate ## Run one package's unit tests: make test-pkg PKG=react
 	@test -n "$(PKG)" || { echo "Name a package: make test-pkg PKG=react"; exit 1; }
 	@$(VP) test run packages/$(PKG)/
 
-test-packed: build ## Install the packed packages into clean apps (not here yet)
+test-packed: build ## Install the packed packages into clean apps, and build those
 	@$(TESTS) packed
 
-e2e: build ## Every browser check (not here yet)
+examples: $(SITE) ## Serve the example apps on this computer: make examples PORT=4173
+	@$(TESTS) serve
+
+e2e: $(SITE) ## Every browser check, in Docker: make e2e ENGINE=webkit SHARD=1/3
 	@$(TESTS) e2e
 
-e2e-spec: build ## One component's or journey's browser checks: make e2e-spec SPEC=button (not here yet)
+e2e-spec: $(SITE) ## One component's or journey's browser checks: make e2e-spec SPEC=button ENGINE=firefox
 	@test -n "$(SPEC)" || { echo "Name a spec: make e2e-spec SPEC=button"; exit 1; }
 	@$(TESTS) e2e "$(SPEC)"
 

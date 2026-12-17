@@ -1,0 +1,6 @@
+{
+  "tailwind": null,
+  "tokens": {
+    "feedback": { "use": "A control answering the pointer", "value": "150ms" }
+  }
+}

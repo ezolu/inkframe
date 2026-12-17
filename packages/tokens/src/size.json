@@ -1,0 +1,7 @@
+{
+  "tailwind": "spacing",
+  "tokens": {
+    "default": { "use": "The height of a control", "value": "36px" },
+    "touch": { "use": "The least a finger can hit, either way", "value": "44px" }
+  }
+}

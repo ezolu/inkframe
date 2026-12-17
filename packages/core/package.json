@@ -7,5 +7,35 @@
   "files": [
     "dist"
   ],
-  "type": "module"
+  "type": "module",
+  "exports": {
+    "./tokens": "./src/generated/tokens.ts",
+    "./components/*": "./src/components/*/script.ts",
+    "./components/*.css": "./src/components/*/style.css",
+    "./*.css": "./src/generated/*.css"
+  },
+  "publishConfig": {
+    "exports": {
+      "./tokens": {
+        "types": "./dist/generated/tokens.d.ts",
+        "default": "./dist/generated/tokens.js"
+      },
+      "./components/*": {
+        "types": "./dist/components/*/script.d.ts",
+        "default": "./dist/components/*/script.js"
+      },
+      "./components/*.css": "./dist/components/*/style.css",
+      "./*.css": "./dist/*.css"
+    }
+  },
+  "scripts": {
+    "generate": "node scripts/generate.ts",
+    "build": "node scripts/build.ts"
+  },
+  "devDependencies": {
+    "@ezolu/inkframe-tokens": "workspace:*",
+    "@types/node": "catalog:",
+    "typescript": "catalog:",
+    "vite-plus": "catalog:"
+  }
 }

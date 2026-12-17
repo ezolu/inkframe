@@ -1,0 +1,6 @@
+{
+  "tailwind": "radius",
+  "tokens": {
+    "pill": { "use": "Buttons", "value": "999px" }
+  }
+}

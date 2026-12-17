@@ -5,9 +5,16 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "packed": "node ../scripts/not-yet.ts test-packed",
-    "e2e": "node ../scripts/not-yet.ts e2e",
+    "packed": "node clean-apps.ts",
+    "e2e": "node browsers.ts",
     "screenshots": "node ../scripts/not-yet.ts screenshots",
-    "screenshots:update": "node ../scripts/not-yet.ts screenshots-update"
+    "screenshots:update": "node ../scripts/not-yet.ts screenshots-update",
+    "serve": "node serve.ts"
+  },
+  "devDependencies": {
+    "@playwright/test": "catalog:",
+    "@types/node": "catalog:",
+    "@types/pngjs": "catalog:",
+    "pngjs": "catalog:"
   }
 }
