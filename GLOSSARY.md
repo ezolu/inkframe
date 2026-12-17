@@ -46,6 +46,10 @@ _Avoid_: panel, canvas
 The floating navigation at the bottom of the Ink Frame on phones.
 _Avoid_: tab bar, bottom bar
 
+**Private version**
+A version packaged to be handed to people who try it, and published nowhere.
+_Avoid_: snapshot, beta, pre-release
+
 **Catalogue**
 The site that shows every component with its examples.
 _Avoid_: storybook, docs site

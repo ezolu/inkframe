@@ -23,6 +23,21 @@ Code, fonts or icons made by someone else keep their own licence and notice. Nam
 
 Every dependency comes from the public npm registry or from this repo, so that anyone can install a clean clone. `make check-fast` fails on a local folder, a git address or another registry in a `package.json`, in pnpm's settings or in the lockfile, and on a path from someone's computer in any file.
 
+Code, fonts and icons from others that a package ships keep their licence with them: put the maker's licence file in the same folder of `dist/`, such as `dist/fonts/<family>/LICENSE`. `make check` fails on a font or an SVG without one.
+
+## Cutting a version
+
+Whoever merges the last change of a version cuts it. From an up-to-date `main`, on a branch:
+
+1. Set the version everywhere at once: `pnpm version 0.1.0 --recursive`. It makes no commit and no tag.
+2. Add the version to the top of `CHANGELOG.md`, under `## 0.1.0`: what is new, what changed for an app that has an earlier version, and what it has to do about it.
+3. Run `make check-fast`, commit both and merge them.
+4. On `main`, run `make release-private`. It needs Docker.
+
+The command makes the packages, the archive for apps without Node.js and the release notes. It fails if their versions differ, or if any of them holds a path from your computer, a credential or a dependency that others cannot install. It then installs them in clean HTML and React apps and runs every browser check on those. What passed is in `dist/releases/<version>/`, which git ignores. Hand that folder to the people who will try it; `README.md` tells them how.
+
+It publishes nothing: no npm, no tag, no GitHub release. A version that someone has is never made again with other contents. Raise the number instead.
+
 ## Security issues
 
 Never report a security issue in a public issue or pull request. See `SECURITY.md`.

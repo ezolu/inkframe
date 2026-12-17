@@ -6,6 +6,7 @@
   "type": "module",
   "devDependencies": {
     "@types/node": "catalog:",
+    "modern-tar": "catalog:",
     "typescript": "catalog:",
     "vite-plus": "catalog:"
   },

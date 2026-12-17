@@ -1,7 +1,8 @@
-// Packs the packages as a release would, installs them into copies of the
-// example apps outside this repo, builds those and leaves the result in
-// dist/site for the browser checks. Nothing of this repo is in reach of a copy,
-// so a dependency that was not declared fails here.
+// Installs a version into copies of the example apps outside this repo, builds
+// those and leaves the result in dist/site for the browser checks. Nothing of
+// this repo is in reach of a copy, so a dependency that was not declared fails
+// here. The version is in the folder it is given, as make release-private gives
+// it, or is packaged from the packages as they are now.
 import { execFile } from "node:child_process";
 import {
   cpSync,
@@ -18,22 +19,30 @@ import { basename, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 import { componentsWith } from "../scripts/component-folders.ts";
+import { packageVersion, pnpmPack, repoVersion } from "../scripts/package-version.ts";
+import { archives } from "../scripts/version-checks.ts";
 
 const repo = fileURLToPath(new URL("../", import.meta.url));
-const packages = { "@ezolu/inkframe": "core", "@ezolu/inkframe-react": "react" };
 const work = mkdtempSync(join(tmpdir(), "inkframe-clean-"));
 
 try {
-  const [core, react, examples] = await Promise.all([
-    pack("packages/core"),
-    pack("packages/react"),
-    pack("examples"),
+  const given = process.argv[2];
+  const version = join(work, "version");
+  const notes = `# InkFrame ${repoVersion()}\n\nMade to test the packages.\n`;
+  const [examples] = await Promise.all([
+    pnpmPack(join(repo, "examples"), work),
+    given ? cpSync(given, version, { recursive: true }) : packageVersion(notes, version),
   ]);
   await unpack(examples, join(work, "examples"));
+  const { core, react, html } = archives(repoVersion());
   const site = join(work, "site");
   await Promise.all([
-    htmlApp(join(work, "examples"), core, join(site, "html")),
-    reactApp(join(work, "examples"), { core, react }, join(site, "react")),
+    htmlApp(join(work, "examples"), join(version, html), join(site, "html")),
+    reactApp(
+      join(work, "examples"),
+      { "@ezolu/inkframe": core, "@ezolu/inkframe-react": react },
+      join(site, "react"),
+    ),
   ]);
   refuseThirdParties(site);
   replaceSite(site);
@@ -55,27 +64,15 @@ async function run(command: string, args: string[], cwd: string): Promise<string
   }
 }
 
-async function pack(folder: string): Promise<string> {
-  const to = join(work, "packed");
-  const output = await run(
-    "pnpm",
-    ["pack", "--json", "--pack-destination", to],
-    join(repo, folder),
-  );
-  return join(to, basename((JSON.parse(output) as { filename: string }).filename));
-}
-
 async function unpack(archive: string, to: string): Promise<void> {
   mkdirSync(to, { recursive: true });
   await run("tar", ["-xzf", archive, "--strip-components=1", "-C", to], work);
 }
 
-/** The example as it is, beside the package's dist/ folder. No Node.js tool touches it. */
-async function htmlApp(examples: string, core: string, to: string): Promise<void> {
-  const unpacked = join(work, "core");
-  await unpack(core, unpacked);
+/** The example as it is, with the archive unpacked beside it. No Node.js tool touches it. */
+async function htmlApp(examples: string, archive: string, to: string): Promise<void> {
   cpSync(join(examples, "html"), to, { recursive: true });
-  cpSync(join(unpacked, "dist"), join(to, "inkframe"), { recursive: true });
+  await unpack(archive, join(to, "inkframe"));
 
   const components = new URL("../examples/components/", import.meta.url);
   mkdirSync(join(to, "components"));
@@ -103,16 +100,15 @@ ${example}  </body>
 
 async function reactApp(
   examples: string,
-  archives: { core: string; react: string },
+  packages: Record<string, string>,
   to: string,
 ): Promise<void> {
   const manifestFile = join(examples, "package.json");
   const manifest = JSON.parse(readFileSync(manifestFile, "utf8")) as {
     dependencies: Record<string, string>;
   };
-  for (const [name, folder] of Object.entries(packages)) {
-    const archive = archives[folder as keyof typeof archives];
-    manifest.dependencies[name] = `file:../packed/${basename(archive)}`;
+  for (const [name, archive] of Object.entries(packages)) {
+    manifest.dependencies[name] = `file:../version/${archive}`;
   }
   writeFileSync(manifestFile, JSON.stringify(manifest, null, 2));
 

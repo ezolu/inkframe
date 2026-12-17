@@ -6,23 +6,23 @@ InkFrame is a design system for web apps, one design for plain HTML and for Reac
 
 **Run `make check-fast` before you finish any change.** It takes about a second.
 
-| Command                     | What it does                                                                                       |
-| --------------------------- | -------------------------------------------------------------------------------------------------- |
-| `make check-fast`           | Vite+ (`vp check`) for formatting, lint and types, then the repo's own rules (below)               |
-| `make fix`                  | Formats, and fixes what the linter can                                                             |
-| `make test-pkg PKG=react`   | One package's unit tests                                                                           |
-| `make check`                | `check-fast`, every unit test, every package's build and `test-packed`. CI runs it                 |
-| `make test-packed`          | Installs the packed packages into clean HTML and React apps outside the repo, and builds those     |
-| `make e2e-spec SPEC=button` | One component's or journey's browser checks, in Docker. `ENGINE=webkit` and `SHARD=1/3` run a part |
-| `make e2e`                  | Every browser check, with the same options                                                         |
-| `make examples`             | Serves the example apps, at `PORT=4173`                                                            |
+| Command                     | What it does                                                                                                                                  |
+| --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `make check-fast`           | Vite+ (`vp check`) for formatting, lint and types, then the repo's own rules (below)                                                          |
+| `make fix`                  | Formats, and fixes what the linter can                                                                                                        |
+| `make test-pkg PKG=react`   | One package's unit tests                                                                                                                      |
+| `make check`                | `check-fast`, every unit test, every package's build and `test-packed`. CI runs it                                                            |
+| `make test-packed`          | Installs the packed packages into clean HTML and React apps outside the repo, and builds those                                                |
+| `make e2e-spec SPEC=button` | One component's or journey's browser checks, in Docker. `ENGINE=webkit` and `SHARD=1/3` run a part                                            |
+| `make e2e`                  | Every browser check, with the same options                                                                                                    |
+| `make examples`             | Serves the example apps, at `PORT=4173`                                                                                                       |
+| `make release-private`      | Packages the version in `package.json` to try in an app, and checks it in clean apps and every browser. Publishes nothing (`CONTRIBUTING.md`) |
 
-Before a pull request merges, run `make check` in full, then the fuller checks for what changed, and say in the pull request which you ran. CI does not run the fuller checks on a pull request while the repo is private. Two are not written yet, and fail and say so:
+Before a pull request merges, run `make check` in full, then the fuller checks for what changed, and say in the pull request which you ran. CI does not run the fuller checks on a pull request while the repo is private. One is not written yet, and fails and says so:
 
-| Command                | What it is for                                                        |
-| ---------------------- | --------------------------------------------------------------------- |
-| `make screenshots`     | Compares every screenshot; `make screenshots-update` takes them again |
-| `make release-private` | Packages a version to try in an app. Publishes nothing                |
+| Command            | What it is for                                                        |
+| ------------------ | --------------------------------------------------------------------- |
+| `make screenshots` | Compares every screenshot; `make screenshots-update` takes them again |
 
 The repo's own rules are in `scripts/repo-checks.ts`:
 
@@ -39,6 +39,8 @@ The repo's own rules are in `scripts/repo-checks.ts`:
 - A token is written once, in `packages/tokens/src/<group>.json`.
 - A package's `exports` point at its source, and `publishConfig.exports` at `dist/` once it is packed. Change both together.
 - A package with something to generate or build has a `generate` or `build` script, and `make` runs it. A build goes in `dist/`, the one folder a package ships.
+- `scripts/package-version.ts` makes a version, for `make test-packed` and `make release-private` alike, and `scripts/version-checks.ts` says what one may hold. `.pnpmfile.mjs` takes out of a packed `package.json` what only this repo can use.
+- A font or an SVG that ships has its maker's licence in its folder of `dist/`, or in one above it.
 - The scripts of `tests/package.json` stand behind `make test-packed`, `make e2e` and `make screenshots`.
 - A unit test sits beside its code, named `*.test.ts` or `*.test.tsx`. Import from `vite-plus` and `vite-plus/test`, not from `vite` or `vitest`.
 

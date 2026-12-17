@@ -1,6 +1,6 @@
 # InkFrame
 
-InkFrame is a design system for web apps: one design, for plain HTML and for React. It is at its very start: the first design tokens and one button, in HTML and in React, with the checks that every later component goes through. There is no release, so there is nothing to install in an app yet.
+InkFrame is a design system for web apps: one design, for plain HTML and for React. It is at its very start: the first design tokens and one button, in HTML and in React, with the checks that every later component goes through. There is no release yet. A maintainer can package a private version, which you can [try in an app](#try-a-private-version).
 
 ## Work on it
 
@@ -20,6 +20,54 @@ make check
 
 `make check` is what CI runs. `make check-fast` takes about a second and covers formatting, lint, types and the repo's own rules. `make e2e` runs the browser checks in Chromium, Firefox and WebKit. `make examples` serves the example apps at http://127.0.0.1:4173/html/ and http://127.0.0.1:4173/react/. `make` lists every command, and says which are not here yet.
 
+## Try a private version
+
+A private version is a folder that someone hands you. It holds:
+
+| File                                 | For                                                                   |
+| ------------------------------------ | --------------------------------------------------------------------- |
+| `ezolu-inkframe-<version>.tgz`       | Apps that install packages: the styles and tokens                     |
+| `ezolu-inkframe-react-<version>.tgz` | React apps, beside the first                                          |
+| `inkframe-html-<version>.tar.gz`     | Apps without Node.js: the same styles and scripts, ready to be served |
+| `RELEASE-NOTES.md`                   | What changed                                                          |
+
+Nobody else can install an app that depends on a file on your computer. So keep the version out of your app's repo: its files, its path, and what a package manager writes about it in `package.json` and the lockfile.
+
+**Without Node.js**, unpack the archive where your app serves its files, and have git ignore the folder it makes in this clone alone:
+
+```bash
+tar -xzf ~/Downloads/inkframe-html-<version>.tar.gz -C public
+echo "/public/inkframe/" >> "$(git rev-parse --git-path info/exclude)"
+```
+
+`public/inkframe/inkframe.css` is then the stylesheet to link, and `public/inkframe/VERSION` says which version it is.
+
+**With npm**, install both files without saving them. `package.json` and `package-lock.json` stay as they were:
+
+```bash
+npm install --no-save ~/Downloads/ezolu-inkframe-<version>.tgz ~/Downloads/ezolu-inkframe-react-<version>.tgz
+```
+
+The next `npm install` takes them out again: repeat the command after it.
+
+**With pnpm or Yarn**, which always save, try it in a second working copy of your app and throw that away afterwards:
+
+```bash
+git worktree add --detach ../my-app-trial
+cd ../my-app-trial
+pnpm add ~/Downloads/ezolu-inkframe-<version>.tgz ~/Downloads/ezolu-inkframe-react-<version>.tgz
+```
+
+Never commit `package.json` or the lockfile from that copy. To leave, run `git worktree remove --force ../my-app-trial` in your app.
+
+Before you commit in either case, this should print nothing:
+
+```bash
+git diff --cached | grep -nE '^\+.*(file:|link:|ezolu-inkframe.*\.tgz)'
+```
+
+`packages/core/README.md` and `packages/react/README.md` say how to use each one.
+
 ## What is where
 
 | Folder            | Holds                                                                 | Today   |
@@ -32,7 +80,7 @@ make check
 | `starters`        | Two apps to copy                                                      | Empty   |
 | `apps/docs`       | The component catalogue                                               | Empty   |
 | `tests`           | Browser checks of the whole library                                   | Started |
-| `scripts`         | The repo's own checks                                                 | Working |
+| `scripts`         | The repo's own checks, and what packages a version                    | Working |
 | `docs/adr`        | The decisions, and why                                                | Started |
 
 Every package has the same version. None is published, and each is marked private so that it cannot be by accident.
