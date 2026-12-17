@@ -28,6 +28,10 @@ test.each([
   ["no use", { primary: { value: "1px" } }],
   ["a light value alone", { primary: { use: "x", light: "#111111" } }],
   ["one value and a pair", { primary: { use: "x", value: "a", light: "a", dark: "b" } }],
+  [
+    "a themed value for reduced motion",
+    { primary: { use: "x", light: "a", dark: "b", reduced: "c" } },
+  ],
   ["a value that would end its declaration", { primary: { use: "x", value: "1px; color: red" } }],
 ])("a token with %s is refused by name", (_, tokens) => {
   expect(() => readTokens(folderWith({ "color.json": { tailwind: "color", tokens } }))).toThrow(

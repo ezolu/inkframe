@@ -1,0 +1,13 @@
+{
+  "tailwind": null,
+  "tokens": {
+    "fine": {
+      "use": "The line round a card or a field",
+      "value": "1px"
+    },
+    "focus": {
+      "use": "The outline of what has focus, and the gap before it",
+      "value": "2px"
+    }
+  }
+}

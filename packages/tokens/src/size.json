@@ -1,7 +1,21 @@
 {
   "tailwind": "spacing",
   "tokens": {
-    "default": { "use": "The height of a control", "value": "36px" },
-    "touch": { "use": "The least a finger can hit, either way", "value": "44px" }
+    "compact": {
+      "use": "The height of a control in a dense table or a toolbar",
+      "value": "32px"
+    },
+    "default": {
+      "use": "The height of a control",
+      "value": "36px"
+    },
+    "comfortable": {
+      "use": "The height of a control in a form, and of a main action",
+      "value": "44px"
+    },
+    "touch": {
+      "use": "The least a finger can hit, either way",
+      "value": "44px"
+    }
   }
 }

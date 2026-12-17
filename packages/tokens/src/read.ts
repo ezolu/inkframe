@@ -1,7 +1,13 @@
 import { readdirSync, readFileSync } from "node:fs";
 
-/** One value everywhere, or one for each appearance. */
-export type Token = { use: string } & ({ value: string } | { light: string; dark: string });
+/**
+ * One value everywhere, or one for each appearance. A timing also has the value
+ * it takes for a person who asks for less motion.
+ */
+export type Token = { use: string } & (
+  | { value: string; reduced?: string }
+  | { light: string; dark: string }
+);
 
 /** One file of this folder: `color.json` is the group `color`. */
 export interface TokenGroup {
@@ -26,10 +32,12 @@ export function readTokens(folder = new URL("./", import.meta.url)): TokenGroup[
 }
 
 function problemWith(name: string, { use, ...values }: Token): string | undefined {
-  if (!/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/.test(name)) return "is not in kebab-case";
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(name)) return "is not in kebab-case";
   if (!use) return `has no "use"`;
   const keys = Object.keys(values).toSorted().join();
-  if (keys !== "value" && keys !== "dark,light") return `needs "value", or "light" and "dark"`;
+  if (!["value", "reduced,value", "dark,light"].includes(keys)) {
+    return `needs "value", or "light" and "dark"`;
+  }
   const wrong = Object.values(values).find((value) => !/^[^;{}\n]+$/.test(value));
   return wrong === undefined ? undefined : `has a value that is not CSS: ${wrong}`;
 }
