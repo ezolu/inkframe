@@ -68,10 +68,13 @@ async function unpack(archive: string, to: string): Promise<void> {
   await run("tar", ["-xzf", archive, "--strip-components=1", "-C", to], work);
 }
 
-/** The example as it is, with the archive unpacked beside it. No Node.js tool touches it. */
+/** The example as it is, with the archive unpacked beside it. Node.js makes its theme, and no more. */
 async function htmlApp(examples: string, archive: string, to: string): Promise<void> {
   cpSync(join(examples, "html"), to, { recursive: true });
   await unpack(archive, join(to, "inkframe"));
+  // What the app's maker does once, on any computer that has Node.js.
+  cpSync(join(examples, "theme"), join(to, "theme"), { recursive: true });
+  await run("node", ["inkframe/theme-cli.js", "theme/theme.json"], to);
 
   const scripts = globSync("components/*/script.js", { cwd: join(to, "inkframe") });
   for (const file of globSync("components/*/*.html", { cwd: examples })) {

@@ -12,11 +12,15 @@
     "./tokens": "./src/generated/tokens.ts",
     "./appearance": "./src/appearance.ts",
     "./appearance-head.js": "./src/appearance-head.js",
+    "./theme": "./src/theme.ts",
     "./components/*": "./src/components/*/script.ts",
     "./components/*.css": "./src/components/*/style.css",
     "./*.css": "./src/generated/*.css"
   },
   "publishConfig": {
+    "bin": {
+      "inkframe-theme": "./dist/theme-cli.js"
+    },
     "exports": {
       "./tokens": {
         "types": "./dist/generated/tokens.d.ts",
@@ -27,6 +31,10 @@
         "default": "./dist/appearance.js"
       },
       "./appearance-head.js": "./dist/appearance-head.js",
+      "./theme": {
+        "types": "./dist/theme.d.ts",
+        "default": "./dist/theme.js"
+      },
       "./components/*": {
         "types": "./dist/components/*/script.d.ts",
         "default": "./dist/components/*/script.js"

@@ -3,15 +3,20 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
-    <title>InkFrame in HTML</title>
+    <title>Tansy Lane, in HTML</title>
     <!-- From inkframe-html-<version>.tar.gz, unpacked beside this file. -->
     <script src="inkframe/appearance-head.js"></script>
     <link rel="stylesheet" href="inkframe/inkframe.css" />
     <link rel="stylesheet" href="inkframe/base.css" />
+    <!-- Made once from theme/theme.json, with inkframe/theme-cli.js. -->
+    <link rel="stylesheet" href="theme/theme.css" />
     <link rel="stylesheet" href="app.css" />
     <script type="module" src="inkframe/components/appearance-switch/script.js"></script>
   </head>
   <body>
+    <header>
+      <span class="ink-app-name"><span class="ink-app-name-logo"></span>Tansy Lane</span>
+    </header>
     <main>
       <button type="button" class="ink-button">Save changes</button>
       <div role="radiogroup" aria-label="Appearance" class="ink-appearance-switch" hidden>

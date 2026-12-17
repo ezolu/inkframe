@@ -21,3 +21,8 @@ writeFileSync(new URL("inkframe.css", out), [tokensCss, ...styles].join("\n"));
 for (const file of ["tailwind.css", "tokens.ts"]) {
   copyFileSync(new URL(file, tokens), new URL(file, out));
 }
+
+// What the tokens' own tests use, and the maker of a theme too.
+for (const file of ["appearance-css.ts", "contrast.ts", "pairs.ts"]) {
+  copyFileSync(new URL(`../../tokens/src/${file}`, import.meta.url), new URL(file, out));
+}
