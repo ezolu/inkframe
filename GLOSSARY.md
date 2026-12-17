@@ -10,6 +10,14 @@ _Avoid_: variable, constant
 One control or piece of layout that InkFrame offers in both HTML and React, with the same look and behaviour.
 _Avoid_: widget, element
 
+**Field**
+A control together with its label, its help and its error.
+_Avoid_: form group, form item
+
+**Help**
+What a person needs to know before they fill in a field. It stands under the control.
+_Avoid_: hint, description
+
 **Component record**
 The machine-readable description of one component: its properties, states, keyboard behaviour, guidance and both examples.
 _Avoid_: manifest, metadata file

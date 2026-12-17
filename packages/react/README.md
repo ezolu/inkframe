@@ -1,6 +1,6 @@
 # @ezolu/inkframe-react
 
-InkFrame for React: typed components over the styles of `@ezolu/inkframe`. It holds the icons, a button, an app's name and the appearance switch so far. Install both packages, at the same version.
+InkFrame for React: typed components over the styles of `@ezolu/inkframe`. It holds the icons, a button, form fields, an app's name and the appearance switch so far. Install both packages, at the same version.
 
 ```css
 @import "tailwindcss";
@@ -46,6 +46,25 @@ import { ArrowRightIcon, CircleCheckIcon } from "@ezolu/inkframe-react/icons";
 ```
 
 An icon has the colour of the text around it and is 16px, or 14px and 20px with `size="compact"` and `size="comfortable"`. A screen reader passes it by unless it has an `aria-label`, which it needs when it says something that no text does. Arrows, and the other icons with a direction, are turned round where the nearest `dir` is `rtl`.
+
+## Fields
+
+`<Field>` gives an `<Input>`, a `<Textarea>` or a `<Select>` its label, its help and its error. Inside `<Form>`, an error appears when the form is sent too early, or when a person leaves a field they have changed, and goes when they correct the value.
+
+```tsx
+import { Button, Field, Form, Input } from "@ezolu/inkframe-react";
+
+<Form errors={fromServer} onFormSubmit={({ email }) => signUp(email)}>
+  <Field label="Email address" messages={{ valueMissing: "Enter your email address" }}>
+    <Input name="email" type="email" required size="comfortable" />
+  </Field>
+  <Button type="submit">Continue</Button>
+</Form>;
+```
+
+- `messages` has the words for each reason that `ValidityState` names. The browser's own are used where there are none.
+- `errors` of `Form` is what a server found wrong, by the name of each control. Give it a new object after each answer. An error in it goes when the value changes.
+- `error` of `Field` is for an app that checks its own values, as form libraries do. It stays, and stops the form, until the app takes it away.
 
 ## Light, Dark and System
 

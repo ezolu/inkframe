@@ -1,6 +1,6 @@
 # @ezolu/inkframe
 
-InkFrame for HTML: the tokens, the prebuilt styles, the fonts, the icons and the optional scripts. It holds the tokens, themes, the icons, a button, an app's name and the appearance switch so far.
+InkFrame for HTML: the tokens, the prebuilt styles, the fonts, the icons and the optional scripts. It holds the tokens, themes, the icons, a button, form fields, an app's name and the appearance switch so far.
 
 | File                    | Holds                                                               |
 | ----------------------- | ------------------------------------------------------------------- |
@@ -96,6 +96,38 @@ Every icon of [Lucide](https://lucide.dev/icons) is a file in `icons/`, under th
 - **Direction**: an arrow, and any other icon with `data-directional`, is turned round where the nearest `dir` is `rtl`. `dir="auto"` does not turn it.
 
 The page asks for no file, so the folder `icons/` need not be served. If you do serve or copy it, keep `icons/LICENSE` with it.
+
+## Fields
+
+A field holds a label, a control, and its help and error when it has any. The control is an `ink-input`, an `ink-textarea` or an `ink-select`, and `data-size` is `compact`, `default` or `comfortable`.
+
+```html
+<div class="ink-field">
+  <label class="ink-field-label" for="email">Email address</label>
+  <input
+    class="ink-input"
+    id="email"
+    name="email"
+    type="email"
+    required
+    data-size="comfortable"
+    data-value-missing="Enter your email address"
+    data-type-mismatch="Enter a full email address, such as sofia@example.com"
+    aria-describedby="email-help"
+  />
+  <p class="ink-field-help" id="email-help">We send your receipts here</p>
+</div>
+```
+
+With `components/field/script.js`, as a module, an error appears under the control instead of in the browser's bubble: when the form is sent too early, or when a person leaves a field they have changed. It goes when they correct the value. The words are in an attribute for each reason that `ValidityState` names, and the browser's own are used where there is none.
+
+A server that finds something wrong writes the same markup as the script does. It also works without the script, until the form is sent again:
+
+```html
+<input class="ink-input" id="email" aria-invalid="true" aria-describedby="email-help email-error" />
+<p class="ink-field-help" id="email-help">We send your receipts here</p>
+<p class="ink-field-error" id="email-error" role="alert">We do not know this address</p>
+```
 
 ## Light, Dark and System
 
