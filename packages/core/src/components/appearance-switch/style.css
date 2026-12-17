@@ -1,0 +1,71 @@
+.ink-appearance-switch {
+  box-sizing: border-box;
+  display: inline-flex;
+  gap: var(--ink-space-0-5);
+  height: var(--ink-size-default);
+  margin: 0;
+  padding: var(--ink-space-0-5);
+  border: var(--ink-border-fine) solid var(--ink-color-input);
+  border-radius: var(--ink-radius-pill);
+  background: var(--ink-color-background);
+}
+
+.ink-appearance-switch[hidden] {
+  display: none;
+}
+
+.ink-appearance-switch label {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--ink-size-touch);
+  margin: 0;
+  padding: 0 var(--ink-space-3);
+  border-radius: var(--ink-radius-pill);
+  color: var(--ink-color-muted-foreground);
+  font: 600 14px/20px var(--ink-font-body);
+  letter-spacing: normal;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--ink-motion-feedback),
+    color var(--ink-motion-feedback);
+}
+
+/* The radio covers its label and a little more, so that a finger can hit it. */
+.ink-appearance-switch input {
+  position: absolute;
+  inset: calc((100% - var(--ink-size-touch)) / 2) 0;
+  width: 100%;
+  height: var(--ink-size-touch);
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+@media (hover: hover) {
+  .ink-appearance-switch label:hover {
+    background: var(--ink-color-accent);
+    color: var(--ink-color-accent-foreground);
+  }
+}
+
+.ink-appearance-switch label:has(:checked) {
+  background: var(--ink-color-foreground);
+  color: var(--ink-color-background);
+}
+
+.ink-appearance-switch label:has(:focus-visible) {
+  outline: var(--ink-border-focus) solid var(--ink-color-ring);
+  outline-offset: var(--ink-border-focus);
+}
+
+@media (forced-colors: active) {
+  .ink-appearance-switch label:has(:checked) {
+    background: SelectedItem;
+    color: SelectedItemText;
+    forced-color-adjust: none;
+  }
+}

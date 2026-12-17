@@ -1,0 +1,25 @@
+import { readFileSync } from "node:fs";
+import { expect, test } from "vite-plus/test";
+
+const read = (file: string) => readFileSync(new URL(`generated/${file}`, import.meta.url), "utf8");
+
+// An app adds InkFrame beside styles of its own. What styles a whole page is in
+// base.css, which an app loads only if it wants it.
+test("InkFrame's styles touch no element that does not carry one of its classes", () => {
+  const css = read("inkframe.css").replace(/\/\*.*?\*\//gs, "");
+  const selectors = [...css.matchAll(/(?<=[{};]\s*)([^@{};\s][^{};]*)\{/g)].flatMap((found) =>
+    found[1]!.split(",").map((selector) => selector.trim()),
+  );
+
+  expect(selectors).toContain(".ink-button");
+  expect(
+    selectors.filter((selector) => !selector.startsWith(".ink-") && !selector.startsWith(":root")),
+  ).toEqual([]);
+});
+
+test("on the page itself they set only tokens", () => {
+  const css = read("tokens.css");
+  const properties = [...css.matchAll(/^\s*([\w-]+): /gm)].map((found) => found[1]!);
+
+  expect(properties.filter((property) => !property.startsWith("--ink-"))).toEqual([]);
+});

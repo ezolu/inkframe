@@ -1,7 +1,4 @@
 body {
   margin: 0;
   padding: 24px;
-  background: var(--ink-color-background);
-  color: var(--ink-color-foreground);
-  font-family: var(--ink-font-body);
 }

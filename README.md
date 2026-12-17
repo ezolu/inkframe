@@ -1,6 +1,6 @@
 # InkFrame
 
-InkFrame is a design system for web apps: one design, for plain HTML and for React. It is at its very start: the first design tokens and one button, in HTML and in React, with the checks that every later component goes through. There is no release, so there is nothing to install in an app yet.
+InkFrame is a design system for web apps: one design, for plain HTML and for React. It is at its very start: the design tokens, a button and a switch for Light, Dark and System, in HTML and in React, with the checks that every later component goes through. There is no release, so there is nothing to install in an app yet.
 
 ## Work on it
 
@@ -24,7 +24,7 @@ make check
 
 | Folder            | Holds                                                                 | Today   |
 | ----------------- | --------------------------------------------------------------------- | ------- |
-| `packages/tokens` | The design tokens everything else is generated from                   | Started |
+| `packages/tokens` | The design tokens everything else is generated from                   | Working |
 | `packages/core`   | `@ezolu/inkframe`: styles, fonts, icons and optional scripts for HTML | Started |
 | `packages/react`  | `@ezolu/inkframe-react`: typed React components                       | Started |
 | `packages/icons`  | The icons, for React and as SVG                                       | Empty   |

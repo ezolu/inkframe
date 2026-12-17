@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "@ezolu/inkframe/inkframe.css";
+@import "@ezolu/inkframe/base.css";
 @import "@ezolu/inkframe/tailwind.css";
 
 @source "../components";

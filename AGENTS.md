@@ -36,7 +36,8 @@ The repo's own rules are in `scripts/repo-checks.ts`:
 - Every folder of `packages/`, `starters/` and `apps/` with a `package.json` is a pnpm workspace, and so are `examples` and `tests`. Only a dependency's first use changes the root: shared versions go in the catalog of `pnpm-workspace.yaml`.
 - One folder per component: `packages/core/src/components/<name>/`, `packages/react/src/components/<name>/` and `examples/components/<name>/`. They hold `style.css` (and `script.ts` if HTML needs one), `index.tsx` with its test, and `example.html` with `example.tsx`. Its browser checks are `tests/components/<name>.spec.ts`. A component folder is never named in a list kept by hand. Indexes are generated into a folder named `generated/`, which git ignores (`docs/adr/0003-indexes-are-generated-from-folders.md`).
 - Both versions wear the one `style.css`, under a class and custom properties that start with `ink-` (`docs/adr/0005-react-and-html-wear-the-same-stylesheet.md`).
-- A token is written once, in `packages/tokens/src/<group>.json`.
+- A token is written once, in `packages/tokens/src/<group>.json`. A new colour also goes in a pair of `color.test.ts`, with the contrast it needs.
+- Light or Dark is the attribute `data-ink-appearance` on the `html` element (`docs/adr/0006-the-page-itself-holds-the-appearance.md`). A style takes a token and never asks which it is. A transition takes its time from a motion token, which is `0ms` under reduced motion.
 - A package's `exports` point at its source, and `publishConfig.exports` at `dist/` once it is packed. Change both together.
 - A package with something to generate or build has a `generate` or `build` script, and `make` runs it. A build goes in `dist/`, the one folder a package ships.
 - The scripts of `tests/package.json` stand behind `make test-packed`, `make e2e` and `make screenshots`.

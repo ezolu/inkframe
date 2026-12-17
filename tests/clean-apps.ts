@@ -15,7 +15,7 @@ import {
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { basename, dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { promisify } from "node:util";
 import { componentsWith } from "../scripts/component-folders.ts";
 
@@ -78,23 +78,30 @@ async function htmlApp(examples: string, core: string, to: string): Promise<void
   cpSync(join(unpacked, "dist"), join(to, "inkframe"), { recursive: true });
 
   const components = new URL("../examples/components/", import.meta.url);
+  const scripted = componentsWith("script.js", pathToFileURL(join(unpacked, "dist/components/")));
   mkdirSync(join(to, "components"));
   for (const name of componentsWith("example.html", components)) {
     const example = readFileSync(join(examples, "components", name, "example.html"), "utf8");
-    writeFileSync(join(to, "components", `${name}.html`), htmlPage(name, example));
+    writeFileSync(
+      join(to, "components", `${name}.html`),
+      htmlPage(name, example, scripted.includes(name)),
+    );
   }
 }
 
-function htmlPage(name: string, example: string): string {
+function htmlPage(name: string, example: string, scripted: boolean): string {
+  const script = `<script type="module" src="../inkframe/components/${name}/script.js"></script>`;
   return `<!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
     <title>${name}</title>
+    <script src="../inkframe/appearance-head.js"></script>
     <link rel="stylesheet" href="../inkframe/inkframe.css" />
+    <link rel="stylesheet" href="../inkframe/base.css" />
     <link rel="stylesheet" href="../app.css" />
-  </head>
+${scripted ? `    ${script}\n` : ""}  </head>
   <body>
 ${example}  </body>
 </html>

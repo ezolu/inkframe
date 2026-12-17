@@ -1,0 +1,20 @@
+/* For an app that wants its page itself in InkFrame's colours and type. Nothing
+   else in InkFrame styles an element that does not ask for it by a class. */
+:root {
+  color-scheme: light dark;
+}
+
+/* The browser's own parts, such as a scrollbar or a list of options. */
+:root[data-ink-appearance="light"] {
+  color-scheme: light;
+}
+
+:root[data-ink-appearance="dark"] {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--ink-color-background);
+  color: var(--ink-color-foreground);
+  font-family: var(--ink-font-body);
+}

@@ -5,6 +5,7 @@ import { componentsWith } from "../../../scripts/component-folders.ts";
 import { inLayer } from "./layers.ts";
 
 const tokens = new URL("../../tokens/generated/", import.meta.url);
+const source = new URL("../src/", import.meta.url);
 const components = new URL("../src/components/", import.meta.url);
 const out = new URL("../src/generated/", import.meta.url);
 mkdirSync(out, { recursive: true });
@@ -15,6 +16,7 @@ const styles = componentsWith("style.css", components).map((name) =>
   inLayer("components", read(new URL(`${name}/style.css`, components))),
 );
 writeFileSync(new URL("tokens.css", out), tokensCss);
+writeFileSync(new URL("base.css", out), inLayer("base", read(new URL("base.css", source))));
 writeFileSync(new URL("inkframe.css", out), [tokensCss, ...styles].join("\n"));
 for (const file of ["tailwind.css", "tokens.ts"]) {
   copyFileSync(new URL(file, tokens), new URL(file, out));
