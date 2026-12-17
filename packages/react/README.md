@@ -181,7 +181,7 @@ import { SproutIcon } from "@ezolu/inkframe-react/icons";
     <Sidebar>
       <AppName href="/">Tansy Lane</AppName>
       <SidebarNav aria-label="Main">
-        <SidebarItem render={<RouterLink to="/beds" />} aria-current="page">
+        <SidebarItem render={<RouterLink to="/beds" />} current>
           <SproutIcon />
           Beds
         </SidebarItem>
@@ -195,7 +195,7 @@ import { SproutIcon } from "@ezolu/inkframe-react/icons";
   }
   dock={
     <Dock aria-label="Main">
-      <DockItem render={<RouterLink to="/beds" />} aria-current="page">
+      <DockItem render={<RouterLink to="/beds" />} current>
         <SproutIcon />
         Beds
       </DockItem>
@@ -206,7 +206,7 @@ import { SproutIcon } from "@ezolu/inkframe-react/icons";
 </AppFrame>;
 ```
 
-It knows nothing of your routes or of who may open them: give it the sections a person has, with `aria-current` on the open one. `packages/core/README.md` in InkFrame's repo says what else a page needs.
+It knows nothing of your routes or of who may open them: give it the sections a person has, with `current` on the open one. `packages/core/README.md` in InkFrame's repo says what else a page needs.
 
 ## Simple layout
 

@@ -7,14 +7,14 @@ test("an item is a link in the list of a dock that has a name", () => {
   expect(
     renderToStaticMarkup(
       <Dock aria-label="Main">
-        <DockItem href="/beds" aria-current="page">
+        <DockItem href="/beds" current>
           Beds
         </DockItem>
       </Dock>,
     ),
   ).toBe(
     '<nav aria-label="Main" class="ink-dock"><ul><li>' +
-      '<a href="/beds" aria-current="page" class="ink-dock-item">Beds</a></li></ul></nav>',
+      '<a aria-current="page" href="/beds" class="ink-dock-item">Beds</a></li></ul></nav>',
   );
 });
 

@@ -25,15 +25,28 @@ export function SidebarNav({ className, children, ...props }: SidebarNavProps): 
   );
 }
 
-export type SidebarItemProps = useRender.ComponentProps<"a">;
+export interface SidebarItemProps extends useRender.ComponentProps<"a"> {
+  /** The page that is open is in this section. */
+  current?: boolean;
+}
 
 /** One section: an icon and its name. With render, through the app's router. */
-export function SidebarItem({ render, ref, className, ...props }: SidebarItemProps): ReactElement {
+export function SidebarItem({
+  current = false,
+  render,
+  ref,
+  className,
+  ...props
+}: SidebarItemProps): ReactElement {
   const item = useRender({
     defaultTagName: "a",
     render,
     ref,
-    props: { ...props, className: classNames("ink-sidebar-item", className) },
+    props: {
+      "aria-current": current ? "page" : undefined,
+      ...props,
+      className: classNames("ink-sidebar-item", className),
+    },
   });
   return <li>{item}</li>;
 }

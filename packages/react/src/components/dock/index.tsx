@@ -14,15 +14,28 @@ export function Dock({ className, children, ...props }: DockProps): ReactElement
   );
 }
 
-export type DockItemProps = useRender.ComponentProps<"a">;
+export interface DockItemProps extends useRender.ComponentProps<"a"> {
+  /** The page that is open is in this section. */
+  current?: boolean;
+}
 
 /** One section: an icon and its name. With render, through the app's router. */
-export function DockItem({ render, ref, className, ...props }: DockItemProps): ReactElement {
+export function DockItem({
+  current = false,
+  render,
+  ref,
+  className,
+  ...props
+}: DockItemProps): ReactElement {
   const item = useRender({
     defaultTagName: "a",
     render,
     ref,
-    props: { ...props, className: classNames("ink-dock-item", className) },
+    props: {
+      "aria-current": current ? "page" : undefined,
+      ...props,
+      className: classNames("ink-dock-item", className),
+    },
   });
   return <li>{item}</li>;
 }

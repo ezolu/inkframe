@@ -7,14 +7,14 @@ test("an item is a link in the list of a navigation that has a name", () => {
   expect(
     renderToStaticMarkup(
       <SidebarNav aria-label="Main">
-        <SidebarItem href="/beds" aria-current="page">
+        <SidebarItem href="/beds" current>
           Beds
         </SidebarItem>
       </SidebarNav>,
     ),
   ).toBe(
     '<nav aria-label="Main" class="ink-sidebar-nav"><ul><li>' +
-      '<a href="/beds" aria-current="page" class="ink-sidebar-item">Beds</a></li></ul></nav>',
+      '<a aria-current="page" href="/beds" class="ink-sidebar-item">Beds</a></li></ul></nav>',
   );
 });
 

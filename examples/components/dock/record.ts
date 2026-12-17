@@ -25,10 +25,11 @@ export default {
       html: "href, on an a element with the class ink-dock-item",
     },
     {
-      name: "DockItem: aria-current",
-      type: '"page" | "true"',
-      use: '"page" on the section that is open, and "true" on one that the open page is a part of',
-      html: "aria-current",
+      name: "DockItem: current",
+      type: "boolean",
+      default: "false",
+      use: "The page that is open is in this section",
+      html: 'aria-current="page"',
     },
     {
       name: "DockItem: render",
@@ -64,7 +65,7 @@ export default {
   pointer: [{ click: visits, does: "Goes to the section", then: { event: "click" } }],
   accessibility: [
     "Every icon has its name under it, since an icon alone is a guess.",
-    'Put aria-current="page" on the open section. A screen reader says it, and the fill, the type and the bar show it without depending on colour.',
+    "Say which section is the current one. A screen reader says it, and the fill, the type and the bar show it without depending on colour.",
     "Give it the same name as the navigation of the sidebar. Only one of the two is there at a time.",
   ],
   recommended: [

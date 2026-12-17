@@ -33,7 +33,7 @@ export default function Example() {
         <Sidebar>
           <AppName href="#start">Tansy Lane</AppName>
           <SidebarNav aria-label="Main">
-            <SidebarItem href="#beds" aria-current="page">
+            <SidebarItem href="#beds" current>
               <SproutIcon />
               Beds
             </SidebarItem>
@@ -68,7 +68,7 @@ export default function Example() {
       }
       dock={
         <Dock aria-label="Main">
-          <DockItem href="#beds" aria-current="page">
+          <DockItem href="#beds" current>
             <SproutIcon />
             Beds
           </DockItem>
