@@ -1,0 +1,34 @@
+/* A paragraph, or any other running text. */
+.ink-text {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  color: var(--ink-color-foreground);
+  font: 400 14px/20px var(--ink-font-body);
+  letter-spacing: normal;
+  text-align: start;
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+
+.ink-text[data-size="small"] {
+  font-size: 13px;
+}
+
+.ink-text[data-size="large"] {
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.ink-text[data-tone="muted"] {
+  color: var(--ink-color-muted-foreground);
+}
+
+/* Arabic letters reach further up and down than Latin ones. */
+.ink-text:is(:lang(ar), :lang(ur)) {
+  line-height: 24px;
+}
+
+.ink-text[data-size="large"]:is(:lang(ar), :lang(ur)) {
+  line-height: 28px;
+}

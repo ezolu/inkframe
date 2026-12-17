@@ -1,0 +1,33 @@
+/* As large as its level asks, or as data-size says. */
+.ink-heading {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  color: inherit;
+  font: 700 16px/24px var(--ink-font-heading);
+  letter-spacing: -0.01em;
+  text-align: start;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+.ink-heading:where(h1:not([data-size])),
+.ink-heading[data-size="page"] {
+  font-size: 28px;
+  line-height: 34px;
+  letter-spacing: -0.03em;
+}
+
+.ink-heading:where(h2:not([data-size])),
+.ink-heading[data-size="section"] {
+  font-size: 20px;
+  line-height: 28px;
+  letter-spacing: -0.02em;
+}
+
+/* Arabic letters are joined, so nothing may push them together or apart. They also
+   reach further up and down, so two lines need more room between them. */
+.ink-heading:is(:lang(ar), :lang(ur)) {
+  line-height: 1.5;
+  letter-spacing: normal;
+}

@@ -17,8 +17,10 @@ const arabic = "noto-sans-arabic-arabic";
 
 for (const version of versions) {
   for (const [component, what, font] of [
-    ["app-name", "the app's name", "bricolage-grotesque-latin"],
+    ["heading", "a heading", "bricolage-grotesque-latin"],
+    ["text", "a paragraph", "instrument-sans-latin"],
     ["button", "a control", "instrument-sans-latin"],
+    ["code", "code", "geist-mono-latin"],
   ] as const) {
     test(`${version}: ${what} in English asks for ${font}, and not for Arabic`, async ({
       page,

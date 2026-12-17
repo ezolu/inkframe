@@ -47,6 +47,22 @@
     "design": "awaiting design approval",
     "sha256": "3b91d6eeac5c4b70023536e0d2684890022b616033aefdada62d8e542a9ea420"
   },
+  "left-to-right-desktop-dark.png": {
+    "design": "awaiting design approval",
+    "sha256": "775f68eabbda0caa16ecdf08e08851cebef290f0d200e81f4207cb5489cf235a"
+  },
+  "left-to-right-desktop-light.png": {
+    "design": "awaiting design approval",
+    "sha256": "eb72fa7ddddb3a79eb3672a23f67f696d696571b2845121e840d806148604960"
+  },
+  "left-to-right-phone-dark.png": {
+    "design": "awaiting design approval",
+    "sha256": "a4a5278e6b1279c89692ade3b910ea1cf0290a57a3c3855bc01b1407f0ad22f2"
+  },
+  "left-to-right-phone-light.png": {
+    "design": "awaiting design approval",
+    "sha256": "8ddfd6b4f6c75baa6aff946cb06d8a313c2b704aa3130d9cfcce92aa18469efc"
+  },
   "state-corrected-dark.png": {
     "design": "awaiting design approval",
     "sha256": "0312f5c79cde365d8d66b9c5ef55d7e43c16de7af66e035dd6c59f9fb8115bbe"

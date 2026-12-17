@@ -1,6 +1,6 @@
 # @ezolu/inkframe
 
-InkFrame for HTML: the tokens, the prebuilt styles, the fonts, the icons and the optional scripts. It holds the tokens, themes, the fonts, the icons, a button, form fields, an app's name and the appearance switch so far.
+InkFrame for HTML: the tokens, the prebuilt styles, the fonts, the icons and the optional scripts. It holds the tokens, themes, the fonts, the icons, headings, text, links, code in a sentence, a button, form fields, an app's name and the appearance switch so far.
 
 | File                    | Holds                                                               |
 | ----------------------- | ------------------------------------------------------------------- |
@@ -112,6 +112,22 @@ One part can have a direction of its own. An email address or a phone number is 
 ```
 
 Where you do not know the language, such as a name that a customer typed, write `dir="auto"`.
+
+## Headings, text, links and code
+
+```html
+<h1 class="ink-heading">Orders</h1>
+<p class="ink-text">
+  A parcel can wait. <a class="ink-link" href="/waiting">How long we keep it</a>
+</p>
+<p class="ink-text" data-tone="muted">The key needs <code class="ink-code">orders:read</code></p>
+<a class="ink-link" data-standalone href="/recover">Forgot your password?</a>
+```
+
+- **A heading** is as large as its level: 28px for `h1`, 20px for `h2` and 16px for the others. `data-size` of `page`, `section` or `part` gives any level another of those sizes.
+- **Text** is 14px, or 13px and 16px with `data-size="small"` and `data-size="large"`.
+- **A link** has the type of its sentence. With `data-standalone` it is for a line of its own, where a finger can hit it within 44px.
+- **None of them has a margin**, so that what they are in decides the space between them.
 
 ## Icons
 
