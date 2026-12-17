@@ -1,0 +1,70 @@
+import { expect, type Page } from "@playwright/test";
+import { appearances, openExample } from "../support/example.ts";
+import { type Area, contrast, Picture } from "../support/pixels.ts";
+import { press } from "../support/steps.ts";
+import type { Check } from "./index.ts";
+
+/** How far outside a control, and inside it, its focus may show. */
+const outside = 8;
+const inside = 4;
+
+/**
+ * Tabs through each example, and compares each control with what it was before:
+ * as much must change, by 3:1 or more, as a line of 1px around it.
+ */
+export const focusCheck: Check = async (page, { name, examples }, version) => {
+  const hidden: string[] = [];
+  for (const appearance of appearances) {
+    for (const { id } of examples) {
+      await openExample(page, name, version, { example: id, appearance });
+      const before = await Picture.of(page);
+      for (let stop = await nextStop(page); stop; stop = await nextStop(page)) {
+        const area = stop.area;
+        const shown = changed(before, await Picture.of(page, grown(area, before.area)), area);
+        const needed = 2 * (area.width + area.height);
+        if (shown >= needed) continue;
+        hidden.push(
+          `${id}, ${appearance}: ${stop.what} changes ${Math.round(shown)} of ${Math.round(needed)} pixels`,
+        );
+      }
+    }
+  }
+  expect(hidden, "focus that cannot be seen").toEqual([]);
+};
+
+/** Moves on with Tab. Nothing when it has left the page, or come round again. */
+async function nextStop(page: Page): Promise<{ what: string; area: Area } | undefined> {
+  await press(page, "Tab");
+  const area = await page.evaluate(() => {
+    const active = document.activeElement;
+    if (!active || active === document.body || active.hasAttribute("data-reached")) return;
+    active.setAttribute("data-reached", "");
+    const { x, y, width, height } = active.getBoundingClientRect();
+    return { x, y, width, height };
+  });
+  if (!area) return undefined;
+  return { what: await page.locator(":focus").ariaSnapshot(), area };
+}
+
+function grown({ x, y, width, height }: Area, window: Area): Area {
+  const start = { x: Math.max(0, x - outside), y: Math.max(0, y - outside) };
+  return {
+    ...start,
+    width: Math.min(window.width, x + width + outside) - start.x,
+    height: Math.min(window.height, y + height + outside) - start.y,
+  };
+}
+
+/** How much changed near the edge of an area, in CSS pixels. Text that is selected does not count. */
+function changed(before: Picture, after: Picture, { x, y, width, height }: Area): number {
+  let dots = 0;
+  for (const [across, down] of after.dots(after.area)) {
+    const within =
+      across > x + inside &&
+      across < x + width - inside &&
+      down > y + inside &&
+      down < y + height - inside;
+    if (!within && contrast(before.at(across, down), after.at(across, down)) >= 3) dots++;
+  }
+  return dots / after.scale ** 2;
+}

@@ -19,6 +19,31 @@ A control that only one app could need belongs in that app. Charts, rich-text ed
 
 Code, fonts or icons made by someone else keep their own licence and notice. Name them in the pull request.
 
+## The component standard
+
+A component can merge when all of this is true. Copy the button's folders to start.
+
+**It is described.** `examples/components/<name>/record.ts` holds its properties, events, states, keyboard behaviour, accessibility guidance, recommended uses and common mistakes. `examples/component-record.ts` says what each field is for. The record has an HTML and a React example, `example.html` and `example.tsx`, and one more pair for each state that needs other markup, such as `disabled.html` and `disabled.tsx`. Each text of the examples is there in Arabic and Urdu, and at least one has a long form.
+
+**It passes every check, in HTML and in React, in Chromium, Firefox and WebKit.** Nothing has to be added for the checks to find it:
+
+| It must                               | Which means                                                                                                 |
+| ------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| Say the same to a screen reader       | Both versions have the roles, names and states that the record gives                                        |
+| Answer the keyboard and the pointer   | Every key and click of the record does what the record says                                                 |
+| Meet WCAG 2.2 AA                      | axe finds nothing, in each state, in light and dark                                                         |
+| Be clear in every state               | On the screen, text has 4.5:1 (large text 3:1), icons and the outline of a field 3:1. Disabled controls too |
+| Show where the focus is               | Tab changes as much around a control as a 1px line would, by 3:1                                            |
+| Be hit within 44px                    | Whatever its height. A link in a sentence is let off                                                        |
+| Fit a narrow screen in every language | Nothing is wider than 320px or leaves its control, in English, Arabic and Urdu, with long text too          |
+| Look the same in HTML and React       | Pixel for pixel, in each browser                                                                            |
+
+**Its design is approved.** `make screenshots-update SPEC=<name>` takes its screenshots, at phone and desktop size, in light and dark, in the three languages. They start as `awaiting design approval` in `tests/screenshots/<name>/approval.json`. Only a maintainer who has looked at a picture changes that to `approved`. If the picture changes later, it awaits approval again. Never call a design approved before that.
+
+**A person has tried it** with a keyboard alone. The checks cannot tell whether a name makes sense, or whether an order is the one a reader expects.
+
+What a record cannot say, such as exact colours from the design or the arrow keys in a right-to-left page, is checked in `tests/components/<name>.spec.ts`. While you work, `make e2e-spec SPEC=<name> ENGINE=chromium` is the quickest answer.
+
 ## Dependencies
 
 Every dependency comes from the public npm registry or from this repo, so that anyone can install a clean clone. `make check-fast` fails on a local folder, a git address or another registry in a `package.json`, in pnpm's settings or in the lockfile, and on a path from someone's computer in any file.

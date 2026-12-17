@@ -4,9 +4,15 @@ const port = process.env.PORT || "4173";
 const ci = Boolean(process.env.CI);
 
 export default defineConfig({
-  testMatch: ["components/**/*.spec.ts", "journeys/**/*.spec.ts"],
+  testMatch: process.env.SCREENSHOTS ? "screenshots.spec.ts" : /(?<!screenshots)\.spec\.ts$/,
+  // One picture of each thing for both versions: screenshots/<component>/<file>.png
+  snapshotPathTemplate: "{testDir}/screenshots/{arg}{ext}",
   outputDir: process.env.RESULTS || "test-results/local",
   fullyParallel: true,
+  expect: {
+    // Strict enough to see a colour move by a few steps of 256.
+    toHaveScreenshot: { threshold: 0.01, animations: "disabled" },
+  },
   forbidOnly: ci,
   workers: Number(process.env.WORKERS || 2),
   reporter: "list",

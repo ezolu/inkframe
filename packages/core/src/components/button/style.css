@@ -7,9 +7,9 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  height: var(--ink-size-default);
+  min-height: var(--ink-size-default);
   margin: 0;
-  padding: 0 16px;
+  padding: 7px 16px;
   /* Seen only in forced colours, where a background is not. */
   border: 1px solid transparent;
   border-radius: var(--ink-radius-pill);
@@ -18,7 +18,10 @@
   font: 600 14px/20px var(--ink-font-body);
   letter-spacing: normal;
   text-decoration: none;
-  white-space: nowrap;
+  /* A label too long for its place takes another line. */
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: break-word;
   appearance: none;
   cursor: pointer;
   transition: background-color var(--ink-motion-feedback);

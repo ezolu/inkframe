@@ -1,6 +1,6 @@
 # InkFrame
 
-InkFrame is a design system for web apps: one design, for plain HTML and for React. It is at its very start: the first design tokens and one button, in HTML and in React, with the checks that every later component goes through. There is no release yet. A maintainer can package a private version, which you can [try in an app](#try-a-private-version).
+InkFrame is a design system for web apps: one design, for plain HTML and for React. It is at its very start: the first design tokens and one button, in HTML and in React, with the checks that every later component goes through. Its design is awaiting approval. There is no release yet. A maintainer can package a private version, which you can [try in an app](#try-a-private-version).
 
 ## Work on it
 
@@ -18,7 +18,7 @@ pnpm install
 make check
 ```
 
-`make check` is what CI runs. `make check-fast` takes about a second and covers formatting, lint, types and the repo's own rules. `make e2e` runs the browser checks in Chromium, Firefox and WebKit. `make examples` serves the example apps at http://127.0.0.1:4173/html/ and http://127.0.0.1:4173/react/. `make` lists every command, and says which are not here yet.
+`make check` is what CI runs. `make check-fast` takes about a second and covers formatting, lint, types and the repo's own rules. `make e2e` runs the browser checks in Chromium, Firefox and WebKit, and `make screenshots` compares what each component looks like. `make examples` serves the example apps at http://127.0.0.1:4173/html/ and http://127.0.0.1:4173/react/. `make` lists every command.
 
 ## Try a private version
 
