@@ -129,7 +129,7 @@ export default {
   recommended: [
     "One frame to a page, as the outermost part of it.",
     "An app with several sections. With two or three, navigation across the top leaves more room.",
-    "With base.css, which takes the browser's own margin off the page.",
+    "With base.css, which takes the browser's own margin off the page and puts ink past its ends.",
     "With viewport-fit=cover in the viewport of a page that should go up to the edges of a phone. The frame then keeps clear of the notch and of the line at the bottom.",
   ],
   mistakes: [

@@ -1,0 +1,5 @@
+/* It is a whole page, up to the edges of the window. */
+body:has(.ink-simple-layout) {
+  margin: 0;
+  padding: 0;
+}

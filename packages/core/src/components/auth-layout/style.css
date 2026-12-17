@@ -14,11 +14,6 @@
   overflow-wrap: break-word;
 }
 
-/* What is past the ends of the page. */
-:root:has(.ink-auth-layout) {
-  background: var(--ink-color-sidebar);
-}
-
 .ink-auth-layout-sheet {
   box-sizing: border-box;
   flex: 1 0 auto;

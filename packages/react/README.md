@@ -295,4 +295,4 @@ import {
 
 `<AppearanceSwitch />` lets a person choose, and `useAppearance()` gives the choice and what changes it to a control of your own. Its `labels` and `aria-label` take the page's language.
 
-So that a saved choice is there before the first paint, the `<head>` of the page also needs `appearance-head.js` from `@ezolu/inkframe`, as a plain script: served as a file, or put in the page by the build, as `examples/vite.config.ts` in InkFrame's repo does. `@ezolu/inkframe/base.css` gives the page itself InkFrame's background, text and `color-scheme`, and is optional.
+So that a saved choice is there before the first paint, the `<head>` of the page also needs `appearance-head.js` from `@ezolu/inkframe`, as a plain script: served as a file, or put in the page by the build, as `examples/vite.config.ts` in InkFrame's repo does. `@ezolu/inkframe/base.css` gives the page itself InkFrame's background, text and `color-scheme`. It is optional, but a layout that is a whole page needs it to go up to the edges of the window.

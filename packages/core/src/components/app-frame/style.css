@@ -12,10 +12,8 @@
   background: var(--ink-color-background);
 }
 
-/* What is past the ends of the page, and what must stay clear of the bars when the
-   browser brings it into view. */
+/* What must stay clear of the bars when the browser brings it into view. */
 :root:has(.ink-app-frame) {
-  background: var(--ink-color-sidebar);
   scroll-padding-block: calc(72px + env(safe-area-inset-top, 0px))
     calc(112px + env(safe-area-inset-bottom, 0px));
 }

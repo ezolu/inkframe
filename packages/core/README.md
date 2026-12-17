@@ -5,7 +5,7 @@ InkFrame for HTML: the tokens, the prebuilt styles, the fonts, the icons and the
 | File                    | Holds                                                               |
 | ----------------------- | ------------------------------------------------------------------- |
 | `inkframe.css`          | The tokens, the fonts and every component: all that a page loads    |
-| `base.css`              | The page itself: its background, text and `color-scheme`. Optional  |
+| `base.css`              | The page itself: background, text, `color-scheme`, room. Optional   |
 | `appearance-head.js`    | Puts a saved Light or Dark back before the first paint              |
 | `appearance`            | Reads, changes and watches the choice, in JavaScript                |
 | `theme-cli.js`          | Makes an app's styles from its theme. With npm: `inkframe-theme`    |
@@ -335,7 +335,7 @@ A whole page: the app's navigation on ink around a rounded sheet. From 768px it 
 - **Order**: keep the parts in this one. Tab then goes in the order that is seen, and each part is there on its own side of 768px alone.
 - **Sections**: your app writes them in the sidebar and in the dock, and puts `aria-current="page"` on the open one. A dock has room for five.
 - **Scrolling**: the page scrolls, not the sheet. Put the frame in nothing that has `overflow: hidden`.
-- **Edges**: load `base.css`, or take the margin off the `body` yourself. To go up to the edges of a phone, add `viewport-fit=cover` to the page's viewport. The frame keeps clear of the notch and of the line at the bottom.
+- **Edges**: load `base.css`. It takes away the margin of the `body`, and puts ink past the ends of the page. To go up to the edges of a phone, add `viewport-fit=cover` to the page's viewport. The frame keeps clear of the notch and of the line at the bottom.
 - **On the ink** the logo is the one for dark surfaces, in Light too, and quiet buttons have the colours of the ink.
 
 ## Simple layout

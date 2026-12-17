@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { expect, test } from "vite-plus/test";
+import { componentsWith } from "../../../scripts/component-folders.ts";
 
 const read = (file: string) => readFileSync(new URL(`generated/${file}`, import.meta.url), "utf8");
 
@@ -31,7 +32,28 @@ test("InkFrame's styles touch no element that does not carry one of its classes"
   ).toEqual([]);
 });
 
-test("on the page itself they set only tokens", () => {
+test("on the page itself a component sets only how far it scrolls past what has focus", () => {
+  const css = read("inkframe.css").replace(/\/\*.*?\*\//gs, "");
+  const ofTheLayouts = [...css.matchAll(/:root:has\([^{]*\{([^}]*)\}/g)].flatMap((found) =>
+    [...found[1]!.matchAll(/^\s*([\w-]+):/gm)].map((property) => property[1]),
+  );
+
+  expect([...new Set(ofTheLayouts)]).toEqual(["scroll-padding-block"]);
+});
+
+// A layout that is a whole page says in its own page.css what it asks of the page.
+const components = new URL("components/", import.meta.url);
+const wholePages = componentsWith("style.css", components).filter((name) =>
+  readFileSync(new URL(`${name}/style.css`, components), "utf8").includes("min-height: 100dvh"),
+);
+
+test.each(wholePages)("with base.css the %s goes up to the edges of the window", (name) => {
+  const [, page] = read("base.css").split(`body:has(.ink-${name}) {`);
+
+  expect(page).toMatch(/^\s*margin: 0;\s*padding: 0;/);
+});
+
+test("on the page itself the tokens are all that is set", () => {
   const css = read("tokens.css");
   const properties = [...css.matchAll(/^\s*([\w-]+): /gm)].map((found) => found[1]!);
 

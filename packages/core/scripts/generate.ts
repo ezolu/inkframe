@@ -27,7 +27,12 @@ const styles = componentsWith("style.css", components).map((name) =>
 writeFileSync(new URL("tokens.css", out), tokensCss);
 writeFileSync(new URL("fonts.css", out), fonts);
 copyFonts(new URL("fonts/", out));
-writeFileSync(new URL("base.css", out), inLayer("base", read(new URL("base.css", source))));
+// What a layout that is a whole page asks of the page is in its folder, and goes here.
+const pages = componentsWith("page.css", components).map((name) =>
+  read(new URL(`${name}/page.css`, components)),
+);
+const base = [read(new URL("base.css", source)), ...pages].join("\n");
+writeFileSync(new URL("base.css", out), inLayer("base", base));
 writeFileSync(new URL("inkframe.css", out), [tokensCss, fonts, ...styles].join("\n"));
 for (const file of ["tailwind.css", "tokens.ts"]) {
   copyFileSync(new URL(file, tokens), new URL(file, out));
