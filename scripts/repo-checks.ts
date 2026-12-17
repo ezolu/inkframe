@@ -19,6 +19,7 @@ export function checkRepo(files: RepoFile[]): Problem[] {
   return [
     ...files.flatMap((file) => fileChecks.flatMap((check) => check(file))),
     ...sharedFields(files),
+    ...licenceCopies(files),
   ];
 }
 
@@ -122,6 +123,15 @@ function sharedFields(files: RepoFile[]): Problem[] {
     }
     return problems;
   });
+}
+
+/** A package ships its own copy: pnpm adds the repo's only where no other licence is packed. */
+function licenceCopies(files: RepoFile[]): Problem[] {
+  const ours = files.find(({ path }) => path === "LICENSE.md")?.text;
+  if (ours === undefined) return [];
+  return files
+    .filter(({ path, text }) => path.endsWith("/LICENSE.md") && text !== ours)
+    .map(({ path }) => ({ path, line: 1, message: "Not the same as LICENSE.md" }));
 }
 
 const sideInCss =

@@ -139,3 +139,16 @@ test("a font or an icon has its maker's licence beside it or in a folder above",
     }),
   ).toEqual([]);
 });
+
+test("a script with icons in it has their maker's licence beside it", () => {
+  const script = `${react}/dist/icons/index.js`;
+  const drawing = 'export const A = icon([["path", { d: "m12 19-7-7 7-7" }]]);';
+
+  expect(problemsWith({ [script]: drawing })).toEqual([
+    `${script}: No licence of its maker in its folder`,
+  ]);
+  expect(
+    problemsWith({ [script]: drawing, [`${react}/dist/icons/LICENSE`]: "ISC License" }),
+  ).toEqual([]);
+  expect(problemsWith({ [script]: 'export const said = "m12 and so on";' })).toEqual([]);
+});
