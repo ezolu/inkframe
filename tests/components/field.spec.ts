@@ -53,6 +53,18 @@ for (const version of versions) {
       await expect(page).toHaveURL(sent);
     });
 
+    test("the value the form goes back to is selected, so typing replaces it", async ({ page }) => {
+      await openExample(page, "field", version, { example: "form" });
+      await name(page).fill("Sofia Marin");
+      await email(page).fill("sofia@");
+      await email(page).press("Enter");
+      await expect(email(page)).toBeFocused();
+
+      await page.keyboard.type("marin@example.com");
+
+      await expect(email(page)).toHaveValue("marin@example.com");
+    });
+
     test("nothing is called wrong while it is being typed, only after", async ({ page }) => {
       await openExample(page, "field", version, { example: "form" });
 

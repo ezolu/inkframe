@@ -97,7 +97,10 @@ listen("invalid", (control, event) => {
   check(control);
   const controls = [...(control.form?.elements ?? [])] as Control[];
   const first = controls.find(({ willValidate, validity }) => willValidate && !validity.valid);
-  if (!first || first === control) control.focus();
+  if (first && first !== control) return;
+  control.focus();
+  // As Tab would leave it, so that typing replaces what was wrong.
+  if (control instanceof HTMLInputElement) control.select();
 });
 
 // While a person types, an error can only go. It comes back once they leave.
