@@ -204,6 +204,9 @@ catalogs:
     '@types/react-dom':
       specifier: 19.3.0
       version: 19.3.0
+    modern-tar:
+      specifier: 0.8.7
+      version: 0.8.7
     pngjs:
       specifier: 7.0.0
       version: 7.0.0
@@ -226,6 +229,8 @@ catalogs:
       specifier: 1.10.0
       version: 1.10.0
 
+pnpmfileChecksum: sha256-6yJSF+6j+73zEXgD/cZQGZfHl8tSPfwb70lOutLytL4=
+
 importers:
 
   .:
@@ -233,6 +238,9 @@ importers:
       '@types/node':
         specifier: 'catalog:'
         version: 24.19.4
+      modern-tar:
+        specifier: 'catalog:'
+        version: 0.8.7
       typescript:
         specifier: 'catalog:'
         version: 7.0.2
@@ -1439,6 +1447,10 @@ packages:
   magic-string@1.5.0:
     resolution: {integrity: sha512-BwC5l3uC6a3G0/UsDKnicfm5ZMaXbvHxwxqMuAlJ4mhdEMgkYA/+1MhKTXEbhFYfbXfiaBUHHnf0Ye0r7mTXaw==}
 
+  modern-tar@0.8.7:
+    resolution: {integrity: sha512-q17gyzLiCw2wf/Rcl5c3EA5ynB2hOHb5+qMpbaILOQBaTiBx9bumfXC5sMk0wQrVoLtlBhW77dJTnLArlczsGg==}
+    engines: {node: '>=18.0.0'}
+
   mrmime@2.0.1:
     resolution: {integrity: sha512-Y3wQdFg2Va6etvQ5I82yUhGdsKrcYox6p7FfL1LbK2J4V01F9TGlepTIhnK24t7koZibmg82KGglhA1XK5IsLQ==}
     engines: {node: '>=10'}
@@ -2475,6 +2487,8 @@ snapshots:
   magic-string@1.5.0:
     dependencies:
       '@jridgewell/sourcemap-codec': 1.6.0
+
+  modern-tar@0.8.7: {}
 
   mrmime@2.0.1: {}
 

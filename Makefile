@@ -65,5 +65,5 @@ screenshots: build ## Compare every screenshot (not here yet)
 screenshots-update: build ## Take the screenshots again (not here yet)
 	@$(TESTS) screenshots:update
 
-release-private: ## Package a version to try in an app (not here yet)
+release-private: check-fast test build ## Package the version to try in an app, in dist/releases. Publishes nothing
 	@node scripts/release-private.ts

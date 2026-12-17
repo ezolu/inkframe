@@ -10,7 +10,7 @@ InkFrame for HTML: the tokens, the prebuilt styles, the fonts, the icons and the
 | `tailwind.css`          | The theme for an app's own Tailwind CSS, which has to be 4 or later |
 | `tokens`                | The tokens in JavaScript, with their types                          |
 
-Without Node.js, copy the package's `dist/` folder into the app. One component's file is `components/<name>/style.css` there.
+Without Node.js, unpack `inkframe-html-<version>.tar.gz` beside the page. It makes a folder `inkframe/` with the same files, where one component's file is `components/<name>/style.css`.
 
 ```html
 <link rel="stylesheet" href="inkframe/inkframe.css" />
