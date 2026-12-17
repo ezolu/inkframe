@@ -77,6 +77,11 @@ export default {
       means: "Each field says what is wrong, and the first of them has the focus",
       do: [{ focus: textbox("Full name") }, { press: "Enter" }],
     },
+    {
+      name: "left-to-right",
+      example: "left-to-right",
+      means: "The value runs from left to right, whichever way the page reads",
+    },
   ],
   keyboard: [
     { keys: "Tab", does: "Moves to the control", then: { focus: shop } },
@@ -104,6 +109,7 @@ export default {
     "An error is read out when it appears, and again with the label and the help when the field gets the focus.",
     "The script and React's Form check a field when a person leaves it, or sends the form. While they type, an error can only go.",
     "The star of a required field is not read out, since the control says it already. Say once, above the form, what the star means.",
+    'Give a control its own direction when its value has one in every language: dir="ltr" for an email address, a web address or a phone number.',
   ],
   recommended: [
     "Around every input, textarea and select.",
@@ -131,6 +137,12 @@ export default {
 - textbox "Email address" [invalid]: sofia@
 - paragraph: We send your receipts here
 - alert: Enter a full email address, such as sofia@example.com`,
+    },
+    "left-to-right": {
+      shows: "An email address, which is written from left to right in every language",
+      tree: `
+- text: Reply to
+- textbox "Reply to": sofia@example.com`,
     },
     form: {
       shows: "A form that says in each field what is wrong with it",
@@ -163,6 +175,7 @@ export default {
       },
     },
     "Full name": { ar: "الاسم الكامل", ur: "پورا نام" },
+    "Reply to": { ar: "الرد على", ur: "جواب اس پتے پر" },
     "Enter your full name": { ar: "أدخل اسمك الكامل", ur: "اپنا پورا نام درج کریں" },
     "Email address": { ar: "البريد الإلكتروني", ur: "ای میل پتہ" },
     "We send your receipts here": {

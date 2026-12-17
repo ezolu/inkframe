@@ -21,7 +21,7 @@ for (const [kind, check] of Object.entries(checks)) {
       for (const [called, accent] of Object.entries(accents)) {
         for (const version of versions) {
           test(`${name} in ${called}, ${version}: ${kind}`, async ({ page }) => {
-            await wearTheme(page, accent);
+            await wearTheme(page, { accent });
             await check(page, recordOf(name), version);
           });
         }
@@ -33,7 +33,7 @@ for (const [kind, check] of Object.entries(checks)) {
 for (const version of versions) {
   test(`${version}: an example wears the theme it is given`, async ({ page }) => {
     for (const accent of Object.values(accents)) {
-      await wearTheme(page, accent);
+      await wearTheme(page, { accent });
       await openExample(page, "button", version);
       expect((await renderedColours(page.getByRole("button"))).fill).toBe(accent);
 

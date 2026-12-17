@@ -1,6 +1,6 @@
 # @ezolu/inkframe-react
 
-InkFrame for React: typed components over the styles of `@ezolu/inkframe`. It holds the icons, a button, form fields, an app's name and the appearance switch so far. Install both packages, at the same version.
+InkFrame for React: typed components over the styles of `@ezolu/inkframe`. It holds the icons, headings, text, links, code in a sentence, a button, form fields, an app's name and the appearance switch so far. Install both packages, at the same version.
 
 ```css
 @import "tailwindcss";
@@ -31,6 +31,27 @@ import "./theme/theme.css";
 
 <AppName href="/">{theme.name}</AppName>;
 ```
+
+## Fonts, languages and reading direction
+
+The fonts come with `inkframe.css`, and your build copies their files. A page asks for Noto Sans Arabic only when it shows Arabic script. `packages/core/README.md` in InkFrame's repo says more.
+
+Set `lang` and `dir` on the `html` element, and change both when a person changes the language. One part of a page can have its own `dir`, such as `<Input type="email" dir="ltr" />`.
+
+## Headings, text, links and code
+
+```tsx
+import { Code, Heading, Link, Text } from "@ezolu/inkframe-react";
+
+<Heading level={1}>Orders</Heading>
+<Text>
+  A parcel can wait. <Link href="/waiting">How long we keep it</Link>
+</Text>
+<Text tone="muted">The key needs <Code>orders:read</Code></Text>
+<Link standalone render={<RouterLink to="/recover" />}>Forgot your password?</Link>
+```
+
+`level` is the heading's place in the page's outline, and `size` changes how large it looks. `render` gives a `Link` or a `Text` another element, such as the link of your router.
 
 ## Icons
 

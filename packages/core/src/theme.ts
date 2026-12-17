@@ -126,9 +126,14 @@ export function themeCss(theme: Theme): string {
   const { light, dark } = themeColors(theme);
   const colours = (of: Colours): Declaration[] =>
     Object.entries(of).map(([name, value]) => [`--ink-color-${name}`, value]);
+  // Nothing of InkFrame's is in the system's fonts. Any other family may well have no
+  // Arabic letters, and then they come from the same font as in the rest of the app.
   const fonts = Object.entries(theme.fonts ?? {}).map(([use, family]): Declaration => {
     const system = systemFonts[use as keyof typeof systemFonts];
-    return [`--ink-font-${use}`, family === "system" ? system : `"${family}", ${system}`];
+    return [
+      `--ink-font-${use}`,
+      family === "system" ? system : `"${family}", "Noto Sans Arabic", ${system}`,
+    ];
   });
   return [
     "/* Made from the app's theme by InkFrame. Change the theme and make this again. */\n",

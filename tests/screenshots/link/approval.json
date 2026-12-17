@@ -1,0 +1,58 @@
+{
+  "example-desktop-dark.png": {
+    "design": "awaiting design approval",
+    "sha256": "8b33bcfc870d542695768c8c0804f3881cdbed6349f0cc50bb7f56973ae5294b"
+  },
+  "example-desktop-light.png": {
+    "design": "awaiting design approval",
+    "sha256": "ae935dfefaea9dbdecf917ac04185fc6d71466cf8365bd21cff843226d6d7a7b"
+  },
+  "example-phone-dark.png": {
+    "design": "awaiting design approval",
+    "sha256": "11573276571c1b8d33325420f1043bfdb6906380bd7979c5cb5e7e6a71e4a843"
+  },
+  "example-phone-light.png": {
+    "design": "awaiting design approval",
+    "sha256": "2e47accc83c1d64e17a6d121a02d72483d74dc415de0f4069b603cc1bc1ec33a"
+  },
+  "standalone-desktop-dark.png": {
+    "design": "awaiting design approval",
+    "sha256": "e0475f789881f5bd636d3b493a00af97c56ac744b7c6a5393f5a60b404357cac"
+  },
+  "standalone-desktop-light.png": {
+    "design": "awaiting design approval",
+    "sha256": "0d150a5570a0e0f01d575069d61577aaec366588e2ba317c0ea9f3d5914352e4"
+  },
+  "standalone-phone-dark.png": {
+    "design": "awaiting design approval",
+    "sha256": "b9fa95a8b8d87afaab207b7e57555835178ae9b66395481f477c674cf2b36abb"
+  },
+  "standalone-phone-light.png": {
+    "design": "awaiting design approval",
+    "sha256": "f746f6d3d572887ccfbfd46c16cd089bbf58af0486c8d57cd85c79731cbc902a"
+  },
+  "state-focus-dark.png": {
+    "design": "awaiting design approval",
+    "sha256": "b44940e36c7d43930e5fba53ea95a229889c427593129d5376143329900cf9c3"
+  },
+  "state-focus-light.png": {
+    "design": "awaiting design approval",
+    "sha256": "22f523abe59bf3c6d54f225c9b7ecc53b3c678d28ee6abcc03b1d28212a52908"
+  },
+  "state-hover-dark.png": {
+    "design": "awaiting design approval",
+    "sha256": "b788985a61ed483cb61c3f61e94ec697d84f50565e25cc63fffd6ec42064d0cb"
+  },
+  "state-hover-light.png": {
+    "design": "awaiting design approval",
+    "sha256": "622a34154a64499786575b9f85bc77d772ee0b3abcc181326d5aa8f24097ed58"
+  },
+  "state-standalone-focus-dark.png": {
+    "design": "awaiting design approval",
+    "sha256": "e7193f26a9f066900f22b4f8a0de2e0b331de688344d655efa227feebbc30b98"
+  },
+  "state-standalone-focus-light.png": {
+    "design": "awaiting design approval",
+    "sha256": "01a16a8eefd919bd4ea37bf61fb4ae5ea763b569d232d30e0555b99328db81b5"
+  }
+}

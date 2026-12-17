@@ -1,0 +1,21 @@
+/* A piece of code in a sentence. It runs from left to right in every language. */
+.ink-code {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 1px 5px;
+  border: 0;
+  border-radius: var(--ink-space-1-5);
+  background: var(--ink-color-muted);
+  color: var(--ink-color-foreground);
+  font-family: var(--ink-font-code);
+  font-size: 0.93em;
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: normal;
+  direction: ltr;
+  unicode-bidi: isolate;
+  overflow-wrap: anywhere;
+  /* Over two lines, each has its own ends. */
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}

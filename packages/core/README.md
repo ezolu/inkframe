@@ -1,10 +1,10 @@
 # @ezolu/inkframe
 
-InkFrame for HTML: the tokens, the prebuilt styles, the fonts, the icons and the optional scripts. It holds the tokens, themes, the icons, a button, form fields, an app's name and the appearance switch so far.
+InkFrame for HTML: the tokens, the prebuilt styles, the fonts, the icons and the optional scripts. It holds the tokens, themes, the fonts, the icons, headings, text, links, code in a sentence, a button, form fields, an app's name and the appearance switch so far.
 
 | File                    | Holds                                                               |
 | ----------------------- | ------------------------------------------------------------------- |
-| `inkframe.css`          | The tokens and every component: all that an HTML page loads         |
+| `inkframe.css`          | The tokens, the fonts and every component: all that a page loads    |
 | `base.css`              | The page itself: its background, text and `color-scheme`. Optional  |
 | `appearance-head.js`    | Puts a saved Light or Dark back before the first paint              |
 | `appearance`            | Reads, changes and watches the choice, in JavaScript                |
@@ -12,8 +12,9 @@ InkFrame for HTML: the tokens, the prebuilt styles, the fonts, the icons and the
 | `theme`                 | The same in JavaScript, in Node.js or in a browser                  |
 | `components/<name>`     | The script of a component that needs one                            |
 | `icons/<name>.svg`      | One icon, to put in the markup (below)                              |
+| `fonts.css`             | The fonts alone, whose files are in `fonts/`                        |
 | `tokens.css`            | The tokens alone                                                    |
-| `components/<name>.css` | One component alone, to load beside `tokens.css`                    |
+| `components/<name>.css` | One component alone, to load beside `tokens.css` and `fonts.css`    |
 | `tailwind.css`          | The theme for an app's own Tailwind CSS, which has to be 4 or later |
 | `tokens`                | The tokens in JavaScript, with their types                          |
 
@@ -37,12 +38,12 @@ One JSON file makes InkFrame an app's own: its name, logo, accent and fonts. Kee
 }
 ```
 
-| Field    | Holds                                                                                                                                                                                                          |
-| -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `name`   | The app's name. The one field that every theme needs                                                                                                                                                           |
-| `logo`   | The mark beside the name, without the name in it: a file the app serves, addressed from `theme.css`, or a `data:image/` address. Either one, or a pair: `light` for light surfaces, `dark` for dark ones       |
-| `accent` | The colour of the main action, as `#rrggbb`. In Light it is used exactly, and Dark has a lighter one made from it. To choose both, give a pair of `light` and `dark`                                           |
-| `fonts`  | For any of `heading`, `body` and `code`: `"system"` for the fonts of the person's computer, or the name of one family. The app serves that family and has its `@font-face`. The system's fonts stand in for it |
+| Field    | Holds                                                                                                                                                                                                                                    |
+| -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `name`   | The app's name. The one field that every theme needs                                                                                                                                                                                     |
+| `logo`   | The mark beside the name, without the name in it: a file the app serves, addressed from `theme.css`, or a `data:image/` address. Either one, or a pair: `light` for light surfaces, `dark` for dark ones                                 |
+| `accent` | The colour of the main action, as `#rrggbb`. In Light it is used exactly, and Dark has a lighter one made from it. To choose both, give a pair of `light` and `dark`                                                                     |
+| `fonts`  | For any of `heading`, `body` and `code`: `"system"` for the fonts of the person's computer, or the name of one family. The app serves that family and has its `@font-face`. Noto Sans Arabic and then the system's fonts stand in for it |
 
 Any other field is refused, so that a slip of the pen is noticed. What is left out stays as InkFrame has it.
 
@@ -78,6 +79,55 @@ The name is text, so a page writes it out, from the theme's file where the serve
 ```
 
 In JavaScript, `@ezolu/inkframe/theme` has the parts of the command: `themeProblems` checks the format, `contrastProblems` the colours, `themeColors` gives the colours and `themeCss` the stylesheet.
+
+## Fonts, languages and reading direction
+
+Headings are in Bricolage Grotesque, text and controls in Instrument Sans, and code in Geist Mono. Arabic and Urdu are in Noto Sans Arabic. Your app serves them all from `fonts/`, beside `inkframe.css`, and nothing comes from a third party. Keep the `LICENSE` in each folder with its files.
+
+A browser asks for a font once the page shows its letters. So a page with no Arabic script on it never asks for Noto Sans Arabic, and you need not choose by language. A theme with `"system"` for all three asks for no font.
+
+Text is there at once in a system font, and changes when the font arrives. To have that happen sooner, preload the file of the text in the first screen:
+
+```html
+<link
+  rel="preload"
+  href="inkframe/fonts/instrument-sans/instrument-sans-latin.woff2"
+  as="font"
+  type="font/woff2"
+  crossorigin
+/>
+```
+
+Give each page its language and the direction that goes with it. Everything then starts at the right edge in Arabic and Urdu, and their lines are higher:
+
+```html
+<html lang="ar" dir="rtl">
+```
+
+One part can have a direction of its own. An email address or a phone number is read from left to right in every language:
+
+```html
+<input class="ink-input" type="email" dir="ltr" />
+<p class="ink-text">اتصل بنا على <bdi dir="ltr">+44 20 7946 0018</bdi></p>
+```
+
+Where you do not know the language, such as a name that a customer typed, write `dir="auto"`.
+
+## Headings, text, links and code
+
+```html
+<h1 class="ink-heading">Orders</h1>
+<p class="ink-text">
+  A parcel can wait. <a class="ink-link" href="/waiting">How long we keep it</a>
+</p>
+<p class="ink-text" data-tone="muted">The key needs <code class="ink-code">orders:read</code></p>
+<a class="ink-link" data-standalone href="/recover">Forgot your password?</a>
+```
+
+- **A heading** is as large as its level: 28px for `h1`, 20px for `h2` and 16px for the others. `data-size` of `page`, `section` or `part` gives any level another of those sizes.
+- **Text** is 14px, or 13px and 16px with `data-size="small"` and `data-size="large"`.
+- **A link** has the type of its sentence. With `data-standalone` it is for a line of its own, where a finger can hit it within 44px.
+- **None of them has a margin**, so that what they are in decides the space between them.
 
 ## Icons
 

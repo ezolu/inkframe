@@ -189,9 +189,13 @@ test("fonts are the app's own before the system's", () => {
     named({ fonts: { heading: "Fraunces", body: "system", code: "Fira Code" } }),
   );
 
-  expect(css).toContain('--ink-font-heading: "Fraunces", system-ui, sans-serif;');
+  expect(css).toContain(
+    '--ink-font-heading: "Fraunces", "Noto Sans Arabic", system-ui, sans-serif;',
+  );
   expect(css).toContain("--ink-font-body: system-ui, sans-serif;");
-  expect(css).toContain('--ink-font-code: "Fira Code", ui-monospace, monospace;');
+  expect(css).toContain(
+    '--ink-font-code: "Fira Code", "Noto Sans Arabic", ui-monospace, monospace;',
+  );
 });
 
 test("a logo's address cannot end its declaration, or the page's style element", () => {

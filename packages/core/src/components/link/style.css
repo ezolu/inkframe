@@ -1,0 +1,47 @@
+/* In a sentence it has the type of the words around it. The line under it is what
+   tells it from them, so it is always there. */
+.ink-link {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border-radius: var(--ink-space-1);
+  background: none;
+  color: var(--ink-color-link);
+  font: inherit;
+  letter-spacing: inherit;
+  text-decoration: underline 1px;
+  text-underline-offset: 0.2em;
+  overflow-wrap: break-word;
+  cursor: pointer;
+  transition: color var(--ink-motion-feedback);
+}
+
+/* On a line of its own it has its own type, and a finger can hit it just outside its edges. */
+.ink-link[data-standalone] {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  font: 600 14px/20px var(--ink-font-body);
+  letter-spacing: normal;
+  text-align: start;
+  /* So that its line is as high as it is, whatever the text around it. */
+  vertical-align: top;
+}
+
+.ink-link[data-standalone]::before {
+  content: "";
+  position: absolute;
+  inset: min(0px, (100% - var(--ink-size-touch)) / 2);
+}
+
+.ink-link:focus-visible {
+  outline: var(--ink-border-focus) solid var(--ink-color-ring);
+  outline-offset: var(--ink-border-focus);
+}
+
+@media (hover: hover) {
+  .ink-link:hover {
+    color: var(--ink-color-link-hover);
+    text-decoration-thickness: 2px;
+  }
+}
