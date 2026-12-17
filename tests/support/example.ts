@@ -106,7 +106,11 @@ export async function settled(page: Page | Frame): Promise<void> {
     while (document.querySelector("#root")?.childElementCount === 0) {
       await new Promise(requestAnimationFrame);
     }
-    await document.fonts.ready;
+    // A browser asks for a font once it lays out text in it, which may be a frame from now.
+    do {
+      await document.fonts.ready;
+      await new Promise((drawn) => requestAnimationFrame(() => requestAnimationFrame(drawn)));
+    } while (document.fonts.status === "loading");
     for (const animation of document.getAnimations()) {
       if (animation.effect?.getComputedTiming().endTime !== Infinity) animation.finish();
     }

@@ -17,11 +17,11 @@ export async function themeStyles(page: Page, theme: object): Promise<string> {
 }
 
 /** Puts an app's theme, with a logo, on every example that is opened after this. */
-export async function wearTheme(page: Page, accent: string): Promise<void> {
+export async function wearTheme(page: Page, theme: object): Promise<void> {
   await page.goto("/html/");
   const css = await themeStyles(page, {
     name: "Tansy Lane",
-    accent,
+    ...theme,
     logo: { light: "/html/theme/logo.svg", dark: "/html/theme/logo-dark.svg" },
   });
   await page.route(/\/(?:html\/components\/.*|react\/component)\.html/, async (route) => {

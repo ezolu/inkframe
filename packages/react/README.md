@@ -32,6 +32,12 @@ import "./theme/theme.css";
 <AppName href="/">{theme.name}</AppName>;
 ```
 
+## Fonts, languages and reading direction
+
+The fonts come with `inkframe.css`, and your build copies their files. A page asks for Noto Sans Arabic only when it shows Arabic script. `packages/core/README.md` in InkFrame's repo says more.
+
+Set `lang` and `dir` on the `html` element, and change both when a person changes the language. One part of a page can have its own `dir`, such as `<Input type="email" dir="ltr" />`.
+
 ## Icons
 
 Every icon of [Lucide](https://lucide.dev/icons) is a component: `arrow-right` is `ArrowRightIcon`. Your build keeps only the ones you import.

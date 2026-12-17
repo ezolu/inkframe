@@ -1,42 +1,42 @@
 {
   "example-desktop-dark.png": {
     "design": "awaiting design approval",
-    "sha256": "34e916a8224c6891e2470cb88679752b5e4f64cc2593ca28b7644c65a8cea23f"
+    "sha256": "5c4518d856c459bbabdd5f73d2b5bba36b62e9dbd47d28f4d2abc4e033495e1c"
   },
   "example-desktop-light.png": {
     "design": "awaiting design approval",
-    "sha256": "43f16d66787c438e888695da40f7f04966b094c657786906cf283a194e8534a7"
+    "sha256": "faf25d84816159032ed106cf1dbc26e155b5dc9c47b631afc25f4ea7f876691d"
   },
   "example-phone-dark.png": {
     "design": "awaiting design approval",
-    "sha256": "118c315646d965bbd7f4570fe612ca2fc342186d24f14d1046ed69a3701aa61f"
+    "sha256": "d2be52f2b43116391d0b42fc48b7a1c1558cf4229c8b36b704815c106ec341fb"
   },
   "example-phone-light.png": {
     "design": "awaiting design approval",
-    "sha256": "ccf5e655a7c3bff5420a528d42033173f51d60fa06b082b39f728fc482525954"
+    "sha256": "0bbb81687a8f866f49c65ddbcb0e60b85f2d7e14e8c54c5f375cb45fca4397d4"
   },
   "state-active-dark.png": {
     "design": "awaiting design approval",
-    "sha256": "87070e7ebe91cf89e9be1254468705b8ad3a66475ebed588233ef9f443644046"
+    "sha256": "616594ffa701f420f8a6338bbee8413c8174c0850880a379b335ec76f0fbd6a7"
   },
   "state-active-light.png": {
     "design": "awaiting design approval",
-    "sha256": "7061e419c7e4d998673af3a49a2016ec387c2de727c19943f6fe4f4167c7ab26"
+    "sha256": "72a7424a6b4eade250c0e8291806c9a8410f22421fa9c63f277ef7f1dbdc3bd8"
   },
   "state-focus-dark.png": {
     "design": "awaiting design approval",
-    "sha256": "de70ba811738c73635ecba5679ac89bf8bfa46eaf061022293c56bb6d20ec59b"
+    "sha256": "3de9fbee7ce8fdaa65b2b0511a5091cff222d0c4f5d6fbf5d86a374e9ca423d2"
   },
   "state-focus-light.png": {
     "design": "awaiting design approval",
-    "sha256": "48cc1c9ae85f722741aff15da7fcb3bfeea3533244c9f585ab7f5564169364ba"
+    "sha256": "ead72ed91d55fbcd99dd7deef168bd5817b4cf4e59e1fd3a3261baf49dda48b2"
   },
   "state-hover-dark.png": {
     "design": "awaiting design approval",
-    "sha256": "87070e7ebe91cf89e9be1254468705b8ad3a66475ebed588233ef9f443644046"
+    "sha256": "616594ffa701f420f8a6338bbee8413c8174c0850880a379b335ec76f0fbd6a7"
   },
   "state-hover-light.png": {
     "design": "awaiting design approval",
-    "sha256": "7061e419c7e4d998673af3a49a2016ec387c2de727c19943f6fe4f4167c7ab26"
+    "sha256": "72a7424a6b4eade250c0e8291806c9a8410f22421fa9c63f277ef7f1dbdc3bd8"
   }
 }

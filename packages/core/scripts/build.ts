@@ -1,5 +1,5 @@
 // Writes dist/, all that the package ships: the styles whole and one component
-// at a time, the icons, and the scripts and token definitions as JavaScript with types.
+// at a time, the fonts, the icons, and the scripts and token definitions as JavaScript with types.
 import { execFileSync } from "node:child_process";
 import { copyFileSync, cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -14,10 +14,12 @@ execFileSync("tsc", ["-p", "tsconfig.build.json"], {
   stdio: "inherit",
 });
 
-for (const file of ["inkframe.css", "base.css", "tokens.css", "tailwind.css"]) {
+for (const file of ["inkframe.css", "base.css", "tokens.css", "fonts.css", "tailwind.css"]) {
   copyFileSync(new URL(`generated/${file}`, source), new URL(file, dist));
 }
-cpSync(new URL("generated/icons/", source), new URL("icons/", dist), { recursive: true });
+for (const folder of ["fonts/", "icons/"]) {
+  cpSync(new URL(`generated/${folder}`, source), new URL(folder, dist), { recursive: true });
+}
 copyFileSync(new URL("appearance-head.js", source), new URL("appearance-head.js", dist));
 for (const name of componentsWith("style.css", new URL("components/", source))) {
   const css = readFileSync(new URL(`components/${name}/style.css`, source), "utf8");

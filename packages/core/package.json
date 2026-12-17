@@ -15,6 +15,7 @@
     "./theme": "./src/theme.ts",
     "./components/*": "./src/components/*/script.ts",
     "./components/*.css": "./src/components/*/style.css",
+    "./fonts/*.woff2": "./src/generated/fonts/*.woff2",
     "./icons/*.svg": "./src/generated/icons/*.svg",
     "./*.css": "./src/generated/*.css"
   },
@@ -41,6 +42,7 @@
         "default": "./dist/components/*/script.js"
       },
       "./components/*.css": "./dist/components/*/style.css",
+      "./fonts/*.woff2": "./dist/fonts/*.woff2",
       "./icons/*.svg": "./dist/icons/*.svg",
       "./*.css": "./dist/*.css"
     }
@@ -52,6 +54,10 @@
   "devDependencies": {
     "@ezolu/inkframe-icons": "workspace:*",
     "@ezolu/inkframe-tokens": "workspace:*",
+    "@fontsource-variable/bricolage-grotesque": "catalog:",
+    "@fontsource-variable/geist-mono": "catalog:",
+    "@fontsource-variable/instrument-sans": "catalog:",
+    "@fontsource-variable/noto-sans-arabic": "catalog:",
     "@types/node": "catalog:",
     "typescript": "catalog:",
     "vite-plus": "catalog:"

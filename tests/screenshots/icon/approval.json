@@ -1,50 +1,50 @@
 {
   "example-desktop-dark.png": {
     "design": "awaiting design approval",
-    "sha256": "ea4ee817ab237af181251e2c155458a8a929de0e19eec6c5eb67f5597cc8d385"
+    "sha256": "c846003ebca63dbc9eed99d241e8c12b59d89aa2b4b4b62c2910b3443eb487ab"
   },
   "example-desktop-light.png": {
     "design": "awaiting design approval",
-    "sha256": "b3a9a1d25fae7a143cc6672b5cd877a425427fd8670638eef07e84774d72b390"
+    "sha256": "54e47c838cd24d0eb7de8866d42d9c7beb8cbface12b9aa6a55cd80063b7daad"
   },
   "example-phone-dark.png": {
     "design": "awaiting design approval",
-    "sha256": "92bcbbd699d4538bec1202c3ce2e60e92d06900c8b3d66847a64481cd2fb75d3"
+    "sha256": "7dcf7f8de3f318bf8c2fc3c4afe8b450e8d492ca5d616f971cad140f0125d22c"
   },
   "example-phone-light.png": {
     "design": "awaiting design approval",
-    "sha256": "614723146194a6944c4088959643c1c8a10b0c79f440f2563126b40ad5026ea1"
+    "sha256": "4720bc61c62df2ed1881b9d9e8bec4135b9e43b21662010568e09f47c45f24e1"
   },
   "named-desktop-dark.png": {
     "design": "awaiting design approval",
-    "sha256": "b7ecc7e3839ecbcd3bf398ab44d4be756f37cc4c69d671b11557fa78f971bdc2"
+    "sha256": "1d2c64677cd6c1391b26f19532077cb3e2688658f26fae7b1dffa1f3b3fbc1cb"
   },
   "named-desktop-light.png": {
     "design": "awaiting design approval",
-    "sha256": "cf29254b5c5b3a7f703fad7e3332091ab876f68fe457be7d866086be0a9524b5"
+    "sha256": "a09a5ea334c8260081c78390e4d8fce1371bedd482a72dc0edf14da9d81bd995"
   },
   "named-phone-dark.png": {
     "design": "awaiting design approval",
-    "sha256": "0f46812a77e7086d994a8766e413414d0d4bb3c778c151dd671be4795a269240"
+    "sha256": "584d05bfd0c70295ca30378b043d63dd6e91ca5135cd2e8327188ed41d529e95"
   },
   "named-phone-light.png": {
     "design": "awaiting design approval",
-    "sha256": "63160e4c74a8bcaeceabd6c73afce434b27659e2154eb3dc0bd1c765ae161347"
+    "sha256": "e59925c7fd9e1e7b2245fd78bb2499627fba7d107b3883e9e4f1eb8769601c54"
   },
   "sizes-desktop-dark.png": {
     "design": "awaiting design approval",
-    "sha256": "e37d30c61c95a5919edb447c31ef7eccaccdb1423fe8d589f7c403aa1bc66da7"
+    "sha256": "f4425f5849ee7aa6f9fb63489ceead87e3895142b4010efc597424e497dc3c74"
   },
   "sizes-desktop-light.png": {
     "design": "awaiting design approval",
-    "sha256": "1a95b7a62e148ab1d8d8e0c43c3ab7dcad1990ae0adfcf94c5d32fffe625637f"
+    "sha256": "ed5a352c63a63915b0e42c85c0d6d6d11d8930a2a75dce480b7c9d013a1a7014"
   },
   "sizes-phone-dark.png": {
     "design": "awaiting design approval",
-    "sha256": "b6d1108bab3366f57f68e17ba02eb9d368a34e6a91e4fe2b3732408b3b03e7b0"
+    "sha256": "b8af5a8325acbdf4de5d20f515de3aafcaa82131c9064d30cafb304bcd0254bd"
   },
   "sizes-phone-light.png": {
     "design": "awaiting design approval",
-    "sha256": "2dac03217102a196f883479ca507ef0e93944614a133de48811709428ce7e045"
+    "sha256": "c2879c28e5baf5fd657660292fe59da98759465e96adf315b8183e3fc687a9cf"
   }
 }

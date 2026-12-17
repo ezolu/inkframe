@@ -1,8 +1,10 @@
 // Writes inkframe.css, all that an app without Node.js loads, from the tokens
-// and every component's folder. Beside it go the tokens' other forms and the icons.
+// the fonts and every component's folder. Beside it go the fonts, the tokens' other
+// forms and the icons.
 import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { iconSvg, licence, readIcons } from "@ezolu/inkframe-icons";
 import { componentsWith } from "../../../scripts/component-folders.ts";
+import { copyFonts, fontsCss } from "./fonts.ts";
 import { inLayer } from "./layers.ts";
 
 const tokens = new URL("../../tokens/generated/", import.meta.url);
@@ -13,12 +15,15 @@ mkdirSync(out, { recursive: true });
 
 const read = (file: URL) => readFileSync(file, "utf8");
 const tokensCss = inLayer("theme", read(new URL("tokens.css", tokens)));
+const fonts = inLayer("theme", fontsCss());
 const styles = componentsWith("style.css", components).map((name) =>
   inLayer("components", read(new URL(`${name}/style.css`, components))),
 );
 writeFileSync(new URL("tokens.css", out), tokensCss);
+writeFileSync(new URL("fonts.css", out), fonts);
+copyFonts(new URL("fonts/", out));
 writeFileSync(new URL("base.css", out), inLayer("base", read(new URL("base.css", source))));
-writeFileSync(new URL("inkframe.css", out), [tokensCss, ...styles].join("\n"));
+writeFileSync(new URL("inkframe.css", out), [tokensCss, fonts, ...styles].join("\n"));
 for (const file of ["tailwind.css", "tokens.ts"]) {
   copyFileSync(new URL(file, tokens), new URL(file, out));
 }
