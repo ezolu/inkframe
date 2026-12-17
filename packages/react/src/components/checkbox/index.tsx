@@ -1,6 +1,6 @@
 import { Checkbox as BaseCheckbox } from "@base-ui/react/checkbox";
-import type { ReactElement } from "react";
-import { useChoiceControl } from "../../choice.tsx";
+import { type ComponentProps, type ReactElement, useContext } from "react";
+import { ChoiceHelp } from "../../choice.tsx";
 import { classNames } from "../../class-names.ts";
 
 export interface CheckboxProps extends Omit<
@@ -12,8 +12,14 @@ export interface CheckboxProps extends Omit<
 
 /** Something that is so or not. Put it in a Field, or in a Choice of a CheckboxGroup. */
 export function Checkbox({ className, ...props }: CheckboxProps): ReactElement {
-  const inChoice = useChoiceControl();
+  const help = useContext(ChoiceHelp);
   return (
-    <BaseCheckbox.Root {...props} {...inChoice} className={classNames("ink-checkbox", className)} />
+    <BaseCheckbox.Root
+      {...props}
+      className={classNames("ink-checkbox", className)}
+      {...(help !== null && {
+        render: (its: ComponentProps<"span">) => <span {...its} aria-describedby={help} />,
+      })}
+    />
   );
 }

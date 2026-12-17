@@ -1,0 +1,33 @@
+<fieldset class="ink-field" role="radiogroup" aria-describedby="delivery-help">
+  <legend class="ink-field-label">How should we send it?</legend>
+  <p class="ink-field-help" id="delivery-help">We pack every order by hand</p>
+  <div class="ink-choice">
+    <label class="ink-field-label" for="door">To your door</label>
+    <input
+      class="ink-radio"
+      type="radio"
+      id="door"
+      name="delivery"
+      value="door"
+      checked
+      aria-describedby="door-help"
+    />
+    <p class="ink-field-help" id="door-help">In two or three days</p>
+  </div>
+  <div class="ink-choice">
+    <label class="ink-field-label" for="shop">To a shop near you</label>
+    <input
+      class="ink-radio"
+      type="radio"
+      id="shop"
+      name="delivery"
+      value="shop"
+      aria-describedby="shop-help"
+    />
+    <p class="ink-field-help" id="shop-help">In one or two days</p>
+  </div>
+  <div class="ink-choice">
+    <label class="ink-field-label" for="collect">You collect it</label>
+    <input class="ink-radio" type="radio" id="collect" name="delivery" value="collect" />
+  </div>
+</fieldset>

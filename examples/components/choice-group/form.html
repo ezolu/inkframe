@@ -1,0 +1,45 @@
+<form class="ink-stack" data-gap="8">
+  <fieldset
+    class="ink-field"
+    role="radiogroup"
+    aria-required="true"
+    data-value-missing="Pick how we should send it"
+  >
+    <legend class="ink-field-label">How should we send it?</legend>
+    <div class="ink-choice">
+      <label class="ink-field-label" for="door">To your door</label>
+      <input class="ink-radio" type="radio" id="door" name="delivery" value="door" required />
+    </div>
+    <div class="ink-choice">
+      <label class="ink-field-label" for="shop">To a shop near you</label>
+      <input class="ink-radio" type="radio" id="shop" name="delivery" value="shop" required />
+    </div>
+  </fieldset>
+  <fieldset class="ink-field" aria-describedby="about-error">
+    <legend class="ink-field-label">What should we tell you about?</legend>
+    <div class="ink-choice">
+      <label class="ink-field-label" for="orders">New orders</label>
+      <input
+        class="ink-checkbox"
+        type="checkbox"
+        id="orders"
+        name="about"
+        value="orders"
+        aria-invalid="true"
+      />
+    </div>
+    <div class="ink-choice">
+      <label class="ink-field-label" for="payments">Late payments</label>
+      <input
+        class="ink-checkbox"
+        type="checkbox"
+        id="payments"
+        name="about"
+        value="payments"
+        aria-invalid="true"
+      />
+    </div>
+    <p class="ink-field-error" id="about-error" role="alert">Pick at least one</p>
+  </fieldset>
+  <button type="submit" class="ink-button" style="align-self: start">Continue</button>
+</form>

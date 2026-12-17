@@ -35,8 +35,8 @@ export default {
     {
       name: "children",
       type: "ReactNode",
-      use: "The control: an Input, a Textarea or a Select",
-      html: "the control, right after the label",
+      use: "The control: an Input, a Textarea, a Select, a Checkbox or a Switch. The last two stand before their label",
+      html: "the control, right after the label, also for a checkbox or a switch",
     },
     {
       name: "className",
@@ -112,7 +112,7 @@ export default {
     'An input of type email, tel or url is written from left to right in every language, and stands where the page starts. Give dir="ltr" to another input whose value is such, as a code is.',
   ],
   recommended: [
-    "Around every input, textarea and select.",
+    "Around every input, textarea and select, and around a checkbox or a switch that stands alone.",
     "An error that says how to put it right: Enter a full email address, such as sofia@example.com.",
     "In React, inside Form. It stops a form that is not valid, and its errors property takes what a server found wrong, by the name of each control.",
   ],

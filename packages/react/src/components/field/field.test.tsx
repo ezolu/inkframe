@@ -1,7 +1,9 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, test } from "vite-plus/test";
+import { Checkbox } from "../checkbox/index.tsx";
 import { Input } from "../input/index.tsx";
 import { Select } from "../select/index.tsx";
+import { Switch } from "../switch/index.tsx";
 import { Textarea } from "../textarea/index.tsx";
 import { Field } from "./index.tsx";
 
@@ -9,6 +11,8 @@ test.each([
   ["input", <Input key="it" name="city" />],
   ["textarea", <Textarea key="it" name="city" />],
   ["select", <Select key="it" name="city" />],
+  ["input", <Checkbox key="it" name="city" />],
+  ["input", <Switch key="it" name="city" />],
 ])("a label names its %s in a page rendered on a server", (element, control) => {
   const html = renderToStaticMarkup(<Field label="City">{control}</Field>);
 

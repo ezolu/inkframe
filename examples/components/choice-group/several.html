@@ -1,0 +1,30 @@
+<fieldset class="ink-field">
+  <legend class="ink-field-label">What should we tell you about?</legend>
+  <div class="ink-choice">
+    <label class="ink-field-label" for="orders">New orders</label>
+    <input class="ink-checkbox" type="checkbox" id="orders" name="about" value="orders" checked />
+  </div>
+  <div class="ink-choice">
+    <label class="ink-field-label" for="payments">Late payments</label>
+    <input
+      class="ink-checkbox"
+      type="checkbox"
+      id="payments"
+      name="about"
+      value="payments"
+      checked
+    />
+  </div>
+  <div class="ink-choice">
+    <label class="ink-field-label" for="stock">Low stock</label>
+    <input
+      class="ink-checkbox"
+      type="checkbox"
+      id="stock"
+      name="about"
+      value="stock"
+      aria-describedby="stock-help"
+    />
+    <p class="ink-field-help" id="stock-help">You say how low, for each product</p>
+  </div>
+</fieldset>
