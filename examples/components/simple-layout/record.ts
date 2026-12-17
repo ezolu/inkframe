@@ -47,6 +47,10 @@ export default {
     },
   ],
   events: [],
+  variables: {
+    "--ink-top-navigation-width":
+      "How wide what is in the navigation gets. The layout sets it, so that the two line up",
+  },
   states: [
     { name: "centred", means: "Content up to 1152px wide, at the middle of the page" },
     { name: "full", example: "full", means: "Content from edge to edge" },
