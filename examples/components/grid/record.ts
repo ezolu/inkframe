@@ -80,20 +80,25 @@ export default {
       tree: `
 - list:
   - listitem:
-    - strong: Tomatoes
-    - text: Ready to pick
+    - paragraph:
+      - strong: Tomatoes
+    - paragraph: Ready to pick
   - listitem:
-    - strong: Beans
-    - text: Growing
+    - paragraph:
+      - strong: Beans
+    - paragraph: Growing
   - listitem:
-    - strong: Carrots
-    - text: Growing
+    - paragraph:
+      - strong: Carrots
+    - paragraph: Growing
   - listitem:
-    - strong: Lettuce
-    - text: Ready to pick
+    - paragraph:
+      - strong: Lettuce
+    - paragraph: Ready to pick
   - listitem:
-    - strong: Courgettes
-    - text: Growing`,
+    - paragraph:
+      - strong: Courgettes
+    - paragraph: Growing`,
     },
     wide: {
       shows: "Fields, two on a line where there is room",

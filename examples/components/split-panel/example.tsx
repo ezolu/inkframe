@@ -1,11 +1,11 @@
-import { Button, Card, Field, Input, SplitPanel, Stack } from "@ezolu/inkframe-react";
+import { Button, Card, Field, Heading, Input, SplitPanel, Stack } from "@ezolu/inkframe-react";
 
 export default function Example() {
   return (
     <SplitPanel render={<form />}>
       <Card render={<section />}>
         <Stack>
-          <h2 style={{ font: "700 18px/24px var(--ink-font-heading)" }}>About you</h2>
+          <Heading level={2}>About you</Heading>
           <Field label="Full name">
             <Input name="full-name" autoComplete="name" />
           </Field>
@@ -16,7 +16,7 @@ export default function Example() {
       </Card>
       <Card render={<section />}>
         <Stack>
-          <h2 style={{ font: "700 18px/24px var(--ink-font-heading)" }}>Your visit</h2>
+          <Heading level={2}>Your visit</Heading>
           <Field label="What you would like to see">
             <Input name="interest" />
           </Field>

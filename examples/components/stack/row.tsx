@@ -1,9 +1,9 @@
-import { Button, Stack } from "@ezolu/inkframe-react";
+import { Button, Heading, Stack } from "@ezolu/inkframe-react";
 
 export default function Example() {
   return (
     <Stack direction="row" justify="between">
-      <h2 style={{ font: "700 20px/28px var(--ink-font-heading)" }}>Your beds</h2>
+      <Heading level={2}>Your beds</Heading>
       <Button>Add a bed</Button>
     </Stack>
   );

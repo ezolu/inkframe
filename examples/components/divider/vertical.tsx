@@ -1,11 +1,11 @@
-import { Divider, Stack } from "@ezolu/inkframe-react";
+import { Divider, Stack, Text } from "@ezolu/inkframe-react";
 
 export default function Example() {
   return (
-    <Stack direction="row" gap={3} style={{ font: "400 14px/20px var(--ink-font-body)" }}>
-      <span>Open today</span>
+    <Stack direction="row" gap={3}>
+      <Text render={<span />}>Open today</Text>
       <Divider orientation="vertical" />
-      <span>Water is on</span>
+      <Text render={<span />}>Water is on</Text>
     </Stack>
   );
 }

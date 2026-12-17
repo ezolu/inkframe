@@ -1,12 +1,10 @@
-import { Card, Container } from "@ezolu/inkframe-react";
+import { Card, Container, Text } from "@ezolu/inkframe-react";
 
 export default function Example() {
   return (
     <Container render={<main />}>
       <Card>
-        <p style={{ margin: 0, font: "400 14px/20px var(--ink-font-body)" }}>
-          The gate opens at nine, and the last one out locks it.
-        </p>
+        <Text>The gate opens at nine, and the last one out locks it.</Text>
       </Card>
     </Container>
   );

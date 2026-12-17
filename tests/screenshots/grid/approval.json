@@ -1,42 +1,42 @@
 {
   "example-desktop-dark.png": {
     "design": "awaiting design approval",
-    "sha256": "3bc189cd2d03352c78017e14f6f40c0a29aabe2410c428560a6684de0cfe7fa2"
+    "sha256": "809dee77de6adf2982781992280a5463eda8d21820c207ada06f70f63f897f06"
   },
   "example-desktop-light.png": {
     "design": "awaiting design approval",
-    "sha256": "f372cfdbd1f87002a59c65181f99a474947a61e3bc83ad2222301fdf97774954"
+    "sha256": "25410e618a62f105a94a0c9890b718706c1de81edeef8ea758efa81400dc1add"
   },
   "example-phone-dark.png": {
     "design": "awaiting design approval",
-    "sha256": "5f0d4d1c5793f030f137f7b0eee7cc5a863fdf720ce82fa9f73992854011e6ef"
+    "sha256": "ce31d78f197f64a46c20a054247183512a09ee89b17e4668d61a0d1937e483a1"
   },
   "example-phone-light.png": {
     "design": "awaiting design approval",
-    "sha256": "a2aeb2e309aa9655ee5638f513383750b09eb765d89068c8b8221abe20fec595"
+    "sha256": "dc06b179b67ec6cc48091142fc2bdba96c394840250cb5fe62596d9470813282"
   },
   "state-one-column-dark.png": {
     "design": "awaiting design approval",
-    "sha256": "e95e483327a7da55faf3570f2108979c3bb1078e3fc3d6b8270707280e01bd1e"
+    "sha256": "41da56d48af15f67cd0e6db49e0725799bdfe44f272c3d09e9f13862006c2658"
   },
   "state-one-column-light.png": {
     "design": "awaiting design approval",
-    "sha256": "49cd51e04630a55ddde80b58f7156b5cc953836421e1f63e089e0ab4dfd6102b"
+    "sha256": "ac53af1d47a7027cd4f85a021118e4fdd7249d7238c0c7ea2371969c5360b91c"
   },
   "wide-desktop-dark.png": {
     "design": "awaiting design approval",
-    "sha256": "6cd0d4c6c8da97cc9c7c432ee17665aa45130dda12e19a4482851f492b90372e"
+    "sha256": "ab6c06510dfbe2a31f998ee69561390c92f82c72711cfecf633764f8a6a11f48"
   },
   "wide-desktop-light.png": {
     "design": "awaiting design approval",
-    "sha256": "0853eed74af531a9c2333703d863f70a6055adaf58c8c3b1415f5be2805fa0aa"
+    "sha256": "73f5eff90fc1e9cc8acd5c4b717a7ccd4343cae2029847aa2ae5f64eb23fa8d6"
   },
   "wide-phone-dark.png": {
     "design": "awaiting design approval",
-    "sha256": "56a5c5987ab6f55b20e66feb90e9c32be9bc0f5dc8cd9a72fc70dd008805a21c"
+    "sha256": "725ebfb9b5470818b881c9cbcbd8467463b86b85b813ee98616eeb51cbbdd176"
   },
   "wide-phone-light.png": {
     "design": "awaiting design approval",
-    "sha256": "99af51ad9131396229a9c70c1c0917397e4171c8aec17b2c0e40814fdff11836"
+    "sha256": "40806df243a37dad113efb7316be530f87c75c8f3cf1b22ef8b0e969571babe3"
   }
 }

@@ -1,4 +1,4 @@
-import { Card, Grid, Stack } from "@ezolu/inkframe-react";
+import { Card, Grid, Stack, Text } from "@ezolu/inkframe-react";
 
 const beds = [
   { crop: "Tomatoes", state: "Ready to pick" },
@@ -10,12 +10,14 @@ const beds = [
 
 export default function Example() {
   return (
-    <Grid render={<ul role="list" />} style={{ font: "400 14px/20px var(--ink-font-body)" }}>
+    <Grid render={<ul role="list" />}>
       {beds.map(({ crop, state }) => (
         <Card key={crop} render={<li />}>
           <Stack gap={1}>
-            <strong style={{ fontWeight: 600 }}>{crop}</strong>
-            <span>{state}</span>
+            <Text>
+              <strong>{crop}</strong>
+            </Text>
+            <Text>{state}</Text>
           </Stack>
         </Card>
       ))}
