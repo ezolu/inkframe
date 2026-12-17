@@ -25,6 +25,12 @@
   letter-spacing: -0.02em;
 }
 
+/* One with tabindex="-1" has focus only to say where a person goes on from, when one
+   step takes the place of another. There is nothing to press. */
+.ink-heading:focus {
+  outline: none;
+}
+
 /* Arabic letters are joined, so nothing may push them together or apart. They also
    reach further up and down, so two lines need more room between them. */
 .ink-heading:is(:lang(ar), :lang(ur)) {

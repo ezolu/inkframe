@@ -1,6 +1,6 @@
 # @ezolu/inkframe-react
 
-InkFrame for React: typed components over the styles of `@ezolu/inkframe`. It holds the icons, headings, text, links, code in a sentence, buttons, form fields, choices, layout parts, the Ink Frame, a simple layout with its top navigation, tabs, breadcrumbs, pagination, an app's name and the appearance switch so far. Install both packages, at the same version.
+InkFrame for React: typed components over the styles of `@ezolu/inkframe`. It holds the icons, headings, text, links, code in a sentence, buttons, form fields, choices, layout parts, the Ink Frame, a simple layout with its top navigation, a layout for signing in, tabs, breadcrumbs, pagination, an app's name and the appearance switch so far. Install both packages, at the same version.
 
 ```css
 @import "tailwindcss";
@@ -181,7 +181,7 @@ import { SproutIcon } from "@ezolu/inkframe-react/icons";
     <Sidebar>
       <AppName href="/">Tansy Lane</AppName>
       <SidebarNav aria-label="Main">
-        <SidebarItem render={<RouterLink to="/beds" />} aria-current="page">
+        <SidebarItem render={<RouterLink to="/beds" />} current>
           <SproutIcon />
           Beds
         </SidebarItem>
@@ -195,7 +195,7 @@ import { SproutIcon } from "@ezolu/inkframe-react/icons";
   }
   dock={
     <Dock aria-label="Main">
-      <DockItem render={<RouterLink to="/beds" />} aria-current="page">
+      <DockItem render={<RouterLink to="/beds" />} current>
         <SproutIcon />
         Beds
       </DockItem>
@@ -206,7 +206,7 @@ import { SproutIcon } from "@ezolu/inkframe-react/icons";
 </AppFrame>;
 ```
 
-It knows nothing of your routes or of who may open them: give it the sections a person has, with `aria-current` on the open one. `packages/core/README.md` in InkFrame's repo says what else a page needs.
+It knows nothing of your routes or of who may open them: give it the sections a person has, with `current` on the open one. `packages/core/README.md` in InkFrame's repo says what else a page needs.
 
 ## Simple layout
 
@@ -232,6 +232,29 @@ import { AppName, SimpleLayout, TopNavigation, TopNavigationLink } from "@ezolu/
 - The content is the page's `main` element, up to 1152px wide and at the middle of the page. `content="full"` takes it from edge to edge.
 - `skipLabel` is the link past the navigation, in the page's language.
 - `TopNavigation` also works in a layout of your own. In a narrow place the sections stand under the name, all of them in sight.
+
+## Signing in
+
+`<AuthLayout>` is a page for coming in to an app: to sign in, to get back in, or to take the first steps. What is in it goes on a sheet at the middle of the ink, which is the page's `main`.
+
+```tsx
+import { AppName, AuthLayout, Form, Heading, Stack, TopBar } from "@ezolu/inkframe-react";
+
+<AuthLayout
+  topBar={
+    <TopBar>
+      <AppName>{theme.name}</AppName>
+    </TopBar>
+  }
+>
+  <Stack render={<Form onFormSubmit={signIn} />}>
+    <Heading level={1}>Sign in</Heading>
+    ...
+  </Stack>
+</AuthLayout>;
+```
+
+`examples/react/` in InkFrame's repo has the pages of a whole sign-in.
 
 ## Tabs, breadcrumbs and pagination
 

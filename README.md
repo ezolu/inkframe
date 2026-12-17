@@ -1,6 +1,6 @@
 # InkFrame
 
-InkFrame is a design system for web apps: one design, for plain HTML and for React. It is at its very start: the design tokens, themes, the fonts, the icons, headings, text, links, code in a sentence, buttons (with icon buttons and button groups), form fields (input, textarea and select), choices (checkbox, radio and switch), what arranges a page (container, stack, grid, card, divider and split panel), the Ink Frame (app frame, sidebar, top bar and dock), a simple layout with its top navigation, tabs, breadcrumbs, pagination, an app's name and a switch for Light, Dark and System, in HTML and in React, with the checks that every later component goes through. Its design is awaiting approval. There is no release yet. A maintainer can package a private version, which you can [try in an app](#try-a-private-version).
+InkFrame is a design system for web apps: one design, for plain HTML and for React. It is at its very start: the design tokens, themes, the fonts, the icons, headings, text, links, code in a sentence, buttons (with icon buttons and button groups), form fields (input, textarea and select), choices (checkbox, radio and switch), what arranges a page (container, stack, grid, card, divider and split panel), the Ink Frame (app frame, sidebar, top bar and dock), a simple layout with its top navigation, a layout for signing in, tabs, breadcrumbs, pagination, an app's name and a switch for Light, Dark and System, in HTML and in React, with the checks that every later component goes through. Its design is awaiting approval. There is no release yet. A maintainer can package a private version, which you can [try in an app](#try-a-private-version).
 
 ## Work on it
 
@@ -18,7 +18,7 @@ pnpm install
 make check
 ```
 
-`make check` is what CI runs. `make check-fast` takes about a second and covers formatting, lint, types and the repo's own rules. `make e2e` runs the browser checks in Chromium, Firefox and WebKit, and `make screenshots` compares what each component looks like. `make examples` serves the example apps at http://127.0.0.1:4173/html/ and http://127.0.0.1:4173/react/. `make` lists every command.
+`make check` is what CI runs. `make check-fast` takes about a second and covers formatting, lint, types and the repo's own rules. `make e2e` runs the browser checks in Chromium, Firefox and WebKit, and `make screenshots` compares what each component looks like. `make examples` serves the example apps: sign in at http://127.0.0.1:4173/html/sign-in.html or http://127.0.0.1:4173/react/sign-in.html. `make` lists every command.
 
 ## Try a private version
 
@@ -76,7 +76,7 @@ git diff --cached | grep -nE '^\+.*(file:|link:|ezolu-inkframe.*\.tgz)'
 | `packages/core`   | `@ezolu/inkframe`: styles, fonts, icons and optional scripts for HTML | Started |
 | `packages/react`  | `@ezolu/inkframe-react`: typed React components                       | Started |
 | `packages/icons`  | The icons, for React and as SVG                                       | Working |
-| `examples`        | Each component, and a small app, in HTML and in React                 | Started |
+| `examples`        | Each component, and an app to sign in to, in HTML and in React        | Started |
 | `starters`        | Two apps to copy                                                      | Empty   |
 | `apps/docs`       | The component catalogue                                               | Empty   |
 | `tests`           | Browser checks of the whole library                                   | Started |

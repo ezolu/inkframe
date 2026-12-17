@@ -41,3 +41,8 @@
   margin-inline-end: auto;
   color: var(--ink-color-sidebar-accent-foreground);
 }
+
+/* A long name takes another line before a button beside it breaks a word. */
+.ink-top-bar > .ink-button {
+  overflow-wrap: break-word;
+}

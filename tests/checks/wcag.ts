@@ -25,7 +25,8 @@ export const wcagCheck: Check = async (page, record, version) => {
   }
 };
 
-async function violations(page: Page): Promise<string[]> {
+/** What axe finds wrong on the page as it is. */
+export async function violations(page: Page): Promise<string[]> {
   await page.evaluate(axe);
   const { violations: found } = await page.evaluate(
     (asked) =>

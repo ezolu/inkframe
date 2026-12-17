@@ -28,10 +28,11 @@ export default {
       html: "href, on an a element with the class ink-sidebar-item",
     },
     {
-      name: "SidebarItem: aria-current",
-      type: '"page" | "true"',
-      use: '"page" on the section that is open, and "true" on one that the open page is a part of',
-      html: "aria-current",
+      name: "SidebarItem: current",
+      type: "boolean",
+      default: "false",
+      use: "The page that is open is in this section",
+      html: 'aria-current="page"',
     },
     {
       name: "SidebarItem: render",
@@ -89,7 +90,7 @@ export default {
   pointer: [{ click: visits, does: "Goes to the section", then: { event: "click" } }],
   accessibility: [
     "The sections are links in a list, so a screen reader says how many there are, and Tab goes to each. They are not a menu, and need no arrow keys.",
-    'Put aria-current="page" on the open section. A screen reader says it, and the fill, the type and the bar show it without depending on colour.',
+    "Say which section is the current one. A screen reader says it, and the fill, the type and the bar show it without depending on colour.",
     "The name of the navigation is not seen. Leave the word navigation out, since a screen reader adds it.",
     "An icon beside a name says nothing more, so it is left out.",
   ],

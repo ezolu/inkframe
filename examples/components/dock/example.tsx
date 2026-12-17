@@ -4,7 +4,7 @@ import { CalendarIcon, SettingsIcon, SproutIcon, UsersIcon } from "@ezolu/inkfra
 export default function Example() {
   return (
     <Dock aria-label="Main">
-      <DockItem href="#beds" aria-current="page">
+      <DockItem href="#beds" current>
         <SproutIcon />
         Beds
       </DockItem>

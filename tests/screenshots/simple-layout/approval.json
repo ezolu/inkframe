@@ -1,42 +1,42 @@
 {
   "example-desktop-dark.png": {
     "design": "awaiting design approval",
-    "sha256": "5ed9eed6d859311d91aad39dca67cc02c03c0d0af536d5d15fe71be8d73032c8"
+    "sha256": "38c56ff60bb58ef35b4ed27dbbde0a7e90546d008aaf727eda645244290e0265"
   },
   "example-desktop-light.png": {
     "design": "awaiting design approval",
-    "sha256": "ffdf65654b5589ae1f3560a2798c281c51ed67f35a95a3d4cd8c899a1186bf49"
+    "sha256": "4d773fa6be8e83df3496d7e99dd86a2acca1a3c544f1490938359874d8b0cfc0"
   },
   "example-phone-dark.png": {
     "design": "awaiting design approval",
-    "sha256": "22c7443b1e87136c1f523cd337bf98e8f0535fcaf97428907f65ef301b4fd602"
+    "sha256": "33975ee1e941a40ffa957df9937814e816167ba3c3902d6094753eec568ce474"
   },
   "example-phone-light.png": {
     "design": "awaiting design approval",
-    "sha256": "6dc6d6173cfdd270aebde82c0a0232dd311e4ce457f09b864661f337aaf520c0"
+    "sha256": "1dd6f5f3cdfe1d60da6644c315b17218e750384e1896fdd0305b10eb03fa7c2f"
   },
   "full-desktop-dark.png": {
     "design": "awaiting design approval",
-    "sha256": "b987a4221158dbde482c850e5aeee90becd09758b2ace0559980b488186cdec1"
+    "sha256": "73e816d26b48ab4c58b342caf35cccd13e6ebbfc103ad8725c81857a4b981ae1"
   },
   "full-desktop-light.png": {
     "design": "awaiting design approval",
-    "sha256": "b8037d57a506612e03afb8b18763191bd1d88af54c6f2b77c265de189e1bb654"
+    "sha256": "09d58926b53443c4ab4ffe70e8c1ad52068e38ad4ed044159ccb044a77309c6c"
   },
   "full-phone-dark.png": {
     "design": "awaiting design approval",
-    "sha256": "067bc34e4e586a930d21c36b6a3243104b6df78dcaa787c9b6add199ecd60907"
+    "sha256": "1bf4373ff46c1eb4f7024321fd037e11d5d34deb76d1c80934cda6de34e8f032"
   },
   "full-phone-light.png": {
     "design": "awaiting design approval",
-    "sha256": "c37e046f522d4eff89c59112db3b0c1aa040d779f9d2e2abe24a182646f33d9e"
+    "sha256": "c38d79d383c426d229dfc7fc6709e82140f3adb476d271623d2d117c9129b38e"
   },
   "state-skip-dark.png": {
     "design": "awaiting design approval",
-    "sha256": "b6499e5333599d827d5aeb591964d341669b65337e838327cb70840781befcb7"
+    "sha256": "2083bf7e9da982e21b70238517ee7ae945fbbdfba31f92b35c5e9870171f4085"
   },
   "state-skip-light.png": {
     "design": "awaiting design approval",
-    "sha256": "5a99db1e608d0bca9a4220db233a9acb4d00d48e5e1df1b7a0c0dec30f492a09"
+    "sha256": "4fd6fcd91b4b7190f50eac5d40d7a942cfc4f0eb450e55cb1cba46de88f48087"
   }
 }

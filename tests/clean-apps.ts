@@ -71,6 +71,7 @@ async function unpack(archive: string, to: string): Promise<void> {
 /** The example as it is, with the archive unpacked beside it. Node.js makes its theme, and no more. */
 async function htmlApp(examples: string, archive: string, to: string): Promise<void> {
   cpSync(join(examples, "html"), to, { recursive: true });
+  cpSync(join(examples, "app"), join(to, "app"), { recursive: true });
   await unpack(archive, join(to, "inkframe"));
   // What the app's maker does once, on any computer that has Node.js.
   cpSync(join(examples, "theme"), join(to, "theme"), { recursive: true });

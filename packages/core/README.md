@@ -1,6 +1,6 @@
 # @ezolu/inkframe
 
-InkFrame for HTML: the tokens, the prebuilt styles, the fonts, the icons and the optional scripts. It holds the tokens, themes, the fonts, the icons, headings, text, links, code in a sentence, buttons, form fields, choices, layout parts, the Ink Frame, a simple layout with its top navigation, tabs, breadcrumbs, pagination, an app's name and the appearance switch so far.
+InkFrame for HTML: the tokens, the prebuilt styles, the fonts, the icons and the optional scripts. It holds the tokens, themes, the fonts, the icons, headings, text, links, code in a sentence, buttons, form fields, choices, layout parts, the Ink Frame, a simple layout with its top navigation, a layout for signing in, tabs, breadcrumbs, pagination, an app's name and the appearance switch so far.
 
 | File                    | Holds                                                               |
 | ----------------------- | ------------------------------------------------------------------- |
@@ -11,6 +11,7 @@ InkFrame for HTML: the tokens, the prebuilt styles, the fonts, the icons and the
 | `theme-cli.js`          | Makes an app's styles from its theme. With npm: `inkframe-theme`    |
 | `theme`                 | The same in JavaScript, in Node.js or in a browser                  |
 | `announce`              | Has a screen reader say something, in JavaScript                    |
+| `press`                 | Puts off what moves the page until a click has come, in JavaScript  |
 | `components/<name>`     | The script of a component that needs one                            |
 | `icons/<name>.svg`      | One icon, to put in the markup (below)                              |
 | `fonts.css`             | The fonts alone, whose files are in `fonts/`                        |
@@ -217,6 +218,15 @@ A server that finds something wrong writes the same markup as the script does. I
 <p class="ink-field-error" id="email-error" role="alert">We do not know this address</p>
 ```
 
+A script of your own that finds something wrong, such as one that asks a server, tells the browser. The error then appears in the field, which gets the focus:
+
+```js
+password.setCustomValidity("This password is not right");
+password.reportValidity();
+```
+
+The form is not sent again until you take it back with `setCustomValidity("")`, as soon as a value changes.
+
 An input of type `email`, `tel` or `url` is written from left to right in every language, and stands at the side where the page starts. `dir="ltr"` does the same for another value, such as a code.
 
 ## Choices
@@ -352,7 +362,28 @@ For an app with few sections: the navigation at the top, and the content under i
 
 - **The first link** goes past the navigation, and is seen only while the keyboard is on it.
 - **The navigation** needs no script and works in a layout of your own too. In a place of less than 640px the sections stand under the name, all of them in sight. `--ink-top-navigation-width` says how wide what is in it gets.
-- **The logo** is the theme's one for dark surfaces, also in Light, since the navigation is ink in both.
+- **The logo** is the theme's one for dark surfaces, also in Light, since the navigation is ink in both. Quiet buttons have the colours of the ink.
+
+## Signing in
+
+A page for coming in to an app: to sign in, to get back in, or to take the first steps. One form is on a sheet at the middle of the ink. Below 768px the sheet goes to the edges of the screen. It needs no script of its own.
+
+```html
+<div class="ink-auth-layout">
+  <header class="ink-top-bar">
+    <span class="ink-app-name"><span class="ink-app-name-logo"></span>Tansy Lane</span>
+  </header>
+  <main class="ink-auth-layout-sheet">
+    <form method="post" action="/sign-in" class="ink-stack">
+      <h1 class="ink-heading">Sign in</h1>
+      <div class="ink-field">...</div>
+      <button type="submit" class="ink-button" data-size="comfortable">Sign in</button>
+    </form>
+  </main>
+</div>
+```
+
+`examples/html/` in InkFrame's repo has the pages of a whole sign-in.
 
 ## Tabs, breadcrumbs and pagination
 

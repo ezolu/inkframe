@@ -79,7 +79,7 @@ The layout with a dark navigation column beside a rounded sheet, and a top bar a
 _Avoid_: shell, app shell
 
 **Sheet**
-The rounded surface of the Ink Frame that holds an app's content.
+The rounded surface on the ink that holds an app's content, or its form in the authentication layout.
 _Avoid_: panel, canvas
 
 **Sidebar**
@@ -105,6 +105,10 @@ _Avoid_: basic layout, page shell
 **Top navigation**
 The line of sections at the top of a simple layout, on ink. The Ink Frame's own bar on phones is its top bar.
 _Avoid_: navbar, menu bar
+
+**Authentication layout**
+The page for coming in to an app, to sign in, to get back in or to take the first steps: a top bar, and one form on a sheet at the middle of the ink.
+_Avoid_: login page, splash screen
 
 **Private version**
 A version packaged to be handed to people who try it, and published nowhere.

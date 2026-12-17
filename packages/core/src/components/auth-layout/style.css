@@ -1,0 +1,74 @@
+/* A page for coming in to an app: a top bar on ink, and one form on a sheet at the
+   middle of it. From 768px the sheet is as high as what it holds, and below that it
+   goes to the edges and the end of the screen. */
+.ink-auth-layout {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+  background: var(--ink-color-sidebar);
+  overflow-wrap: break-word;
+}
+
+/* What is past the ends of the page. */
+:root:has(.ink-auth-layout) {
+  background: var(--ink-color-sidebar);
+}
+
+.ink-auth-layout-sheet {
+  box-sizing: border-box;
+  flex: 1 0 auto;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  /* No more than 376px for what is in it, the width it has on a desktop. */
+  padding-block: var(--ink-space-8) max(var(--ink-space-8), env(safe-area-inset-bottom, 0px));
+  padding-inline: max(
+    var(--ink-space-4),
+    (100% - 376px) / 2,
+    env(safe-area-inset-left, 0px),
+    env(safe-area-inset-right, 0px)
+  );
+  border-radius: var(--ink-radius-sheet) var(--ink-radius-sheet) 0 0;
+  background: var(--ink-color-background);
+  color: var(--ink-color-foreground);
+}
+
+@media (min-width: 768px) {
+  .ink-auth-layout {
+    padding-block-end: max(var(--ink-space-12), env(safe-area-inset-bottom, 0px));
+  }
+
+  .ink-auth-layout > .ink-top-bar {
+    padding-inline: max(
+      var(--ink-space-8),
+      env(safe-area-inset-left, 0px),
+      env(safe-area-inset-right, 0px)
+    );
+  }
+
+  .ink-auth-layout-sheet {
+    flex: none;
+    width: 440px;
+    /* From the top and not from the middle, so that an error moves nothing above it. */
+    margin-block-start: clamp(var(--ink-space-6), 8vh, var(--ink-space-24));
+    padding: var(--ink-space-8);
+    border-radius: var(--ink-radius-sheet);
+  }
+}
+
+/* On paper there is the sheet alone. */
+@media print {
+  .ink-auth-layout,
+  :root:has(.ink-auth-layout) {
+    background: none;
+  }
+
+  .ink-auth-layout > .ink-top-bar {
+    display: none;
+  }
+}

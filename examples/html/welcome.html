@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Welcome to the garden</title>
+    <!-- From inkframe-html-<version>.tar.gz, unpacked beside this file. -->
+    <script src="inkframe/appearance-head.js"></script>
+    <link rel="stylesheet" href="inkframe/inkframe.css" />
+    <link rel="stylesheet" href="inkframe/base.css" />
+    <!-- Made once from theme/theme.json, with inkframe/theme-cli.js. -->
+    <link rel="stylesheet" href="theme/theme.css" />
+    <link rel="stylesheet" href="app.css" />
+    <script type="module" blocking="render" src="language.js"></script>
+    <script type="module" src="inkframe/components/button/script.js"></script>
+  </head>
+  <body>
+    <div class="ink-auth-layout">
+      <header class="ink-top-bar">
+        <span class="ink-app-name"><span class="ink-app-name-logo"></span>Tansy Lane</span>
+        <a class="ink-button" data-variant="quiet" href="index.html">Skip</a>
+      </header>
+      <main class="ink-auth-layout-sheet">
+        <form action="index.html" class="ink-stack" data-gap="6">
+          <h1 class="ink-heading">Welcome to the garden</h1>
+          <fieldset class="ink-field">
+            <legend class="ink-field-label">What should we remind you of?</legend>
+            <div class="ink-choice">
+              <label class="ink-field-label" for="watering">Watering</label>
+              <input
+                class="ink-checkbox"
+                type="checkbox"
+                id="watering"
+                name="remind"
+                value="watering"
+                checked
+              />
+            </div>
+            <div class="ink-choice">
+              <label class="ink-field-label" for="sowing">Sowing</label>
+              <input
+                class="ink-checkbox"
+                type="checkbox"
+                id="sowing"
+                name="remind"
+                value="sowing"
+                aria-describedby="sowing-help"
+              />
+              <p class="ink-field-help" id="sowing-help">
+                When the soil is warm enough for a seed you have
+              </p>
+            </div>
+            <div class="ink-choice">
+              <label class="ink-field-label" for="visits">Visits</label>
+              <input
+                class="ink-checkbox"
+                type="checkbox"
+                id="visits"
+                name="remind"
+                value="visits"
+              />
+            </div>
+          </fieldset>
+          <button type="submit" class="ink-button" data-size="comfortable">Continue</button>
+        </form>
+      </main>
+    </div>
+  </body>
+</html>

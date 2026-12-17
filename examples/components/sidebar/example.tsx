@@ -19,7 +19,7 @@ export default function Example() {
     <Sidebar>
       <AppName href="#start">Tansy Lane</AppName>
       <SidebarNav aria-label="Main">
-        <SidebarItem href="#beds" aria-current="page">
+        <SidebarItem href="#beds" current>
           <SproutIcon />
           Beds
         </SidebarItem>
