@@ -1,6 +1,6 @@
 # @ezolu/inkframe
 
-InkFrame for HTML: the tokens, the prebuilt styles, the fonts, the icons and the optional scripts. It holds the tokens, themes, the fonts, the icons, headings, text, links, code in a sentence, buttons, form fields, choices, layout parts, an app's name and the appearance switch so far.
+InkFrame for HTML: the tokens, the prebuilt styles, the fonts, the icons and the optional scripts. It holds the tokens, themes, the fonts, the icons, headings, text, links, code in a sentence, buttons, form fields, choices, layout parts, the Ink Frame, an app's name and the appearance switch so far.
 
 | File                    | Holds                                                               |
 | ----------------------- | ------------------------------------------------------------------- |
@@ -283,6 +283,51 @@ Six classes arrange a page, with no script and no spacing of your own. Each look
   </div>
 </main>
 ```
+
+## The Ink Frame
+
+A whole page: the app's navigation on ink around a rounded sheet. From 768px it is a column of 264px beside the sheet. Below that it is a bar at the top and a dock at the bottom. It needs no script.
+
+```html
+<body>
+  <div class="ink-app-frame">
+    <a class="ink-app-frame-skip" href="#content">Skip to content</a>
+    <header class="ink-sidebar">
+      <a class="ink-app-name" href="/"><span class="ink-app-name-logo"></span>Tansy Lane</a>
+      <nav class="ink-sidebar-nav" aria-label="Main">
+        <ul>
+          <li>
+            <a class="ink-sidebar-item" href="/beds" aria-current="page"
+              ><svg class="ink-icon" aria-hidden="true" ...>...</svg>Beds</a
+            >
+          </li>
+        </ul>
+      </nav>
+    </header>
+    <header class="ink-top-bar">
+      <a class="ink-app-name" href="/"><span class="ink-app-name-logo"></span>Tansy Lane</a>
+    </header>
+    <main class="ink-app-frame-sheet" id="content" tabindex="-1">
+      <div class="ink-container" data-size="wide">...</div>
+    </main>
+    <nav class="ink-dock" aria-label="Main">
+      <ul>
+        <li>
+          <a class="ink-dock-item" href="/beds" aria-current="page"
+            ><svg class="ink-icon" aria-hidden="true" ...>...</svg>Beds</a
+          >
+        </li>
+      </ul>
+    </nav>
+  </div>
+</body>
+```
+
+- **Order**: keep the parts in this one. Tab then goes in the order that is seen, and each part is there on its own side of 768px alone.
+- **Sections**: your app writes them in the sidebar and in the dock, and puts `aria-current="page"` on the open one. A dock has room for five.
+- **Scrolling**: the page scrolls, not the sheet. Put the frame in nothing that has `overflow: hidden`.
+- **Edges**: load `base.css`, or take the margin off the `body` yourself. To go up to the edges of a phone, add `viewport-fit=cover` to the page's viewport. The frame keeps clear of the notch and of the line at the bottom.
+- **On the ink** the logo is the one for dark surfaces, in Light too, and quiet buttons have the colours of the ink.
 
 ## Light, Dark and System
 

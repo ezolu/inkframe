@@ -48,6 +48,8 @@ export function misplaced(page: Page): Promise<string[]> {
     };
 
     for (const element of document.body.querySelectorAll("*:not(script)")) {
+      // What is not shown, such as the logo of a theme without one, has no place.
+      if (element.getClientRects().length === 0) continue;
       check(element.getBoundingClientRect(), `<${element.localName}>`);
     }
     const lines: { line: DOMRect; text: Node }[] = [];
