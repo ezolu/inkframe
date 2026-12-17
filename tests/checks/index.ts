@@ -1,6 +1,7 @@
 import type { Page } from "@playwright/test";
 import type { GeneratedRecord } from "../../examples/component-record.ts";
 import { versions, type Version } from "../support/example.ts";
+import { choiceCheck } from "./choice.ts";
 import { contrastCheck } from "./contrast.ts";
 import { fitCheck } from "./fit.ts";
 import { focusCheck } from "./focus.ts";
@@ -22,6 +23,7 @@ export const checks = {
   "answers the keyboard and the pointer": outcomesCheck,
   "meets WCAG 2.2 AA": wcagCheck,
   "is clear in every state": contrastCheck,
+  "keeps a saved Light or Dark": choiceCheck,
   "shows where the focus is": focusCheck,
   "is hit within 44px": touchCheck,
   "fits a narrow screen in every language": fitCheck,

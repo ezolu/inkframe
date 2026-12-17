@@ -33,6 +33,7 @@ A component can merge when all of this is true. Copy the button's folders to sta
 | Answer the keyboard and the pointer   | Every key and click of the record does what the record says                                                 |
 | Meet WCAG 2.2 AA                      | axe finds nothing, in each state, in light and dark                                                         |
 | Be clear in every state               | On the screen, text has 4.5:1 (large text 3:1), icons and the outline of a field 3:1. Disabled controls too |
+| Keep a saved Light or Dark            | Once a person has chosen one, the system's setting changes nothing                                          |
 | Show where the focus is               | Tab changes as much around a control as a 1px line would, by 3:1                                            |
 | Be hit within 44px                    | Whatever its height. A link in a sentence is let off                                                        |
 | Fit a narrow screen in every language | Nothing is wider than 320px or leaves its control, in English, Arabic and Urdu, with long text too          |

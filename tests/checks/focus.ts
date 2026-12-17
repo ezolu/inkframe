@@ -39,7 +39,9 @@ async function nextStop(page: Page): Promise<{ what: string; area: Area } | unde
     const active = document.activeElement;
     if (!active || active === document.body || active.hasAttribute("data-reached")) return;
     active.setAttribute("data-reached", "");
-    const { x, y, width, height } = active.getBoundingClientRect();
+    // A transparent control is drawn by its label, so that is where its focus shows.
+    const label = getComputedStyle(active).opacity === "0" && active.closest("label");
+    const { x, y, width, height } = (label || active).getBoundingClientRect();
     return { x, y, width, height };
   });
   if (!area) return undefined;

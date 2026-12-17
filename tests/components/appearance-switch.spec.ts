@@ -134,30 +134,6 @@ for (const version of versions) {
       await expect(page.locator("body")).toHaveCSS("background-color", dark);
     });
 
-    test("is one stop for Tab, and arrows move the choice", async ({ page, browserName }) => {
-      await open(page, version);
-      await page.keyboard.press(browserName === "webkit" ? "Alt+Tab" : "Tab");
-      await expect(choice(page, "System")).toBeFocused();
-      const option = page.locator("label", { has: choice(page, "System") });
-      await expect(option).toHaveCSS("outline-style", "solid");
-
-      await page.keyboard.press("ArrowLeft");
-
-      await expect(choice(page, "Dark")).toBeFocused();
-      await expect(choice(page, "Dark")).toBeChecked();
-      await expect(page.locator("body")).toHaveCSS("background-color", dark);
-    });
-
-    test("is hit within 44px, though it is 36px tall", async ({ page }) => {
-      await open(page, version);
-      const group = (await page.getByRole("radiogroup").boundingBox())!;
-      expect(group.height).toBe(36);
-
-      const option = (await page.getByText("Dark", { exact: true }).boundingBox())!;
-      await page.mouse.click(option.x + option.width / 2, group.y - 3);
-      await expect(choice(page, "Dark")).toBeChecked();
-    });
-
     test("moves only for a person who has not asked for less motion", async ({ page }) => {
       await page.emulateMedia({ reducedMotion: "no-preference" });
       await open(page, version);

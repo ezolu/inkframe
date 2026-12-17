@@ -25,7 +25,10 @@ export interface View {
   size?: Size;
   /** Instead of the size's own width. */
   width?: number;
+  /** By the system's setting. */
   appearance?: Appearance;
+  /** Saved by the person, whatever their system has. */
+  chosen?: Appearance;
   language?: Language;
   /** With the long form of each text that has one. */
   long?: boolean;
@@ -51,15 +54,21 @@ export async function openExample(
   version: Version,
   view: View = {},
 ): Promise<void> {
-  const { size = "desktop", width, appearance = "light" } = view;
+  const { size = "desktop", width, appearance = "light", chosen } = view;
   const { width: usual, height } = sizes[size];
   // Whatever the last check left pressed or pointed at.
   await page.mouse.move(0, 0);
   await page.mouse.up();
+  // And whatever Light or Dark was chosen there.
+  if (page.url() !== "about:blank") await page.evaluate(() => localStorage.clear());
   await page.setViewportSize({ width: width ?? usual, height });
   await setAppearance(page, appearance);
   await addTranslations(page, component);
   await page.goto(exampleUrl(component, version, view));
+  if (chosen) {
+    await page.evaluate((choice) => localStorage.setItem("ink-appearance", choice), chosen);
+    await page.reload();
+  }
   await settled(page);
 
   // A tall example is seen whole, without scrolling.
@@ -67,7 +76,7 @@ export async function openExample(
   if (whole > height) await page.setViewportSize({ width: width ?? usual, height: whole });
 }
 
-/** The one place that says how a person comes to have an appearance: by their system's setting. */
+/** The system's setting, which a person has until they choose Light or Dark for themselves. */
 export async function setAppearance(page: Page, appearance: Appearance): Promise<void> {
   await page.emulateMedia({ colorScheme: appearance, reducedMotion: "reduce" });
 }

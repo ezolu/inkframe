@@ -11,7 +11,7 @@ Checks that use InkFrame from the outside, as an app would:
 - `support/`: what the checks share. Import `test` from `support/example.ts`: it also fails on a page's errors and on any request to a third party.
 - `screenshots.spec.ts` and `screenshots/`: what each component looks like, one folder per component, taken in Chromium in this repo's Docker image alone. `approval.json` beside the pictures says which ones await design approval (`approvals.ts`). `make check` fails when a picture is missing or is not the one its mark is about.
 
-`make e2e-spec SPEC=button` runs the checks of that record and the component's own spec. Open an example with `openExample` of `support/example.ts`, which takes the size, the appearance, the language and long text. `setAppearance` there is the one place that says how a page comes to be light or dark.
+`make e2e-spec SPEC=button` runs the checks of that record and the component's own spec. Open an example with `openExample` of `support/example.ts`, which takes the size, the appearance, the language and long text. Its `appearance` is the system's setting, which most checks use, and `chosen` is a Light or Dark that the person saved.
 
 Each run has its own container, with no network and none of the computer's ports, named after the clone's folder and what it runs. Several runs fit side by side: make the apps once, then give each run `BUILT=1`, as in `make e2e BUILT=1 ENGINE=firefox`. Traces of what failed are in `test-results/<container>/`.
 

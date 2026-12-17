@@ -46,11 +46,13 @@ export function partsOf(page: Page): Promise<Parts> {
         (element.cloneNode(false) as Element).outerHTML.slice(0, 120);
 
       /** Not hidden, not for a screen reader alone, and not behind something else. */
-      function seen(element: Element, { x, y, width, height }: DOMRect): boolean {
+      function seen(
+        element: Element,
+        { x, y, width, height }: DOMRect,
+        opacityProperty = true,
+      ): boolean {
         if (width < 2 || height < 2) return false;
-        if (!element.checkVisibility({ opacityProperty: true, visibilityProperty: true })) {
-          return false;
-        }
+        if (!element.checkVisibility({ opacityProperty, visibilityProperty: true })) return false;
         for (let up: Element | null = element; up; up = up.parentElement) {
           const { width: across, height: down } = up.getBoundingClientRect();
           if (up.tagName !== "BODY" && getComputedStyle(up).overflow !== "visible") {
@@ -94,10 +96,14 @@ export function partsOf(page: Page): Promise<Parts> {
 
       for (const control of document.body.querySelectorAll<HTMLElement>(controls)) {
         const around = control.getBoundingClientRect();
-        if (control.closest("[aria-hidden=true], [inert]") || !seen(control, around)) continue;
+        // A transparent one is hit all the same: its label may be what shows it.
+        if (control.closest("[aria-hidden=true], [inert]") || !seen(control, around, false)) {
+          continue;
+        }
         const what = markup(control);
         const style = getComputedStyle(control);
-        if (control.matches(outlined)) parts.outlines.push({ ...box(around), what });
+        if (control.matches(outlined) && seen(control, around))
+          parts.outlines.push({ ...box(around), what });
 
         const field = control as HTMLInputElement;
         if (

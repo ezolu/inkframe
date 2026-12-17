@@ -72,6 +72,13 @@ const broken: Record<Kind, Broken[]> = {
       says: /example, light: <svg .* not 3:1/,
     },
   ],
+  "keeps a saved Light or Dark": [
+    {
+      how: "a colour that only the system's setting changes",
+      html: styled("@media (prefers-color-scheme: dark) { .ink-button { background: #333 } }"),
+      says: /example, light chosen: \d+ pixels follow the system/,
+    },
+  ],
   "shows where the focus is": [
     {
       how: "no outline",
@@ -89,6 +96,11 @@ const broken: Record<Kind, Broken[]> = {
       how: "nothing around it to hit",
       html: styled(".ink-button::before { display: none }"),
       says: /is hit within [\d.]+ by 36/,
+    },
+    {
+      how: "a small control that only its label shows",
+      html: `${button}<label><input type="checkbox" style="opacity: 0" />Tell me</label>`,
+      says: /<input .* is hit within/,
     },
   ],
   "fits a narrow screen in every language": [

@@ -2,7 +2,7 @@ import { expect, type Page } from "@playwright/test";
 import type { GeneratedRecord } from "../../examples/component-record.ts";
 import { usedArea } from "../support/areas.ts";
 import { appearances, openExample, type Version } from "../support/example.ts";
-import { distance, Picture } from "../support/pixels.ts";
+import { pixelsThatDiffer } from "../support/pixels.ts";
 import { looksOf } from "../support/records.ts";
 import { perform } from "../support/steps.ts";
 
@@ -20,18 +20,9 @@ export async function samenessCheck(
         await perform(page, steps);
         return page.screenshot({ animations: "disabled", clip: await usedArea(page) });
       };
-      const [first, second] = [await look(one), await look(other)];
-      const dots = first.equals(second) ? 0 : different(new Picture(first), new Picture(second));
-      if (dots > 0) differences.push(`${name}, ${appearance}: ${dots} pixels differ`);
+      const pixels = pixelsThatDiffer(await look(one), await look(other));
+      if (pixels > 0) differences.push(`${name}, ${appearance}: ${pixels} pixels differ`);
     }
   }
   expect(differences, `${one} and ${other}`).toEqual([]);
-}
-
-function different(one: Picture, other: Picture): number {
-  const [{ width, height }, size] = [one.area, other.area];
-  if (width !== size.width || height !== size.height) return width * height;
-  let dots = 0;
-  for (const [x, y] of one.dots(one.area)) if (distance(one.at(x, y), other.at(x, y)) > 2) dots++;
-  return dots;
 }

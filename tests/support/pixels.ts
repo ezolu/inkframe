@@ -72,6 +72,17 @@ export class Picture {
   }
 }
 
+/** How many pixels two screenshots differ in: all of them, if their sizes do. */
+export function pixelsThatDiffer(first: Buffer, second: Buffer): number {
+  if (first.equals(second)) return 0;
+  const [one, other] = [new Picture(first), new Picture(second)];
+  const [{ width, height }, size] = [one.area, other.area];
+  if (width !== size.width || height !== size.height) return width * height;
+  let dots = 0;
+  for (const [x, y] of one.dots(one.area)) if (distance(one.at(x, y), other.at(x, y)) > 2) dots++;
+  return dots;
+}
+
 export interface RenderedColours {
   fill: string;
   text: string;

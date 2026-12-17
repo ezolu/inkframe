@@ -2,7 +2,8 @@
   box-sizing: border-box;
   display: inline-flex;
   gap: var(--ink-space-0-5);
-  height: var(--ink-size-default);
+  max-width: 100%;
+  min-height: var(--ink-size-default);
   margin: 0;
   padding: var(--ink-space-0-5);
   border: var(--ink-border-fine) solid var(--ink-color-input);
@@ -22,12 +23,15 @@
   justify-content: center;
   min-width: var(--ink-size-touch);
   margin: 0;
-  padding: 0 var(--ink-space-3);
+  padding: 5px var(--ink-space-3);
   border-radius: var(--ink-radius-pill);
   color: var(--ink-color-muted-foreground);
   font: 600 14px/20px var(--ink-font-body);
   letter-spacing: normal;
-  white-space: nowrap;
+  /* A label too long for its place takes another line. */
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: break-word;
   cursor: pointer;
   transition:
     background-color var(--ink-motion-feedback),
@@ -37,9 +41,9 @@
 /* The radio covers its label and a little more, so that a finger can hit it. */
 .ink-appearance-switch input {
   position: absolute;
-  inset: calc((100% - var(--ink-size-touch)) / 2) 0;
+  inset: min(0px, (100% - var(--ink-size-touch)) / 2) 0;
   width: 100%;
-  height: var(--ink-size-touch);
+  height: max(100%, var(--ink-size-touch));
   margin: 0;
   opacity: 0;
   cursor: inherit;
@@ -59,7 +63,8 @@
 
 .ink-appearance-switch label:has(:focus-visible) {
   outline: var(--ink-border-focus) solid var(--ink-color-ring);
-  outline-offset: var(--ink-border-focus);
+  /* Just outside the switch's own border, which would hide half of it. */
+  outline-offset: calc(var(--ink-space-0-5) + var(--ink-border-fine));
 }
 
 @media (forced-colors: active) {
