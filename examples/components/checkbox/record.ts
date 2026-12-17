@@ -120,6 +120,12 @@ export default {
       does: "Takes the selection back",
       then: { event: "input", tree: '- checkbox "First order"' },
     },
+    {
+      keys: "Tab",
+      example: "disabled",
+      does: "Passes over what is disabled",
+      then: { focus: "nothing" },
+    },
   ],
   pointer: [
     {

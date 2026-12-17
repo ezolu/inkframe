@@ -90,6 +90,12 @@ export default {
       does: "Moves to an input that can only be read",
       then: { focus: order },
     },
+    {
+      keys: "Tab",
+      example: "disabled",
+      does: "Passes over what is disabled",
+      then: { focus: "nothing" },
+    },
   ],
   pointer: [{ click: city, does: "Puts the cursor in it", then: { focus: city } }],
   accessibility: [

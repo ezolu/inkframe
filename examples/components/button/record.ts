@@ -107,6 +107,12 @@ export default {
       does: "Moves to a button that is loading too, where Enter and Space then do nothing",
       then: { focus: save },
     },
+    {
+      keys: "Tab",
+      example: "disabled",
+      does: "Passes over what is disabled",
+      then: { focus: "nothing" },
+    },
   ],
   pointer: [{ click: save, does: "Presses it", then: { event: "click" } }],
   accessibility: [

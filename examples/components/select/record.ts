@@ -65,6 +65,12 @@ export default {
       does: "Goes to the next choice that starts with it",
       then: { focus: country, tree: '- option "Wales" [selected]' },
     },
+    {
+      keys: "Tab",
+      example: "disabled",
+      does: "Passes over what is disabled",
+      then: { focus: "nothing" },
+    },
   ],
   pointer: [{ click: country, does: "Opens the list", then: { focus: country } }],
   accessibility: [

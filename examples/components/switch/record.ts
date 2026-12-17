@@ -96,6 +96,12 @@ export default {
       does: "Turns it off",
       then: { event: "input", tree: '- switch "Play a sound"' },
     },
+    {
+      keys: "Tab",
+      example: "disabled",
+      does: "Passes over what is disabled",
+      then: { focus: "nothing" },
+    },
   ],
   pointer: [
     {

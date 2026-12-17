@@ -26,7 +26,9 @@ async function expectOutcome(
 ): Promise<void> {
   if (event) await count(page, event);
   await perform(page, steps);
-  if (focus) await expect(find(page, focus), says).toBeFocused();
+  // Some browsers then have the focus on the page itself, and others on their own buttons.
+  if (focus === "nothing") await expect(page.locator(":focus:not(body)"), says).toHaveCount(0);
+  else if (focus) await expect(find(page, focus), says).toBeFocused();
   if (event) await expect.poll(() => counted(page), says).toBe(1);
   if (tree) await expect(page.locator("body"), says).toMatchAriaSnapshot(tree);
 }

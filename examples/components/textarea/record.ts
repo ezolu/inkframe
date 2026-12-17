@@ -84,6 +84,12 @@ export default {
   keyboard: [
     { keys: "Tab", does: "Moves to the textarea", then: { focus: note } },
     { keys: "Enter", from: note, does: "Starts a new line", then: { focus: note, event: "input" } },
+    {
+      keys: "Tab",
+      example: "disabled",
+      does: "Passes over what is disabled",
+      then: { focus: "nothing" },
+    },
   ],
   pointer: [{ click: note, does: "Puts the cursor in it", then: { focus: note } }],
   accessibility: [

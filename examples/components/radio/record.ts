@@ -78,6 +78,12 @@ export default {
       does: "Moves to the one before, and picks it",
       then: { focus: matte, event: "input", tree: '- radio "Matte" [checked]' },
     },
+    {
+      keys: "Tab",
+      example: "disabled",
+      does: "Passes over what is disabled",
+      then: { focus: "nothing" },
+    },
   ],
   pointer: [
     {
@@ -90,7 +96,8 @@ export default {
   accessibility: [
     "Its name comes from the label of the choice it is in. The label picks it too, so a finger can hit either.",
     "Radios with the same name are one stop of Tab. A person moves between them with the arrow keys.",
-    "A disabled radio is passed over by the arrow keys, and some people never find it.",
+    "In a page that reads from right to left, the left arrow goes to the next radio. Safari's own radios do not turn round, so an HTML page needs the radio's script there. Up and down are the same everywhere.",
+    "A disabled radio is passed over by Tab and by the arrow keys, so some people never find it.",
   ],
   recommended: [
     "In a choice group, for two to seven choices that a person should see side by side.",
@@ -126,6 +133,15 @@ export default {
 - radiogroup "Glaze":
   - text: Glaze Matte
   - radio "Matte" [disabled]
+  - text: Glossy
+  - radio "Glossy" [checked] [disabled]`,
+    },
+    "picked-disabled": {
+      shows: "One that was picked and can no longer be, beside one that can",
+      tree: `
+- radiogroup "Glaze":
+  - text: Glaze Matte
+  - radio "Matte"
   - text: Glossy
   - radio "Glossy" [checked] [disabled]`,
     },

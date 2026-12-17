@@ -72,6 +72,7 @@ export default {
     },
   ],
   accessibility: [
+    "The options are the browser's own radios, in HTML and in React. From right to left, most browsers turn the left and right arrows round, and Safari does not. Up and down are the same everywhere.",
     "The name says what is chosen here, since the options alone do not.",
     "A finger can hit each option within 44px, though the switch is 36px tall. Keep other controls out of that area.",
   ],

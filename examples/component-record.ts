@@ -96,7 +96,8 @@ export interface PointerBehaviour extends Behaviour {
 
 /** What a person notices. Every part given must hold. */
 export interface Outcome {
-  focus?: Part;
+  /** "nothing" when Tab has gone past all of it. */
+  focus?: Part | "nothing";
   /** The DOM event that happens, once. */
   event?: string;
   /** Some of what assistive technology is told by then. */

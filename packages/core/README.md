@@ -264,6 +264,8 @@ Several choices share a label, help and an error: the field is then a `fieldset`
 
 They are the browser's own controls, and are sent with a form without any script. With `components/field/script.js` the error of a group works as that of a field, and any of its choices takes it away.
 
+In a page that reads from right to left, the left arrow goes to the next radio. Safari's own radios do not turn round, so load `components/radio/script.js`, as a module, in an app with such a language.
+
 HTML has no attribute for a checkbox that is partly selected. Write `data-indeterminate` on it and load `components/checkbox/script.js`, as a module, or set its `indeterminate` property in a script of your own.
 
 ## Layout

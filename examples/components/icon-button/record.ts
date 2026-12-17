@@ -53,6 +53,12 @@ export default {
     { keys: "Tab", does: "Moves to the button", then: { focus: edit } },
     { keys: "Enter", from: edit, does: "Presses it", then: { focus: edit, event: "click" } },
     { keys: "Space", from: edit, does: "Presses it", then: { focus: edit, event: "click" } },
+    {
+      keys: "Tab",
+      example: "disabled",
+      does: "Passes over what is disabled",
+      then: { focus: "nothing" },
+    },
   ],
   pointer: [{ click: edit, does: "Presses it", then: { event: "click" } }],
   accessibility: [

@@ -79,8 +79,8 @@
   cursor: not-allowed;
 }
 
-/* What has focus keeps its outline, which this would cut off. In React that can be a
-   radio that is picked and cannot be changed, among others that can. */
+/* What has focus keeps its outline, which this would cut off. A radio may be disabled
+   while a person is on it. */
 .ink-radio:is(:disabled, [data-disabled]):not(:focus-visible) {
   mask:
     linear-gradient(#000 0 0) center / calc(100% - 4px) calc(100% - 4px) no-repeat,

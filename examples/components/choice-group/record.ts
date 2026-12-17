@@ -148,6 +148,12 @@ export default {
       does: "Sends the form, or goes to the first group that stops it",
       then: { focus: door, tree: "- alert: Pick how we should send it" },
     },
+    {
+      keys: "Tab",
+      example: "disabled",
+      does: "Passes over what is disabled",
+      then: { focus: "nothing" },
+    },
   ],
   accessibility: [
     "The label of the group is read out with the first choice a person comes to, and so are its help and its error. Each choice then has its own label and help.",
