@@ -1,0 +1,55 @@
+# InkFrame glossary
+
+The terms of InkFrame, one per entry, with the words to avoid for each. Added as they are settled. A term here may name a part that is designed and not built yet: `README.md` says what is.
+
+**Design token**
+A named design value, such as a colour, a size or a duration. Tokens are written once, and the CSS, Tailwind and TypeScript names are generated from them.
+_Avoid_: variable, constant
+
+**Component**
+One control or piece of layout that InkFrame offers in both HTML and React, with the same look and behaviour.
+_Avoid_: widget, element
+
+**Component record**
+The machine-readable description of one component: its properties, states, keyboard behaviour, guidance and both examples.
+_Avoid_: manifest, metadata file
+
+**Theme**
+What an app sets to make InkFrame its own: its name, logo, accent and fonts.
+_Avoid_: skin, brand
+
+**Accent**
+The one colour an app chooses. Its hover, focus and soft shades are generated from it. Status colours never change with it.
+_Avoid_: brand colour, primary colour
+
+**Status colour**
+The colour of success, warning, error or information, the same in every app.
+_Avoid_: semantic colour
+
+**Appearance**
+Light, Dark or System. The person using the app chooses it, and System is the start.
+_Avoid_: theme, mode
+
+**Compact, default, comfortable**
+The three heights of a control: 32px, 36px and 44px.
+_Avoid_: small, medium, large
+
+**Ink Frame**
+The layout with a dark navigation column beside a rounded sheet, and a top bar and dock on phones. Two words for the layout, one word (InkFrame) for the library.
+_Avoid_: shell, app shell
+
+**Sheet**
+The rounded surface of the Ink Frame that holds an app's content.
+_Avoid_: panel, canvas
+
+**Dock**
+The floating navigation at the bottom of the Ink Frame on phones.
+_Avoid_: tab bar, bottom bar
+
+**Catalogue**
+The site that shows every component with its examples.
+_Avoid_: storybook, docs site
+
+**Starter**
+A small app to copy and own. Later versions of InkFrame never change the copy.
+_Avoid_: template, boilerplate

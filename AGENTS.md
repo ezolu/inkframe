@@ -1,0 +1,63 @@
+# InkFrame
+
+InkFrame is a design system for web apps, one design for plain HTML and for React, under the MIT licence (`LICENSE.md`). This file is for anyone, person or agent, who changes this repo. `README.md` says how to set it up and what exists so far.
+
+## Build and test
+
+**Run `make check-fast` before you finish any change.** It takes about a second.
+
+| Command                   | What it does                                                                         |
+| ------------------------- | ------------------------------------------------------------------------------------ |
+| `make check-fast`         | Vite+ (`vp check`) for formatting, lint and types, then the repo's own rules (below) |
+| `make fix`                | Formats, and fixes what the linter can                                               |
+| `make test-pkg PKG=react` | One package's unit tests                                                             |
+| `make check`              | `check-fast`, every unit test and every package's build. CI runs it                  |
+
+Before a pull request merges, run `make check` in full, then the fuller checks for what changed, and say in the pull request which you ran. CI does not run the fuller checks on a pull request while the repo is private. They are not written yet: each command below fails and says so until it is.
+
+| Command                     | What it is for                                                        |
+| --------------------------- | --------------------------------------------------------------------- |
+| `make test-packed`          | Installs the packed packages into clean apps                          |
+| `make e2e-spec SPEC=button` | One component's or journey's browser checks                           |
+| `make e2e`                  | Every browser check                                                   |
+| `make screenshots`          | Compares every screenshot; `make screenshots-update` takes them again |
+| `make release-private`      | Packages a version to try in an app. Publishes nothing                |
+
+The repo's own rules are in `scripts/repo-checks.ts`:
+
+- no path from someone's computer in any file;
+- no dependency from outside npm and this repo, in a `package.json`, pnpm's settings or the lockfile;
+- one version and the MIT licence in every `package.json`;
+- styles say start and end (`margin-inline-start`, `ms-4`), never left and right, since Arabic and Urdu turn the page round.
+
+## How the repo is laid out
+
+- Every folder of `packages/`, `starters/`, `apps/` and `examples/` with a `package.json` is a pnpm workspace, and so is `tests`. Only a dependency's first use changes the root: shared versions go in the catalog of `pnpm-workspace.yaml`.
+- One folder per component: `packages/core/src/components/<name>/`, `packages/react/src/components/<name>/` and `examples/components/<name>/`. A component folder is never named in a list kept by hand. Indexes are generated into a folder named `generated/`, which git ignores (`docs/adr/0003-indexes-are-generated-from-folders.md`).
+- A package with something to generate or build has a `generate` or `build` script, and `make` runs it. A build goes in `dist/`, the one folder a package ships.
+- The scripts of `tests/package.json` stand behind `make test-packed`, `make e2e` and `make screenshots`.
+- A unit test sits beside its code, named `*.test.ts` or `*.test.tsx`. Import from `vite-plus` and `vite-plus/test`, not from `vite` or `vitest`.
+
+## Rules for every change
+
+- Never commit secrets or the files that usually hold them: `.env` (except `.env.example`), `*.pem`, `*.key`. CI scans every pull request with gitleaks.
+- Never commit customer data or screenshots of real accounts. Sample people and businesses are made up.
+- Sign off every commit (`git commit -s`, `CONTRIBUTING.md`).
+- A security issue is reported privately (`SECURITY.md`), never in an issue or pull request.
+- Use the terms of `GLOSSARY.md`. A decision that is hard to reverse is written as an ADR in `docs/adr/`.
+- Say nothing works that does not yet. When something starts to, change `README.md` and this file with it.
+- No `CLAUDE.local.md`, and no `.claude/settings.json` that enables plugins: each contributor chooses their own agent's skills.
+
+## Agent skills
+
+### Issue tracker
+
+Issues live in the GitHub issues of `ezolu/inkframe`. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+The five default triage roles, each label string the same as its name. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: one `GLOSSARY.md` and `docs/adr/` at the root. See `docs/agents/domain.md`.
