@@ -1,0 +1,13 @@
+{
+  "name": "inkframe-tests",
+  "version": "0.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "packed": "node ../scripts/not-yet.ts test-packed",
+    "e2e": "node ../scripts/not-yet.ts e2e",
+    "screenshots": "node ../scripts/not-yet.ts screenshots",
+    "screenshots:update": "node ../scripts/not-yet.ts screenshots-update"
+  }
+}
