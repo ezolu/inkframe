@@ -65,6 +65,35 @@ for (const version of versions) {
       await expect(page.getByRole("alert")).toHaveCount(0);
     });
 
+    test("a click on the button is not lost when leaving the field shows an error", async ({
+      page,
+    }) => {
+      await openExample(page, "field", version, { example: "form" });
+      await name(page).pressSequentially("Sofia Marin");
+      await email(page).pressSequentially("sofia@");
+
+      await submit(page);
+
+      await expect(page.getByRole("alert")).toHaveText([halfEmail]);
+      await expect(email(page)).toBeFocused();
+    });
+
+    test("an error waits for a press that lasts, also when it ends elsewhere", async ({ page }) => {
+      await openExample(page, "field", version, { example: "form" });
+      const button = page.getByRole("button", { name: "Continue" });
+      await email(page).pressSequentially("sofia@");
+      const { y } = (await button.boundingBox())!;
+
+      await button.hover();
+      await page.mouse.down();
+      await page.evaluate(() => new Promise((done) => setTimeout(done, 200)));
+      expect((await button.boundingBox())!.y).toBe(y);
+      await page.mouse.move(5, 5);
+      await page.mouse.up();
+
+      await expect(page.getByRole("alert")).toHaveText([halfEmail]);
+    });
+
     test("a field that a person only passes through is not called wrong", async ({ page }) => {
       await openExample(page, "field", version, { example: "form" });
 
@@ -89,6 +118,23 @@ for (const version of versions) {
     });
   });
 }
+
+test.describe("with a finger", () => {
+  test.use({ hasTouch: true });
+
+  for (const version of versions) {
+    test(`${version}: a tap on the button is not lost either`, async ({ page }) => {
+      await openExample(page, "field", version, { example: "form" });
+      await name(page).pressSequentially("Sofia Marin");
+      await email(page).pressSequentially("sofia@");
+
+      await page.getByRole("button", { name: "Continue" }).tap();
+
+      await expect(page.getByRole("alert")).toHaveText([halfEmail]);
+      await expect(email(page)).toBeFocused();
+    });
+  }
+});
 
 for (const version of versions) {
   /** How far from each side of a control the first of its text is drawn. */

@@ -7,6 +7,7 @@
 // reason without words is told in the browser's. A group of choices has them on its
 // fieldset. One listener serves the whole
 // page, so a field that is added later works too.
+import { afterPress } from "../../press.ts";
 
 type Control = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
 
@@ -111,5 +112,5 @@ listen("focusout", (control, event) => {
   const group = groupOf(control);
   // From one choice to another is not away.
   if (group?.contains((event as FocusEvent).relatedTarget as Node | null)) return;
-  if (tried.has(group ?? control)) check(control);
+  if (tried.has(group ?? control)) afterPress(() => check(control));
 });
