@@ -5,6 +5,7 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
+    "generate": "node ../scripts/generate-records.ts",
     "check": "tsc",
     "build": "vite build"
   },

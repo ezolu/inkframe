@@ -17,7 +17,6 @@ import { tmpdir } from "node:os";
 import { basename, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
-import { componentsWith } from "../scripts/component-folders.ts";
 
 const repo = fileURLToPath(new URL("../", import.meta.url));
 const packages = { "@ezolu/inkframe": "core", "@ezolu/inkframe-react": "react" };
@@ -77,24 +76,28 @@ async function htmlApp(examples: string, core: string, to: string): Promise<void
   cpSync(join(examples, "html"), to, { recursive: true });
   cpSync(join(unpacked, "dist"), join(to, "inkframe"), { recursive: true });
 
-  const components = new URL("../examples/components/", import.meta.url);
-  mkdirSync(join(to, "components"));
-  for (const name of componentsWith("example.html", components)) {
-    const example = readFileSync(join(examples, "components", name, "example.html"), "utf8");
-    writeFileSync(join(to, "components", `${name}.html`), htmlPage(name, example));
+  const scripts = globSync("components/*/script.js", { cwd: join(unpacked, "dist") });
+  for (const file of globSync("components/*/*.html", { cwd: examples })) {
+    const example = readFileSync(join(examples, file), "utf8");
+    mkdirSync(dirname(join(to, file)), { recursive: true });
+    writeFileSync(join(to, file), htmlPage(file, example, scripts));
   }
 }
 
-function htmlPage(name: string, example: string): string {
+/** An example may hold other components too, so its page has every component's script. */
+function htmlPage(title: string, example: string, scripts: string[]): string {
+  const modules = scripts.map(
+    (script) => `    <script type="module" src="../../inkframe/${script}"></script>\n`,
+  );
   return `<!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
-    <title>${name}</title>
-    <link rel="stylesheet" href="../inkframe/inkframe.css" />
-    <link rel="stylesheet" href="../app.css" />
-  </head>
+    <title>${title}</title>
+    <link rel="stylesheet" href="../../inkframe/inkframe.css" />
+    <link rel="stylesheet" href="../../app.css" />
+${modules.join("")}  </head>
   <body>
 ${example}  </body>
 </html>

@@ -7,14 +7,15 @@
   "scripts": {
     "packed": "node clean-apps.ts",
     "e2e": "node browsers.ts",
-    "screenshots": "node ../scripts/not-yet.ts screenshots",
-    "screenshots:update": "node ../scripts/not-yet.ts screenshots-update",
+    "screenshots": "SCREENSHOTS=compare node browsers.ts",
+    "screenshots:update": "SCREENSHOTS=update node browsers.ts",
     "serve": "node serve.ts"
   },
   "devDependencies": {
     "@playwright/test": "catalog:",
     "@types/node": "catalog:",
     "@types/pngjs": "catalog:",
+    "axe-core": "catalog:",
     "pngjs": "catalog:"
   }
 }

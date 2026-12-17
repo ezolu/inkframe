@@ -19,7 +19,7 @@ export default defineConfig({
     },
   },
   test: {
-    include: ["{packages,starters,apps,examples,scripts}/**/*.test.{ts,tsx}"],
+    include: ["{packages,starters,apps,examples,scripts,tests}/**/*.test.{ts,tsx}"],
     exclude: ["**/node_modules/**", ...made],
   },
 });

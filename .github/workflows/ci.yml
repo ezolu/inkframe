@@ -2,8 +2,8 @@
 #
 # While only its makers can read this repository, a pull request and a push to
 # main run this and the secret scan alone, and whoever merges runs the fuller
-# checks named in AGENTS.md first. A job for those needs this condition:
-#   if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/') || github.event.repository.private == false
+# checks named in AGENTS.md first. Those run here for a version's tag, when
+# started by hand, and once anyone can read the repository.
 name: ci
 
 on:
@@ -35,3 +35,25 @@ jobs:
           require-lockfile: true
           cache: true
       - run: make check
+
+  browsers:
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/') || github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        checks:
+          - e2e ENGINE=chromium
+          - e2e ENGINE=firefox
+          - e2e ENGINE=webkit
+          - screenshots
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: pnpm/setup@v3
+        with:
+          node-version-file: .node-version
+          require-lockfile: true
+          cache: true
+      - run: make ${{ matrix.checks }}

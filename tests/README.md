@@ -3,13 +3,15 @@
 Checks that use InkFrame from the outside, as an app would:
 
 - `clean-apps.ts`: packs the packages, installs them into copies of the example apps outside this repo and builds those (`make test-packed`). The browser checks run on the result, never on the source.
-- `components/<name>.spec.ts`: what a person notices about one component, checked on its HTML and its React example alike.
+- `records.spec.ts`: puts every component that has a record through every check of `checks/`, in HTML and in React. A new component is found by its record, with nothing to add here.
+- `broken.spec.ts`: the button broken on purpose, in a way for each check, which must notice. A new check needs one.
+- `components/<name>.spec.ts`: what a record cannot say about one component. Most need none.
 - `journeys/<name>.spec.ts`: what a person can do in an app.
 - `browsers.ts` and `Dockerfile`: run those in Chromium, Firefox and WebKit, the same on every computer (`make e2e`, `make e2e-spec SPEC=button`).
 - `support/`: what the checks share. Import `test` from `support/example.ts`: it also fails on a page's errors and on any request to a third party.
-- `screenshots/`: what each component looks like, one folder per component. A new screenshot is awaiting design approval until a maintainer says otherwise.
+- `screenshots.spec.ts` and `screenshots/`: what each component looks like, one folder per component, taken in Chromium in this repo's Docker image alone. `approval.json` beside the pictures says which ones await design approval (`approvals.ts`). `make check` fails when a picture is missing or is not the one its mark is about.
 
-There are no screenshots yet, and their commands say so.
+`make e2e-spec SPEC=button` runs the checks of that record and the component's own spec. Open an example with `openExample` of `support/example.ts`, which takes the size, the appearance, the language and long text. `setAppearance` there is the one place that says how a page comes to be light or dark.
 
 Each run has its own container, with no network and none of the computer's ports, named after the clone's folder and what it runs. Several runs fit side by side: make the apps once, then give each run `BUILT=1`, as in `make e2e BUILT=1 ENGINE=firefox`. Traces of what failed are in `test-results/<container>/`.
 

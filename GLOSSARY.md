@@ -14,6 +14,10 @@ _Avoid_: widget, element
 The machine-readable description of one component: its properties, states, keyboard behaviour, guidance and both examples.
 _Avoid_: manifest, metadata file
 
+**Component standard**
+What every component must have and pass before it can merge, in `CONTRIBUTING.md`.
+_Avoid_: definition of done, checklist
+
 **Theme**
 What an app sets to make InkFrame its own: its name, logo, accent and fonts.
 _Avoid_: skin, brand

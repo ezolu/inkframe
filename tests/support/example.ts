@@ -1,4 +1,7 @@
-import { test as base, expect, type Page } from "@playwright/test";
+import { test as base, expect, type Frame, type Page } from "@playwright/test";
+import type { Language, Size } from "../../examples/component-record.ts";
+import { recordOf } from "./records.ts";
+import { translate } from "./translate.ts";
 
 export { expect };
 
@@ -6,11 +9,87 @@ export { expect };
 export const versions = ["html", "react"] as const;
 export type Version = (typeof versions)[number];
 
+export const appearances = ["light", "dark"] as const;
+export type Appearance = (typeof appearances)[number];
+
+export const languages = ["en", "ar", "ur"] as const satisfies Language[];
+
+export const sizes: Record<Size, { width: number; height: number }> = {
+  phone: { width: 390, height: 844 },
+  desktop: { width: 1280, height: 800 },
+};
+
+/** How an example is looked at. What is left out is as a new visitor has it, at a desk. */
+export interface View {
+  example?: string;
+  size?: Size;
+  /** Instead of the size's own width. */
+  width?: number;
+  appearance?: Appearance;
+  language?: Language;
+  /** With the long form of each text that has one. */
+  long?: boolean;
+}
+
 /** The page of one component's example, made from the packed packages. */
-export function exampleUrl(component: string, version: Version): string {
-  return version === "html"
-    ? `/html/components/${component}.html`
-    : `/react/component.html?name=${component}`;
+export function exampleUrl(component: string, version: Version, view: View = {}): string {
+  const { example = "example", language, long } = view;
+  const query = new URLSearchParams({
+    ...(version === "react" && { name: component, example }),
+    ...(language && { language }),
+    ...(long && { long: "" }),
+  });
+  const page =
+    version === "html" ? `/html/components/${component}/${example}.html` : "/react/component.html";
+  return query.size > 0 ? `${page}?${query}` : page;
+}
+
+/** Opens one example and waits until it is all there. */
+export async function openExample(
+  page: Page,
+  component: string,
+  version: Version,
+  view: View = {},
+): Promise<void> {
+  const { size = "desktop", width, appearance = "light" } = view;
+  const { width: usual, height } = sizes[size];
+  // Whatever the last check left pressed or pointed at.
+  await page.mouse.move(0, 0);
+  await page.mouse.up();
+  await page.setViewportSize({ width: width ?? usual, height });
+  await setAppearance(page, appearance);
+  await addTranslations(page, component);
+  await page.goto(exampleUrl(component, version, view));
+  await settled(page);
+
+  // A tall example is seen whole, without scrolling.
+  const whole = await page.evaluate(() => document.documentElement.scrollHeight);
+  if (whole > height) await page.setViewportSize({ width: width ?? usual, height: whole });
+}
+
+/** The one place that says how a person comes to have an appearance: by their system's setting. */
+export async function setAppearance(page: Page, appearance: Appearance): Promise<void> {
+  await page.emulateMedia({ colorScheme: appearance, reducedMotion: "reduce" });
+}
+
+const translated = new WeakMap<Page, string>();
+
+/** The texts of a component's record, for every page opened after this. */
+export async function addTranslations(page: Page, component: string): Promise<void> {
+  if (translated.get(page) === component) return;
+  translated.set(page, component);
+  await page.addInitScript(translate, recordOf(component).text);
+}
+
+/** Waits until a page, or a frame of one, has its example and its fonts, and ends its transitions. */
+export async function settled(page: Page | Frame): Promise<void> {
+  await page.waitForFunction(() => document.querySelector("#root")?.childElementCount !== 0);
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    for (const animation of document.getAnimations()) {
+      if (animation.effect?.getComputedTiming().endTime !== Infinity) animation.finish();
+    }
+  });
 }
 
 /**

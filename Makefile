@@ -59,11 +59,11 @@ e2e-spec: $(SITE) ## One component's or journey's browser checks: make e2e-spec 
 	@test -n "$(SPEC)" || { echo "Name a spec: make e2e-spec SPEC=button"; exit 1; }
 	@$(TESTS) e2e "$(SPEC)"
 
-screenshots: build ## Compare every screenshot (not here yet)
-	@$(TESTS) screenshots
+screenshots: $(SITE) ## Compare every screenshot, or one component's: make screenshots SPEC=button SHARD=1/2
+	@$(TESTS) screenshots "$(SPEC)"
 
-screenshots-update: build ## Take the screenshots again (not here yet)
-	@$(TESTS) screenshots:update
+screenshots-update: $(SITE) ## Take the screenshots again: make screenshots-update SPEC=button
+	@$(TESTS) screenshots:update "$(SPEC)"
 
 release-private: ## Package a version to try in an app (not here yet)
 	@node scripts/release-private.ts
