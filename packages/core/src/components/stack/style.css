@@ -1,0 +1,81 @@
+/* Parts under each other, or in a row, with the same space between them. */
+.ink-stack {
+  box-sizing: border-box;
+  display: flex;
+  flex-flow: column nowrap;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: var(--ink-space-4);
+  margin: 0;
+  overflow-wrap: break-word;
+}
+
+.ink-stack:is(ul, ol) {
+  padding: 0;
+  list-style: none;
+}
+
+/* The gap is all the space there is, and no part is wider than the stack. With
+   :where() a part's own class wins over this. */
+:where(.ink-stack) > * {
+  min-width: 0;
+  max-width: 100%;
+  margin-block: 0;
+}
+
+.ink-stack[data-direction="row"] {
+  flex-flow: row wrap;
+  align-items: center;
+}
+
+.ink-stack[data-align="start"] {
+  align-items: flex-start;
+}
+
+.ink-stack[data-align="center"] {
+  align-items: center;
+}
+
+.ink-stack[data-align="end"] {
+  align-items: flex-end;
+}
+
+.ink-stack[data-align="stretch"] {
+  align-items: stretch;
+}
+
+.ink-stack[data-justify="center"] {
+  justify-content: center;
+}
+
+.ink-stack[data-justify="end"] {
+  justify-content: flex-end;
+}
+
+.ink-stack[data-justify="between"] {
+  justify-content: space-between;
+}
+
+.ink-stack[data-gap="1"] {
+  gap: var(--ink-space-1);
+}
+
+.ink-stack[data-gap="2"] {
+  gap: var(--ink-space-2);
+}
+
+.ink-stack[data-gap="3"] {
+  gap: var(--ink-space-3);
+}
+
+.ink-stack[data-gap="6"] {
+  gap: var(--ink-space-6);
+}
+
+.ink-stack[data-gap="8"] {
+  gap: var(--ink-space-8);
+}
+
+.ink-stack[data-gap="12"] {
+  gap: var(--ink-space-12);
+}

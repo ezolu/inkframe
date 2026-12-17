@@ -1,0 +1,15 @@
+/* A surface that lies on the page: a fine line round it, and no shadow. */
+.ink-card {
+  box-sizing: border-box;
+  min-width: 0;
+  margin: 0;
+  /* 16px in a place of up to 320px, and 24px in a wider one. A percentage is of
+     the place it is in, so this is one or the other, and never between. */
+  padding: clamp(var(--ink-space-4), (100% - 320px) * 999, var(--ink-space-6));
+  border: var(--ink-border-fine) solid var(--ink-color-border);
+  border-radius: var(--ink-radius-card);
+  background: var(--ink-color-card);
+  color: var(--ink-color-card-foreground);
+  list-style: none;
+  overflow-wrap: break-word;
+}

@@ -1,0 +1,21 @@
+/* A fine line. It is a border, which forced colours still show. */
+.ink-divider {
+  box-sizing: border-box;
+  flex: none;
+  align-self: stretch;
+  width: auto;
+  height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0 solid var(--ink-color-border);
+  border-block-start-width: var(--ink-border-fine);
+  overflow: visible;
+}
+
+/* As tall as the row it is in. */
+.ink-divider[aria-orientation="vertical"] {
+  width: 0;
+  height: auto;
+  border-block-start-width: 0;
+  border-inline-start-width: var(--ink-border-fine);
+}

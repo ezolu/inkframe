@@ -3,9 +3,12 @@ import { expect, test } from "vite-plus/test";
 
 const read = (file: string) => readFileSync(new URL(`generated/${file}`, import.meta.url), "utf8");
 
-/** A selector without what is in brackets, such as the list in :not(a, b). */
+/**
+ * A selector without what is in brackets, such as the list in :not(a, b). What
+ * :where(.ink-stack) asks for is as needed as without the :where().
+ */
 function outside(selector: string): string {
-  const shorter = selector.replace(/\([^()]*\)/g, "");
+  const shorter = selector.replace(/:where\((\.[\w-]+)[^()]*\)/g, "$1").replace(/\([^()]*\)/g, "");
   return shorter === selector ? selector : outside(shorter);
 }
 
