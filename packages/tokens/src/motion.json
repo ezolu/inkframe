@@ -1,6 +1,20 @@
 {
   "tailwind": null,
   "tokens": {
-    "feedback": { "use": "A control answering the pointer", "value": "150ms" }
+    "feedback": {
+      "use": "A control answering the pointer",
+      "value": "150ms",
+      "reduced": "0ms"
+    },
+    "dialog": {
+      "use": "Dialogs and toggles",
+      "value": "200ms",
+      "reduced": "0ms"
+    },
+    "drawer": {
+      "use": "Drawers and bottom sheets",
+      "value": "300ms",
+      "reduced": "0ms"
+    }
   }
 }

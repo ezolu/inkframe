@@ -14,9 +14,10 @@ execFileSync("tsc", ["-p", "tsconfig.build.json"], {
   stdio: "inherit",
 });
 
-for (const file of ["inkframe.css", "tokens.css", "tailwind.css"]) {
+for (const file of ["inkframe.css", "base.css", "tokens.css", "tailwind.css"]) {
   copyFileSync(new URL(`generated/${file}`, source), new URL(file, dist));
 }
+copyFileSync(new URL("appearance-head.js", source), new URL("appearance-head.js", dist));
 for (const name of componentsWith("style.css", new URL("components/", source))) {
   const css = readFileSync(new URL(`components/${name}/style.css`, source), "utf8");
   mkdirSync(new URL(`components/${name}/`, dist), { recursive: true });

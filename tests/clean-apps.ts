@@ -92,7 +92,9 @@ function htmlPage(title: string, example: string, scripts: string[]): string {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
     <title>${title}</title>
+    <script src="../../inkframe/appearance-head.js"></script>
     <link rel="stylesheet" href="../../inkframe/inkframe.css" />
+    <link rel="stylesheet" href="../../inkframe/base.css" />
     <link rel="stylesheet" href="../../app.css" />
 ${modules.join("")}  </head>
   <body>

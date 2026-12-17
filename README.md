@@ -1,6 +1,6 @@
 # InkFrame
 
-InkFrame is a design system for web apps: one design, for plain HTML and for React. It is at its very start: the first design tokens and one button, in HTML and in React, with the checks that every later component goes through. Its design is awaiting approval. There is no release yet. A maintainer can package a private version, which you can [try in an app](#try-a-private-version).
+InkFrame is a design system for web apps: one design, for plain HTML and for React. It is at its very start: the design tokens, a button and a switch for Light, Dark and System, in HTML and in React, with the checks that every later component goes through. Its design is awaiting approval. There is no release yet. A maintainer can package a private version, which you can [try in an app](#try-a-private-version).
 
 ## Work on it
 
@@ -26,7 +26,7 @@ A private version is a folder that someone hands you. It holds:
 
 | File                                 | For                                                                   |
 | ------------------------------------ | --------------------------------------------------------------------- |
-| `ezolu-inkframe-<version>.tgz`       | Apps that install packages: the styles and tokens                     |
+| `ezolu-inkframe-<version>.tgz`       | Apps that install packages: styles, tokens, scripts                   |
 | `ezolu-inkframe-react-<version>.tgz` | React apps, beside the first                                          |
 | `inkframe-html-<version>.tar.gz`     | Apps without Node.js: the same styles and scripts, ready to be served |
 | `RELEASE-NOTES.md`                   | What changed                                                          |
@@ -72,7 +72,7 @@ git diff --cached | grep -nE '^\+.*(file:|link:|ezolu-inkframe.*\.tgz)'
 
 | Folder            | Holds                                                                 | Today   |
 | ----------------- | --------------------------------------------------------------------- | ------- |
-| `packages/tokens` | The design tokens everything else is generated from                   | Started |
+| `packages/tokens` | The design tokens everything else is generated from                   | Working |
 | `packages/core`   | `@ezolu/inkframe`: styles, fonts, icons and optional scripts for HTML | Started |
 | `packages/react`  | `@ezolu/inkframe-react`: typed React components                       | Started |
 | `packages/icons`  | The icons, for React and as SVG                                       | Empty   |

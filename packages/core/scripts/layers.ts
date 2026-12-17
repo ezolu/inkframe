@@ -3,7 +3,7 @@
 const order = "@layer theme, base, components, utilities;";
 
 /** A stylesheet that puts the styles in one layer, whichever file an app loads first. */
-export function inLayer(layer: "theme" | "components", css: string): string {
+export function inLayer(layer: "theme" | "base" | "components", css: string): string {
   const refused = /^\s*@(?:import|layer)\b/m.exec(css);
   if (refused) throw new Error(`Styles cannot hold ${refused[0].trim()}: they are put in a layer`);
   const indented = css.trimEnd().replace(/^(?=.)/gm, "  ");

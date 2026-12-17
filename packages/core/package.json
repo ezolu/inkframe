@@ -10,6 +10,8 @@
   "type": "module",
   "exports": {
     "./tokens": "./src/generated/tokens.ts",
+    "./appearance": "./src/appearance.ts",
+    "./appearance-head.js": "./src/appearance-head.js",
     "./components/*": "./src/components/*/script.ts",
     "./components/*.css": "./src/components/*/style.css",
     "./*.css": "./src/generated/*.css"
@@ -20,6 +22,11 @@
         "types": "./dist/generated/tokens.d.ts",
         "default": "./dist/generated/tokens.js"
       },
+      "./appearance": {
+        "types": "./dist/appearance.d.ts",
+        "default": "./dist/appearance.js"
+      },
+      "./appearance-head.js": "./dist/appearance-head.js",
       "./components/*": {
         "types": "./dist/components/*/script.d.ts",
         "default": "./dist/components/*/script.js"

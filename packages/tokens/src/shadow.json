@@ -1,0 +1,15 @@
+{
+  "tailwind": "shadow",
+  "tokens": {
+    "floating": {
+      "use": "A menu, a popover, a toast or the dock. What lies on the page has a border instead",
+      "light": "0 1px 2px rgb(32 32 30 / 0.08), 0 8px 24px rgb(32 32 30 / 0.14)",
+      "dark": "0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.4)"
+    },
+    "overlay": {
+      "use": "A dialog, a drawer or a bottom sheet",
+      "light": "0 2px 6px rgb(32 32 30 / 0.08), 0 24px 64px rgb(32 32 30 / 0.22)",
+      "dark": "0 2px 6px rgb(0 0 0 / 0.3), 0 24px 64px rgb(0 0 0 / 0.55)"
+    }
+  }
+}
