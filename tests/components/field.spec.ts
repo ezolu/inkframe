@@ -164,19 +164,19 @@ for (const version of versions) {
     test("an email address reads from left to right, and stands where the page starts", async ({
       page,
     }) => {
-      const replyTo = page.locator(".ink-input");
+      const replyTo = page.getByRole("textbox");
       await openExample(page, "field", version, { example: "left-to-right", language: "ar" });
       expect((await room(page, replyTo)).right).toBeLessThan(20);
 
       // A part of the page that itself reads from left to right starts at the left.
-      await page.locator(".ink-field").evaluate((field) => field.setAttribute("dir", "ltr"));
+      await replyTo.locator("..").evaluate((field) => field.setAttribute("dir", "ltr"));
       expect((await room(page, replyTo)).left).toBeLessThan(20);
     });
 
     test("an email input does so without being told", async ({ page }) => {
       await openExample(page, "field", version, { example: "invalid", language: "ur" });
-      await expect(page.locator(".ink-input")).toHaveCSS("direction", "ltr");
-      expect((await room(page, page.locator(".ink-input"))).right).toBeLessThan(20);
+      await expect(page.getByRole("textbox")).toHaveCSS("direction", "ltr");
+      expect((await room(page, page.getByRole("textbox"))).right).toBeLessThan(20);
     });
   });
 
@@ -219,9 +219,10 @@ for (const component of ["input", "textarea", "select"]) {
         test(`${version}, ${appearance}: rest, invalid and focus are drawn differently`, async ({
           page,
         }) => {
+          const control = page.getByRole(component === "select" ? "combobox" : "textbox");
           /** The colour of each pixel down from 5px above the control's top, to 4px inside it. */
           const edge = async () => {
-            const { x, y, width } = (await page.locator(".ink-" + component).boundingBox())!;
+            const { x, y, width } = (await control.boundingBox())!;
             const picture = await Picture.of(page);
             return Array.from(
               { length: 9 },
@@ -239,7 +240,7 @@ for (const component of ["input", "textarea", "select"]) {
           expect(rest[5], "the line at rest").toBe(expected.rest);
           expect(rest).not.toContain(expected.focus);
 
-          await page.locator(".ink-" + component).focus();
+          await control.focus();
           const focused = await edge();
           expect(focused.slice(1, 3), "2px round it").toEqual([expected.focus, expected.focus]);
           expect(focused[4], "a gap before the line").toBe(rest[4]);

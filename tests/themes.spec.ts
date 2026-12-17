@@ -38,7 +38,7 @@ for (const version of versions) {
       expect((await renderedColours(page.getByRole("button"))).fill).toBe(accent);
 
       await openExample(page, "app-name", version);
-      await expect(page.locator(".ink-app-name-logo")).toBeVisible();
+      await expect(page.getByRole("link", { name: "Tansy Lane" }).locator("span")).toBeVisible();
     }
   });
 }

@@ -83,7 +83,10 @@ for (const version of versions) {
     const colour = async (component: string) => {
       await openExample(page, component, version);
       await settled(page);
-      const logo = (await page.locator(".ink-app-name-logo").boundingBox())!;
+      const logo = (await page
+        .getByRole("link", { name: "Tansy Lane" })
+        .locator("span")
+        .boundingBox())!;
       return (await Picture.of(page)).colours(logo).text;
     };
     expect(distance(await colour("top-navigation"), await colour("app-name"))).toBeGreaterThan(30);

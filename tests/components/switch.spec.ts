@@ -4,7 +4,7 @@ import { Picture } from "../support/pixels.ts";
 
 /** Which end of the switch has its round part, by what is drawn at the middle of each end. */
 async function end(page: Page): Promise<"left" | "right"> {
-  const { x, y, height } = (await page.locator(".ink-switch").boundingBox())!;
+  const { x, y, height } = (await page.getByRole("switch").boundingBox())!;
   const picture = await Picture.of(page);
   // The middle of the track has the track's own colour, a round part or not.
   const track = picture.at(x + 18, y + height / 2);
