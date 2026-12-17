@@ -1,6 +1,8 @@
 import { defineConfig, devices } from "@playwright/test";
 
 const port = process.env.PORT || "4173";
+/** What reads nothing but colours, which are the same in every browser. */
+const oneBrowser = "themes.spec.ts";
 const ci = Boolean(process.env.CI);
 
 export default defineConfig({
@@ -37,8 +39,8 @@ export default defineConfig({
         launchOptions: { args: ["--disable-partial-raster"] },
       },
     },
-    { name: "firefox", use: devices["Desktop Firefox"] },
-    { name: "webkit", use: devices["Desktop Safari"] },
+    { name: "firefox", testIgnore: oneBrowser, use: devices["Desktop Firefox"] },
+    { name: "webkit", testIgnore: oneBrowser, use: devices["Desktop Safari"] },
   ],
   webServer: {
     command: "node serve.ts",

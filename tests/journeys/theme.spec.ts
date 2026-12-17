@@ -9,23 +9,10 @@ import {
   versions,
 } from "../support/example.ts";
 import { Picture, renderedColours } from "../support/pixels.ts";
+import { accents, themeStyles } from "../support/theme.ts";
 
 const button = (page: Page) => page.getByRole("button", { name: "Save changes" });
 const logo = (page: Page) => page.locator("header span span");
-
-/** Makes a theme's styles in the browser, as a page that helps to choose one would. */
-async function wear(page: Page, theme: { name: string; accent: string }): Promise<void> {
-  const css = await page.evaluate(async (theme) => {
-    const script = "/html/inkframe/theme.js";
-    const { contrastProblems, themeCss } = (await import(script)) as {
-      contrastProblems: (theme: object) => object[];
-      themeCss: (theme: object) => string;
-    };
-    if (contrastProblems(theme).length > 0) throw new Error("An unsafe accent");
-    return themeCss(theme);
-  }, theme);
-  await page.addStyleTag({ content: css });
-}
 
 async function open(page: Page, version: string, appearance: Appearance): Promise<void> {
   await setAppearance(page, appearance);
@@ -70,18 +57,15 @@ for (const version of versions) {
     }
   });
 
-  for (const [name, accent] of Object.entries({
-    coral: "#c4402f",
-    indigo: "#4f46e5",
-    teal: "#0f766e",
-  })) {
+  for (const [name, accent] of Object.entries({ coral: "#c4402f", ...accents })) {
     test(`${version}: ${name} is clear on the screen, and leaves the status colours`, async ({
       page,
     }) => {
       for (const appearance of appearances) {
         await open(page, version, appearance);
         const before = await statusColours(page);
-        await wear(page, { name: "Tansy Lane", accent });
+        const content = await themeStyles(page, { name: "Tansy Lane", accent });
+        await page.addStyleTag({ content });
 
         if (appearance === "light") {
           expect((await renderedColours(button(page))).fill).toBe(accent);

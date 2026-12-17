@@ -64,7 +64,7 @@ if (SCREENSHOTS && process.exitCode === 0) {
 
 /** The whole file name, so that "button" is not also "icon-button". */
 function files(): string[] {
-  const named = components.length > 0 ? ["records", ...specs] : specs;
+  const named = components.length > 0 ? ["records", "themes", ...specs] : specs;
   return named.map((name) => `/${name}\\.spec\\.ts$`);
 }
 
