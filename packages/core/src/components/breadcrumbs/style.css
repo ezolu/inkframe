@@ -1,0 +1,79 @@
+/* Where a page is, from the start of the app to the page itself. All of it is
+   there in every place: a path too long for one line goes on in the next. */
+.ink-breadcrumbs {
+  box-sizing: border-box;
+  min-width: 0;
+  margin: 0;
+}
+
+.ink-breadcrumbs ol {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--ink-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Each line is 44px high, so that a finger hits the right one
+   of two links under each other. */
+.ink-breadcrumbs li {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--ink-space-2);
+  min-width: 0;
+  min-height: var(--ink-size-touch);
+  margin: 0;
+  padding: 0;
+  color: var(--ink-color-muted-foreground);
+  font: 600 14px/20px var(--ink-font-body);
+  letter-spacing: normal;
+}
+
+/* A sign that Unicode turns round in text that runs from right to left, so that it
+   always points onwards. A screen reader passes it by. */
+.ink-breadcrumbs li + li::before {
+  content: "›";
+  content: "›" / "";
+}
+
+.ink-breadcrumb {
+  position: relative;
+  box-sizing: border-box;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border-radius: var(--ink-space-1);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: color var(--ink-motion-feedback);
+}
+
+.ink-breadcrumb:any-link::before {
+  content: "";
+  position: absolute;
+  inset: min(0px, (100% - var(--ink-size-touch)) / 2);
+}
+
+.ink-breadcrumb[aria-current] {
+  color: var(--ink-color-foreground);
+}
+
+.ink-breadcrumb:focus-visible {
+  outline: var(--ink-border-focus) solid var(--ink-color-ring);
+  outline-offset: var(--ink-border-focus);
+}
+
+@media (hover: hover) {
+  .ink-breadcrumb:any-link:hover {
+    color: var(--ink-color-foreground);
+    text-decoration: underline 2px;
+    text-underline-offset: 0.2em;
+  }
+}
