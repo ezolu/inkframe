@@ -47,6 +47,22 @@
     "design": "awaiting design approval",
     "sha256": "829afe6fb8e31f1507bdfb8880546e1d1f4a12892aaf24de51f817748ea997cf"
   },
+  "picked-disabled-desktop-dark.png": {
+    "design": "awaiting design approval",
+    "sha256": "994c4edbb42af4b07b84503e1223707dc1dd460e2392a1a476733b25c6c9a01a"
+  },
+  "picked-disabled-desktop-light.png": {
+    "design": "awaiting design approval",
+    "sha256": "848cbe1c2daab3a41de7e03911d69bf796671bb735a267eb797edbe72c6752d8"
+  },
+  "picked-disabled-phone-dark.png": {
+    "design": "awaiting design approval",
+    "sha256": "dd33f2ff5de10959fbf3695223c552a4bc3fa1df7fa55592756b816f06165ad0"
+  },
+  "picked-disabled-phone-light.png": {
+    "design": "awaiting design approval",
+    "sha256": "37528e89ab3b647deddc362d50a2f04d5b0ce0e8760fbd2079fc56df3084a5ce"
+  },
   "selected-desktop-dark.png": {
     "design": "awaiting design approval",
     "sha256": "21f95006421a94732618f838e1ca647038234d861a3faaa6b7b2605c69bd8102"
