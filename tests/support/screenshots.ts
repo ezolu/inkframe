@@ -6,7 +6,7 @@ import { reachedStates } from "./records.ts";
 export type Screenshot = { file: string; appearance: Appearance } & (
   | {
       /** The example in every language, with its usual text and with long text. */
-      sheet: { example: string; size: Size; fillsScreen: boolean };
+      overview: { example: string; size: Size; fillsScreen: boolean };
     }
   | { state: { view: View; steps: Step[] } }
 );
@@ -18,7 +18,7 @@ export function screenshotsOf(record: GeneratedRecord): Screenshot[] {
       (["phone", "desktop"] as const).map((size) => ({
         file: `${id}-${size}-${appearance}.png`,
         appearance,
-        sheet: { example: id, size, fillsScreen },
+        overview: { example: id, size, fillsScreen },
       })),
     ),
     ...reachedStates(record).map(({ name, example, size, do: steps }) => ({

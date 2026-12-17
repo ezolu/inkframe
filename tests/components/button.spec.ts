@@ -156,6 +156,22 @@ test("in HTML, an app can start and end it, and gets its button back as it was",
   expect(await button.evaluate((element) => element.outerHTML)).toBe(before);
 });
 
+test("what is read out is not seen, also where the button's styles are not loaded", async ({
+  page,
+}) => {
+  await page.route("**/inkframe/inkframe.css", (route) =>
+    route.fulfill({ contentType: "text/css", body: "" }),
+  );
+  await openExample(page, "button", "html", { example: "form" });
+  await sentForms(page);
+  await page.getByRole("button", { name: "Save changes" }).click();
+
+  const readOut = page.getByRole("status");
+  await expect(readOut).toHaveText("Saving");
+  await expect(readOut).toHaveCSS("clip-path", "inset(50%)");
+  expect(await readOut.boundingBox()).toMatchObject({ width: 1, height: 1 });
+});
+
 test("in HTML, a page that Back returns to can be sent again", async ({ page }) => {
   await openExample(page, "button", "html", { example: "form" });
   await sentForms(page);

@@ -27,7 +27,7 @@
 
 .ink-app-name:focus-visible {
   outline: var(--ink-border-focus) solid var(--ink-color-ring);
-  outline-offset: 2px;
+  outline-offset: var(--ink-border-focus);
 }
 
 /* The app's theme gives it the logo, and shows it. Without one there is the name alone. */

@@ -4,7 +4,7 @@ import { usedArea } from "./support/areas.ts";
 import { expect, openExample, test, versions } from "./support/example.ts";
 import { recordOf, records } from "./support/records.ts";
 import { screenshotsOf } from "./support/screenshots.ts";
-import { openSheet } from "./support/sheet.ts";
+import { openOverview } from "./support/overview.ts";
 import { perform } from "./support/steps.ts";
 
 // The pictures are taken of the HTML version, and the React version must match.
@@ -16,8 +16,8 @@ for (const record of records) {
     for (const version of taken) {
       test(`${name} ${version}: ${screenshot.file}`, async ({ page }) => {
         const path = [name, screenshot.file];
-        if ("sheet" in screenshot) {
-          await openSheet(page, name, version, screenshot);
+        if ("overview" in screenshot) {
+          await openOverview(page, name, version, screenshot);
           await expect(page).toHaveScreenshot(path, { fullPage: true });
         } else {
           const { view, steps } = screenshot.state;
@@ -38,7 +38,7 @@ if (process.env.SCREENSHOTS !== "update" && records.some(({ name }) => name === 
   ] as const) {
     test(`fails for ${how}`, async ({ page }) => {
       const screenshot = screenshotsOf(recordOf("button"))[0]!;
-      if (!("sheet" in screenshot)) throw new Error("The first picture is not a sheet");
+      if (!("overview" in screenshot)) throw new Error("The first picture is not an overview");
       await page.route("**/html/components/button/example.html*", async (route) => {
         const body = await (await route.fetch()).text();
         await route.fulfill({
@@ -46,7 +46,7 @@ if (process.env.SCREENSHOTS !== "update" && records.some(({ name }) => name === 
           body: body.replace("</head>", `<style>${css}</style></head>`),
         });
       });
-      await openSheet(page, "button", "html", screenshot);
+      await openOverview(page, "button", "html", screenshot);
 
       const compared = expect(page).toHaveScreenshot(["button", screenshot.file], {
         fullPage: true,

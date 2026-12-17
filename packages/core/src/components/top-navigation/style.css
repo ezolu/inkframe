@@ -4,12 +4,6 @@
 .ink-top-navigation {
   /* How wide what is in it gets, which lines it up with the content under it. */
   --ink-top-navigation-width: 100%;
-  /* What is on the ink has its focus and its quiet buttons in the colours of the ink. */
-  --ink-color-ring: var(--ink-color-sidebar-ring);
-  --ink-color-secondary: var(--ink-color-sidebar);
-  --ink-color-secondary-hover: var(--ink-color-sidebar-accent);
-  --ink-color-secondary-active: var(--ink-color-sidebar-accent);
-  --ink-color-secondary-foreground: var(--ink-color-sidebar-accent-foreground);
 
   container-type: inline-size;
   box-sizing: border-box;

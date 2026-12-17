@@ -1,13 +1,6 @@
 /* A column of ink: the app's name, its sections, and whatever else goes above or
    below them. */
 .ink-sidebar {
-  /* What is on the ink has its focus and its quiet buttons in the colours of the ink. */
-  --ink-color-ring: var(--ink-color-sidebar-ring);
-  --ink-color-secondary: var(--ink-color-sidebar);
-  --ink-color-secondary-hover: var(--ink-color-sidebar-accent);
-  --ink-color-secondary-active: var(--ink-color-sidebar-accent);
-  --ink-color-secondary-foreground: var(--ink-color-sidebar-accent-foreground);
-
   box-sizing: border-box;
   display: flex;
   flex-direction: column;

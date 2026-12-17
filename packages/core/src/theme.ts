@@ -5,6 +5,7 @@ import { contrast } from "./generated/contrast.ts";
 import { pairs } from "./generated/pairs.ts";
 import { type TokenName, tokens } from "./generated/tokens.ts";
 import { toHex, toOklch } from "./oklch.ts";
+import { inkSurfaces } from "./on-ink.ts";
 
 /** What an app sets to make InkFrame its own. It is kept as JSON. */
 export interface Theme {
@@ -53,8 +54,7 @@ type Colours = Record<string, string>;
 type Fields = Record<string, unknown>;
 
 const appearances = ["light", "dark"] as const;
-const white = "#ffffff";
-const ink = "#151513";
+const { light: white, dark: ink } = tokens["color-primary-foreground"];
 const systemFonts = {
   heading: "system-ui, sans-serif",
   body: "system-ui, sans-serif",
@@ -162,7 +162,7 @@ function logoCss(logo: string | Pair): string {
   return [
     appearanceCss([shown, image(logo.light)], [image(logo.dark)], place),
     // The navigation is ink in both. As specific as the rules for Dark, and after them.
-    rule(`:root :is(.ink-sidebar, .ink-top-bar, .ink-top-navigation) ${place}`, [image(logo.dark)]),
+    rule(`:root :is(${inkSurfaces.join(", ")}) ${place}`, [image(logo.dark)]),
   ].join("\n");
 }
 

@@ -3,8 +3,10 @@
 // forms and the icons.
 import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { iconSvg, licence, readIcons } from "@ezolu/inkframe-icons";
+import { rule } from "../../tokens/src/appearance-css.ts";
 import { componentsWith } from "../../../scripts/component-folders.ts";
 import { copyFonts, fontsCss } from "./fonts.ts";
+import { inkSurfaces, onInk } from "../src/on-ink.ts";
 import { inLayer } from "./layers.ts";
 
 const tokens = new URL("../../tokens/generated/", import.meta.url);
@@ -14,7 +16,10 @@ const out = new URL("../src/generated/", import.meta.url);
 mkdirSync(out, { recursive: true });
 
 const read = (file: URL) => readFileSync(file, "utf8");
-const tokensCss = inLayer("theme", read(new URL("tokens.css", tokens)));
+const tokensCss = inLayer(
+  "theme",
+  `${read(new URL("tokens.css", tokens))}\n${rule(inkSurfaces.join(", "), onInk)}`,
+);
 const fonts = inLayer("theme", fontsCss());
 const styles = componentsWith("style.css", components).map((name) =>
   inLayer("components", read(new URL(`${name}/style.css`, components))),
@@ -29,7 +34,7 @@ for (const file of ["tailwind.css", "tokens.ts"]) {
 }
 
 // What the tokens' own tests use, and the maker of a theme too.
-for (const file of ["appearance-css.ts", "contrast.ts", "pairs.ts"]) {
+for (const file of ["appearance-css.ts", "contrast.ts", "pairs.ts", "srgb.ts"]) {
   copyFileSync(new URL(`../../tokens/src/${file}`, import.meta.url), new URL(file, out));
 }
 

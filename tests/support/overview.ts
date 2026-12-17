@@ -17,13 +17,13 @@ const gap = 16;
  * and with long text, each in a frame as wide as the screen it stands for. One
  * picture then shows what would take six.
  */
-export async function openSheet(
+export async function openOverview(
   page: Page,
   component: string,
   version: Version,
-  { sheet, appearance }: Extract<Screenshot, { sheet: object }>,
+  { overview, appearance }: Extract<Screenshot, { overview: object }>,
 ): Promise<void> {
-  const { example, size, fillsScreen } = sheet;
+  const { example, size, fillsScreen } = overview;
   const { width, height } = sizes[size];
   const columns = size === "phone" ? languages.length : 1;
   const frames = [false, true].flatMap((long) =>

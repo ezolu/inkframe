@@ -14,7 +14,7 @@ InkFrame for HTML: the tokens, the prebuilt styles, the fonts, the icons and the
 | `components/<name>`     | The script of a component that needs one                            |
 | `icons/<name>.svg`      | One icon, to put in the markup (below)                              |
 | `fonts.css`             | The fonts alone, whose files are in `fonts/`                        |
-| `tokens.css`            | The tokens alone                                                    |
+| `tokens.css`            | The tokens alone, with those that differ on the navigation's ink    |
 | `components/<name>.css` | One component alone, to load beside `tokens.css` and `fonts.css`    |
 | `tailwind.css`          | The theme for an app's own Tailwind CSS, which has to be 4 or later |
 | `tokens`                | The tokens in JavaScript, with their types                          |

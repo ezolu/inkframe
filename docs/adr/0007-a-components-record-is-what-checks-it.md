@@ -7,7 +7,7 @@ Every component is described once, in `examples/components/<name>/record.ts`: it
 - **Checks see what a person sees**: roles, names and colours on the screen. None knows a class or the markup, so a component can be rebuilt without touching them.
 - **An example is written in English alone**, as its readers copy it. The checks put the record's translations in its place as the page is drawn, the same way for both versions.
 - **Each check has an example made to fail it** (`tests/broken.spec.ts`), so that a check that stops checking is noticed.
-- **A screenshot is one picture for both versions.** A sheet holds an example in three languages, with usual and with long text, so that a size and an appearance take one picture and not six. Stored pictures are of Chromium. In every browser the HTML and the React version are compared with each other on the screen.
+- **A screenshot is one picture for both versions.** An overview holds an example in three languages, with usual and with long text, so that a size and an appearance take one picture and not six. Stored pictures are of Chromium. In every browser the HTML and the React version are compared with each other on the screen.
 - **A screenshot is marked `awaiting design approval` until a maintainer changes that**, beside the picture's hash. A picture that changes awaits approval again.
 
 ## Considered options

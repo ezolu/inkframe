@@ -1,13 +1,6 @@
 /* A bar of ink across the top of a page. The first part is at its start, and the
    others are at its end. */
 .ink-top-bar {
-  /* What is on the ink has its focus and its quiet buttons in the colours of the ink. */
-  --ink-color-ring: var(--ink-color-sidebar-ring);
-  --ink-color-secondary: var(--ink-color-sidebar);
-  --ink-color-secondary-hover: var(--ink-color-sidebar-accent);
-  --ink-color-secondary-active: var(--ink-color-sidebar-accent);
-  --ink-color-secondary-foreground: var(--ink-color-sidebar-accent-foreground);
-
   box-sizing: border-box;
   display: flex;
   align-items: center;

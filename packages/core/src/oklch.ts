@@ -1,3 +1,5 @@
+import { fromLight, toLight } from "./generated/srgb.ts";
+
 /**
  * A colour by how light it looks (0 to 1), how strong it is, and its hue. The
  * same lightness looks equally light in every hue, which sRGB does not give.
@@ -12,10 +14,7 @@ export interface Oklch {
 
 /** From #rrggbb. */
 export function toOklch(colour: string): Oklch {
-  const [r = 0, g = 0, b = 0] = [1, 3, 5].map((at) => {
-    const part = parseInt(colour.slice(at, at + 2), 16) / 255;
-    return part <= 0.04045 ? part / 12.92 : ((part + 0.055) / 1.055) ** 2.4;
-  });
+  const [r, g, b] = toLight(colour);
   const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
   const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
   const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
@@ -39,17 +38,10 @@ export function toHex({ lightness, chroma, hue }: Oklch): string {
       else strong = middle;
     }
   }
-  const parts = linear(lightness, weak, hue).map((part) => {
-    const held = Math.min(1, Math.max(0, part));
-    const encoded = held <= 0.0031308 ? held * 12.92 : 1.055 * held ** (1 / 2.4) - 0.055;
-    return Math.round(encoded * 255)
-      .toString(16)
-      .padStart(2, "0");
-  });
-  return `#${parts.join("")}`;
+  return fromLight(linear(lightness, weak, hue));
 }
 
-function linear(lightness: number, chroma: number, hue: number): number[] {
+function linear(lightness: number, chroma: number, hue: number): [number, number, number] {
   const a = chroma * Math.cos(hue);
   const b = chroma * Math.sin(hue);
   const l = (lightness + 0.3963377774 * a + 0.2158037573 * b) ** 3;

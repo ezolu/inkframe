@@ -65,8 +65,8 @@
 }
 
 .ink-button:focus-visible {
-  outline: 2px solid var(--ink-color-ring);
-  outline-offset: 2px;
+  outline: var(--ink-border-focus) solid var(--ink-color-ring);
+  outline-offset: var(--ink-border-focus);
 }
 
 @media (hover: hover) {
@@ -146,16 +146,4 @@
   to {
     transform: rotate(1turn);
   }
-}
-
-/* Read out, and not seen. */
-.ink-announcement {
-  position: fixed;
-  inset-block-start: 0;
-  inset-inline-start: 0;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
 }

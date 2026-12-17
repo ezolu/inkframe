@@ -33,16 +33,16 @@ const english: PaginationLabels = {
 };
 
 /**
- * The first page, the last, and the open one with its neighbours. Each 0 stands for
- * those that are left out. There are always seven, so nothing moves along the line
- * from one page to the next.
+ * The first page, the last, and the open one with its neighbours. A gap stands for those
+ * that are left out. There are always seven, so nothing moves along the line from one
+ * page to the next.
  */
-function choices(page: number, pages: number): number[] {
+function choices(page: number, pages: number): (number | "gap")[] {
   const count = (from: number, length: number) => Array.from({ length }, (_, at) => from + at);
   if (pages <= 7) return count(1, pages);
-  if (page <= 4) return [...count(1, 5), 0, pages];
-  if (page > pages - 4) return [1, 0, ...count(pages - 4, 5)];
-  return [1, 0, ...count(page - 1, 3), 0, pages];
+  if (page <= 4) return [...count(1, 5), "gap", pages];
+  if (page > pages - 4) return [1, "gap", ...count(pages - 4, 5)];
+  return [1, "gap", ...count(page - 1, 3), "gap", pages];
 }
 
 /** Moves through a list that is too long for one page. */
@@ -65,7 +65,7 @@ export function Pagination({
           </PageLink>
         )}
         {choices(page, pages).map((choice, at) =>
-          choice === 0 ? (
+          choice === "gap" ? (
             <li key={`gap-${at}`} aria-hidden="true">
               …
             </li>
