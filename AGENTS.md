@@ -6,22 +6,23 @@ InkFrame is a design system for web apps, one design for plain HTML and for Reac
 
 **Run `make check-fast` before you finish any change.** It takes about a second.
 
-| Command                   | What it does                                                                         |
-| ------------------------- | ------------------------------------------------------------------------------------ |
-| `make check-fast`         | Vite+ (`vp check`) for formatting, lint and types, then the repo's own rules (below) |
-| `make fix`                | Formats, and fixes what the linter can                                               |
-| `make test-pkg PKG=react` | One package's unit tests                                                             |
-| `make check`              | `check-fast`, every unit test and every package's build. CI runs it                  |
+| Command                     | What it does                                                                                       |
+| --------------------------- | -------------------------------------------------------------------------------------------------- |
+| `make check-fast`           | Vite+ (`vp check`) for formatting, lint and types, then the repo's own rules (below)               |
+| `make fix`                  | Formats, and fixes what the linter can                                                             |
+| `make test-pkg PKG=react`   | One package's unit tests                                                                           |
+| `make check`                | `check-fast`, every unit test, every package's build and `test-packed`. CI runs it                 |
+| `make test-packed`          | Installs the packed packages into clean HTML and React apps outside the repo, and builds those     |
+| `make e2e-spec SPEC=button` | One component's or journey's browser checks, in Docker. `ENGINE=webkit` and `SHARD=1/3` run a part |
+| `make e2e`                  | Every browser check, with the same options                                                         |
+| `make examples`             | Serves the example apps, at `PORT=4173`                                                            |
 
-Before a pull request merges, run `make check` in full, then the fuller checks for what changed, and say in the pull request which you ran. CI does not run the fuller checks on a pull request while the repo is private. They are not written yet: each command below fails and says so until it is.
+Before a pull request merges, run `make check` in full, then the fuller checks for what changed, and say in the pull request which you ran. CI does not run the fuller checks on a pull request while the repo is private. Two are not written yet, and fail and say so:
 
-| Command                     | What it is for                                                        |
-| --------------------------- | --------------------------------------------------------------------- |
-| `make test-packed`          | Installs the packed packages into clean apps                          |
-| `make e2e-spec SPEC=button` | One component's or journey's browser checks                           |
-| `make e2e`                  | Every browser check                                                   |
-| `make screenshots`          | Compares every screenshot; `make screenshots-update` takes them again |
-| `make release-private`      | Packages a version to try in an app. Publishes nothing                |
+| Command                | What it is for                                                        |
+| ---------------------- | --------------------------------------------------------------------- |
+| `make screenshots`     | Compares every screenshot; `make screenshots-update` takes them again |
+| `make release-private` | Packages a version to try in an app. Publishes nothing                |
 
 The repo's own rules are in `scripts/repo-checks.ts`:
 
@@ -32,8 +33,11 @@ The repo's own rules are in `scripts/repo-checks.ts`:
 
 ## How the repo is laid out
 
-- Every folder of `packages/`, `starters/`, `apps/` and `examples/` with a `package.json` is a pnpm workspace, and so is `tests`. Only a dependency's first use changes the root: shared versions go in the catalog of `pnpm-workspace.yaml`.
-- One folder per component: `packages/core/src/components/<name>/`, `packages/react/src/components/<name>/` and `examples/components/<name>/`. A component folder is never named in a list kept by hand. Indexes are generated into a folder named `generated/`, which git ignores (`docs/adr/0003-indexes-are-generated-from-folders.md`).
+- Every folder of `packages/`, `starters/` and `apps/` with a `package.json` is a pnpm workspace, and so are `examples` and `tests`. Only a dependency's first use changes the root: shared versions go in the catalog of `pnpm-workspace.yaml`.
+- One folder per component: `packages/core/src/components/<name>/`, `packages/react/src/components/<name>/` and `examples/components/<name>/`. They hold `style.css` (and `script.ts` if HTML needs one), `index.tsx` with its test, and `example.html` with `example.tsx`. Its browser checks are `tests/components/<name>.spec.ts`. A component folder is never named in a list kept by hand. Indexes are generated into a folder named `generated/`, which git ignores (`docs/adr/0003-indexes-are-generated-from-folders.md`).
+- Both versions wear the one `style.css`, under a class and custom properties that start with `ink-` (`docs/adr/0005-react-and-html-wear-the-same-stylesheet.md`).
+- A token is written once, in `packages/tokens/src/<group>.json`.
+- A package's `exports` point at its source, and `publishConfig.exports` at `dist/` once it is packed. Change both together.
 - A package with something to generate or build has a `generate` or `build` script, and `make` runs it. A build goes in `dist/`, the one folder a package ships.
 - The scripts of `tests/package.json` stand behind `make test-packed`, `make e2e` and `make screenshots`.
 - A unit test sits beside its code, named `*.test.ts` or `*.test.tsx`. Import from `vite-plus` and `vite-plus/test`, not from `vite` or `vitest`.

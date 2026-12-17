@@ -1,7 +1,7 @@
 # Examples
 
-- `html/`: an app that uses InkFrame without a build step.
-- `react/`: the same app in React.
-- `components/<name>/`: one component in HTML and in React, with the record that describes it.
+- `html/`: an app that uses InkFrame without a build step. It links the `dist/` folder of `@ezolu/inkframe`, copied beside it as `inkframe/`.
+- `react/`: the same app in React, with Vite and Tailwind CSS.
+- `components/<name>/`: one component, as `example.html` (the markup alone) and `example.tsx`.
 
-None exists yet.
+Both apps hold one button so far. `make examples` installs the packed packages into copies of them and serves those. A component's own example is then at `/html/components/<name>.html` and `/react/component.html?name=<name>`.
