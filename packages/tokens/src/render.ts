@@ -1,3 +1,4 @@
+import { appearanceCss, chosen, rule } from "./appearance-css.ts";
 import type { Token, TokenGroup } from "./read.ts";
 
 interface NamedToken {
@@ -11,9 +12,6 @@ interface NamedToken {
   reduced?: string;
 }
 
-/** On the page's html element, when its person has chosen Light or Dark. System has none. */
-const chosen = (appearance: "light" | "dark") => `[data-ink-appearance="${appearance}"]`;
-
 /** The custom properties, each appearance's values written out. */
 export function renderCss(groups: TokenGroup[]): string {
   const all = named(groups);
@@ -24,23 +22,10 @@ export function renderCss(groups: TokenGroup[]): string {
   const reduced = all.flatMap((token) =>
     token.reduced === undefined ? [] : [[token.property, token.reduced] as const],
   );
-  return `${rule(":root", light)}
-@media (prefers-color-scheme: dark) {
-${rule(`:root:not(${chosen("light")})`, dark, "  ")}}
-
-${rule(`:root${chosen("dark")}`, dark)}
+  return `${appearanceCss(light, dark)}
 @media (prefers-reduced-motion: reduce) {
 ${rule(":root", reduced, "  ")}}
 `;
-}
-
-function rule(
-  selector: string,
-  declarations: (readonly [property: string, value: string])[],
-  indent = "",
-): string {
-  const lines = declarations.map(([property, value]) => `${indent}  ${property}: ${value};\n`);
-  return `${indent}${selector} {\n${lines.join("")}${indent}}\n`;
 }
 
 /** The theme that gives Tailwind its utilities: bg-primary, rounded-pill, dark:hidden. */

@@ -7,7 +7,8 @@
   "scripts": {
     "generate": "node ../scripts/generate-records.ts",
     "check": "tsc",
-    "build": "vite build"
+    "theme": "inkframe-theme theme/theme.json",
+    "build": "pnpm run theme && vite build"
   },
   "dependencies": {
     "@ezolu/inkframe": "workspace:*",

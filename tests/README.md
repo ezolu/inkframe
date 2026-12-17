@@ -2,7 +2,7 @@
 
 Checks that use InkFrame from the outside, as an app would:
 
-- `clean-apps.ts`: packages a version, or takes the one it is given, installs it into copies of the example apps outside this repo and builds those (`make test-packed`). The browser checks run on the result, never on the source.
+- `clean-apps.ts`: packages a version, or takes the one it is given, installs it into copies of the example apps outside this repo, makes their theme and builds those (`make test-packed`). The browser checks run on the result, never on the source.
 - `records.spec.ts`: puts every component that has a record through every check of `checks/`, in HTML and in React. A new component is found by its record, with nothing to add here.
 - `broken.spec.ts`: the button broken on purpose, in a way for each check, which must notice. A new check needs one.
 - `components/<name>.spec.ts`: what a record cannot say about one component. Most need none.

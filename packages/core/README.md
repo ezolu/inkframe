@@ -1,6 +1,6 @@
 # @ezolu/inkframe
 
-InkFrame for HTML: the tokens, the prebuilt styles, the fonts, the icons and the optional scripts. It holds the tokens, a button and the appearance switch so far.
+InkFrame for HTML: the tokens, the prebuilt styles, the fonts, the icons and the optional scripts. It holds the tokens, themes, a button, an app's name and the appearance switch so far.
 
 | File                    | Holds                                                               |
 | ----------------------- | ------------------------------------------------------------------- |
@@ -8,6 +8,8 @@ InkFrame for HTML: the tokens, the prebuilt styles, the fonts, the icons and the
 | `base.css`              | The page itself: its background, text and `color-scheme`. Optional  |
 | `appearance-head.js`    | Puts a saved Light or Dark back before the first paint              |
 | `appearance`            | Reads, changes and watches the choice, in JavaScript                |
+| `theme-cli.js`          | Makes an app's styles from its theme. With npm: `inkframe-theme`    |
+| `theme`                 | The same in JavaScript, in Node.js or in a browser                  |
 | `components/<name>`     | The script of a component that needs one                            |
 | `tokens.css`            | The tokens alone                                                    |
 | `components/<name>.css` | One component alone, to load beside `tokens.css`                    |
@@ -20,6 +22,61 @@ Without Node.js, unpack `inkframe-html-<version>.tar.gz` beside the page. It mak
 <link rel="stylesheet" href="inkframe/inkframe.css" />
 <button type="button" class="ink-button">Save changes</button>
 ```
+
+## An app's theme
+
+One JSON file makes InkFrame an app's own: its name, logo, accent and fonts. Keep it in the app's repo, such as in `theme/theme.json`:
+
+```json
+{
+  "name": "Tansy Lane",
+  "logo": { "light": "logo.svg", "dark": "logo-dark.svg" },
+  "accent": "#0f766e",
+  "fonts": { "heading": "Fraunces", "body": "system" }
+}
+```
+
+| Field    | Holds                                                                                                                                                                                                          |
+| -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `name`   | The app's name. The one field that every theme needs                                                                                                                                                           |
+| `logo`   | The mark beside the name, without the name in it: a file the app serves, addressed from `theme.css`, or a `data:image/` address. Either one, or a pair: `light` for light surfaces, `dark` for dark ones       |
+| `accent` | The colour of the main action, as `#rrggbb`. In Light it is used exactly, and Dark has a lighter one made from it. To choose both, give a pair of `light` and `dark`                                           |
+| `fonts`  | For any of `heading`, `body` and `code`: `"system"` for the fonts of the person's computer, or the name of one family. The app serves that family and has its `@font-face`. The system's fonts stand in for it |
+
+Any other field is refused, so that a slip of the pen is noticed. What is left out stays as InkFrame has it.
+
+Make the stylesheet from it, and again whenever the theme changes:
+
+```bash
+npx inkframe-theme theme/theme.json             # from the npm package
+node inkframe/theme-cli.js theme/theme.json     # from the archive
+```
+
+That writes `theme/theme.css`, or the file named after the theme. It is plain CSS. Commit it, and load it beside InkFrame's styles:
+
+```html
+<link rel="stylesheet" href="inkframe/inkframe.css" />
+<link rel="stylesheet" href="theme/theme.css" />
+```
+
+The command needs Node.js 24 on one computer, once. The app needs it neither to build nor to run. The styles hold the accent with its hover, pressed, soft, link and focus shades and the text on them, in Light and in Dark, the fonts and the logo. The status colours and the colour of what deletes never change.
+
+Nothing is made from an accent that is unsafe. The command fails, and names each pair of colours that is too close:
+
+```
+theme/theme.json: nothing is made, since these colours are too close to be told apart:
+  light: primary on background has 1.47:1, needs 3:1
+```
+
+Choose a darker accent for Light, or a lighter one for Dark. Only the accent itself and the text on it can fail, since the other shades are made to pass.
+
+The name is text, so a page writes it out, from the theme's file where the server can read it. The logo beside it comes with the styles:
+
+```html
+<a class="ink-app-name" href="/"><span class="ink-app-name-logo"></span>Tansy Lane</a>
+```
+
+In JavaScript, `@ezolu/inkframe/theme` has the parts of the command: `themeProblems` checks the format, `contrastProblems` the colours, `themeColors` gives the colours and `themeCss` the stylesheet.
 
 ## Light, Dark and System
 

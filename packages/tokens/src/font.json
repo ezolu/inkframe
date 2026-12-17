@@ -1,6 +1,8 @@
 {
   "tailwind": "font",
   "tokens": {
-    "body": { "use": "Text and controls", "value": "system-ui, sans-serif" }
+    "heading": { "use": "Headings, and the app's name", "value": "system-ui, sans-serif" },
+    "body": { "use": "Text and controls", "value": "system-ui, sans-serif" },
+    "code": { "use": "Code and identifiers", "value": "ui-monospace, monospace" }
   }
 }

@@ -11,6 +11,7 @@ node_modules/
 # Made by a command, never by hand
 dist/
 generated/
+examples/theme/theme.css
 *.tgz
 *.tsbuildinfo
 coverage/

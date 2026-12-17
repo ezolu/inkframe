@@ -19,4 +19,4 @@ Each file of `src/`, such as `color.json`, is one group. A token says what it is
 | `motion`                     | The three timings                                                                                                                                                                                                        |
 | `font`                       | The typefaces                                                                                                                                                                                                            |
 
-`color.test.ts` lists which colours meet and the contrast each pair needs, in both appearances. A new colour fails there until it is in a pair. Colours are opaque, so that their contrast is the same on every surface.
+`src/pairs.ts` lists which colours meet and the contrast each pair needs, in both appearances. A new colour fails `color.test.ts` until it is in a pair. An app's theme is held to the same pairs. Colours are opaque, so that their contrast is the same on every surface.

@@ -1,6 +1,6 @@
 # @ezolu/inkframe-react
 
-InkFrame for React: typed components over the styles of `@ezolu/inkframe`. It holds a button and the appearance switch so far. Install both packages, at the same version.
+InkFrame for React: typed components over the styles of `@ezolu/inkframe`. It holds a button, an app's name and the appearance switch so far. Install both packages, at the same version.
 
 ```css
 @import "tailwindcss";
@@ -15,6 +15,22 @@ import { Button } from "@ezolu/inkframe-react";
 ```
 
 An app without Tailwind CSS leaves out the first and the last import.
+
+## An app's theme
+
+The app's name, logo, accent and fonts are in one JSON file, the same one that an HTML app has: `packages/core/README.md` in InkFrame's repo gives its format. `inkframe-theme theme/theme.json` makes `theme/theme.css` from it, and fails on colours without enough contrast. Run it before the app's build:
+
+```json
+"build": "inkframe-theme theme/theme.json && vite build"
+```
+
+```tsx
+import { AppName } from "@ezolu/inkframe-react";
+import theme from "./theme/theme.json";
+import "./theme/theme.css";
+
+<AppName href="/">{theme.name}</AppName>;
+```
 
 ## Light, Dark and System
 

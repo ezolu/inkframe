@@ -8,7 +8,7 @@ for (const version of versions) {
 
     await expect(page.getByRole("button", { name: "Save changes" })).toHaveCSS(
       "background-color",
-      "rgb(196, 64, 47)",
+      "rgb(15, 118, 110)",
     );
   });
 }
