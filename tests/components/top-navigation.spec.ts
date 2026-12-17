@@ -88,4 +88,25 @@ for (const version of versions) {
     };
     expect(distance(await colour("top-navigation"), await colour("app-name"))).toBeGreaterThan(30);
   });
+
+  test(`${version}: a quiet button is as the ink around it, on every navigation that has one`, async ({
+    page,
+  }) => {
+    for (const [component, name] of [
+      ["top-navigation", "Your account"],
+      ["top-bar", "Search"],
+      ["sidebar", "Sign out"],
+    ] as const) {
+      for (const [appearance, rest, hover] of [
+        ["light", "rgb(32, 32, 30)", "rgb(50, 49, 47)"],
+        ["dark", "rgb(21, 21, 19)", "rgb(37, 36, 34)"],
+      ] as const) {
+        await openExample(page, component, version, { appearance });
+        const button = page.getByRole("button", { name });
+        await expect(button, `${component}, ${appearance}`).toHaveCSS("background-color", rest);
+        await button.hover();
+        await expect(button, `${component}, ${appearance}`).toHaveCSS("background-color", hover);
+      }
+    }
+  });
 }

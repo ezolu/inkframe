@@ -353,7 +353,7 @@ For an app with few sections: the navigation at the top, and the content under i
 
 - **The first link** goes past the navigation, and is seen only while the keyboard is on it.
 - **The navigation** needs no script and works in a layout of your own too. In a place of less than 640px the sections stand under the name, all of them in sight. `--ink-top-navigation-width` says how wide what is in it gets.
-- **The logo** is the theme's one for dark surfaces, also in Light, since the navigation is ink in both.
+- **The logo** is the theme's one for dark surfaces, also in Light, since the navigation is ink in both. Quiet buttons have the colours of the ink.
 
 ## Tabs, breadcrumbs and pagination
 
