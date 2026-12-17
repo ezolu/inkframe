@@ -42,3 +42,31 @@
   color: var(--ink-color-error);
   font-weight: 600;
 }
+
+/* An icon that is there for every error, whether the page, the script or React
+   wrote it: a circle with an exclamation mark, as Lucide draws it. */
+.ink-field-error {
+  position: relative;
+  padding-inline-start: calc(var(--ink-size-icon) + var(--ink-space-1-5));
+}
+
+.ink-field-error::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 2px;
+  inset-inline-start: 0;
+  width: 16px;
+  height: 16px;
+  background: currentcolor;
+  clip-path: path(
+    evenodd,
+    "M8 .667a7.333 7.333 0 0 1 0 14.666a7.333 7.333 0 0 1 0-14.666z M8 2a6 6 0 0 0 0 12a6 6 0 0 0 0-12z M7.333 5.333a.667.667 0 0 1 1.334 0v2.667a.667.667 0 0 1-1.334 0z M7.333 10.667a.667.667 0 0 1 1.334 0a.667.667 0 0 1-1.334 0z"
+  );
+}
+
+@media (forced-colors: active) {
+  .ink-field-error::before {
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
+}

@@ -65,6 +65,20 @@
   outline-offset: var(--ink-border-focus);
 }
 
+/* What these take is written from left to right in every language. The text that
+   shows what to write, in the page's own language, is not. */
+.ink-input:is([type="email"], [type="tel"], [type="url"]):not([dir], :placeholder-shown) {
+  direction: ltr;
+}
+
+/* Such a value still stands where the page starts, under its label. */
+.ink-input:is(
+    [dir="ltr"],
+    :is([type="email"], [type="tel"], [type="url"]):not([dir], :placeholder-shown)
+  ):where([dir="rtl"] *):not(:where([dir="rtl"] [dir="ltr"] *)) {
+  text-align: end;
+}
+
 /* Safari on a phone zooms in on a field whose text is smaller than this. */
 @media (pointer: coarse) {
   .ink-input {

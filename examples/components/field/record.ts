@@ -58,7 +58,7 @@ export default {
     {
       name: "invalid",
       example: "invalid",
-      means: "Something is wrong with the value, and the error says what",
+      means: "Something is wrong with the value, and the error says what, after an icon",
     },
     {
       name: "corrected",
@@ -109,7 +109,7 @@ export default {
     "An error is read out when it appears, and again with the label and the help when the field gets the focus.",
     "The script and React's Form check a field when a person leaves it, or sends the form. While they type, an error can only go.",
     "The star of a required field is not read out, since the control says it already. Say once, above the form, what the star means.",
-    'Give a control its own direction when its value has one in every language: dir="ltr" for an email address, a web address or a phone number.',
+    'An input of type email, tel or url is written from left to right in every language, and stands where the page starts. Give dir="ltr" to another input whose value is such, as a code is.',
   ],
   recommended: [
     "Around every input, textarea and select.",

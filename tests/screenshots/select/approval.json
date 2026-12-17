@@ -33,19 +33,19 @@
   },
   "invalid-desktop-dark.png": {
     "design": "awaiting design approval",
-    "sha256": "22795c6f1e0a52ce19ff2287d0fac6d73b39b58e37a87d62ec19302e865020a5"
+    "sha256": "b05b84c0f1a495103b4f708643ad83e22b24eddf0429ad7ac7beb9b380d1e436"
   },
   "invalid-desktop-light.png": {
     "design": "awaiting design approval",
-    "sha256": "7e50c5a114af6ed6dedf1a5fe3cb27092e0063542a5fdddd2739559e468957ec"
+    "sha256": "1aeb77539ef0c05cd59400cb4b17622f5f67ad0d9f8d08d819295fa77eec416e"
   },
   "invalid-phone-dark.png": {
     "design": "awaiting design approval",
-    "sha256": "4508c92889daecb22cf721e1686533042591aa5652802083e889f3586975617b"
+    "sha256": "0ed729bc1b5972e137138534ed3c5c4b42f14545b2ddeab758935f55ec1fa78c"
   },
   "invalid-phone-light.png": {
     "design": "awaiting design approval",
-    "sha256": "61aae7fd1a260ee24f2e721cc84f90ac49fb2cad59b55d6b919bf93b8b76019d"
+    "sha256": "35d6b3ba428535f3c7f391374b91abe9866f4a9f62c16651e7b403acf1bdd4eb"
   },
   "sizes-desktop-dark.png": {
     "design": "awaiting design approval",
@@ -81,10 +81,10 @@
   },
   "state-invalid-focus-dark.png": {
     "design": "awaiting design approval",
-    "sha256": "e356b54c79d4fdbf127693e37fce6b12c25e6e51d1b84a5d03f1ab3a6c2c750d"
+    "sha256": "4a09356c4d2c3ffe91f2e4d9304686368ff172070b3fed0721ffcb5bd2d5d8cd"
   },
   "state-invalid-focus-light.png": {
     "design": "awaiting design approval",
-    "sha256": "8de91362ec16cdf986746d6019cd19f02e52ea5ef463ec312ffc8d13539209c5"
+    "sha256": "477749bf5c858d144d3b51d90f1a33ae6fc897293a8f5ed59177264a4c5d92a4"
   }
 }

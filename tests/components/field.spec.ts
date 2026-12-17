@@ -1,4 +1,4 @@
-import type { Page } from "@playwright/test";
+import type { Locator, Page } from "@playwright/test";
 import { expect, openExample, test, versions } from "../support/example.ts";
 import { Picture } from "../support/pixels.ts";
 
@@ -87,6 +87,60 @@ for (const version of versions) {
       await expect(email(page)).not.toHaveAttribute("aria-invalid");
       await expect(email(page)).toHaveAccessibleDescription(help);
     });
+  });
+}
+
+for (const version of versions) {
+  /** How far from each side of a control the first of its text is drawn. */
+  async function room(page: Page, control: Locator): Promise<{ left: number; right: number }> {
+    const box = (await control.boundingBox())!;
+    const inner = { x: box.x + 6, y: box.y + 6, width: box.width - 12, height: box.height - 12 };
+    const picture = await Picture.of(page, inner);
+    const fill = picture.at(inner.x, inner.y);
+    const drawn: number[] = [];
+    picture.eachDot(inner, (colour, x) => colour !== fill && drawn.push(x));
+    return { left: Math.min(...drawn) - box.x, right: box.x + box.width - Math.max(...drawn) };
+  }
+
+  test.describe(`${version}, from right to left`, () => {
+    test("an email address reads from left to right, and stands where the page starts", async ({
+      page,
+    }) => {
+      const replyTo = page.locator(".ink-input");
+      await openExample(page, "field", version, { example: "left-to-right", language: "ar" });
+      expect((await room(page, replyTo)).right).toBeLessThan(20);
+
+      // A part of the page that itself reads from left to right starts at the left.
+      await page.locator(".ink-field").evaluate((field) => field.setAttribute("dir", "ltr"));
+      expect((await room(page, replyTo)).left).toBeLessThan(20);
+    });
+
+    test("an email input does so without being told", async ({ page }) => {
+      await openExample(page, "field", version, { example: "invalid", language: "ur" });
+      await expect(page.locator(".ink-input")).toHaveCSS("direction", "ltr");
+      expect((await room(page, page.locator(".ink-input"))).right).toBeLessThan(20);
+    });
+  });
+
+  test(`${version}: an error has an icon before it, that is not read out`, async ({ page }) => {
+    for (const language of ["en", "ar"] as const) {
+      await openExample(page, "field", version, { example: "invalid", language });
+      const error = page.getByRole("alert");
+      const { x, y, width } = (await error.boundingBox())!;
+      const start = language === "en" ? x : x + width - 16;
+      const icon = { x: start, y: y + 2, width: 16, height: 16 };
+      expect((await Picture.of(page, icon)).colours(icon).contrast).toBeGreaterThan(3);
+      // The text is drawn after it, with room between.
+      const text = await error.evaluate((element) => {
+        const range = document.createRange();
+        range.selectNodeContents(element);
+        const { left, right } = range.getBoundingClientRect();
+        return { left, right };
+      });
+      const gap = language === "en" ? text.left - start - 16 : start - text.right;
+      expect(gap).toBeGreaterThanOrEqual(4);
+    }
+    expect(await page.getByRole("alert").ariaSnapshot()).not.toContain("!");
   });
 }
 
