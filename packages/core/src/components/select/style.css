@@ -83,7 +83,8 @@
   }
 }
 
-.ink-select:dir(rtl) {
+/* The arrow is at the end of the line. Not :dir(rtl), for the reason that the icon gives. */
+.ink-select:where([dir="rtl"], [dir="rtl"] *):not(:where([dir="ltr"], [dir="rtl"] [dir="ltr"] *)) {
   background-position:
     15px 50%,
     19px 50%;

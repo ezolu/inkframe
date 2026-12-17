@@ -3,12 +3,20 @@ import { expect, test } from "vite-plus/test";
 
 const read = (file: string) => readFileSync(new URL(`generated/${file}`, import.meta.url), "utf8");
 
+/** A selector without what is in brackets, such as the list in :not(a, b). */
+function outside(selector: string): string {
+  const shorter = selector.replace(/\([^()]*\)/g, "");
+  return shorter === selector ? selector : outside(shorter);
+}
+
 // An app adds InkFrame beside styles of its own. What styles a whole page is in
 // base.css, which an app loads only if it wants it.
 test("InkFrame's styles touch no element that does not carry one of its classes", () => {
   const css = read("inkframe.css").replace(/\/\*.*?\*\//gs, "");
   const selectors = [...css.matchAll(/(?<=[{};]\s*)([^@{};\s][^{};]*)\{/g)].flatMap((found) =>
-    found[1]!.split(",").map((selector) => selector.trim()),
+    outside(found[1]!)
+      .split(",")
+      .map((selector) => selector.trim()),
   );
 
   expect(selectors).toContain(".ink-button");
