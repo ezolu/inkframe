@@ -23,6 +23,10 @@ export default defineConfig({
   build: {
     outDir: "../dist/react",
     emptyOutDir: true,
-    rolldownOptions: { input: ["./index.html", "./component.html"] },
+    rolldownOptions: {
+      input: ["index", "sign-in", "recover", "welcome", "component"].map(
+        (page) => `./${page}.html`,
+      ),
+    },
   },
 });
