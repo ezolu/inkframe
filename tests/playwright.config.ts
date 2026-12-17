@@ -9,6 +9,8 @@ export default defineConfig({
   snapshotPathTemplate: "{testDir}/screenshots/{arg}{ext}",
   outputDir: process.env.RESULTS || "test-results/local",
   fullyParallel: true,
+  // One check opens every state of a component, which takes a while beside other runs.
+  timeout: 120_000,
   expect: {
     // Strict enough to see a colour move by a few steps of 256.
     toHaveScreenshot: { threshold: 0.01, animations: "disabled" },
@@ -18,7 +20,15 @@ export default defineConfig({
   reporter: "list",
   use: { baseURL: `http://127.0.0.1:${port}`, trace: "retain-on-failure" },
   projects: [
-    { name: "chromium", use: devices["Desktop Chrome"] },
+    {
+      name: "chromium",
+      use: {
+        ...devices["Desktop Chrome"],
+        // Otherwise it may draw a part of a page again over the rest, and a round corner
+        // then differs by a few pixels from one time to the next.
+        launchOptions: { args: ["--disable-partial-raster"] },
+      },
+    },
     { name: "firefox", use: devices["Desktop Firefox"] },
     { name: "webkit", use: devices["Desktop Safari"] },
   ],
