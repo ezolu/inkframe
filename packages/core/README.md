@@ -1,6 +1,6 @@
 # @ezolu/inkframe
 
-InkFrame for HTML: the tokens, the prebuilt styles, the fonts, the icons and the optional scripts. It holds the tokens, themes, the fonts, the icons, headings, text, links, code in a sentence, buttons, form fields, choices, layout parts, the Ink Frame, a simple layout with its top navigation, a layout for signing in, tabs, breadcrumbs, pagination, an app's name and the appearance switch so far.
+InkFrame for HTML: the tokens, the prebuilt styles, the fonts, the icons and the optional scripts. It holds the tokens, themes, the fonts, the icons, headings, text, links, code in a sentence, buttons, form fields, choices, layout parts, the Ink Frame, a simple layout with its top navigation, the authentication layout, tabs, breadcrumbs, pagination, an app's name and the appearance switch so far.
 
 | File                    | Holds                                                               |
 | ----------------------- | ------------------------------------------------------------------- |
@@ -364,7 +364,7 @@ For an app with few sections: the navigation at the top, and the content under i
 - **The navigation** needs no script and works in a layout of your own too. In a place of less than 640px the sections stand under the name, all of them in sight. `--ink-top-navigation-width` says how wide what is in it gets.
 - **The logo** is the theme's one for dark surfaces, also in Light, since the navigation is ink in both. Quiet buttons have the colours of the ink.
 
-## Signing in
+## Authentication layout
 
 A page for coming in to an app: to sign in, to get back in, or to take the first steps. One form is on a sheet at the middle of the ink. Below 768px the sheet goes to the edges of the screen. It needs no script of its own.
 

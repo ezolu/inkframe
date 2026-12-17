@@ -1,6 +1,6 @@
 # @ezolu/inkframe-react
 
-InkFrame for React: typed components over the styles of `@ezolu/inkframe`. It holds the icons, headings, text, links, code in a sentence, buttons, form fields, choices, layout parts, the Ink Frame, a simple layout with its top navigation, a layout for signing in, tabs, breadcrumbs, pagination, an app's name and the appearance switch so far. Install both packages, at the same version.
+InkFrame for React: typed components over the styles of `@ezolu/inkframe`. It holds the icons, headings, text, links, code in a sentence, buttons, form fields, choices, layout parts, the Ink Frame, a simple layout with its top navigation, the authentication layout, tabs, breadcrumbs, pagination, an app's name and the appearance switch so far. Install both packages, at the same version.
 
 ```css
 @import "tailwindcss";
@@ -233,7 +233,7 @@ import { AppName, SimpleLayout, TopNavigation, TopNavigationLink } from "@ezolu/
 - `skipLabel` is the link past the navigation, in the page's language.
 - `TopNavigation` also works in a layout of your own. In a narrow place the sections stand under the name, all of them in sight.
 
-## Signing in
+## Authentication layout
 
 `<AuthLayout>` is a page for coming in to an app: to sign in, to get back in, or to take the first steps. What is in it goes on a sheet at the middle of the ink, which is the page's `main`.
 

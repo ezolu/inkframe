@@ -60,7 +60,11 @@ Whoever merges the last change of a version cuts it. From an up-to-date `main`, 
 3. Run `make check-fast`, commit both and merge them.
 4. On `main`, run `make release-private`. It needs Docker.
 
-The command makes the packages, the archive for apps without Node.js and the release notes. It fails if their versions differ, or if any of them holds a path from your computer, a credential or a dependency that others cannot install. It then installs them in clean HTML and React apps and runs every browser check on those. What passed is in `dist/releases/<version>/`, which git ignores. Hand that folder to the people who will try it; `README.md` tells them how.
+The command makes the packages, the archive for apps without Node.js and the release notes. It fails if their versions differ, or if any of them holds a path from your computer, a credential or a dependency that others cannot install. It then installs them in clean HTML and React apps and runs every browser check on those. What passed is in `dist/releases/<version>/`, which git ignores.
+
+The command cannot know the private terms of the organisation you work for, such as the names of its customers or of work it has not announced. Before anyone gets the version, unpack its archives somewhere outside the repo and search everything in them for those terms, with a list that you keep outside the repo too. If one is found, take it out of the source and make the version again.
+
+Then hand the folder to the people who will try it. `README.md` tells them how.
 
 It publishes nothing: no npm, no tag, no GitHub release. A version that someone has is never made again with other contents. Raise the number instead.
 

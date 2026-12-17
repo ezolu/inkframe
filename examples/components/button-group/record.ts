@@ -65,7 +65,7 @@ export default {
   - button "Print"`,
     },
     icons: {
-      shows: "Icon buttons in a toolbar",
+      shows: "Icon buttons alone",
       tree: `- group "Steps":
   - button "Step back"
   - button "Start again"
