@@ -1,7 +1,7 @@
 // Says of every screenshot whether a maintainer has approved its design. A mark
 // is about one exact picture: when that changes, it awaits approval again.
 import { createHash } from "node:crypto";
-import { existsSync, globSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, globSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 const awaits = "awaiting design approval";
@@ -43,6 +43,14 @@ export function approvalProblems(
       .map((file) => `${file} is not the picture that its mark is about`),
     ...there.filter((file) => !needed.includes(file)).map((file) => `${file} is in no record`),
   ].map((problem) => `${component}/${problem}`);
+}
+
+/** The folders of pictures whose component has gone, or has another name by now. */
+export function unrecorded(recorded: string[], folder = screenshots): string[] {
+  return readdirSync(folder, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory() && !recorded.includes(entry.name))
+    .map(({ name }) => `${name} has no record`)
+    .toSorted();
 }
 
 function pictures(folder: URL): string[] {

@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { expect, onTestFinished, test } from "vite-plus/test";
-import { approvalProblems, awaiting, markNew } from "./approvals.ts";
+import { approvalProblems, awaiting, markNew, unrecorded } from "./approvals.ts";
 import { allRecords } from "./support/records.ts";
 import { screenshotsOf } from "./support/screenshots.ts";
 
@@ -60,6 +60,13 @@ test("a picture cannot change, or come or go, without its mark", () => {
   ]);
 });
 
+test("a folder of pictures that no record is about is found", () => {
+  const folder = folderWith({ "a.png": "one" });
+  mkdirSync(new URL("old-button/", folder));
+
+  expect(unrecorded(["button"], folder)).toEqual(["old-button has no record"]);
+});
+
 test("every component's pictures are there, each with its mark", () => {
   const problems = allRecords.flatMap((record) =>
     approvalProblems(
@@ -68,4 +75,5 @@ test("every component's pictures are there, each with its mark", () => {
     ),
   );
   expect(problems, "run make screenshots-update SPEC=<name>").toEqual([]);
+  expect(unrecorded(allRecords.map(({ name }) => name))).toEqual([]);
 });
