@@ -9,11 +9,11 @@
   },
   "example-phone-dark.png": {
     "design": "awaiting design approval",
-    "sha256": "dc493474999af609755cb6bcf51995496763c903470aa2621360a70911b7ecdb"
+    "sha256": "fd24a4cc846b4c2519917f9b13b7c6586df38a21b2f733c2e983eab3e160b656"
   },
   "example-phone-light.png": {
     "design": "awaiting design approval",
-    "sha256": "d3175d1751a41de4d515ae4c4f0b391192a60a541e5eca43204049b87f0b91b7"
+    "sha256": "c8b5327797d653cb561494d5b70e76d14915845064302830d796fc3f65c6224f"
   },
   "state-copied-dark.png": {
     "design": "awaiting design approval",
@@ -25,10 +25,10 @@
   },
   "state-focus-dark.png": {
     "design": "awaiting design approval",
-    "sha256": "ecb1c9a5601a2f694229f6723d61ef59829869fe63a562109b909c9e0c7b9206"
+    "sha256": "8fa7d11340d71881a44db549dab5dddd384af13c147ff968e2fed82229403af7"
   },
   "state-focus-light.png": {
     "design": "awaiting design approval",
-    "sha256": "ca25ac686fe32b0d888e6eb681c423fe6f14bc30021b49e4500d0dc4cfa203d6"
+    "sha256": "c90205595549cf45d5ce1386645a20d83a91437f9d9e1905e0eabb91d82c8b19"
   }
 }

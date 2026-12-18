@@ -33,10 +33,10 @@
   },
   "state-sheet-dark.png": {
     "design": "awaiting design approval",
-    "sha256": "301accb4062462c3ec268fb838895ad4e162b06eabcb8a6a993048c4ff5d5e25"
+    "sha256": "0c2ac952b834ad75a1c6d570aaa65f34d5c9570866192968d6567a1202e08671"
   },
   "state-sheet-light.png": {
     "design": "awaiting design approval",
-    "sha256": "59727fc7b4e64ceb9416a96678af04e9b49018fdb3045d13de0308df2f84ca09"
+    "sha256": "72a90ecd7408e08bc5ee8728ec234380fca5c71cc574b68b43453e5e4e0f2bb1"
   }
 }
