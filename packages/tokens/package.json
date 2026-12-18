@@ -1,6 +1,6 @@
 {
   "name": "@ezolu/inkframe-tokens",
-  "version": "0.0.0",
+  "version": "0.2.0",
   "private": true,
   "description": "InkFrame's design tokens, the one source of its colours, type, spacing and motion",
   "license": "MIT",

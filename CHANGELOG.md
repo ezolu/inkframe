@@ -1,3 +1,27 @@
 # Changes
 
-What each version of InkFrame changes for an app, newest first. `make release-private` takes a version's release notes from here. No version has been cut yet.
+What each version of InkFrame changes for an app, newest first. `make release-private` takes a version's release notes from here.
+
+## 0.2.0
+
+The first version, and a private one: nothing is published.
+
+What is new, in HTML and in React alike:
+
+- Design tokens, and a theme made from one configuration: an app's name, logo, accent and fonts.
+- Light, Dark and System appearance, with a switch that remembers what a person chose.
+- Type in English, Arabic and Urdu, with fonts that the app serves itself, and Lucide's icons.
+- Headings, text, links and code in a sentence.
+- Buttons, icon buttons and button groups.
+- Form fields: input, textarea and select, with their labels, hints and errors.
+- Choices: checkbox, radio, switch and choice group.
+- What arranges a page: container, stack, grid, card, divider and split panel.
+- The Ink Frame: app frame, sidebar, top bar and dock.
+- A simple layout with its top navigation, and the authentication layout.
+- Tabs, breadcrumbs, pagination and an app's name.
+
+What an app has to know:
+
+- React `Tabs` needs `value` or `defaultValue`, since a server cannot find the first tab.
+- HTML tabs show the panel of a field that is not valid on any `invalid` event, `checkValidity()` included.
+- In React, a form with a field that is not valid inside a tab panel that is not shown does not yet show that panel on submit. HTML does.
