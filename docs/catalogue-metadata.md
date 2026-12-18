@@ -1,6 +1,6 @@
 # The catalogue's metadata
 
-Every release of InkFrame describes itself in `catalogue.json`, for tools and coding agents to read offline, and for the catalogue to draw its pages from. It is the same file in every part of a release (`docs/adr/0012-every-part-of-a-release-carries-its-catalogue.md`):
+Every release of InkFrame describes itself in `catalogue.json`, for tools and coding agents to read offline, and for the catalogue to draw its pages from. It is the same file in every part of a release (`docs/adr/0013-every-part-of-a-release-carries-its-catalogue.md`):
 
 | Part                                  | Where                                                    |
 | ------------------------------------- | -------------------------------------------------------- |
