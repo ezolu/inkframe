@@ -14,6 +14,8 @@ What is new, in HTML and in React alike:
 - Code blocks, keyboard shortcuts and copy buttons. A code block runs from left to right in every language, and a long line scrolls inside it, by keyboard too, without widening the page. A copy button copies the exact value and says whether it did; the text can still be selected where a browser cannot copy. A shortcut names Command and Option on Apple's computers and Control and Alt elsewhere, and a screen reader hears each key by its name.
 - A React `Form` sent with a field that is not valid in a tab panel that is not shown now shows that panel and goes to the field, as HTML does. Give each such `TabPanel` `keepMounted`, so that its fields are in the form.
 - `announce` of `@ezolu/inkframe/announce` takes an urgency: `"assertive"` breaks in, for what has gone wrong.
+- File upload: a chooser that is an ordinary form field without a script, and with one lists each file as waiting, uploading, uploaded, rejected (saying what is allowed) or failed, with Remove and Retry. The app supplies the upload, through the `ink-upload` event in HTML and `upload` in React. Each change is read out once, not each percentage.
+- Progress, with or without a known total, and meters for an amount within a range.
 
 ## 0.2.0
 

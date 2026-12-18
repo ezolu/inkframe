@@ -12,6 +12,7 @@
     "./tokens": "./src/generated/tokens.ts",
     "./appearance": "./src/appearance.ts",
     "./announce": "./src/announce.ts",
+    "./file-check": "./src/file-check.ts",
     "./appearance-head.js": "./src/appearance-head.js",
     "./theme": "./src/theme.ts",
     "./components/*": "./src/components/*/script.ts",
@@ -36,6 +37,10 @@
       "./announce": {
         "types": "./dist/announce.d.ts",
         "default": "./dist/announce.js"
+      },
+      "./file-check": {
+        "types": "./dist/file-check.d.ts",
+        "default": "./dist/file-check.js"
       },
       "./appearance-head.js": "./dist/appearance-head.js",
       "./theme": {

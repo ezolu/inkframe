@@ -1,0 +1,71 @@
+/* An amount within a known range, such as storage used. Its bar takes a status
+   colour when the amount needs care, and its words say the same. */
+.ink-meter {
+  box-sizing: border-box;
+  min-width: 0;
+  margin: 0;
+}
+
+.ink-meter-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 var(--ink-space-2);
+  padding-block-end: var(--ink-space-1-5);
+  color: var(--ink-color-foreground);
+  font: 400 13px/20px var(--ink-font-body);
+  letter-spacing: normal;
+}
+
+.ink-meter-label {
+  min-width: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.ink-meter-value {
+  color: var(--ink-color-muted-foreground);
+  font-variant-numeric: tabular-nums;
+}
+
+.ink-meter {
+  --ink-meter-fill: var(--ink-color-primary);
+}
+
+.ink-meter[data-status="success"] {
+  --ink-meter-fill: var(--ink-color-success);
+}
+
+.ink-meter[data-status="warning"] {
+  --ink-meter-fill: var(--ink-color-warning);
+}
+
+.ink-meter[data-status="error"] {
+  --ink-meter-fill: var(--ink-color-error);
+}
+
+.ink-meter-track {
+  position: relative;
+  box-sizing: border-box;
+  height: 8px;
+  overflow: hidden;
+  border: var(--ink-border-fine) solid var(--ink-color-input);
+  border-radius: var(--ink-radius-pill);
+  background: var(--ink-color-background);
+}
+
+.ink-meter-track::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: var(--ink-meter-value, 0%);
+  border-radius: inherit;
+  background: var(--ink-meter-fill);
+}
+
+@media (forced-colors: active) {
+  .ink-meter-track::before {
+    background: Highlight;
+  }
+}
