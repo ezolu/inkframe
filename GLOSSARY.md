@@ -78,6 +78,18 @@ _Avoid_: toolbar, split button
 The layout with a dark navigation column beside a rounded sheet, and a top bar and dock on phones. Two words for the layout, one word (InkFrame) for the library.
 _Avoid_: shell, app shell
 
+**Dialog**
+A surface over the page, which cannot be used until it closes: at the middle, as a drawer or as a bottom sheet.
+_Avoid_: modal, popup
+
+**Drawer**
+A dialog the whole height of the window, at the start or the end of the line.
+_Avoid_: side panel, flyout
+
+**Bottom sheet**
+A dialog that rises from the bottom of the window, within a thumb's reach on a phone. It is no sheet of the Ink Frame.
+_Avoid_: action sheet
+
 **Sheet**
 The rounded surface on the ink that holds an app's content, or its form in the authentication layout.
 _Avoid_: panel, canvas

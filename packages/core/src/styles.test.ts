@@ -32,13 +32,13 @@ test("InkFrame's styles touch no element that does not carry one of its classes"
   ).toEqual([]);
 });
 
-test("on the page itself a component sets only how far it scrolls past what has focus", () => {
+test("on the page itself a component sets only how far it scrolls past what has focus, and that it stops behind a dialog", () => {
   const css = read("inkframe.css").replace(/\/\*.*?\*\//gs, "");
   const ofTheLayouts = [...css.matchAll(/:root:has\([^{]*\{([^}]*)\}/g)].flatMap((found) =>
     [...found[1]!.matchAll(/^\s*([\w-]+):/gm)].map((property) => property[1]),
   );
 
-  expect([...new Set(ofTheLayouts)]).toEqual(["scroll-padding-block"]);
+  expect([...new Set(ofTheLayouts)]).toEqual(["scroll-padding-block", "overflow"]);
 });
 
 // An app's router may write it out, as React does with aria-current={false}.
