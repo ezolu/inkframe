@@ -88,15 +88,27 @@ export function FileUpload({
   const change = (key: number, entry: Partial<FileEntry>) =>
     setFiles((all) => all.map((one) => (one.key === key ? { ...one, ...entry } : one)));
 
-  // What a form sends is what the list holds.
-  const sync = (all: Keyed[]) => {
-    if (input.current) keepListed(input.current, all);
+  /** The files listed now, for an upload that ends after its file was removed, or the list went. */
+  const listed = useRef(files);
+  useEffect(() => {
+    listed.current = files;
+    // What a form sends is what the list holds of the files that wait for it.
+    if (input.current) keepListed(input.current, files);
+    return () => {
+      listed.current = [];
+    };
+  }, [files]);
+  /** Says what became of a file that is still listed. */
+  const say = (entry: Keyed, state: FileState, text: string) => {
+    if (input.current && listed.current.some((one) => one.key === entry.key)) {
+      sayState(entry.name, state, text, input.current);
+    }
   };
 
   const start = (entry: Keyed) => {
     if (!upload) return;
     change(entry.key, { state: "uploading", progress: undefined, message: undefined });
-    sayState(entry.name, "uploading", labels.uploading, input.current!);
+    say(entry, "uploading", labels.uploading);
     upload({
       name: entry.name,
       file: entry.file,
@@ -104,12 +116,12 @@ export function FileUpload({
     }).then(
       () => {
         change(entry.key, { state: "complete" });
-        sayState(entry.name, "complete", labels.complete, input.current!);
+        say(entry, "complete", labels.complete);
       },
       (error: unknown) => {
         const message = error instanceof Error && error.message ? error.message : labels.failed;
         change(entry.key, { state: "failed", message });
-        sayState(entry.name, "failed", message, input.current!);
+        say(entry, "failed", message);
       },
     );
   };
@@ -122,11 +134,10 @@ export function FileUpload({
       state: allowed(file, { accept, maxSize }) ? "waiting" : "rejected",
     }));
     setFiles(entries);
-    sync(entries);
+    listed.current = entries;
     for (const entry of entries) {
-      if (entry.state === "rejected") {
-        sayState(entry.name, "rejected", labels.rejected, input.current!);
-      } else start(entry);
+      if (entry.state === "rejected") say(entry, "rejected", labels.rejected);
+      else start(entry);
     }
   };
 
@@ -134,7 +145,7 @@ export function FileUpload({
     const at = files.findIndex((one) => one.key === key);
     const rest = files.filter((one) => one.key !== key);
     setFiles(rest);
-    sync(rest);
+    listed.current = rest;
     setFocus({ key: (rest[at] ?? rest[at - 1])?.key });
   };
 

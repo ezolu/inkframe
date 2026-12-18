@@ -100,6 +100,8 @@ function show(row: HTMLLIElement, state: FileState, message?: string): void {
       row.querySelector<HTMLElement>('[data-file-action="remove"]')
     )?.focus();
   }
+  // A file the app takes on is no longer sent with the form.
+  if (row.parentElement) sync(input, row.parentElement);
 }
 
 function start(row: HTMLLIElement): void {

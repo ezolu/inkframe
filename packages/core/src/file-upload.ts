@@ -56,12 +56,22 @@ export function actionLabel(
   return { id, "aria-labelledby": `${id} ${nameId}` };
 }
 
-/** What a form sends is what the list holds, without the files it rejected. */
+/**
+ * The files a form sends: those listed that wait for it. One the app has taken on,
+ * to upload itself, is not sent again, and neither is one that was rejected.
+ */
+export function toSend<Listed extends { file?: File; state: FileState }>(
+  files: Iterable<Listed>,
+): File[] {
+  return [...files].flatMap(({ file, state }) => (file && state === "waiting" ? [file] : []));
+}
+
+/** Has the input hold what a form sends of the list. */
 export function keepListed(
   input: HTMLInputElement,
   files: Iterable<{ file?: File; state: FileState }>,
 ): void {
   const kept = new DataTransfer();
-  for (const { file, state } of files) if (file && state !== "rejected") kept.items.add(file);
+  for (const file of toSend(files)) kept.items.add(file);
   input.files = kept.files;
 }

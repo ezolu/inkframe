@@ -38,8 +38,9 @@ for (const version of versions) {
     await expect(row("hotel.pdf")).toContainText("Uploaded");
     await expect(row("unstable-taxi.pdf")).toContainText("The connection was lost");
 
-    // The rejected file is not sent with the form.
-    expect(await chooser.evaluate((input: HTMLInputElement) => input.files!.length)).toBe(2);
+    // The app has taken on the allowed files, and the rejected one goes nowhere: the
+    // form sends none of them.
+    expect(await chooser.evaluate((input: HTMLInputElement) => input.files!.length)).toBe(0);
 
     // Each button says which file it is for.
     await row("unstable-taxi.pdf")
@@ -77,14 +78,10 @@ for (const version of versions) {
     await page.keyboard.press("Enter");
     await expect(page.getByRole("listitem")).toHaveCount(1);
     await expect(remove.first()).toBeFocused();
-    expect(await chooser.evaluate((input: HTMLInputElement) => input.files![0]?.name)).toBe(
-      "b.pdf",
-    );
 
     await page.keyboard.press("Space");
     await expect(page.getByRole("listitem")).toHaveCount(0);
     await expect(chooser).toBeFocused();
-    expect(await chooser.evaluate((input: HTMLInputElement) => input.files!.length)).toBe(0);
   });
 
   test(`${version}: the focus stays on a file's button while its upload goes on`, async ({
@@ -98,3 +95,32 @@ for (const version of versions) {
     await expect(remove).toBeFocused();
   });
 }
+
+test("html: a form sends the files nobody took on, and what is removed goes with it", async ({
+  page,
+}) => {
+  await openExample(page, "file-upload", "html");
+  // The app takes on only the files whose name says so.
+  await page.evaluate(() =>
+    addEventListener(
+      "ink-upload",
+      (event) => {
+        if (!(event as CustomEvent<{ name: string }>).detail.name.startsWith("send")) {
+          event.stopImmediatePropagation();
+        }
+      },
+      true,
+    ),
+  );
+  const chooser = page.getByRole("button", { name: "Receipts" });
+  await chooser.setInputFiles([pdf("a.pdf"), pdf("send-b.pdf"), pdf("c.pdf")]);
+  const sent = () =>
+    chooser.evaluate((input: HTMLInputElement) => [...input.files!].map((file) => file.name));
+  await expect(page.getByRole("listitem").filter({ hasText: "send-b.pdf" })).toContainText(
+    "Uploaded",
+  );
+  expect(await sent()).toEqual(["a.pdf", "c.pdf"]);
+
+  await page.getByRole("button", { name: "Remove a.pdf" }).click();
+  expect(await sent()).toEqual(["c.pdf"]);
+});

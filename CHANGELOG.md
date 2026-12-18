@@ -25,6 +25,7 @@ What is new, in HTML and in React alike:
 
 What an app has to know:
 
+- A file upload's form sends only the files that wait for it. A file the app takes on, to upload itself, is not sent with the form as well, nor is one that was rejected.
 - React `Tabs` without `value` or `defaultValue` now throws, naming them. It showed the first tab before, as long as nothing brought another forward; a `Form` now does.
 
 ## 0.2.0
