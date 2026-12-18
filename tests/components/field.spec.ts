@@ -131,6 +131,24 @@ for (const version of versions) {
   });
 }
 
+test("html: an error that came with the page without an id is linked all the same", async ({
+  page,
+}) => {
+  await openExample(page, "field", "html", { example: "invalid" });
+  await page.getByRole("alert").evaluate((error) => error.removeAttribute("id"));
+  await email(page).evaluate((control, words) => {
+    control.removeAttribute("aria-invalid");
+    control.removeAttribute("aria-describedby");
+    control.dataset.typeMismatch = words;
+  }, halfEmail);
+
+  await email(page).pressSequentially("e");
+  await email(page).blur();
+
+  await expect(email(page)).toHaveAttribute("aria-invalid", "true");
+  await expect(email(page)).toHaveAccessibleDescription(halfEmail);
+});
+
 test.describe("with a finger", () => {
   test.use({ hasTouch: true });
 

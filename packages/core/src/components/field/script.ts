@@ -43,9 +43,10 @@ function showError(control: Control, message: string): void {
     error = document.createElement("p");
     error.className = "ink-field-error";
     error.role = "alert";
-    error.id = `ink-field-error-${++errors}`;
     field.append(error);
   }
+  // One that came with the page may have no id for the control to point at.
+  error.id ||= `ink-field-error-${++errors}`;
   if (error.textContent !== message) error.textContent = message;
   describe(groupOf(control) ?? control, error.id, true);
   for (const each of marked(control)) each.setAttribute("aria-invalid", "true");
