@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Sign in</title>
+    <!-- From inkframe-html-<version>.tar.gz, unpacked beside this file. -->
+    <script src="inkframe/appearance-head.js"></script>
+    <link rel="stylesheet" href="inkframe/inkframe.css" />
+    <link rel="stylesheet" href="inkframe/base.css" />
+    <!-- Made once from theme/theme.json, with inkframe/theme-cli.js. -->
+    <link rel="stylesheet" href="theme/theme.css" />
+    <link rel="stylesheet" href="app.css" />
+    <script type="module" blocking="render" src="language.js"></script>
+    <script type="module" src="inkframe/components/appearance-switch/script.js"></script>
+    <script type="module" src="inkframe/components/button/script.js"></script>
+    <script type="module" src="inkframe/components/field/script.js"></script>
+    <script type="module" src="sign-in.js"></script>
+  </head>
+  <body>
+    <div class="ink-auth-layout">
+      <header class="ink-top-bar">
+        <span class="ink-app-name"><span class="ink-app-name-logo"></span></span>
+      </header>
+      <main class="ink-auth-layout-sheet">
+        <div class="ink-stack" data-gap="6">
+          <form method="post" class="ink-stack">
+            <h1 class="ink-heading">Sign in</h1>
+            <p class="ink-text" data-tone="muted">
+              Fill in both fields to see your beds and your seeds.
+            </p>
+            <div class="ink-field">
+              <label class="ink-field-label" for="email">Email address</label>
+              <input
+                class="ink-input"
+                id="email"
+                name="email"
+                type="email"
+                autocomplete="username"
+                required
+                data-size="comfortable"
+                data-value-missing="Enter your email address"
+                data-type-mismatch="Enter a full email address, with an @ and what comes after it"
+                aria-describedby="email-help"
+              />
+              <p class="ink-field-help" id="email-help">
+                In this example: <bdi dir="ltr">ines@example.com</bdi>
+              </p>
+            </div>
+            <div class="ink-field">
+              <label class="ink-field-label" for="password">Password</label>
+              <input
+                class="ink-input"
+                id="password"
+                name="password"
+                type="password"
+                autocomplete="current-password"
+                required
+                data-size="comfortable"
+                data-value-missing="Enter your password"
+                data-custom-error="This email address and password do not go together"
+                aria-describedby="password-help"
+              />
+              <p class="ink-field-help" id="password-help">
+                In this example: <bdi dir="ltr">marigold-seed</bdi>
+              </p>
+            </div>
+            <div class="ink-field">
+              <label class="ink-field-label" for="remember">Keep me signed in</label>
+              <input class="ink-checkbox" type="checkbox" id="remember" name="remember" />
+            </div>
+            <button
+              type="submit"
+              class="ink-button"
+              data-size="comfortable"
+              data-loading-label="Signing you in"
+            >
+              Sign in
+            </button>
+            <p class="ink-text">
+              <a class="ink-link" data-standalone href="recover.html">Forgotten your password?</a>
+            </p>
+          </form>
+          <hr class="ink-divider" />
+          <div class="ink-stack" data-direction="row" data-justify="between" data-align="end">
+            <div class="ink-field">
+              <label class="ink-field-label" for="language">Language</label>
+              <select class="ink-select" id="language" autocomplete="off">
+                <option value="en" lang="en">English</option>
+                <option value="ar" lang="ar">العربية</option>
+                <option value="ur" lang="ur">اردو</option>
+              </select>
+            </div>
+            <div role="radiogroup" aria-label="Appearance" class="ink-appearance-switch" hidden>
+              <label><input type="radio" name="appearance" value="light" />Light</label>
+              <label><input type="radio" name="appearance" value="dark" />Dark</label>
+              <label><input type="radio" name="appearance" value="system" />System</label>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

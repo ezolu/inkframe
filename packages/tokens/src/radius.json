@@ -1,0 +1,21 @@
+{
+  "tailwind": "radius",
+  "tokens": {
+    "pill": {
+      "use": "Buttons",
+      "value": "999px"
+    },
+    "input": {
+      "use": "Fields",
+      "value": "14px"
+    },
+    "card": {
+      "use": "Cards",
+      "value": "22px"
+    },
+    "sheet": {
+      "use": "The sheet of the Ink Frame on a desktop, and dialogs",
+      "value": "24px"
+    }
+  }
+}

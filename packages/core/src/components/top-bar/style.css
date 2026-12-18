@@ -1,0 +1,41 @@
+/* A bar of ink across the top of a page. The first part is at its start, and the
+   others are at its end. */
+.ink-top-bar {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--ink-space-2);
+  width: 100%;
+  min-width: 0;
+  min-height: 56px;
+  margin: 0;
+  /* A phone's own parts, such as a notch, may be over the edges of the screen. */
+  padding-block: calc(var(--ink-space-1-5) + env(safe-area-inset-top, 0px)) var(--ink-space-1-5);
+  padding-inline: max(
+    var(--ink-space-4),
+    env(safe-area-inset-left, 0px),
+    env(safe-area-inset-right, 0px)
+  );
+  background: var(--ink-color-sidebar);
+  color: var(--ink-color-sidebar-accent-foreground);
+  color-scheme: dark;
+  font: 500 14px/20px var(--ink-font-body);
+  letter-spacing: normal;
+  text-align: start;
+  overflow-wrap: break-word;
+}
+
+:where(.ink-top-bar) > :where(:first-child) {
+  min-width: 0;
+  margin-inline-end: auto;
+}
+
+.ink-top-bar > .ink-app-name {
+  margin-inline-end: auto;
+  color: var(--ink-color-sidebar-accent-foreground);
+}
+
+/* A long name takes another line before a button beside it breaks a word. */
+.ink-top-bar > .ink-button {
+  overflow-wrap: break-word;
+}

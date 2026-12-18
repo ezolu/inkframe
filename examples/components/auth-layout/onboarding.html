@@ -1,0 +1,31 @@
+<div class="ink-auth-layout">
+  <header class="ink-top-bar">
+    <span class="ink-app-name"><span class="ink-app-name-logo"></span>Tansy Lane</span>
+    <button type="button" class="ink-button" data-variant="quiet">Skip</button>
+  </header>
+  <main class="ink-auth-layout-sheet">
+    <form class="ink-stack" data-gap="6">
+      <h1 class="ink-heading">Welcome to the garden</h1>
+      <fieldset class="ink-field" aria-describedby="remind-help">
+        <legend class="ink-field-label">What should we remind you of?</legend>
+        <p class="ink-field-help" id="remind-help">You can change this later</p>
+        <div class="ink-choice">
+          <label class="ink-field-label" for="watering">Watering</label>
+          <input
+            class="ink-checkbox"
+            type="checkbox"
+            id="watering"
+            name="remind"
+            value="watering"
+            checked
+          />
+        </div>
+        <div class="ink-choice">
+          <label class="ink-field-label" for="sowing">Sowing</label>
+          <input class="ink-checkbox" type="checkbox" id="sowing" name="remind" value="sowing" />
+        </div>
+      </fieldset>
+      <button type="submit" class="ink-button" data-size="comfortable">Go to the garden</button>
+    </form>
+  </main>
+</div>

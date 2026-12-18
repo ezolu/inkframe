@@ -1,0 +1,70 @@
+{
+  "name": "@ezolu/inkframe",
+  "version": "0.0.0",
+  "private": true,
+  "description": "InkFrame for HTML: tokens, styles, fonts, icons and optional scripts",
+  "license": "MIT",
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "exports": {
+    "./tokens": "./src/generated/tokens.ts",
+    "./appearance": "./src/appearance.ts",
+    "./announce": "./src/announce.ts",
+    "./appearance-head.js": "./src/appearance-head.js",
+    "./theme": "./src/theme.ts",
+    "./components/*": "./src/components/*/script.ts",
+    "./components/*.css": "./src/components/*/style.css",
+    "./fonts/*.woff2": "./src/generated/fonts/*.woff2",
+    "./icons/*.svg": "./src/generated/icons/*.svg",
+    "./*.css": "./src/generated/*.css"
+  },
+  "publishConfig": {
+    "bin": {
+      "inkframe-theme": "./dist/theme-cli.js"
+    },
+    "exports": {
+      "./tokens": {
+        "types": "./dist/generated/tokens.d.ts",
+        "default": "./dist/generated/tokens.js"
+      },
+      "./appearance": {
+        "types": "./dist/appearance.d.ts",
+        "default": "./dist/appearance.js"
+      },
+      "./announce": {
+        "types": "./dist/announce.d.ts",
+        "default": "./dist/announce.js"
+      },
+      "./appearance-head.js": "./dist/appearance-head.js",
+      "./theme": {
+        "types": "./dist/theme.d.ts",
+        "default": "./dist/theme.js"
+      },
+      "./components/*": {
+        "types": "./dist/components/*/script.d.ts",
+        "default": "./dist/components/*/script.js"
+      },
+      "./components/*.css": "./dist/components/*/style.css",
+      "./fonts/*.woff2": "./dist/fonts/*.woff2",
+      "./icons/*.svg": "./dist/icons/*.svg",
+      "./*.css": "./dist/*.css"
+    }
+  },
+  "scripts": {
+    "generate": "node scripts/generate.ts",
+    "build": "node scripts/build.ts"
+  },
+  "devDependencies": {
+    "@ezolu/inkframe-icons": "workspace:*",
+    "@ezolu/inkframe-tokens": "workspace:*",
+    "@fontsource-variable/bricolage-grotesque": "catalog:",
+    "@fontsource-variable/geist-mono": "catalog:",
+    "@fontsource-variable/instrument-sans": "catalog:",
+    "@fontsource-variable/noto-sans-arabic": "catalog:",
+    "@types/node": "catalog:",
+    "typescript": "catalog:",
+    "vite-plus": "catalog:"
+  }
+}

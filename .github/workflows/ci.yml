@@ -1,0 +1,59 @@
+# Runs make check, which anyone can run on their own computer.
+#
+# While only its makers can read this repository, a pull request and a push to
+# main run this and the secret scan alone, and whoever merges runs the fuller
+# checks named in AGENTS.md first. Those run here for a version's tag, when
+# started by hand, and once anyone can read the repository.
+name: ci
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*.*.*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Installs the pnpm that package.json pins, the Node.js of .node-version
+      # and the packages of pnpm-lock.yaml.
+      - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
+        with:
+          node-version-file: .node-version
+          require-lockfile: true
+          cache: true
+      - run: make check
+
+  browsers:
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/') || github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        checks:
+          - e2e ENGINE=chromium
+          - e2e ENGINE=firefox
+          - e2e ENGINE=webkit
+          - screenshots
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
+        with:
+          node-version-file: .node-version
+          require-lockfile: true
+          cache: true
+      - run: make ${{ matrix.checks }}

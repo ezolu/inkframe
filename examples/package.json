@@ -1,0 +1,27 @@
+{
+  "name": "inkframe-examples",
+  "version": "0.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "generate": "node ../scripts/generate-records.ts",
+    "check": "tsc",
+    "theme": "inkframe-theme theme/theme.json",
+    "build": "pnpm run theme && vite build"
+  },
+  "dependencies": {
+    "@ezolu/inkframe": "workspace:*",
+    "@ezolu/inkframe-react": "workspace:*",
+    "react": "catalog:",
+    "react-dom": "catalog:"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "tailwindcss": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:"
+  }
+}

@@ -1,0 +1,41 @@
+/* The app's name beside its logo, in the colour of the text around it. */
+.ink-app-name {
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ink-space-2);
+  max-width: 100%;
+  margin: 0;
+  border-radius: var(--ink-space-1);
+  color: inherit;
+  font: 700 18px/24px var(--ink-font-heading);
+  letter-spacing: normal;
+  text-decoration: none;
+  white-space: normal;
+  /* So that its line is as high as it is, whatever the text around it. */
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+/* As a link, a finger can hit it just outside its edges. */
+.ink-app-name:any-link::before {
+  content: "";
+  position: absolute;
+  inset: min(0px, (100% - var(--ink-size-touch)) / 2);
+}
+
+.ink-app-name:focus-visible {
+  outline: var(--ink-border-focus) solid var(--ink-color-ring);
+  outline-offset: var(--ink-border-focus);
+}
+
+/* The app's theme gives it the logo, and shows it. Without one there is the name alone. */
+.ink-app-name-logo {
+  box-sizing: border-box;
+  display: none;
+  flex: none;
+  width: var(--ink-space-6);
+  height: var(--ink-space-6);
+  background: center / contain no-repeat;
+}

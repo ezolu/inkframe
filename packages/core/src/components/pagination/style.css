@@ -1,0 +1,135 @@
+/* The pages of a long list. A place of less than 560px has the page before, the
+   open one and the page after, and a wider one has numbers to choose from. */
+.ink-pagination {
+  container-type: inline-size;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+
+.ink-pagination ul {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: var(--ink-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ink-pagination li {
+  box-sizing: border-box;
+  display: none;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  color: var(--ink-color-muted-foreground);
+  font: 600 14px/20px var(--ink-font-body);
+  letter-spacing: normal;
+  text-align: center;
+}
+
+.ink-pagination li:has(> [aria-current]:not([aria-current="false"]), > [rel]) {
+  display: block;
+}
+
+/* In its own place, also on the first page and the last, where one is missing. */
+.ink-pagination li:has(> [rel="prev"]) {
+  grid-column: 1;
+  justify-self: start;
+}
+
+.ink-pagination li:has(> [aria-current]:not([aria-current="false"])) {
+  grid-column: 2;
+}
+
+.ink-pagination li:has(> [rel="next"]) {
+  grid-column: 3;
+  justify-self: end;
+}
+
+.ink-pagination-link {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ink-space-1);
+  min-width: var(--ink-size-default);
+  min-height: var(--ink-size-default);
+  margin: 0;
+  padding: 7px var(--ink-space-1-5);
+  border: var(--ink-border-fine) solid transparent;
+  border-radius: var(--ink-radius-pill);
+  background: none;
+  color: var(--ink-color-foreground);
+  font: inherit;
+  text-align: center;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: background-color var(--ink-motion-feedback);
+}
+
+.ink-pagination-link[rel] {
+  padding-inline: var(--ink-space-2);
+}
+
+/* A finger can hit it just outside its edges. */
+.ink-pagination-link::before {
+  content: "";
+  position: absolute;
+  inset: min(0px, (100% - var(--ink-size-touch)) / 2);
+}
+
+.ink-pagination-link:focus-visible {
+  outline: var(--ink-border-focus) solid var(--ink-color-ring);
+  outline-offset: var(--ink-border-focus);
+}
+
+@media (hover: hover) {
+  .ink-pagination-link:hover {
+    background: var(--ink-color-accent);
+  }
+}
+
+/* Where it stands alone its name is written out, which says how many pages there are. */
+@container (width < 560px) {
+  .ink-pagination-link[aria-current]:not([aria-current="false"])::after {
+    content: attr(aria-label);
+  }
+
+  .ink-pagination-link[aria-current]:not([aria-current="false"]) > span {
+    display: none;
+  }
+}
+
+@container (width >= 560px) {
+  .ink-pagination ul {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .ink-pagination li {
+    display: block;
+  }
+
+  .ink-pagination-link[aria-current]:not([aria-current="false"]) {
+    border-color: var(--ink-color-primary);
+    background: var(--ink-color-primary-soft);
+    color: var(--ink-color-primary-soft-foreground);
+  }
+}
+
+/* Forced colours draw a transparent line too, and take the fill away. The line then goes
+   round the open page alone. */
+@media (forced-colors: active) {
+  .ink-pagination-link {
+    border-color: Canvas;
+  }
+
+  .ink-pagination-link[aria-current]:not([aria-current="false"]) {
+    border-color: CanvasText;
+  }
+}

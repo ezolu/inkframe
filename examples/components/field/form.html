@@ -1,0 +1,31 @@
+<form style="display: grid; gap: 16px; max-width: 400px">
+  <div class="ink-field">
+    <label class="ink-field-label" for="full-name">Full name</label>
+    <input
+      class="ink-input"
+      id="full-name"
+      name="full-name"
+      autocomplete="name"
+      required
+      data-size="comfortable"
+      data-value-missing="Enter your full name"
+    />
+  </div>
+  <div class="ink-field">
+    <label class="ink-field-label" for="email">Email address</label>
+    <input
+      class="ink-input"
+      id="email"
+      name="email"
+      type="email"
+      autocomplete="email"
+      required
+      data-size="comfortable"
+      data-value-missing="Enter your email address"
+      data-type-mismatch="Enter a full email address, such as sofia@example.com"
+      aria-describedby="email-help"
+    />
+    <p class="ink-field-help" id="email-help">We send your receipts here</p>
+  </div>
+  <button type="submit" class="ink-button">Continue</button>
+</form>

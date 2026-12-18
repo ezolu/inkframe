@@ -1,0 +1,115 @@
+/* A column of ink: the app's name, its sections, and whatever else goes above or
+   below them. */
+.ink-sidebar {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ink-space-5);
+  width: 264px;
+  max-width: 100%;
+  margin: 0;
+  padding: var(--ink-space-6) var(--ink-space-3) var(--ink-space-4);
+  background: var(--ink-color-sidebar);
+  color: var(--ink-color-sidebar-foreground);
+  /* For its scrollbar. */
+  color-scheme: dark;
+  font: 500 14px/20px var(--ink-font-body);
+  letter-spacing: normal;
+  text-align: start;
+  overflow-wrap: break-word;
+}
+
+/* In line with the icons of the sections. */
+.ink-sidebar > :not(.ink-sidebar-nav) {
+  margin-inline: var(--ink-space-3);
+}
+
+.ink-sidebar > .ink-app-name {
+  align-self: flex-start;
+  color: var(--ink-color-sidebar-accent-foreground);
+}
+
+/* It takes the room that is left, so what comes after it is at the bottom. */
+.ink-sidebar-nav {
+  box-sizing: border-box;
+  flex: 1 0 auto;
+  margin: 0;
+  padding: 0;
+}
+
+:where(.ink-sidebar-nav) > ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ink-space-0-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ink-sidebar-item {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--ink-space-3);
+  width: 100%;
+  min-height: var(--ink-size-touch);
+  margin: 0;
+  padding: var(--ink-space-2-5) var(--ink-space-3);
+  border: 0;
+  border-radius: var(--ink-radius-input);
+  background: var(--ink-color-sidebar);
+  color: var(--ink-color-sidebar-foreground);
+  font: 500 14px/20px var(--ink-font-body);
+  letter-spacing: normal;
+  text-align: start;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  appearance: none;
+  cursor: pointer;
+  transition: background-color var(--ink-motion-feedback);
+}
+
+.ink-sidebar-item > .ink-icon {
+  width: var(--ink-size-icon-comfortable);
+  height: var(--ink-size-icon-comfortable);
+}
+
+@media (hover: hover) {
+  .ink-sidebar-item:hover {
+    background: var(--ink-color-sidebar-accent);
+    color: var(--ink-color-sidebar-accent-foreground);
+  }
+}
+
+.ink-sidebar-item:focus-visible {
+  outline: var(--ink-border-focus) solid var(--ink-color-sidebar-ring);
+  outline-offset: var(--ink-border-focus);
+}
+
+/* The current section has a fill, heavier type and a bar, so that it does not
+   depend on colour. */
+.ink-sidebar-item[aria-current]:not([aria-current="false"]) {
+  background: var(--ink-color-sidebar-accent);
+  color: var(--ink-color-sidebar-accent-foreground);
+  font-weight: 700;
+}
+
+.ink-sidebar-item[aria-current]:not([aria-current="false"])::before {
+  content: "";
+  position: absolute;
+  inset-block: var(--ink-space-3);
+  inset-inline-start: 0;
+  /* A border, since forced colours take a background away. */
+  border-inline-start: 3px solid var(--ink-color-sidebar-primary);
+  border-radius: var(--ink-radius-pill);
+}
+
+.ink-sidebar-item[aria-current]:not([aria-current="false"]) > .ink-icon {
+  color: var(--ink-color-sidebar-primary);
+}
+
+/* Arabic letters reach further up and down than Latin ones. */
+.ink-sidebar-item:is(:lang(ar), :lang(ur)) {
+  line-height: 24px;
+}

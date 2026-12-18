@@ -1,0 +1,10 @@
+/* It is a whole page, up to the edges of the window. */
+body:has(.ink-app-frame) {
+  margin: 0;
+  padding: 0;
+}
+
+/* What is past the ends of the page. */
+:root:has(.ink-app-frame) {
+  background: var(--ink-color-sidebar);
+}

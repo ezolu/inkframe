@@ -1,0 +1,33 @@
+{
+  "tailwind": "spacing",
+  "tokens": {
+    "compact": {
+      "use": "The height of a control in a dense table or a toolbar",
+      "value": "32px"
+    },
+    "default": {
+      "use": "The height of a control",
+      "value": "36px"
+    },
+    "comfortable": {
+      "use": "The height of a control in a form, and of a main action",
+      "value": "44px"
+    },
+    "touch": {
+      "use": "The least a finger can hit, either way",
+      "value": "44px"
+    },
+    "icon-compact": {
+      "use": "An icon in a compact control",
+      "value": "14px"
+    },
+    "icon": {
+      "use": "An icon in a control of the default height, or in text",
+      "value": "16px"
+    },
+    "icon-comfortable": {
+      "use": "An icon in a comfortable control",
+      "value": "20px"
+    }
+  }
+}

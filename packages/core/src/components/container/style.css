@@ -1,0 +1,19 @@
+/* At the middle of its place, and no wider than is easy to read. */
+.ink-container {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 768px;
+  margin: 0 auto;
+  /* 16px in a place of up to 640px, and 32px in a wider one, as a card does it. */
+  padding: 0 clamp(var(--ink-space-4), (100% - 640px) * 999, var(--ink-space-8));
+  overflow-wrap: break-word;
+}
+
+.ink-container[data-size="narrow"] {
+  max-width: 480px;
+}
+
+.ink-container[data-size="wide"] {
+  max-width: 1152px;
+}

@@ -1,0 +1,21 @@
+{
+  "name": "inkframe-tests",
+  "version": "0.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "packed": "node clean-apps.ts",
+    "e2e": "node browsers.ts",
+    "screenshots": "SCREENSHOTS=compare node browsers.ts",
+    "screenshots:update": "SCREENSHOTS=update node browsers.ts",
+    "serve": "node serve.ts"
+  },
+  "devDependencies": {
+    "@playwright/test": "catalog:",
+    "@types/node": "catalog:",
+    "@types/pngjs": "catalog:",
+    "axe-core": "catalog:",
+    "pngjs": "catalog:"
+  }
+}

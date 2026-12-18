@@ -1,0 +1,149 @@
+/* Every property a browser or Tailwind's reset would set is set here, so that
+   the button looks the same with that reset and without it. */
+.ink-button {
+  --ink-button-fill: var(--ink-color-primary);
+  --ink-button-fill-hover: var(--ink-color-primary-hover);
+  --ink-button-fill-active: var(--ink-color-primary-active);
+  --ink-button-text: var(--ink-color-primary-foreground);
+
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ink-space-2);
+  min-height: var(--ink-size-default);
+  margin: 0;
+  padding: 7px var(--ink-space-4);
+  /* Seen only in forced colours, where a background is not. */
+  border: 1px solid transparent;
+  border-radius: var(--ink-radius-pill);
+  background: var(--ink-button-fill);
+  color: var(--ink-button-text);
+  font: 600 14px/20px var(--ink-font-body);
+  letter-spacing: normal;
+  text-decoration: none;
+  /* A label too long for its place takes another line, and so does a word. It has
+     to be anywhere: break-word leaves the button as wide as its longest word. */
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  appearance: none;
+  cursor: pointer;
+  transition: background-color var(--ink-motion-feedback);
+}
+
+.ink-button[data-variant="quiet"] {
+  --ink-button-fill: var(--ink-color-secondary);
+  --ink-button-fill-hover: var(--ink-color-secondary-hover);
+  --ink-button-fill-active: var(--ink-color-secondary-active);
+  --ink-button-text: var(--ink-color-secondary-foreground);
+}
+
+.ink-button[data-variant="destructive"] {
+  --ink-button-fill: var(--ink-color-destructive);
+  --ink-button-fill-hover: var(--ink-color-destructive-hover);
+  --ink-button-fill-active: var(--ink-color-destructive-active);
+  --ink-button-text: var(--ink-color-destructive-foreground);
+}
+
+.ink-button[data-size="compact"] {
+  min-height: var(--ink-size-compact);
+  padding: 5px var(--ink-space-3);
+}
+
+.ink-button[data-size="comfortable"] {
+  min-height: var(--ink-size-comfortable);
+  padding: 11px var(--ink-space-5);
+}
+
+/* A finger can hit it just outside its edges. */
+.ink-button::before {
+  content: "";
+  position: absolute;
+  inset: min(0px, (100% - var(--ink-size-touch)) / 2);
+}
+
+.ink-button:focus-visible {
+  outline: var(--ink-border-focus) solid var(--ink-color-ring);
+  outline-offset: var(--ink-border-focus);
+}
+
+@media (hover: hover) {
+  .ink-button:hover {
+    background: var(--ink-button-fill-hover);
+  }
+}
+
+.ink-button:active {
+  background: var(--ink-button-fill-active);
+}
+
+/* It keeps its colours, since it is still the same action, and answers nothing. */
+.ink-button[data-loading] {
+  --ink-button-fill-hover: var(--ink-button-fill);
+  --ink-button-fill-active: var(--ink-button-fill);
+
+  cursor: progress;
+}
+
+/* Every variant alike: what it would do does not matter until it can. The line
+   tells it from a quiet one, whose fill is much the same. */
+.ink-button:disabled,
+.ink-button[aria-disabled="true"]:not([data-loading]) {
+  --ink-button-fill: var(--ink-color-muted);
+  --ink-button-fill-hover: var(--ink-color-muted);
+  --ink-button-fill-active: var(--ink-color-muted);
+  --ink-button-text: var(--ink-color-muted-foreground);
+
+  border-color: var(--ink-color-border);
+  cursor: not-allowed;
+}
+
+@media (forced-colors: active) {
+  .ink-button:disabled,
+  .ink-button[aria-disabled="true"] {
+    border-color: GrayText;
+    color: GrayText;
+  }
+}
+
+/* Three quarters of a ring, where the icon was. Cut out and not left transparent,
+   which forced colours would fill in. */
+.ink-button[data-loading]::after {
+  content: "";
+  box-sizing: border-box;
+  flex: none;
+  order: -1;
+  width: var(--ink-size-icon);
+  height: var(--ink-size-icon);
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  clip-path: polygon(50% 50%, 100% 0, 100% 100%, 0 100%, 0 0);
+}
+
+.ink-button[data-loading][data-size="compact"]::after {
+  width: var(--ink-size-icon-compact);
+  height: var(--ink-size-icon-compact);
+}
+
+.ink-button[data-loading][data-size="comfortable"]::after {
+  width: var(--ink-size-icon-comfortable);
+  height: var(--ink-size-icon-comfortable);
+}
+
+.ink-button[data-loading] > .ink-icon {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ink-button[data-loading]::after {
+    animation: ink-button-turn 1s linear infinite;
+  }
+}
+
+@keyframes ink-button-turn {
+  to {
+    transform: rotate(1turn);
+  }
+}

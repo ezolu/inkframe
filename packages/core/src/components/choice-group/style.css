@@ -1,0 +1,26 @@
+/* A group is a field whose control is several choices. The field's own styles lay
+   out a choice: these say how far apart things are in the group. */
+.ink-choice {
+  box-sizing: border-box;
+  min-width: 0;
+  /* With a line of 20px, each is 44px from the next: as far as a finger needs. */
+  margin: var(--ink-space-6) 0 0;
+  padding: 0;
+}
+
+.ink-field-label + .ink-choice {
+  margin-top: var(--ink-space-1-5);
+}
+
+.ink-field-help + .ink-choice {
+  margin-top: var(--ink-space-3);
+}
+
+/* The help of a group is said before its choices, right under its label. */
+.ink-field:has(> .ink-choice) > .ink-field-help {
+  margin-top: calc(-1 * var(--ink-space-1));
+}
+
+.ink-field:has(> .ink-choice) > .ink-field-error {
+  margin-top: var(--ink-space-3);
+}

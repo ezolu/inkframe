@@ -1,0 +1,52 @@
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { get } from "node:http";
+import type { AddressInfo } from "node:net";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { expect, onTestFinished, test } from "vite-plus/test";
+import { siteServer } from "./serve.ts";
+
+/** A site with one page, served for one test. Says where it is. */
+async function served(): Promise<string> {
+  const site = mkdtempSync(join(tmpdir(), "site-"));
+  mkdirSync(join(site, "html"));
+  writeFileSync(join(site, "html/index.html"), "<h1>Examples</h1>");
+  const server = siteServer(site);
+  onTestFinished(() => {
+    server.close();
+    rmSync(site, { recursive: true });
+  });
+  await new Promise<void>((listening) => server.listen(0, "127.0.0.1", listening));
+  return `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
+}
+
+test("an address that cannot be read is refused, and the next one is still answered", async () => {
+  const at = await served();
+
+  expect((await fetch(`${at}/%`)).status).toBe(400);
+
+  const page = await fetch(`${at}/html/`);
+  expect(page.status).toBe(200);
+  expect(await page.text()).toBe("<h1>Examples</h1>");
+  expect((await fetch(`${at}/html/none.html`)).status).toBe(404);
+});
+
+test("a folder asked for without its slash is sent on to the one with it", async () => {
+  const at = await served();
+
+  const answer = await fetch(`${at}/html?language=ar`, { redirect: "manual" });
+
+  expect(answer.status).toBe(308);
+  expect(answer.headers.get("location")).toBe("/html/?language=ar");
+});
+
+test("a folder is never sent on to another site", async () => {
+  const at = await served();
+
+  // As it is written, which fetch would tidy up first.
+  const location = await new Promise((answered) =>
+    get({ port: new URL(at).port, path: "/.//html" }, ({ headers }) => answered(headers.location)),
+  );
+
+  expect(location).toBe("/html/");
+});

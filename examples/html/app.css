@@ -1,0 +1,7 @@
+/* In the layer of base.css, where a layout that is a whole page takes the room away. */
+@layer base {
+  body {
+    margin: 0;
+    padding: 24px;
+  }
+}

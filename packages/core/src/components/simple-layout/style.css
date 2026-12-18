@@ -1,0 +1,66 @@
+/* A page with its navigation at the top and its content under it, at least as tall
+   as the screen. */
+.ink-simple-layout {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 100dvh;
+  margin: 0;
+  background: var(--ink-color-background);
+  color: var(--ink-color-foreground);
+  overflow-wrap: break-word;
+}
+
+/* As a wide container has it: 1152px, with 32px at each edge. */
+.ink-simple-layout:not([data-content="full"]) > .ink-top-navigation {
+  --ink-top-navigation-width: 1088px;
+}
+
+.ink-simple-layout-content {
+  box-sizing: border-box;
+  flex: 1 0 auto;
+  width: 100%;
+  min-width: 0;
+  max-width: 1152px;
+  margin: 0 auto;
+  padding: var(--ink-space-6) clamp(var(--ink-space-4), (100% - 640px) * 999, var(--ink-space-8))
+    var(--ink-space-12);
+}
+
+.ink-simple-layout[data-content="full"] > .ink-simple-layout-content {
+  max-width: none;
+}
+
+/* The link past the navigation moves the focus here, where there is nothing to press. */
+.ink-simple-layout-content:focus {
+  outline: none;
+}
+
+/* Above the navigation while the keyboard is on it, so that it covers nothing, and
+   out of sight until then. */
+.ink-simple-layout-skip {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  min-height: var(--ink-size-touch);
+  margin: 0;
+  padding: var(--ink-space-2) clamp(var(--ink-space-4), (100% - 640px) * 999, var(--ink-space-8));
+  background: var(--ink-color-sidebar-primary);
+  color: var(--ink-color-sidebar-primary-foreground);
+  font: 600 14px/20px var(--ink-font-body);
+  letter-spacing: normal;
+  text-decoration: underline 1px;
+  text-underline-offset: 0.2em;
+}
+
+.ink-simple-layout-skip:not(:focus) {
+  position: absolute;
+  clip-path: inset(50%);
+}
+
+.ink-simple-layout-skip:focus-visible {
+  outline: var(--ink-border-focus) solid var(--ink-color-sidebar-primary-foreground);
+  outline-offset: calc(-2 * var(--ink-border-focus));
+}

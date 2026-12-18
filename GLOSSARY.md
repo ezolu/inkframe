@@ -1,0 +1,123 @@
+# InkFrame glossary
+
+The terms of InkFrame, one per entry, with the words to avoid for each. Added as they are settled. A term here may name a part that is designed and not built yet: `README.md` says what is.
+
+**Design token**
+A named design value, such as a colour, a size or a duration. Tokens are written once, and the CSS, Tailwind and TypeScript names are generated from them.
+_Avoid_: variable, constant
+
+**Component**
+One control or piece of layout that InkFrame offers in both HTML and React, with the same look and behaviour.
+_Avoid_: widget, element
+
+**Field**
+A control together with its label, its help and its error.
+_Avoid_: form group, form item
+
+**Help**
+What a person needs to know before they fill in a field. It stands under the control, or under the label of a choice group.
+_Avoid_: hint, description
+
+**Choice**
+One answer of a choice group: a radio or a checkbox with its own label, and help if it needs any.
+_Avoid_: option, item
+
+**Choice group**
+Several choices with one label, one help and one error. A person picks one of its radios, or any number of its checkboxes.
+_Avoid_: fieldset, option list
+
+**Partly selected**
+The state of a checkbox that stands for a list of which some is selected.
+_Avoid_: mixed, tri-state
+
+**Component record**
+The machine-readable description of one component: its properties, states, keyboard behaviour, guidance and both examples.
+_Avoid_: manifest, metadata file
+
+**Component standard**
+What every component must have and pass before it can merge, in `CONTRIBUTING.md`.
+_Avoid_: definition of done, checklist
+
+**Directional icon**
+An icon that points along a line of text or has a place at one end of it, such as an arrow or a side panel. It is turned round in a right-to-left page, and no other icon is.
+_Avoid_: mirrored icon, RTL icon
+
+**Theme**
+What an app sets to make InkFrame its own: its name, logo, accent and fonts.
+_Avoid_: skin, brand
+
+**Accent**
+The one colour an app chooses. Its hover, focus and soft shades are generated from it. Status colours never change with it.
+_Avoid_: brand colour, primary colour
+
+**Status colour**
+The colour of success, warning, error or information, the same in every app.
+_Avoid_: semantic colour
+
+**Appearance**
+Light, Dark or System. The person using the app chooses it, and System is the start.
+_Avoid_: theme, mode
+
+**Compact, default, comfortable**
+The three heights of a control: 32px, 36px and 44px.
+_Avoid_: small, medium, large
+
+**Primary, quiet, destructive**
+The three variants of a button: the one main action, any action beside it, and one that deletes or cannot be undone.
+_Avoid_: secondary, ghost, danger
+
+**Loading**
+The state of a button while what it started goes on. It keeps the focus and does nothing, where a disabled one cannot be reached.
+_Avoid_: busy, pending
+
+**Button group**
+Two or more buttons joined on one line, because they do something to the same thing.
+_Avoid_: toolbar, split button
+
+**Ink Frame**
+The layout with a dark navigation column beside a rounded sheet, and a top bar and dock on phones. Two words for the layout, one word (InkFrame) for the library.
+_Avoid_: shell, app shell
+
+**Sheet**
+The rounded surface on the ink that holds an app's content, or its form in the authentication layout.
+_Avoid_: panel, canvas
+
+**Sidebar**
+The column of ink with an app's navigation, beside the sheet of the Ink Frame.
+_Avoid_: side menu, drawer, navigation rail
+
+**Top bar**
+The bar of ink over the sheet of the Ink Frame on phones. It says which app or page this is.
+_Avoid_: app bar, navbar
+
+**Section**
+One of the places that an app's navigation leads to. The one that is open is the current section.
+_Avoid_: tab, menu item, module
+
+**Dock**
+The floating navigation at the bottom of the Ink Frame on phones.
+_Avoid_: tab bar, bottom bar
+
+**Simple layout**
+The layout of an app with few sections: a top navigation, and centred or full content under it.
+_Avoid_: basic layout, page shell
+
+**Top navigation**
+The line of sections at the top of a simple layout, on ink. The Ink Frame's own bar on phones is its top bar.
+_Avoid_: navbar, menu bar
+
+**Authentication layout**
+The page for coming in to an app, to sign in, to get back in or to take the first steps: a top bar, and one form on a sheet at the middle of the ink.
+_Avoid_: login page, splash screen
+
+**Private version**
+A version packaged to be handed to people who try it, and published nowhere.
+_Avoid_: snapshot, beta, pre-release
+
+**Catalogue**
+The site that shows every component with its examples.
+_Avoid_: storybook, docs site
+
+**Starter**
+A small app to copy and own. Later versions of InkFrame never change the copy.
+_Avoid_: template, boilerplate

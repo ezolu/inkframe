@@ -1,0 +1,55 @@
+/* Two panes side by side, or one under the other in a place of less than 640px. */
+.ink-split-panel {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ink-space-4);
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: break-word;
+}
+
+/* In a narrow place each pane asks for far more than a line has, so it gets one
+   to itself. In a wide one the two ask for less than there is, and share the rest
+   in the same proportion. With :where() a pane's own class wins over this. */
+:where(.ink-split-panel) > * {
+  box-sizing: border-box;
+  flex: 1 1 max(45%, (640px - 100%) * 999);
+  min-width: 0;
+  margin-block: 0;
+}
+
+:where(.ink-split-panel[data-wider="start"]) > :where(:first-child),
+:where(.ink-split-panel[data-wider="end"]) > :where(:last-child) {
+  flex: 2 1 max(60%, (640px - 100%) * 999);
+}
+
+:where(.ink-split-panel[data-wider="start"]) > :where(:last-child),
+:where(.ink-split-panel[data-wider="end"]) > :where(:first-child) {
+  flex: 1 1 max(30%, (640px - 100%) * 999);
+}
+
+.ink-split-panel[data-gap="1"] {
+  gap: var(--ink-space-1);
+}
+
+.ink-split-panel[data-gap="2"] {
+  gap: var(--ink-space-2);
+}
+
+.ink-split-panel[data-gap="3"] {
+  gap: var(--ink-space-3);
+}
+
+.ink-split-panel[data-gap="6"] {
+  gap: var(--ink-space-6);
+}
+
+.ink-split-panel[data-gap="8"] {
+  gap: var(--ink-space-8);
+}
+
+.ink-split-panel[data-gap="12"] {
+  gap: var(--ink-space-12);
+}

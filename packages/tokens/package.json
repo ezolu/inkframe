@@ -1,0 +1,22 @@
+{
+  "name": "@ezolu/inkframe-tokens",
+  "version": "0.0.0",
+  "private": true,
+  "description": "InkFrame's design tokens, the one source of its colours, type, spacing and motion",
+  "license": "MIT",
+  "files": [
+    "generated"
+  ],
+  "type": "module",
+  "exports": {
+    "./*": "./generated/*"
+  },
+  "scripts": {
+    "generate": "node scripts/generate.ts"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "tailwindcss": "catalog:",
+    "vite-plus": "catalog:"
+  }
+}

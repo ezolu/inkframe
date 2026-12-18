@@ -1,0 +1,13 @@
+@import "tailwindcss";
+@import "@ezolu/inkframe/inkframe.css";
+@import "@ezolu/inkframe/base.css";
+@import "@ezolu/inkframe/tailwind.css";
+
+@source "../components";
+
+/* In the layer of base.css, where a layout that is a whole page takes the room away. */
+@layer base {
+  body {
+    padding: 24px;
+  }
+}

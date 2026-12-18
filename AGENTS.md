@@ -1,0 +1,73 @@
+# InkFrame
+
+InkFrame is a design system for web apps, one design for plain HTML and for React, under the MIT licence (`LICENSE.md`). This file is for anyone, person or agent, who changes this repo. `README.md` says how to set it up and what exists so far.
+
+## Build and test
+
+**Run `make check-fast` before you finish any change.** It takes about a second.
+
+| Command                     | What it does                                                                                                                                  |
+| --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `make check-fast`           | Vite+ (`vp check`) for formatting, lint and types, then the repo's own rules (below)                                                          |
+| `make fix`                  | Formats, and fixes what the linter can                                                                                                        |
+| `make test-pkg PKG=react`   | One package's unit tests                                                                                                                      |
+| `make check`                | `check-fast`, every unit test, every package's build and `test-packed`. CI runs it                                                            |
+| `make test-packed`          | Installs the packed packages into clean HTML and React apps outside the repo, and builds those                                                |
+| `make clean-app-lock`       | Writes `tests/clean-app.lock.yaml` again, which says what the clean React app installs. Run it when `test-packed` asks for it                 |
+| `make e2e-spec SPEC=button` | One component's or journey's browser checks, in Docker. `ENGINE=webkit` and `SHARD=1/3` run a part                                            |
+| `make e2e`                  | Every browser check, with the same options                                                                                                    |
+| `make screenshots`          | Compares every screenshot, or one component's with `SPEC=button`. `SHARD=1/3` runs a part                                                     |
+| `make screenshots-update`   | Takes them again, all or with `SPEC=button`. New ones are marked as awaiting design approval                                                  |
+| `make examples`             | Serves the example apps, at `PORT=4173`                                                                                                       |
+| `make release-private`      | Packages the version in `package.json` to try in an app, and checks it in clean apps and every browser. Publishes nothing (`CONTRIBUTING.md`) |
+
+Before a pull request merges, run `make check` in full, then the fuller checks for what changed, and say in the pull request which you ran. CI does not run the fuller checks on a pull request while the repo is private.
+
+The repo's own rules are in `scripts/repo-checks.ts`:
+
+- no path from someone's computer in any file;
+- no dependency from outside npm and this repo, in a `package.json`, pnpm's settings or the lockfile;
+- one version and the MIT licence in every `package.json`, and the same `LICENSE.md` in each package that has one;
+- styles say start and end (`margin-inline-start`, `ms-4`), never left and right, since Arabic and Urdu turn the page round.
+
+## How the repo is laid out
+
+- Every folder of `packages/`, `starters/` and `apps/` with a `package.json` is a pnpm workspace, and so are `examples` and `tests`. Only a dependency's first use changes the root: shared versions go in the catalog of `pnpm-workspace.yaml`.
+- One folder per component: `packages/core/src/components/<name>/`, `packages/react/src/components/<name>/` and `examples/components/<name>/`. They hold `style.css` (with `script.ts` if HTML needs one, and `page.css` if it is a whole page, for what `base.css` then sets on the page), `index.tsx` with its test, and `record.ts` with `example.html` and `example.tsx`. A component folder is never named in a list kept by hand. Indexes are generated into a folder named `generated/`, which git ignores (`docs/adr/0003-indexes-are-generated-from-folders.md`).
+- A component's record describes it, and is all that the browser checks and the screenshots need to find it and try it (`docs/adr/0007-a-components-record-is-what-checks-it.md`). What every component must pass is the component standard, in `CONTRIBUTING.md`. `tests/components/<name>.spec.ts` is only for what a record cannot say.
+- Both versions wear the one `style.css`, under a class and custom properties that start with `ink-` (`docs/adr/0005-react-and-html-wear-the-same-stylesheet.md`).
+- A token is written once, in `packages/tokens/src/<group>.json`. A new colour also goes in a pair of `packages/tokens/src/pairs.ts`, with the contrast it needs. One that follows the accent is also made in `packages/core/src/theme.ts`, which a browser runs too: nothing of Node.js goes in there.
+- Light or Dark is the attribute `data-ink-appearance` on the `html` element (`docs/adr/0006-the-page-itself-holds-the-appearance.md`). A style takes a token and never asks which it is. A transition takes its time from a motion token, which is `0ms` under reduced motion.
+- What only a screen reader should hear goes through `packages/core/src/announce.ts`, in HTML and in React alike.
+- A package's `exports` point at its source, and `publishConfig.exports` at `dist/` once it is packed. Change both together.
+- A package with something to generate or build has a `generate` or `build` script, and `make` runs it. A build goes in `dist/`, the one folder a package ships.
+- `scripts/package-version.ts` makes a version, for `make test-packed` and `make release-private` alike, and `scripts/version-checks.ts` says what one may hold. `.pnpmfile.mjs` takes out of a packed `package.json` what only this repo can use.
+- A font, an SVG or a script with icons in it ships with its maker's licence in its folder of `dist/`, or in one above it. A stylesheet with an icon in it names that licence file in a comment that starts with `/*!`, which most builds keep. Each package that ships also has its own copy of `LICENSE.md`.
+- The fonts are copied from Fontsource's packages by `packages/core/scripts/fonts.ts`, which says which files, and which characters bring each one to a page (`docs/adr/0010-the-app-serves-every-font.md`).
+- The icons are Lucide's, made from `packages/icons` (`docs/adr/0009-every-lucide-icon-drawn-in-the-page.md`). A style that depends on the reading direction asks for `[dir="rtl"]` and never `:dir(rtl)`, which an app's build may change.
+- The scripts of `tests/package.json` stand behind `make test-packed`, `make e2e` and `make screenshots`.
+- A unit test sits beside its code, named `*.test.ts` or `*.test.tsx`. Import from `vite-plus` and `vite-plus/test`, not from `vite` or `vitest`.
+
+## Rules for every change
+
+- Never commit secrets or the files that usually hold them: `.env` (except `.env.example`), `*.pem`, `*.key`. CI scans every pull request with gitleaks.
+- Never commit customer data or screenshots of real accounts. Sample people and businesses are made up.
+- Sign off every commit (`git commit -s`, `CONTRIBUTING.md`).
+- A security issue is reported privately (`SECURITY.md`), never in an issue or pull request.
+- Use the terms of `GLOSSARY.md`. A decision that is hard to reverse is written as an ADR in `docs/adr/`.
+- Say nothing works that does not yet. When something starts to, change `README.md` and this file with it.
+- No `CLAUDE.local.md`, and no `.claude/settings.json` that enables plugins: each contributor chooses their own agent's skills.
+
+## Agent skills
+
+### Issue tracker
+
+Issues live in the GitHub issues of `ezolu/inkframe`. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+The five default triage roles, each label string the same as its name. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: one `GLOSSARY.md` and `docs/adr/` at the root. See `docs/agents/domain.md`.

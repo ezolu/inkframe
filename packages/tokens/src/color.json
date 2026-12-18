@@ -1,0 +1,255 @@
+{
+  "tailwind": "color",
+  "tokens": {
+    "background": {
+      "use": "The page, and the sheet of the Ink Frame",
+      "light": "#fff9f3",
+      "dark": "#20201e"
+    },
+    "foreground": {
+      "use": "Text on the page",
+      "light": "#20201e",
+      "dark": "#fff9f3"
+    },
+    "card": {
+      "use": "A card on the page",
+      "light": "#ffffff",
+      "dark": "#262523"
+    },
+    "card-foreground": {
+      "use": "Text on a card",
+      "light": "#20201e",
+      "dark": "#fff9f3"
+    },
+    "popover": {
+      "use": "What floats over the page: a menu, a dialog",
+      "light": "#ffffff",
+      "dark": "#262523"
+    },
+    "popover-foreground": {
+      "use": "Text on what floats",
+      "light": "#20201e",
+      "dark": "#fff9f3"
+    },
+    "muted": {
+      "use": "A quiet area: a table's head, a track, a placeholder",
+      "light": "#f6efe6",
+      "dark": "#2d2b28"
+    },
+    "muted-foreground": {
+      "use": "Less important text, on any surface",
+      "light": "#5f5952",
+      "dark": "#aaa196"
+    },
+    "accent": {
+      "use": "A row or a quiet control under the pointer",
+      "light": "#f6efe6",
+      "dark": "#2d2b28"
+    },
+    "accent-foreground": {
+      "use": "Text on that row or control",
+      "light": "#20201e",
+      "dark": "#fff9f3"
+    },
+    "border": {
+      "use": "A fine line that only decorates. What marks a control is input",
+      "light": "#e6ddd2",
+      "dark": "#3b3936"
+    },
+    "input": {
+      "use": "The outline of a field or an unfilled control",
+      "light": "#827a71",
+      "dark": "#827a71"
+    },
+    "ring": {
+      "use": "The outline of what has focus",
+      "light": "#e65343",
+      "dark": "#ff7868"
+    },
+    "scrim": {
+      "use": "Over the page, behind a dialog",
+      "light": "rgb(21 21 19 / 0.45)",
+      "dark": "rgb(21 21 19 / 0.45)"
+    },
+    "primary": {
+      "use": "The main action",
+      "light": "#c4402f",
+      "dark": "#ff7868"
+    },
+    "primary-hover": {
+      "use": "The main action under the pointer",
+      "light": "#a13424",
+      "dark": "#ff9385"
+    },
+    "primary-active": {
+      "use": "The main action while pressed",
+      "light": "#8a2a1c",
+      "dark": "#ffaa9e"
+    },
+    "primary-foreground": {
+      "use": "Text on the main action",
+      "light": "#ffffff",
+      "dark": "#151513"
+    },
+    "primary-soft": {
+      "use": "A soft wash of the app's colour: what is selected, a highlight",
+      "light": "#ffe3dd",
+      "dark": "#3f2c28"
+    },
+    "primary-soft-foreground": {
+      "use": "Text on that wash",
+      "light": "#5a2018",
+      "dark": "#ffc6bb"
+    },
+    "link": {
+      "use": "A link in text, on any surface",
+      "light": "#a13424",
+      "dark": "#ff7868"
+    },
+    "link-hover": {
+      "use": "A link under the pointer",
+      "light": "#8a2a1c",
+      "dark": "#ff9385"
+    },
+    "secondary": {
+      "use": "A quiet action that is filled",
+      "light": "#efe7dc",
+      "dark": "#383530"
+    },
+    "secondary-hover": {
+      "use": "A quiet action under the pointer",
+      "light": "#e6dccd",
+      "dark": "#43403a"
+    },
+    "secondary-active": {
+      "use": "A quiet action while pressed",
+      "light": "#dccfbd",
+      "dark": "#4e4a43"
+    },
+    "secondary-foreground": {
+      "use": "Text on a quiet action",
+      "light": "#20201e",
+      "dark": "#fff9f3"
+    },
+    "destructive": {
+      "use": "An action that deletes",
+      "light": "#a8203f",
+      "dark": "#ff7a95"
+    },
+    "destructive-hover": {
+      "use": "That action under the pointer",
+      "light": "#8c1a34",
+      "dark": "#ff97ac"
+    },
+    "destructive-active": {
+      "use": "That action while pressed",
+      "light": "#741429",
+      "dark": "#ffb0c0"
+    },
+    "destructive-foreground": {
+      "use": "Text on that action",
+      "light": "#ffffff",
+      "dark": "#151513"
+    },
+    "success": {
+      "use": "It worked: text, an icon or a fill",
+      "light": "#1d7348",
+      "dark": "#5fd39a"
+    },
+    "success-foreground": {
+      "use": "Text on that fill",
+      "light": "#ffffff",
+      "dark": "#151513"
+    },
+    "success-soft": {
+      "use": "The wash behind that text",
+      "light": "#e2f3e9",
+      "dark": "#29392f"
+    },
+    "warning": {
+      "use": "Take care: text, an icon or a fill",
+      "light": "#8f5300",
+      "dark": "#f3b453"
+    },
+    "warning-foreground": {
+      "use": "Text on that fill",
+      "light": "#ffffff",
+      "dark": "#151513"
+    },
+    "warning-soft": {
+      "use": "The wash behind that text",
+      "light": "#fcefd6",
+      "dark": "#3e3525"
+    },
+    "error": {
+      "use": "It failed, or is not valid: text, an icon or a fill",
+      "light": "#a8203f",
+      "dark": "#ff7a95"
+    },
+    "error-foreground": {
+      "use": "Text on that fill",
+      "light": "#ffffff",
+      "dark": "#151513"
+    },
+    "error-soft": {
+      "use": "The wash behind that text",
+      "light": "#fde6ea",
+      "dark": "#3f2d2f"
+    },
+    "information": {
+      "use": "Good to know: text, an icon or a fill",
+      "light": "#1d5f9a",
+      "dark": "#7ab8f5"
+    },
+    "information-foreground": {
+      "use": "Text on that fill",
+      "light": "#ffffff",
+      "dark": "#151513"
+    },
+    "information-soft": {
+      "use": "The wash behind that text",
+      "light": "#e1eefa",
+      "dark": "#2d353c"
+    },
+    "sidebar": {
+      "use": "The ink around the sheet: the navigation, the top bar, the dock",
+      "light": "#20201e",
+      "dark": "#151513"
+    },
+    "sidebar-foreground": {
+      "use": "Text on the ink",
+      "light": "#e6ddd2",
+      "dark": "#d3c9bd"
+    },
+    "sidebar-primary": {
+      "use": "The main action on the ink",
+      "light": "#ff7868",
+      "dark": "#ff7868"
+    },
+    "sidebar-primary-foreground": {
+      "use": "Text on that action",
+      "light": "#151513",
+      "dark": "#151513"
+    },
+    "sidebar-accent": {
+      "use": "The current section, or one under the pointer",
+      "light": "#32312f",
+      "dark": "#252422"
+    },
+    "sidebar-accent-foreground": {
+      "use": "Text on that section",
+      "light": "#fff9f3",
+      "dark": "#fff9f3"
+    },
+    "sidebar-border": {
+      "use": "A fine line on the ink",
+      "light": "#32312f",
+      "dark": "#252422"
+    },
+    "sidebar-ring": {
+      "use": "The outline of what has focus on the ink",
+      "light": "#ff7868",
+      "dark": "#ff7868"
+    }
+  }
+}

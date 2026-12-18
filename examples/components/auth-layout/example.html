@@ -1,0 +1,41 @@
+<div class="ink-auth-layout">
+  <header class="ink-top-bar">
+    <span class="ink-app-name"><span class="ink-app-name-logo"></span>Tansy Lane</span>
+  </header>
+  <main class="ink-auth-layout-sheet">
+    <form method="post" class="ink-stack">
+      <h1 class="ink-heading">Sign in</h1>
+      <p class="ink-text" data-tone="muted">Fill in both fields to see your beds and your seeds.</p>
+      <div class="ink-field">
+        <label class="ink-field-label" for="email">Email address</label>
+        <input
+          class="ink-input"
+          id="email"
+          name="email"
+          type="email"
+          autocomplete="username"
+          required
+          data-size="comfortable"
+          data-value-missing="Enter your email address"
+        />
+      </div>
+      <div class="ink-field">
+        <label class="ink-field-label" for="password">Password</label>
+        <input
+          class="ink-input"
+          id="password"
+          name="password"
+          type="password"
+          autocomplete="current-password"
+          required
+          data-size="comfortable"
+          data-value-missing="Enter your password"
+        />
+      </div>
+      <button type="submit" class="ink-button" data-size="comfortable">Sign in</button>
+      <p class="ink-text">
+        <a class="ink-link" data-standalone href="#recover">Forgotten your password?</a>
+      </p>
+    </form>
+  </main>
+</div>

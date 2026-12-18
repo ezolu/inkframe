@@ -1,0 +1,17 @@
+{
+  "tailwind": "font",
+  "tokens": {
+    "heading": {
+      "use": "Headings, and the app's name",
+      "value": "\"Bricolage Grotesque\", \"Noto Sans Arabic\", system-ui, sans-serif"
+    },
+    "body": {
+      "use": "Text and controls",
+      "value": "\"Instrument Sans\", \"Noto Sans Arabic\", system-ui, sans-serif"
+    },
+    "code": {
+      "use": "Code and identifiers",
+      "value": "\"Geist Mono\", \"Noto Sans Arabic\", ui-monospace, monospace"
+    }
+  }
+}

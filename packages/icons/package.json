@@ -1,0 +1,15 @@
+{
+  "name": "@ezolu/inkframe-icons",
+  "version": "0.0.0",
+  "private": true,
+  "description": "InkFrame's icons, for React and as local SVG",
+  "license": "MIT",
+  "type": "module",
+  "exports": "./src/index.ts",
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "lucide-static": "catalog:",
+    "typescript": "catalog:",
+    "vite-plus": "catalog:"
+  }
+}

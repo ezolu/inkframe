@@ -1,0 +1,17 @@
+<form style="display: grid; gap: 16px">
+  <div class="ink-field">
+    <label class="ink-field-label" for="terms">I accept the terms</label>
+    <input
+      class="ink-checkbox"
+      type="checkbox"
+      id="terms"
+      name="terms"
+      required
+      data-value-missing="Accept the terms to go on"
+      aria-invalid="true"
+      aria-describedby="terms-error"
+    />
+    <p class="ink-field-error" id="terms-error" role="alert">Accept the terms to go on</p>
+  </div>
+  <button type="submit" class="ink-button" style="justify-self: start">Continue</button>
+</form>
