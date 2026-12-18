@@ -18,7 +18,7 @@ export function Popover({
   ...props
 }: PopoverProps): ReactElement {
   const { ref, triggerRef, id, open } = usePopover({ side: "below" }, onOpenChange);
-  const triggerId = `${id}-trigger`;
+  const triggerId = trigger.props.id ?? `${id}-trigger`;
   return (
     <>
       {cloneElement(trigger, {

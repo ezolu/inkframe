@@ -1,4 +1,4 @@
-import { expect, openExample, test } from "../support/example.ts";
+import { expect, openExample, test, versions } from "../support/example.ts";
 
 test("html: opened, closed and opened again at once, it follows the page with one listener", async ({
   page,
@@ -30,3 +30,15 @@ test("html: opened, closed and opened again at once, it follows the page with on
   });
   expect(listening).toEqual({ open: 2, closed: 0 });
 });
+
+for (const version of versions) {
+  test(`${version}: its button keeps an id of its own, which names the popover`, async ({
+    page,
+  }) => {
+    await openExample(page, "popover", version);
+    const trigger = page.getByRole("button", { name: "Watering" });
+    await expect(trigger).toHaveAttribute("id", "watering-trigger");
+    await trigger.click();
+    await expect(page.getByRole("dialog", { name: "Watering" })).toBeVisible();
+  });
+}
