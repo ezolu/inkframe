@@ -91,6 +91,15 @@ export default {
       react: "onChoose(value)",
     },
   ],
+  variables: {
+    "--ink-anchor-x":
+      "Where it stands across the page, set by its script beside the button that opens it",
+    "--ink-anchor-y":
+      "Where it stands down the page, set by its script beside the button that opens it",
+    "--ink-anchor-width": "How wide its list is, set by its script to the width of its field",
+    "--ink-page-ring":
+      "The page's focus ring, which it keeps even when its markup sits in the sidebar or the top bar",
+  },
   states: [
     { name: "rest", means: "An input, with nothing typed" },
     { name: "filtered", means: "The options that hold what is typed", do: typedM },

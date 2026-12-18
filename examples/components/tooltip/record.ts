@@ -29,6 +29,12 @@ export default {
     },
   ],
   events: [],
+  variables: {
+    "--ink-anchor-x":
+      "Where it stands across the page, set by its script beside the button that opens it",
+    "--ink-anchor-y":
+      "Where it stands down the page, set by its script beside the button that opens it",
+  },
   states: [
     { name: "rest", means: "Hidden: the control alone" },
     { name: "shown", means: "Shown over the control under the pointer", do: [{ hover: water }] },

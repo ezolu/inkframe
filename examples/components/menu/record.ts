@@ -57,6 +57,21 @@ export default {
       react: "onOpenChange(open)",
     },
   ],
+  variables: {
+    "--ink-anchor-x":
+      "Where it stands across the page, set by its script beside the button that opens it",
+    "--ink-anchor-y":
+      "Where it stands down the page, set by its script beside the button that opens it",
+    "--ink-page-ring":
+      "The page's focus ring, which it keeps even when its markup sits in the sidebar or the top bar",
+    "--ink-page-secondary": "The page's colour of a quiet button, which it keeps",
+    "--ink-page-secondary-hover":
+      "The page's colour of a quiet button under the pointer, which it keeps",
+    "--ink-page-secondary-active":
+      "The page's colour of a quiet button while it is pressed, which it keeps",
+    "--ink-page-secondary-foreground":
+      "The page's colour of a quiet button's label, which it keeps",
+  },
   states: [
     { name: "rest", means: "Closed: the button that opens it" },
     { name: "open", means: "Open under its button, at its first item", do: opened },
