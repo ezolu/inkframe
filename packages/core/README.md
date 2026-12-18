@@ -401,7 +401,7 @@ Each works in any layout, and changes by the room it has. `aria-current="page"` 
 </div>
 ```
 
-Tabs are links to parts of the page, and `components/tabs/script.js`, as a module, makes them tabs with their arrow keys. Without scripts every part is there to be read. The address may name the part that is shown first, as in `/beds/12#notes`. Call `setUpTabs(element)` of that module for tabs that you add later.
+Tabs are links to parts of the page, and `components/tabs/script.js`, as a module, makes them tabs with their arrow keys. Without scripts every part is there to be read. The address may name the part that is shown first, as in `/beds/12#notes`. Call `setUpTabs(element)` of that module for tabs that you add later. A form that is sent with something wrong in a panel that is not shown brings that panel forward.
 
 ```html
 <nav aria-label="Breadcrumbs" class="ink-breadcrumbs">
@@ -453,4 +453,4 @@ The tokens follow the system's appearance with no script. To let a person choose
 </div>
 ```
 
-The script shows the switch, so nobody meets one that does nothing. The choice stays in the browser, and System removes it.
+The script shows the switch, so nobody meets one that does nothing. Call `setUpAppearanceSwitch(element)` of that module for a switch that you add later. The choice stays in the browser, and System removes it.
