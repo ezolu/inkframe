@@ -340,6 +340,12 @@ test("the reading direction is chosen apart from the language", async ({ page: t
   ).toBeVisible();
 });
 
+test("a direction the catalogue does not know is not put on a preview", async ({ page: tab }) => {
+  await tab.goto(`${catalogue}preview.html?name=button&example=example&language=ar&dir=sideways`);
+  await expect(tab.getByRole("button")).toBeVisible();
+  await expect(tab.locator("html")).toHaveAttribute("dir", "rtl");
+});
+
 test("HTML and React are previewed under the same conditions", async ({ page: tab }) => {
   await tab.goto(page("?component=button&language=ur"));
   const part = tab.getByRole("region", { name: "The main action of a form", exact: true });

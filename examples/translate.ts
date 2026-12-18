@@ -1,4 +1,4 @@
-import type { Translation } from "../../examples/component-record.ts";
+import type { Language, Translation } from "./component-record.ts";
 
 declare global {
   interface Window {
@@ -7,23 +7,37 @@ declare global {
   }
 }
 
+/** The language, length and direction a page is shown in. */
+export interface Surroundings {
+  language: Language;
+  long: boolean;
+  /** By the language when left out. */
+  dir?: "ltr" | "rtl";
+}
+
 /**
  * Runs in the page, before anything else. An example is written once, in
- * English, as its readers copy it. With ?language=ar, or &long, each of its
- * texts is replaced as it appears, in the same way for both versions. With
- * &dir=ltr or &dir=rtl, the page reads that way whatever its language.
+ * English, as its readers copy it. In another language, or long, each of its
+ * texts is replaced as it appears, in the same way for both versions. A direction
+ * given makes the page read that way whatever its language. Without them, they
+ * are read from the page's address: ?language=ar, &long, &dir=rtl. It is passed
+ * to a page as it is, so it needs nothing from outside it.
  */
-export function translate(texts: Record<string, Translation>): void {
+export function translate(texts: Record<string, Translation>, given?: Surroundings): void {
   const asked = new URLSearchParams(location.search);
-  const language = (asked.get("language") ?? "en") as "en" | "ar" | "ur";
-  const long = asked.has("long");
+  const askedDir = asked.get("dir");
+  const { language, long, dir } = given ?? {
+    language: (asked.get("language") ?? "en") as Language,
+    long: asked.has("long"),
+    ...((askedDir === "ltr" || askedDir === "rtl") && { dir: askedDir }),
+  };
   const attributes = [
     ...["alt", "placeholder", "title"],
     ...["aria-description", "aria-label", "aria-placeholder", "aria-valuetext"],
   ];
   const done = new Set<string>();
   window.untranslated = [];
-  if (language === "en" && !long && !asked.has("dir")) return;
+  if (language === "en" && !long && !dir) return;
 
   function inLanguage(text: string): string {
     const words = text.trim().replace(/\s+/g, " ");
@@ -40,7 +54,7 @@ export function translate(texts: Record<string, Translation>): void {
     const root = document.documentElement;
     if (!root || !document.body) return;
     if (root.lang !== language) root.lang = language;
-    const direction = asked.get("dir") ?? (language === "en" ? "ltr" : "rtl");
+    const direction = dir ?? (language === "en" ? "ltr" : "rtl");
     if (root.dir !== direction) root.dir = direction;
 
     const nodes = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);

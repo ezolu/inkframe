@@ -5,7 +5,7 @@
 // Asked for a state, it brings it about by the record's steps.
 import type { ComponentType } from "react";
 import { createRoot } from "react-dom/client";
-import { translate } from "../../../tests/support/translate.ts";
+import { translate } from "../../../examples/translate.ts";
 import { recordOf, release } from "./catalogue.ts";
 import { editedKey, shownBy } from "./preview-address.ts";
 import "./preview.css";
@@ -90,7 +90,8 @@ function surround(): void {
   root.lang = shown.language;
   root.dir = shown.dir ?? (shown.language === "en" ? "ltr" : "rtl");
   // The record's texts in the language asked for, as the browser checks put them.
-  translate(record?.text ?? {});
+  const { language, long, dir } = shown;
+  translate(record?.text ?? {}, { language, long, ...(dir && { dir }) });
   const { appearance } = shown;
   if (!appearance) return;
   root.dataset.inkAppearance = appearance;

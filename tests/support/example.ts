@@ -1,7 +1,7 @@
 import { test as base, expect, type Frame, type Page } from "@playwright/test";
 import type { Language, Size } from "../../examples/component-record.ts";
 import { recordOf } from "./records.ts";
-import { translate } from "./translate.ts";
+import { translate } from "../../examples/translate.ts";
 
 export { expect };
 
