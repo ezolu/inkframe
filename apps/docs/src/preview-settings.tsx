@@ -77,7 +77,7 @@ export function PreviewSettings({
       change: (value) => ({ dir: (value || undefined) as Conditions["dir"] }),
     },
     {
-      label: "Theme",
+      label: "Appearance",
       value: conditions.appearance ?? "",
       options: [
         { value: "", label: "As the catalogue" },

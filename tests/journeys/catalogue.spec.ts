@@ -258,7 +258,7 @@ test("the settings change the previews alone, and a link keeps them", async ({ p
   await tab.goto(page("?component=button"));
   await choose(tab, "Screen", "390px");
   await choose(tab, "Language", "العربية");
-  await choose(tab, "Theme", "Dark");
+  await choose(tab, "Appearance", "Dark");
   await choose(tab, "Text", "Long");
   await expect(tab).toHaveURL(/[?&]width=390&language=ar&appearance=dark&long=(&|$)/);
 
