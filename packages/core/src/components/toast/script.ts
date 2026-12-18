@@ -6,6 +6,7 @@
 //
 // A button with data-ink-toast, naming the id of a template that holds a toast, shows
 // that toast when it is pressed. For anything else the app calls showToast.
+import { urgencyOf } from "../../status.ts";
 import { announce } from "../../announce.ts";
 import { keepToastsOnTop } from "../../overlay.ts";
 
@@ -38,7 +39,7 @@ export function keepToast(
       .map((part) => part.textContent!.trim())
       .join(". "),
     toast.parentElement ?? toast,
-    status === "error" || status === "warning" ? "assertive" : "polite",
+    urgencyOf(status),
   );
 
   const stays = status === "error" || toast.querySelector(".ink-toast-action") !== null;

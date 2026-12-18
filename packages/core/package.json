@@ -14,6 +14,7 @@
     "./announce": "./src/announce.ts",
     "./file-check": "./src/file-check.ts",
     "./file-upload": "./src/file-upload.ts",
+    "./status": "./src/status.ts",
     "./appearance-head.js": "./src/appearance-head.js",
     "./theme": "./src/theme.ts",
     "./components/*": "./src/components/*/script.ts",
@@ -46,6 +47,10 @@
       "./file-upload": {
         "types": "./dist/file-upload.d.ts",
         "default": "./dist/file-upload.js"
+      },
+      "./status": {
+        "types": "./dist/status.d.ts",
+        "default": "./dist/status.js"
       },
       "./appearance-head.js": "./dist/appearance-head.js",
       "./theme": {
