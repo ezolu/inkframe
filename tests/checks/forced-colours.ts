@@ -29,9 +29,12 @@ const apart = 64;
  * colours: a control that looks the same without it does not show it.
  */
 export const forcedColoursCheck: Check = async (page, record, version) => {
+  // By its name, and not by what it does: a browser that stopped forcing them must fail.
+  const safari = page.context().browser()?.browserType().name() === "webkit";
+  test.skip(safari, "Safari has no forced colours");
   await page.emulateMedia({ forcedColors: "active" });
   await openExample(page, record.name, version);
-  test.skip(!(await forces(page)), "This browser does not force colours");
+  expect(await forces(page), "the browser forces colours").toBe(true);
 
   const lost: string[] = [];
   for (const { name, view, steps } of looksOf(record)) {
