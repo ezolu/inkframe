@@ -3,7 +3,6 @@ import { defineConfig, devices } from "@playwright/test";
 const port = process.env.PORT || "4173";
 /** What reads nothing but colours, which are the same in every browser. */
 const oneBrowser = "themes.spec.ts";
-const ci = Boolean(process.env.CI);
 
 export default defineConfig({
   testMatch: process.env.SCREENSHOTS ? "screenshots.spec.ts" : /(?<!screenshots)\.spec\.ts$/,
@@ -17,7 +16,8 @@ export default defineConfig({
     // Strict enough to see a colour move by a few steps of 256.
     toHaveScreenshot: { threshold: 0.01, animations: "disabled" },
   },
-  forbidOnly: ci,
+  // Always: a test.only that is committed would leave every other check out, here and in CI.
+  forbidOnly: true,
   workers: Number(process.env.WORKERS || 2),
   reporter: "list",
   // A trace takes up to a third of the time, so only what has failed gets one, by being
