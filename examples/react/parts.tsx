@@ -18,6 +18,7 @@ import { createRoot } from "react-dom/client";
 import account from "../app/account.json" with { type: "json" };
 import theme from "../theme/theme.json" with { type: "json" };
 import { type Language, pick, useLanguage, useWords, type Words } from "./language.ts";
+import { signedInPages } from "../pages.ts";
 import "./app.css";
 import "../theme/theme.css";
 
@@ -47,12 +48,10 @@ export function Entry({ end, children }: { end?: ReactNode; children: ReactNode 
 }
 
 /** The pages of who is in, in the order of the navigation. */
-const pages: [file: string, name: Words][] = [
-  ["beds.html", "Beds"],
-  ["members.html", "Members"],
-  ["plan.html", "Plan and billing"],
-  ["index.html", "Settings"],
-];
+const pages = signedInPages.map(([page, name]): [file: string, name: Words] => [
+  `${page}.html`,
+  name,
+]);
 
 /** A page for who is in: the navigation at the top, the page under it, and its toasts. */
 export function Signed({ page, children }: { page: string; children: ReactNode }): ReactElement {

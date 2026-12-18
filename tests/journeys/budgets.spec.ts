@@ -1,11 +1,12 @@
 // What each page of the example app brings of CSS, JavaScript and fonts, on a first
 // visit in each language, kept within the budgets of budgets.ts.
+import { appPages } from "../../examples/pages.ts";
 import type { Browser } from "@playwright/test";
 import type { Language } from "../../examples/component-record.ts";
 import { budgets, overBudget, type Weights, weigh } from "../budgets.ts";
 import { expect, languages, settled, test, type Version, versions } from "../support/example.ts";
 
-const pages = ["sign-in", "recover", "welcome", "beds", "members", "plan", "index"];
+const pages = appPages;
 
 /** What one page weighs when it is opened with nothing in the browser's cache. */
 async function weighPage(browser: Browser, version: Version, file: string, language: Language) {

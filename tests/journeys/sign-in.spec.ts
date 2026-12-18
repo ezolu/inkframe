@@ -1,3 +1,4 @@
+import { appPages } from "../../examples/pages.ts";
 import type { Page } from "@playwright/test";
 import type { Language } from "../../examples/component-record.ts";
 import { violations } from "../checks/wcag.ts";
@@ -166,7 +167,8 @@ for (const version of versions) {
     await expect(language).toHaveValue("ar");
     await page.getByRole("radio", { name: "داكن", exact: true }).check();
 
-    for (const file of ["recover", "welcome", "beds", "members", "plan", "index", "sign-in"]) {
+    // Each page in turn, and back to the first.
+    for (const file of [...appPages.filter((page) => page !== "sign-in"), "sign-in"]) {
       await page.goto(`/${version}/${file}.html`);
       await settled(page);
       await expect(page.locator("html")).toHaveAttribute("dir", "rtl");

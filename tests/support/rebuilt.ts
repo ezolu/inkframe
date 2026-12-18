@@ -32,7 +32,7 @@ export async function rebuiltReact(
   const work = mkdtempSync(join(tmpdir(), "inkframe-themed-"));
   const remove = () => rmSync(work, { recursive: true, force: true });
   try {
-    for (const part of ["react", "app", "theme", "vite.config.ts", "package.json"]) {
+    for (const part of ["react", "app", "theme", "pages.ts", "vite.config.ts", "package.json"]) {
       cpSync(join(examples, part), join(work, part), { recursive: true });
     }
     symlinkSync(join(examples, "node_modules"), join(work, "node_modules"), "dir");

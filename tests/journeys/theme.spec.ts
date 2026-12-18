@@ -1,3 +1,4 @@
+import { appPages } from "../../examples/pages.ts";
 import { readFileSync } from "node:fs";
 import type { Locator, Page } from "@playwright/test";
 import {
@@ -49,7 +50,7 @@ async function pixel(page: Page, part: Locator): Promise<number> {
 
 test.use({ deviceScaleFactor: 4 });
 
-const pages = ["index", "sign-in", "recover", "welcome", "beds", "members", "plan"];
+const pages = appPages;
 const nameIn = (page: Page, name: string) =>
   page.getByRole("banner").getByText(name, { exact: true });
 
