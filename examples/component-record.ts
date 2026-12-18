@@ -72,9 +72,30 @@ export interface State extends Where {
   /** In kebab-case. It names the screenshots. */
   name: string;
   means: string;
+  /**
+   * Which of the kinds that every component is looked at in it is. Left out, its
+   * name says it, or its name's last word: "rest" is default, "invalid" is error,
+   * "no-results" is empty. Give it when the name says another kind or none.
+   */
+  kind?: StateKind;
   /** How to bring it about. Left out when the example shows it from the start. */
   do?: Step[];
 }
+
+/** The kinds of state a reader looks for, in the order the catalogue shows them. */
+export const stateKinds = [
+  "default",
+  "hover",
+  "active",
+  "focus",
+  "disabled",
+  "loading",
+  "selected",
+  "empty",
+  "error",
+  "success",
+] as const;
+export type StateKind = (typeof stateKinds)[number];
 
 interface Behaviour extends Where {
   does: string;

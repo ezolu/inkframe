@@ -93,6 +93,8 @@ test("what a reader copies is exactly the example the checks run", async ({ page
     await tab.goto(page(`?component=${name}`));
     for (const example of record.examples) {
       const part = tab.getByRole("region", { name: example.shows, exact: true });
+      // HTML or React is for the whole page, and the last example left React.
+      await part.getByRole("tab", { name: "HTML" }).click();
       await copyFrom(part, "HTML");
       await part.getByRole("tab", { name: "React" }).click();
       await copyFrom(part, "React");
@@ -194,4 +196,154 @@ test("the keyboard reaches a component, its preview and its copy button", async 
   }
   await tab.keyboard.press("Enter");
   await expect.poll(() => copies(tab)).toEqual([testedFile("button", "example.html")]);
+});
+
+/** The frame of one example's preview, on a component's page. */
+const previewOf = (tab: Page, shows: string, version = "HTML") =>
+  tab
+    .getByRole("region", { name: shows, exact: true })
+    .frameLocator(`iframe[title="Preview of the ${version}"]`);
+
+const settings = (tab: Page) => tab.getByRole("group", { name: "Preview settings" });
+const choose = (tab: Page, setting: string, option: string) =>
+  settings(tab)
+    .getByRole("radiogroup", { name: setting })
+    .getByRole("radio", { name: option })
+    .check();
+
+test("the settings change the previews alone, and a link keeps them", async ({ page: tab }) => {
+  await tab.goto(page("?component=button"));
+  await choose(tab, "Screen", "390px");
+  await choose(tab, "Language", "العربية");
+  await choose(tab, "Theme", "Dark");
+  await choose(tab, "Text", "Long");
+  await expect(tab).toHaveURL(/[?&]width=390&language=ar&appearance=dark&long=(&|$)/);
+
+  for (const shown of [tab.url(), undefined]) {
+    if (shown) await tab.goto(shown);
+    const preview = previewOf(tab, "The main action of a form");
+    await expect(
+      preview.getByRole("button", { name: recordOf("button").text["Save changes"]!.long!.ar }),
+    ).toBeVisible();
+    const inFrame = await preview.locator("html").evaluate((html: HTMLElement) => ({
+      lang: html.lang,
+      dir: html.dir,
+      appearance: html.dataset.inkAppearance,
+      width: innerWidth,
+    }));
+    expect(inFrame).toEqual({ lang: "ar", dir: "rtl", appearance: "dark", width: 390 });
+    const outside = await tab
+      .locator("html")
+      .evaluate((html: HTMLElement) => [html.lang, html.dir, html.dataset.inkAppearance]);
+    expect(outside).toEqual(["en", "", undefined]);
+    await expect(tab.getByRole("button", { name: "Copy the HTML" }).first()).toBeVisible();
+  }
+});
+
+test("a narrow preview has the layout of a phone that wide", async ({ page: tab }) => {
+  await tab.goto(page("?component=app-frame&width=390"));
+  const phone = previewOf(tab, recordOf("app-frame").examples[0]!.shows).locator("html");
+  expect(
+    await phone.evaluate(() => [innerWidth, matchMedia("(min-width: 768px)").matches]),
+  ).toEqual([390, false]);
+  await choose(tab, "Screen", "1280px");
+  const desk = previewOf(tab, recordOf("app-frame").examples[0]!.shows).locator("html");
+  await expect
+    .poll(() => desk.evaluate(() => [innerWidth, matchMedia("(min-width: 768px)").matches]))
+    .toEqual([1280, true]);
+});
+
+test("the reading direction is chosen apart from the language", async ({ page: tab }) => {
+  await tab.goto(page("?component=button&dir=rtl"));
+  const html = previewOf(tab, "The main action of a form").locator("html");
+  await expect(html).toHaveAttribute("dir", "rtl");
+  await expect(html).toHaveAttribute("lang", "en");
+  await expect(
+    previewOf(tab, "The main action of a form").getByRole("button", { name: "Save changes" }),
+  ).toBeVisible();
+});
+
+test("HTML and React are previewed under the same conditions", async ({ page: tab }) => {
+  await tab.goto(page("?component=button&language=ur"));
+  const part = tab.getByRole("region", { name: "The main action of a form", exact: true });
+  await part.getByRole("tab", { name: "React" }).click();
+  await expect(tab).toHaveURL(/version=react/);
+  const react = previewOf(tab, "The main action of a form", "React");
+  await expect(
+    react.getByRole("button", { name: recordOf("button").text["Save changes"]!.ur }),
+  ).toBeVisible();
+  await expect(react.locator("html")).toHaveAttribute("dir", "rtl");
+  // Every example and every state of the page follows.
+  await expect(
+    tab.getByRole("radiogroup", { name: "Made with" }).getByRole("radio", { name: "React" }),
+  ).toBeChecked();
+  await expect(
+    tab
+      .getByRole("region", { name: "The three sizes", exact: true })
+      .getByRole("tab", { name: "React" }),
+  ).toHaveAttribute("aria-selected", "true");
+});
+
+test("a page shows each kind of state its component has, and no other", async ({ page: tab }) => {
+  await tab.goto(page("?component=button"));
+  const states = tab.getByRole("region", { name: "States", exact: true });
+  const kinds = states.getByRole("heading", { level: 3 });
+  await expect(kinds).toHaveText(["Default", "Hover", "Active", "Focus", "Disabled", "Loading"]);
+
+  // Each frame of a state opens once it is near, and is looked at there.
+  const shown = (state: string) =>
+    states
+      .getByRole("region", { name: state, exact: true })
+      .frameLocator("iframe")
+      .getByRole("button", { name: "Save changes" });
+  const background = (button: Locator) =>
+    button.evaluate((it) => getComputedStyle(it).backgroundColor);
+  for (const state of ["rest", "hover", "focus"]) {
+    await states.getByRole("region", { name: state, exact: true }).scrollIntoViewIfNeeded();
+    await expect(shown(state)).toBeVisible();
+  }
+  await expect
+    .poll(async () => background(shown("hover")))
+    .not.toBe(await background(shown("rest")));
+  await expect(shown("focus")).toBeFocused();
+  await expect
+    .poll(() => shown("focus").evaluate((it) => getComputedStyle(it).outlineStyle))
+    .not.toBe("none");
+});
+
+test("a state of no kind is shown after the kinds, and empty and error by their records' words", async ({
+  page: tab,
+}) => {
+  await tab.goto(page("?component=combobox"));
+  const states = tab.getByRole("region", { name: "States", exact: true });
+  await expect(states.getByRole("heading", { level: 3 })).toHaveText([
+    "Default",
+    "Loading",
+    "Empty",
+    "Error",
+    "Other states",
+  ]);
+  await states.getByRole("region", { name: "no-results", exact: true }).scrollIntoViewIfNeeded();
+  await expect(
+    states
+      .getByRole("region", { name: "no-results", exact: true })
+      .frameLocator("iframe")
+      .getByRole("combobox", { name: "Herb" }),
+  ).toHaveValue("zz");
+});
+
+test("every setting is changed by keyboard", async ({ page: tab }) => {
+  await tab.goto(page("?component=button"));
+  const screen = settings(tab).getByRole("radiogroup", { name: "Screen" });
+  await screen.getByRole("radio", { name: "Page" }).focus();
+  await tab.keyboard.press("ArrowRight");
+  await expect(screen.getByRole("radio", { name: "320px" })).toBeChecked();
+  await tab.keyboard.press("Tab");
+  await expect(
+    settings(tab)
+      .getByRole("radiogroup", { name: "Language" })
+      .getByRole("radio", { name: "English" }),
+  ).toBeFocused();
+  await tab.keyboard.press("ArrowRight");
+  await expect(tab).toHaveURL(/width=320&language=ar/);
 });

@@ -56,6 +56,7 @@ export default {
     { name: "full", example: "full", means: "Content from edge to edge" },
     {
       name: "skip",
+      kind: "focus",
       means: "The keyboard is on the link past the navigation, which is seen only then",
       do: [{ press: "Tab" }],
     },

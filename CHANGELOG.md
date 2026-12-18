@@ -9,6 +9,8 @@ Not released yet.
 What is new:
 
 - A catalogue of every component, to run on your own computer with `make catalogue`. Each component has a page made from its record: its examples in HTML and in React, in a preview to edit, with the text to copy, exactly as the checks run it; its properties, events, CSS variables, states and keyboard; and how to use it well. The design tokens have pages with their values in Light and in Dark. It says that it is a private preview, and nothing publishes it.
+- The catalogue's previews can be looked at on a screen 320px, 390px, 768px or 1280px wide, in English, Arabic or Urdu, left to right or right to left, in Light or Dark, with usual or long text, and in HTML or React. A preview is a window of that width, so it has the layout of a phone or a desk as wide. The settings change the previews alone, and are kept in the page's address, so that a link shows the same.
+- A component's page shows each of its states in a preview, brought about by the record's steps, under the kinds of state that it has: default, hover, active, focus, disabled, loading, selected, empty, error and success. A state in a record may say its `kind` when its name does not.
 
 ## 0.3.0
 

@@ -20,6 +20,7 @@ catalog:
   "@types/react": 19.3.4
   "@types/react-dom": 19.3.0
   axe-core: 4.14.1
+  dom-accessibility-api: 0.7.1
   lucide-static: 1.94.0
   modern-tar: 0.8.7
   pngjs: 7.0.0

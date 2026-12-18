@@ -219,6 +219,9 @@ catalogs:
     axe-core:
       specifier: 4.14.1
       version: 4.14.1
+    dom-accessibility-api:
+      specifier: 0.7.1
+      version: 0.7.1
     lucide-static:
       specifier: 1.94.0
       version: 1.94.0
@@ -277,6 +280,9 @@ importers:
       '@ezolu/inkframe-react':
         specifier: workspace:*
         version: link:../../packages/react
+      dom-accessibility-api:
+        specifier: 'catalog:'
+        version: 0.7.1
       react:
         specifier: 'catalog:'
         version: 19.3.1
@@ -1434,6 +1440,9 @@ packages:
   dom-accessibility-api@0.5.16:
     resolution: {integrity: sha512-X7BJ2yElsnOJ30pZF4uIIDfBEVgF4XEBxL9Bxhy6dnrm5hkzqmsWHGTiHqRiITNhMyFLyAiWndIJP7Z1NTteDg==}
 
+  dom-accessibility-api@0.7.1:
+    resolution: {integrity: sha512-vdnCeZD+3wZ+8h8xXL/ZtBlvvoobOFyPzSiIfO6sGOZDqjFx4aLMAjZhl4rawj5xYz3UwP6Tgvyh0iH4IOCVnQ==}
+
   enhanced-resolve@5.27.3:
     resolution: {integrity: sha512-2NjfiEb9rnQdwYRribMsOKy+XV7pCs4tMw3Irqmdfw6re4dHxGdTkrbdXH54kdkOy2SOPN191ORPDpWN4K9zQQ==}
     engines: {node: '>=10.13.0'}
@@ -2560,6 +2569,8 @@ snapshots:
   detect-libc@2.1.2: {}
 
   dom-accessibility-api@0.5.16: {}
+
+  dom-accessibility-api@0.7.1: {}
 
   enhanced-resolve@5.27.3:
     dependencies:

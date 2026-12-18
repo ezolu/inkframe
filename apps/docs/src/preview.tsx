@@ -1,9 +1,12 @@
 // The page inside a preview's frame: one example, in HTML or in React, as the
 // tested file has it, or as the reader has changed it. The frame is a window of
 // its own, so the example meets the width, the styles and the scripts that it
-// would in an app.
+// would in an app, and the language, direction and appearance the reader chose.
+// Asked for a state, it brings it about by the record's steps.
 import type { ComponentType } from "react";
 import { createRoot } from "react-dom/client";
+import { translate } from "../../../tests/support/translate.ts";
+import { recordOf } from "./catalogue.ts";
 import { editedKey, shownBy } from "./preview-address.ts";
 import "./preview.css";
 
@@ -21,13 +24,39 @@ const scripts = import.meta.glob("../../../packages/core/src/components/*/script
 const shown = shownBy(location.search);
 const file = `${components}/${shown.name}/${shown.example}.${shown.version === "html" ? "html" : "tsx"}`;
 const edited = sessionStorage.getItem(editedKey(shown));
+const record = recordOf(shown.name);
+const state = record?.states.find(({ name }) => name === shown.state);
 
+surround();
 try {
   if (shown.version === "html") await showHtml(edited ?? (await load(htmlExamples)));
   else
     await showReact(edited === null ? (await load(reactExamples)).default : await compile(edited));
+  if (state?.do) {
+    const { act, moment } = await import("./act.ts");
+    // React draws the example a moment after it starts.
+    while (document.querySelector("#root")?.childElementCount === 0) await moment();
+    await document.fonts.ready;
+    await moment();
+    await act(state.do);
+  }
 } catch (error) {
   showProblem(error);
+}
+
+/** The language, direction and appearance the reader chose, for this frame alone. */
+function surround(): void {
+  const root = document.documentElement;
+  root.lang = shown.language;
+  root.dir = shown.dir ?? (shown.language === "en" ? "ltr" : "rtl");
+  // The record's texts in the language asked for, as the browser checks put them.
+  translate(record?.text ?? {});
+  const { appearance } = shown;
+  if (!appearance) return;
+  root.dataset.inkAppearance = appearance;
+  // A Light or Dark chosen in the catalogue, in this tab or another, changes the
+  // others; this frame keeps what the reader asked of it.
+  addEventListener("storage", () => (root.dataset.inkAppearance = appearance));
 }
 
 async function load<T>(files: Record<string, () => Promise<T>>): Promise<T> {

@@ -80,3 +80,26 @@
   max-block-size: 24rem;
   overflow: auto;
 }
+
+/* The settings of a page's previews, side by side where there is room. */
+.catalogue-settings {
+  padding: var(--ink-space-4);
+  border: var(--ink-border-fine) solid var(--ink-color-border);
+  border-radius: var(--ink-radius-card);
+}
+
+.catalogue-setting-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ink-space-4) var(--ink-space-6);
+}
+
+/* A preview wider than the page, which scrolls sideways in its place. */
+.catalogue-frame {
+  max-inline-size: 100%;
+  overflow-x: auto;
+}
+
+.catalogue-frame > .catalogue-preview {
+  max-inline-size: none;
+}

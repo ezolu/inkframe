@@ -1,13 +1,17 @@
 // One component's page, made from its record alone: a new component has one as
 // soon as it has a record.
 import { Code, Heading, Link, Stack, Table, Text } from "@ezolu/inkframe-react";
-import { type ReactElement, type ReactNode, useEffect } from "react";
-import { recordOf } from "./catalogue.ts";
-import { ExamplePart } from "./example-part.tsx";
+import { type ReactElement, type ReactNode, useEffect, useId } from "react";
+import { type GeneratedRecord, recordOf } from "./catalogue.ts";
+import { ExamplePart, Preview } from "./example-part.tsx";
+import type { Conditions } from "./preview-address.ts";
+import { PreviewSettings, surroundingsOf, useConditions } from "./preview-settings.tsx";
 import { addressOf } from "./route.ts";
+import { statesByKind, type StateKind } from "./state-kinds.ts";
 
 export function ComponentPage({ name }: { name: string }): ReactElement {
   const record = recordOf(name);
+  const [conditions, setConditions] = useConditions();
   useEffect(() => {
     document.title = `${record ? name : "No such component"}: InkFrame catalogue (private preview)`;
   }, [name, record]);
@@ -18,13 +22,20 @@ export function ComponentPage({ name }: { name: string }): ReactElement {
         <Heading level={1}>{record.name}</Heading>
         <Text size="large">{record.use}</Text>
       </Stack>
+      <PreviewSettings conditions={conditions} onChange={setConditions} />
       <Part title="Examples">
         <Text tone="muted">
           Edit an example to change its properties: the preview follows. The copy buttons copy the
           example as the checks run it.
         </Text>
         {record.examples.map((example) => (
-          <ExamplePart key={example.id} name={record.name} example={example} />
+          <ExamplePart
+            key={example.id}
+            name={record.name}
+            example={example}
+            conditions={conditions}
+            onChange={setConditions}
+          />
         ))}
       </Part>
       <Part title="Properties">
@@ -58,13 +69,7 @@ export function ComponentPage({ name }: { name: string }): ReactElement {
           rows={record.variables.map(({ name, use }) => [<Code key="name">{name}</Code>, use])}
         />
       </Part>
-      <Part title="States">
-        <Rows
-          title="States"
-          columns={["Name", "What it means"]}
-          rows={record.states.map(({ name, means }) => [name, means])}
-        />
-      </Part>
+      <States record={record} conditions={conditions} />
       <Part title="Keyboard">
         <Rows
           title="Keyboard"
@@ -75,6 +80,86 @@ export function ComponentPage({ name }: { name: string }): ReactElement {
       <Guidance title="Accessibility" lines={record.accessibility} />
       <Guidance title="Recommended uses" lines={record.recommended} />
       <Guidance title="Common mistakes" lines={record.mistakes} />
+    </Stack>
+  );
+}
+
+const kindNames: Record<StateKind, string> = {
+  default: "Default",
+  hover: "Hover",
+  active: "Active",
+  focus: "Focus",
+  disabled: "Disabled",
+  loading: "Loading",
+  selected: "Selected",
+  empty: "Empty",
+  error: "Error",
+  success: "Success",
+};
+
+/** Each kind of state that the component has, and each of its states in a preview. */
+function States({
+  record,
+  conditions,
+}: {
+  record: GeneratedRecord;
+  conditions: Conditions;
+}): ReactElement {
+  const version = conditions.version === "html" ? "HTML" : "React";
+  return (
+    <Part title="States">
+      <Text tone="muted">
+        Each as the checks bring it about, by the steps of the record, in the {version} and under
+        the preview settings.
+      </Text>
+      {statesByKind(record.states).map(({ kind, states }) => (
+        <Stack gap={4} key={kind ?? "other"}>
+          <Heading level={3} size="part">
+            {kind ? kindNames[kind] : "Other states"}
+          </Heading>
+          {states.map((state) => {
+            const example = record.examples.find(({ id }) => id === (state.example ?? "example"));
+            return (
+              <StatePart key={state.name} name={state.name} means={state.means}>
+                <Preview
+                  shown={{
+                    name: record.name,
+                    example: example?.id ?? "example",
+                    version: conditions.version,
+                    state: state.name,
+                    ...surroundingsOf(conditions),
+                  }}
+                  title={`Preview of ${state.name}, in ${version}`}
+                  width={conditions.width ?? (state.size === "phone" ? 390 : undefined)}
+                  fillsScreen={example?.fillsScreen}
+                  lazy
+                />
+              </StatePart>
+            );
+          })}
+        </Stack>
+      ))}
+    </Part>
+  );
+}
+
+function StatePart({
+  name,
+  means,
+  children,
+}: {
+  name: string;
+  means: string;
+  children: ReactNode;
+}): ReactElement {
+  const heading = useId();
+  return (
+    <Stack gap={2} render={<section aria-labelledby={heading} />}>
+      <Heading level={4} size="part" id={heading}>
+        {name}
+      </Heading>
+      <Text tone="muted">{means}</Text>
+      {children}
     </Stack>
   );
 }
@@ -96,9 +181,12 @@ function Missing({ name }: { name: string }): ReactElement {
 }
 
 function Part({ title, children }: { title: string; children: ReactNode }): ReactElement {
+  const heading = useId();
   return (
-    <Stack gap={4} render={<section />}>
-      <Heading level={2}>{title}</Heading>
+    <Stack gap={4} render={<section aria-labelledby={heading} />}>
+      <Heading level={2} id={heading}>
+        {title}
+      </Heading>
       {children}
     </Stack>
   );

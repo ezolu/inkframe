@@ -13,6 +13,7 @@
   "dependencies": {
     "@ezolu/inkframe": "workspace:*",
     "@ezolu/inkframe-react": "workspace:*",
+    "dom-accessibility-api": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
     "sucrase": "catalog:"
