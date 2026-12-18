@@ -80,6 +80,18 @@ export default {
       react: "onOpenChange(false, returnValue)",
     },
   ],
+  variables: {
+    "--ink-dialog-motion": "How long it takes to come and go, and how it eases",
+    "--ink-page-ring":
+      "The page's focus ring, which a dialog keeps even when its markup sits in the sidebar or the top bar",
+    "--ink-page-secondary": "The page's colour of a quiet button, which a dialog keeps",
+    "--ink-page-secondary-hover":
+      "The page's colour of a quiet button under the pointer, which a dialog keeps",
+    "--ink-page-secondary-active":
+      "The page's colour of a quiet button while it is pressed, which a dialog keeps",
+    "--ink-page-secondary-foreground":
+      "The page's colour of a quiet button's label, which a dialog keeps",
+  },
   states: [
     { name: "rest", means: "Closed: the button that opens it" },
     { name: "open", means: "Open at the middle of the page", do: [{ click: rename }] },
