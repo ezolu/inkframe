@@ -71,7 +71,7 @@
   font: 400 14px/20px var(--ink-font-body);
 }
 
-.ink-calendar-grid th {
+.ink-calendar-weekday {
   block-size: 32px;
   padding: 0;
   color: var(--ink-color-muted-foreground);
@@ -79,7 +79,7 @@
   text-align: center;
 }
 
-.ink-calendar-grid td {
+.ink-calendar-cell {
   padding: 0;
 }
 
@@ -112,12 +112,12 @@
   outline-offset: 1px;
 }
 
-.ink-calendar-day[aria-current="date"] {
+.ink-calendar-day[aria-current]:not([aria-current="false"]) {
   border-color: var(--ink-color-border);
   font-weight: 600;
 }
 
-[aria-selected="true"] > .ink-calendar-day {
+.ink-calendar-cell[aria-selected="true"] > .ink-calendar-day {
   background: var(--ink-color-primary);
   color: var(--ink-color-primary-foreground);
 }
@@ -130,7 +130,7 @@
 }
 
 @media (forced-colors: active) {
-  [aria-selected="true"] > .ink-calendar-day {
+  .ink-calendar-cell[aria-selected="true"] > .ink-calendar-day {
     border-color: Highlight;
     background: Highlight;
     color: HighlightText;

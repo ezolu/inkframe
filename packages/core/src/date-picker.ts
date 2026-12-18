@@ -176,6 +176,7 @@ export function enhanceDatePicker(root: HTMLElement): DatePicker | null {
     const names = document.createElement("tr");
     for (const { short, long } of weekdayNames(language, firstDay)) {
       const cell = document.createElement("th");
+      cell.className = "ink-calendar-weekday";
       cell.scope = "col";
       cell.abbr = long;
       cell.textContent = short;
@@ -187,6 +188,7 @@ export function enhanceDatePicker(root: HTMLElement): DatePicker | null {
       const row = document.createElement("tr");
       for (const day of week) {
         const cell = document.createElement("td");
+        cell.className = "ink-calendar-cell";
         if (day) {
           const selected = sameDay(day, chosen);
           cell.setAttribute("aria-selected", `${selected}`);
