@@ -1,50 +1,50 @@
 {
   "example-desktop-dark.png": {
-    "design": "awaiting design approval",
+    "design": "approved",
     "sha256": "4db24ef58786a0fed8d0c6d78b65c20bef59d03a4fa68bd87432105fb16703c6"
   },
   "example-desktop-light.png": {
-    "design": "awaiting design approval",
+    "design": "approved",
     "sha256": "081a87303fd978abb1bce112325c96c156397fcdfa32cc0414a089c35f4c005f"
   },
   "example-phone-dark.png": {
-    "design": "awaiting design approval",
+    "design": "approved",
     "sha256": "b785c1070af1fd62093d853d141247e9ca15d06a9bcadbb94cf96be89d95ced1"
   },
   "example-phone-light.png": {
-    "design": "awaiting design approval",
+    "design": "approved",
     "sha256": "647f47ed0da3659efafcfbe4d303f234770ccfc29cc18d1a2c429e10b1a8188a"
   },
   "narrow-desktop-dark.png": {
-    "design": "awaiting design approval",
+    "design": "approved",
     "sha256": "be7fa74a5f5da6035956cbb50b25fa3d4294eb03a02a425e83e82c4f71e9d373"
   },
   "narrow-desktop-light.png": {
-    "design": "awaiting design approval",
+    "design": "approved",
     "sha256": "0ab5e639624f34b15cd3ac9561fb739e8aa711ca3693462a5539639b5d3a6b3d"
   },
   "narrow-phone-dark.png": {
-    "design": "awaiting design approval",
+    "design": "approved",
     "sha256": "70437ef51123b511f6aa073991b87b022f0ca51b5d7afa04721be88da875201a"
   },
   "narrow-phone-light.png": {
-    "design": "awaiting design approval",
+    "design": "approved",
     "sha256": "9fa6a88cf4205cc2dc3f963eb4e86807eecfed5a517c5d419f088f5cb3a882e9"
   },
   "wide-desktop-dark.png": {
-    "design": "awaiting design approval",
+    "design": "approved",
     "sha256": "8f98042b220d3f278678242cfdf539ad9c8a91d98caa44533a34a8e8e2f185cc"
   },
   "wide-desktop-light.png": {
-    "design": "awaiting design approval",
+    "design": "approved",
     "sha256": "cd15082e7c70f4f74fa0233091f8ba72fd949dc68a9516465c02867f33b41e09"
   },
   "wide-phone-dark.png": {
-    "design": "awaiting design approval",
+    "design": "approved",
     "sha256": "b785c1070af1fd62093d853d141247e9ca15d06a9bcadbb94cf96be89d95ced1"
   },
   "wide-phone-light.png": {
-    "design": "awaiting design approval",
+    "design": "approved",
     "sha256": "647f47ed0da3659efafcfbe4d303f234770ccfc29cc18d1a2c429e10b1a8188a"
   }
 }

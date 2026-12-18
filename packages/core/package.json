@@ -1,6 +1,6 @@
 {
   "name": "@ezolu/inkframe",
-  "version": "0.0.0",
+  "version": "0.2.0",
   "private": true,
   "description": "InkFrame for HTML: tokens, styles, fonts, icons and optional scripts",
   "license": "MIT",
