@@ -9,6 +9,8 @@ Not released yet.
 What is new:
 
 - A catalogue of every component, to run on your own computer with `make catalogue`. Each component has a page made from its record: its examples in HTML and in React, in a preview to edit, with the text to copy, exactly as the checks run it; its properties, events, CSS variables, states and keyboard; and how to use it well. The design tokens have pages with their values in Light and in Dark. It says that it is a private preview, and nothing publishes it.
+- Every part of a version carries `catalogue.json`, which describes each of its components (properties, events, states, keyboard, guidance and the tested examples) and each design token, in a format that `docs/catalogue-metadata.md` describes: `@ezolu/inkframe/catalogue.json`, `@ezolu/inkframe-react/catalogue.json` and `inkframe/catalogue.json` of the archive for apps without Node.js. A tool or a coding agent can read the version that an app installed, offline.
+- A version has a fourth part, `inkframe-catalogue-<version>.tar.gz`: the catalogue of that version. A site of several has a menu to choose the release that an app uses, opens the latest stable one, and says when a component is not in the release chosen. Packaging a version fails if its catalogue, its metadata and its packages differ in version.
 
 ## 0.3.0
 

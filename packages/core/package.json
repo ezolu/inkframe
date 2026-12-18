@@ -17,6 +17,7 @@
     "./status": "./src/status.ts",
     "./appearance-head.js": "./src/appearance-head.js",
     "./theme": "./src/theme.ts",
+    "./catalogue.json": "./src/generated/catalogue.json",
     "./components/*": "./src/components/*/script.ts",
     "./components/*.css": "./src/components/*/style.css",
     "./fonts/*.woff2": "./src/generated/fonts/*.woff2",
@@ -57,6 +58,7 @@
         "types": "./dist/theme.d.ts",
         "default": "./dist/theme.js"
       },
+      "./catalogue.json": "./dist/catalogue.json",
       "./components/*": {
         "types": "./dist/components/*/script.d.ts",
         "default": "./dist/components/*/script.js"

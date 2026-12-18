@@ -24,12 +24,13 @@ make check
 
 A private version is a folder that someone hands you. It holds:
 
-| File                                 | For                                                                   |
-| ------------------------------------ | --------------------------------------------------------------------- |
-| `ezolu-inkframe-<version>.tgz`       | Apps that install packages: styles, tokens, scripts                   |
-| `ezolu-inkframe-react-<version>.tgz` | React apps, beside the first                                          |
-| `inkframe-html-<version>.tar.gz`     | Apps without Node.js: the same styles and scripts, ready to be served |
-| `RELEASE-NOTES.md`                   | What changed                                                          |
+| File                                  | For                                                                   |
+| ------------------------------------- | --------------------------------------------------------------------- |
+| `ezolu-inkframe-<version>.tgz`        | Apps that install packages: styles, tokens, scripts                   |
+| `ezolu-inkframe-react-<version>.tgz`  | React apps, beside the first                                          |
+| `inkframe-html-<version>.tar.gz`      | Apps without Node.js: the same styles and scripts, ready to be served |
+| `inkframe-catalogue-<version>.tar.gz` | The catalogue of this version, to serve on your computer              |
+| `RELEASE-NOTES.md`                    | What changed                                                          |
 
 Nobody else can install an app that depends on a file on your computer. So keep the version out of your app's repo: its files, its path, and what a package manager writes about it in `package.json` and the lockfile.
 
@@ -65,6 +66,8 @@ Before you commit in either case, this should print nothing:
 ```bash
 git diff --cached | grep -nE '^\+.*(file:|link:|ezolu-inkframe.*\.tgz)'
 ```
+
+Each part holds `catalogue.json`, which describes every component and design token of that version, for a tool or a coding agent to read from what your app installed: `node_modules/@ezolu/inkframe/catalogue.json`, or `public/inkframe/catalogue.json`. `docs/catalogue-metadata.md` describes it.
 
 `packages/core/README.md` and `packages/react/README.md` say how to use each one.
 

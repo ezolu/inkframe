@@ -1,9 +1,10 @@
 // One component's page, made from its record alone: a new component has one as
 // soon as it has a record.
 import { Code, Heading, Link, Stack, Table, Text } from "@ezolu/inkframe-react";
-import { type ReactElement, type ReactNode, useEffect } from "react";
-import { recordOf } from "./catalogue.ts";
+import { type ReactElement, type ReactNode, useEffect, useState } from "react";
+import { recordOf, release, releases } from "./catalogue.ts";
 import { ExamplePart } from "./example-part.tsx";
+import { releaseAddress, releasesWith } from "./load-catalogue.ts";
 import { addressOf } from "./route.ts";
 
 export function ComponentPage({ name }: { name: string }): ReactElement {
@@ -79,13 +80,33 @@ export function ComponentPage({ name }: { name: string }): ReactElement {
   );
 }
 
+/** A component that this release has not got, and the releases that have it, if any. */
 function Missing({ name }: { name: string }): ReactElement {
+  const [elsewhere, setElsewhere] = useState<string[]>([]);
+  useEffect(() => {
+    const others = releases.filter((version) => version !== release);
+    void releasesWith(name, others, new URL(location.href)).then(setElsewhere);
+  }, [name]);
   return (
     <Stack gap={4}>
       <Heading level={1}>No such component</Heading>
       <Text>
-        InkFrame has no component named <Code>{name}</Code>.
+        InkFrame {release} has no component named <Code>{name}</Code>.
       </Text>
+      {elsewhere.length > 0 && (
+        <Stack gap={2}>
+          <Text>It is in:</Text>
+          <ul className="catalogue-lines" aria-label={`Releases with ${name}`}>
+            {elsewhere.map((version) => (
+              <li key={version}>
+                <Link href={releaseAddress(version, new URL(location.href))}>
+                  InkFrame {version}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Stack>
+      )}
       <div>
         <Link standalone href={addressOf({ page: "home" })}>
           Every component

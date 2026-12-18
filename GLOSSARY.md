@@ -151,8 +151,16 @@ A version packaged to be handed to people who try it, and published nowhere.
 _Avoid_: snapshot, beta, pre-release
 
 **Catalogue**
-The site that shows every component with its examples.
+The site that shows every component with its examples, as one release has them. A site of several releases has the catalogue of each.
 _Avoid_: storybook, docs site
+
+**Catalogue metadata**
+The file `catalogue.json` that every part of a release carries: the component records and design tokens of that release, for tools to read offline.
+_Avoid_: manifest, schema
+
+**Stable release**
+A version with three numbers and nothing after them, such as 0.4.0. The catalogue offers only these, and opens the latest.
+_Avoid_: final, GA
 
 **Starter**
 A small app to copy and own. Later versions of InkFrame never change the copy.

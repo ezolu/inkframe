@@ -4,12 +4,28 @@ import { checkVersion, type VersionFile } from "./version-checks.ts";
 const core = "ezolu-inkframe-0.1.0.tgz";
 const react = "ezolu-inkframe-react-0.1.0.tgz";
 const html = "inkframe-html-0.1.0.tar.gz";
+const catalogue = "inkframe-catalogue-0.1.0.tar.gz";
 const manifest = { version: "0.1.0", license: "MIT", private: true };
+
+/** The catalogue's metadata, the same in every part of a version. */
+const metadata = (version = "0.1.0", components = ["button"]) =>
+  JSON.stringify({
+    format: 1,
+    inkframe: version,
+    components: components.map((name) => ({ name })),
+  });
+const metadataIn = {
+  [core]: `${core}/dist/catalogue.json`,
+  [react]: `${react}/dist/catalogue.json`,
+  [html]: `${html}/catalogue.json`,
+  [catalogue]: `${catalogue}/catalogue.json`,
+};
 
 const complete: Record<string, string> = {
   [`${core}/package.json`]: JSON.stringify({ name: "@ezolu/inkframe", ...manifest }),
   [`${core}/LICENSE.md`]: "MIT License",
   [`${core}/dist/inkframe.css`]: ".ink-button {}",
+  [metadataIn[core]]: metadata(),
   [`${react}/package.json`]: JSON.stringify({
     name: "@ezolu/inkframe-react",
     ...manifest,
@@ -17,9 +33,14 @@ const complete: Record<string, string> = {
     peerDependencies: { "@ezolu/inkframe": "0.1.0", react: "^19" },
   }),
   [`${react}/LICENSE.md`]: "MIT License",
+  [metadataIn[react]]: metadata(),
   [`${html}/VERSION`]: "0.1.0\n",
   [`${html}/LICENSE.md`]: "MIT License",
   [`${html}/inkframe.css`]: ".ink-button {}",
+  [metadataIn[html]]: metadata(),
+  [`${catalogue}/LICENSE.md`]: "MIT License",
+  [`${catalogue}/index.html`]: "<!doctype html>",
+  [metadataIn[catalogue]]: metadata(),
   "RELEASE-NOTES.md": "# InkFrame 0.1.0\n\nThe first button.\n",
 };
 
@@ -57,13 +78,16 @@ test.each([
   expect(problemsWith(changes)).toEqual([problem]);
 });
 
-test.each([core, react, html, "RELEASE-NOTES.md"])("a version without %s is incomplete", (name) => {
-  const gone = Object.keys(complete).filter((path) => path.split("/")[0] === name);
+test.each([core, react, html, catalogue, "RELEASE-NOTES.md"])(
+  "a version without %s is incomplete",
+  (name) => {
+    const gone = Object.keys(complete).filter((path) => path.split("/")[0] === name);
 
-  expect(problemsWith(Object.fromEntries(gone.map((path) => [path, undefined])))).toContain(
-    `${name}: Missing`,
-  );
-});
+    expect(problemsWith(Object.fromEntries(gone.map((path) => [path, undefined])))).toContain(
+      `${name}: Missing`,
+    );
+  },
+);
 
 test("a file that is no part of a version is reported", () => {
   expect(problemsWith({ "ezolu-inkframe-0.0.9.tgz/LICENSE.md": "MIT License" })).toEqual([
@@ -168,4 +192,25 @@ test("a stylesheet with an icon in it says which licence of the archive covers i
 
   const inlined = "a { background: url('data:image/svg+xml,%3Csvg viewBox=%220 0 24 24%22/%3E'); }";
   expect(problemsWith({ [styles]: inlined, ...licence })).toEqual(missing);
+});
+
+test.each(Object.entries(metadataIn))("%s holds the catalogue's metadata", (_, path) => {
+  const [archive] = path.split("/");
+
+  expect(problemsWith({ [path]: undefined })).toEqual([`${archive}: No catalogue.json`]);
+});
+
+test.each(Object.values(metadataIn))(
+  "the catalogue's metadata in %s describes this version",
+  (path) => {
+    expect(problemsWith({ [path]: metadata("0.0.9") })).toEqual([
+      `${path}: Describes 0.0.9, not 0.1.0`,
+    ]);
+  },
+);
+
+test("the catalogue and the packages describe the same components", () => {
+  expect(problemsWith({ [metadataIn[catalogue]]: metadata("0.1.0", ["button", "tabs"]) })).toEqual([
+    `${metadataIn[catalogue]}: Describes other components than ${metadataIn[core]}`,
+  ]);
 });

@@ -27,10 +27,22 @@ const copies = (tab: Page) =>
 const testedFile = (name: string, file: string) =>
   readFileSync(new URL(`../../examples/components/${name}/${file}`, import.meta.url), "utf8");
 
+/**
+ * Waits for the page and its fonts. A page waits for its release's metadata before
+ * it shows anything, and Firefox reports a font that the next page stopped as an error.
+ */
+async function fontsIn(tab: Page): Promise<void> {
+  await expect(tab.getByRole("heading", { level: 1 })).toBeVisible();
+  await tab.evaluate(async () => {
+    await document.fonts.ready;
+  });
+}
+
 test("every page says it is a private preview", async ({ page: tab }) => {
   for (const query of ["", "?component=button", "?tokens=color"]) {
     await tab.goto(page(query));
     await expect(tab.getByText("Private preview", { exact: false }).first()).toBeVisible();
+    await fontsIn(tab);
   }
   await expect(tab).toHaveTitle(/private preview/i);
 });
@@ -166,6 +178,7 @@ test("on a phone nothing is wider than the screen", async ({ page: tab }) => {
   await tab.setViewportSize(sizes.phone);
   for (const query of ["", "?component=table", "?tokens=color"]) {
     await tab.goto(page(query));
+    await fontsIn(tab);
     const width = await tab.evaluate(() => document.documentElement.scrollWidth);
     expect(width, query || "start").toBeLessThanOrEqual(sizes.phone.width);
   }

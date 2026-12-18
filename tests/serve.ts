@@ -1,9 +1,11 @@
 // Serves the built examples, and the catalogue beside them, the files as they
 // are: make examples PORT=4173
-import { createReadStream, statSync } from "node:fs";
+import { createReadStream, existsSync, mkdtempSync, statSync } from "node:fs";
 import { createServer, type Server } from "node:http";
+import { tmpdir } from "node:os";
 import { extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
+import { sampleReleases } from "./sample-releases.ts";
 
 const types: Record<string, string> = {
   ".css": "text/css",
@@ -52,11 +54,18 @@ export function siteServer(site: string, others: Record<string, string> = {}): S
 
 if (import.meta.main) {
   const port = Number(process.env.PORT || 4173);
+  // Built by make build, from this checkout.
+  const catalogue = fileURLToPath(new URL("../apps/docs/dist/", import.meta.url));
+  // Outside the clone, which the browser checks may only read.
+  const releases = join(mkdtempSync(join(tmpdir(), "inkframe-releases-")), "site");
+  if (existsSync(join(catalogue, "catalogue.json"))) sampleReleases(catalogue, releases);
   siteServer(fileURLToPath(new URL("dist/site/", import.meta.url)), {
-    // Built by make build, from this checkout.
-    catalogue: fileURLToPath(new URL("../apps/docs/dist/", import.meta.url)),
+    catalogue,
+    // Two sample releases of it, to choose between.
+    releases,
   }).listen(port, "127.0.0.1", () => {
     const at = `http://127.0.0.1:${port}`;
     console.log(`${at}/html/, ${at}/react/ and the catalogue at ${at}/catalogue/`);
+    console.log(`Two sample releases of the catalogue, to choose between, at ${at}/releases/`);
   });
 }

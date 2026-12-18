@@ -1,4 +1,5 @@
 import { posix } from "node:path";
+import { metadataFile, metadataProblems } from "./catalogue-metadata.ts";
 import { checkRepo, type Problem } from "./repo-checks.ts";
 
 export interface VersionFile {
@@ -17,8 +18,17 @@ export function archives(version: string) {
     core: `ezolu-inkframe-${version}.tgz`,
     react: `ezolu-inkframe-react-${version}.tgz`,
     html: `inkframe-html-${version}.tar.gz`,
+    catalogue: `inkframe-catalogue-${version}.tar.gz`,
   };
 }
+
+/** Where each archive holds the catalogue's metadata, from the archive's own folder. */
+const metadataPaths = {
+  core: `dist/${metadataFile}`,
+  react: `dist/${metadataFile}`,
+  html: metadataFile,
+  catalogue: metadataFile,
+};
 
 type Manifest = Partial<
   Record<"dependencies" | "peerDependencies" | "optionalDependencies", Record<string, string>>
@@ -38,6 +48,7 @@ export function checkVersion(
   return [
     ...checkRepo([expected, ...files]),
     ...parts(version, files),
+    ...metadata(version, files),
     ...files.flatMap((file) => [
       ...statedVersion(version, file),
       ...manifest(version, file),
@@ -66,6 +77,32 @@ function parts(version: string, files: VersionFile[]): Problem[] {
       ? [problem(archives(version).html, `No ${versionFile}`)]
       : []),
   ];
+}
+
+/** The catalogue and both packages describe this version, and the same components in it. */
+function metadata(version: string, files: VersionFile[]): Problem[] {
+  const found = new Set(files.map(({ path }) => path.split("/")[0]!));
+  const problems: Problem[] = [];
+  const read: VersionFile[] = [];
+  for (const [part, archive] of Object.entries(archives(version))) {
+    if (!found.has(archive)) continue;
+    const path = `${archive}/${metadataPaths[part as keyof typeof metadataPaths]}`;
+    const file = files.find((each) => each.path === path);
+    if (!file) problems.push(problem(archive, `No ${metadataFile}`));
+    else {
+      const wrong = metadataProblems(file.text, version);
+      problems.push(...wrong.map((message) => problem(path, message)));
+      if (wrong.length === 0) read.push(file);
+    }
+  }
+  // Each is compared with the first that describes this version.
+  const [first, ...others] = read;
+  for (const other of others) {
+    if (other.text !== first!.text) {
+      problems.push(problem(other.path, `Describes other components than ${first!.path}`));
+    }
+  }
+  return problems;
 }
 
 function statedVersion(version: string, { path, text }: VersionFile): Problem[] {

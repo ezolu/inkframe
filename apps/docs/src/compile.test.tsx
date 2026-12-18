@@ -2,7 +2,10 @@ import type { ComponentType } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, test } from "vite-plus/test";
 import { compileExample } from "./compile.ts";
-import { records } from "./catalogue.ts";
+import metadata from "@ezolu/inkframe/catalogue.json";
+import type { CatalogueMetadata } from "../../../scripts/catalogue-metadata.ts";
+
+const { components: records } = metadata as unknown as CatalogueMetadata;
 
 const tested = import.meta.glob<{ default: ComponentType }>("../../../examples/components/*/*.tsx");
 
