@@ -13,6 +13,10 @@ What is new:
 - A component's page shows each of its states in a preview, brought about by the record's steps, under the kinds of state that it has: default, hover, active, focus, disabled, loading, selected, empty, error and success. A state in a record may say its `kind` when its name does not.
 - Every part of a version carries `catalogue.json`, which describes each of its components (properties, events, states, keyboard, guidance and the tested examples) and each design token, in a format that `docs/catalogue-metadata.md` describes: `@ezolu/inkframe/catalogue.json`, `@ezolu/inkframe-react/catalogue.json` and `inkframe/catalogue.json` of the archive for apps without Node.js. A tool or a coding agent can read the version that an app installed, offline.
 - A version has a fourth part, `inkframe-catalogue-<version>.tar.gz`: the catalogue of that version. A site of several has a menu to choose the release that an app uses, opens the latest stable one, and says when a component is not in the release chosen. Packaging a version fails if its catalogue, its metadata and its packages differ in version.
+- The example apps are a whole made-up product: signing in, getting a way back in, a first question, a first screen with nothing in it yet, a table of members that can be searched, filtered to none and cleared, a dialog to invite a member, a plan and billing page and settings that save. A navigation at the top leads to each page after signing in. All of it is made up: no card is asked for, and nothing is charged or sent.
+- One journey goes through all of it, from signing in to changing a setting, in HTML and in React, in Chromium, Firefox and WebKit, in Light and Dark, in English, Arabic and Urdu, on a phone and at a desk. Both versions must tell a person the same at each step. These journeys are what every version of the library has to pass.
+- Budgets for what a page of the example apps brings of CSS, JavaScript and fonts, measured with Brotli and checked by the journeys (`tests/budgets.ts`).
+- The app's name in a top navigation with nothing at its end is now hit within 44px on a phone, above the sections as well.
 
 ## 0.3.0
 

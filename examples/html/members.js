@@ -5,9 +5,11 @@
 //
 // The loading is simulated, as a real app's request for the list would be. With
 // ?offline in the address the first try fails, to show the error and its retry.
+// Inviting someone opens a dialog, whose sending is simulated too.
 import { announce } from "./inkframe/announce.js";
 import { closePanel, showChoice } from "./inkframe/components/filter-pill/script.js";
 import { say } from "./language.js";
+import { toast } from "./toast.js";
 
 const form = document.querySelector("#find");
 const results = document.querySelector("#results");
@@ -93,6 +95,14 @@ document.querySelector("#clear").addEventListener("click", (event) => {
   showChoice(panel);
   narrow(true);
   form.elements.q.focus();
+});
+
+// An invitation goes nowhere in this example. A real app sends it to its server.
+const invite = document.querySelector("#invite");
+invite.addEventListener("close", () => {
+  const email = invite.querySelector("input");
+  if (invite.returnValue === "send") toast("Invitation sent", email.value);
+  email.form.reset();
 });
 
 void load();

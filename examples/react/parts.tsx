@@ -6,14 +6,18 @@ import {
   Field,
   Input,
   Select,
+  SimpleLayout,
   Stack,
+  Toaster,
   TopBar,
+  TopNavigation,
+  TopNavigationLink,
 } from "@ezolu/inkframe-react";
 import { type ReactElement, type ReactNode, StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import account from "../app/account.json" with { type: "json" };
 import theme from "../theme/theme.json" with { type: "json" };
-import { type Language, pick, useLanguage, useWords } from "./language.ts";
+import { type Language, pick, useLanguage, useWords, type Words } from "./language.ts";
 import "./app.css";
 import "../theme/theme.css";
 
@@ -39,6 +43,40 @@ export function Entry({ end, children }: { end?: ReactNode; children: ReactNode 
     >
       {children}
     </AuthLayout>
+  );
+}
+
+/** The pages of who is in, in the order of the navigation. */
+const pages: [file: string, name: Words][] = [
+  ["beds.html", "Beds"],
+  ["members.html", "Members"],
+  ["plan.html", "Plan and billing"],
+  ["index.html", "Settings"],
+];
+
+/** A page for who is in: the navigation at the top, the page under it, and its toasts. */
+export function Signed({ page, children }: { page: string; children: ReactNode }): ReactElement {
+  const t = useWords();
+  return (
+    <Toaster label={t("Notifications")}>
+      <SimpleLayout
+        skipLabel={t("Skip to content")}
+        navigation={
+          <TopNavigation
+            aria-label={t("Main")}
+            name={<AppName href="beds.html">{theme.name}</AppName>}
+          >
+            {pages.map(([file, name]) => (
+              <TopNavigationLink key={file} href={file} current={file === page}>
+                {t(name)}
+              </TopNavigationLink>
+            ))}
+          </TopNavigation>
+        }
+      >
+        {children}
+      </SimpleLayout>
+    </Toaster>
   );
 }
 

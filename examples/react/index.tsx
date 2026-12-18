@@ -1,8 +1,7 @@
-// Where a person comes once they are in. The rest of the app is not made yet.
+// The person's settings. Saving them asks no server and keeps nothing: a real app
+// sends the form to its own, and says so once it has answered.
 import {
-  AppName,
   Button,
-  Container,
   Divider,
   Field,
   Form,
@@ -10,52 +9,72 @@ import {
   Input,
   Link,
   Stack,
+  Switch,
   Text,
+  useToast,
 } from "@ezolu/inkframe-react";
 import type { ReactElement } from "react";
 import account from "../app/account.json" with { type: "json" };
-import theme from "../theme/theme.json" with { type: "json" };
 import { useTitle, useWords } from "./language.ts";
-import { Preferences, show } from "./parts.tsx";
+import { Preferences, show, Signed } from "./parts.tsx";
 
 function Settings(): ReactElement {
   const t = useWords();
-  useTitle("Your settings");
+  const showToast = useToast();
   return (
-    <Container size="narrow">
-      <Stack gap={8}>
-        <header>
-          <AppName>{theme.name}</AppName>
-        </header>
-        <main>
-          <Stack gap={6}>
-            <Stack render={<Form action="index.html" />}>
-              <Heading level={1}>{t("Your settings")}</Heading>
-              <Field label={t("Full name")} messages={{ valueMissing: t("Enter your full name") }}>
-                <Input
-                  name="full-name"
-                  autoComplete="name"
-                  defaultValue={account.name}
-                  required
-                  size="comfortable"
-                />
-              </Field>
-              <Button type="submit" size="comfortable">
-                {t("Save changes")}
-              </Button>
-            </Stack>
-            <Divider />
-            <Preferences />
-            <Text>
-              <Link standalone href="sign-in.html">
-                {t("Sign out")}
-              </Link>
-            </Text>
-          </Stack>
-        </main>
+    <Stack gap={6} className="app-narrow">
+      <Stack
+        render={
+          <Form
+            action="index.html"
+            onFormSubmit={() =>
+              showToast({
+                status: "success",
+                title: t("Settings saved"),
+                dismissLabel: t("Dismiss"),
+              })
+            }
+          />
+        }
+      >
+        <Heading level={1}>{t("Your settings")}</Heading>
+        <Field label={t("Full name")} messages={{ valueMissing: t("Enter your full name") }}>
+          <Input
+            name="full-name"
+            autoComplete="name"
+            defaultValue={account.name}
+            required
+            size="comfortable"
+          />
+        </Field>
+        <Field
+          label={t("Weekly summary")}
+          help={t("An email on Mondays with what needs doing in your beds")}
+        >
+          <Switch name="summary" />
+        </Field>
+        <Button type="submit" size="comfortable">
+          {t("Save changes")}
+        </Button>
       </Stack>
-    </Container>
+      <Divider />
+      <Preferences />
+      <Text>
+        <Link standalone href="sign-in.html">
+          {t("Sign out")}
+        </Link>
+      </Text>
+    </Stack>
   );
 }
 
-show(<Settings />);
+function Page(): ReactElement {
+  useTitle("Your settings");
+  return (
+    <Signed page="index.html">
+      <Settings />
+    </Signed>
+  );
+}
+
+show(<Page />);

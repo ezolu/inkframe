@@ -7,7 +7,8 @@ Checks that use InkFrame from the outside, as an app would:
 - `themes.spec.ts`: puts the same components in the accents of two apps, through the checks that read colours off the screen. In Chromium alone, since the colours are the same in every browser.
 - `broken.spec.ts`: the button broken on purpose, in a way for each check, which must notice. A new check needs one.
 - `components/<name>.spec.ts`: what a record cannot say about one component. Most need none.
-- `journeys/<name>.spec.ts`: what a person can do in an app.
+- `journeys/<name>.spec.ts`: what a person can do in an app. `product.spec.ts` goes through the whole example product, from signing in to changing a setting, in both versions, both appearances, the three languages and on each side of 768px, and both versions must tell a person the same. `budgets.spec.ts` weighs what each page brings.
+- `budgets.ts`: how much CSS, JavaScript and font a page of the example apps may bring, in bytes with Brotli, on a first visit in its heaviest language. The numbers were measured, and are written beside them. When a change has to make a page heavier, `make e2e-spec SPEC=budgets` prints what it weighs: raise the budget in the same change, and say why in the pull request.
 - `browsers.ts` and `Dockerfile`: run those in Chromium, Firefox and WebKit, the same on every computer (`make e2e`, `make e2e-spec SPEC=button`).
 - `support/`: what the checks share. Import `test` from `support/example.ts`: it also fails on a page's errors and on any request to a third party.
 - `screenshots.spec.ts` and `screenshots/`: what each component looks like, one folder per component, taken in Chromium in this repo's Docker image alone. `approval.json` beside the pictures says which ones await design approval (`approvals.ts`). `make check` fails when a picture is missing or is not the one its mark is about.

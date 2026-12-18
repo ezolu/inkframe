@@ -18,7 +18,7 @@ pnpm install
 make check
 ```
 
-`make check` is what CI runs. `make check-fast` takes about a second and covers formatting, lint, types and the repo's own rules. `make e2e` runs the browser checks in Chromium, Firefox and WebKit, and `make screenshots` compares what each component looks like. `make examples` serves the example apps: sign in at http://127.0.0.1:4173/html/sign-in.html or http://127.0.0.1:4173/react/sign-in.html. `make catalogue` serves the component catalogue at http://127.0.0.1:4174/, on your computer alone: every component with its examples to try and to copy, and the design tokens. `make` lists every command.
+`make check` is what CI runs. `make check-fast` takes about a second and covers formatting, lint, types and the repo's own rules. `make e2e` runs the browser checks in Chromium, Firefox and WebKit, and `make screenshots` compares what each component looks like. `make examples` serves the example apps, a made-up product whose journeys every version has to pass: sign in at http://127.0.0.1:4173/html/sign-in.html or http://127.0.0.1:4173/react/sign-in.html. `make catalogue` serves the component catalogue at http://127.0.0.1:4174/, on your computer alone: every component with its examples to try and to copy, and the design tokens. `make` lists every command.
 
 ## Try a private version
 
@@ -79,7 +79,7 @@ Each part holds `catalogue.json`, which describes every component and design tok
 | `packages/core`   | `@ezolu/inkframe`: styles, fonts, icons and optional scripts for HTML | Started |
 | `packages/react`  | `@ezolu/inkframe-react`: typed React components                       | Started |
 | `packages/icons`  | The icons, for React and as SVG                                       | Working |
-| `examples`        | Each component, and an app to sign in to, in HTML and in React        | Started |
+| `examples`        | Each component, and a whole made-up product, in HTML and in React     | Working |
 | `starters`        | Two apps to copy                                                      | Empty   |
 | `apps/docs`       | The component catalogue, a private preview that runs on your computer | Started |
 | `tests`           | Browser checks of the whole library                                   | Started |
