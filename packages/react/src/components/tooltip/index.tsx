@@ -30,7 +30,7 @@ const hiding = new Map<string, number>();
 function hideNow(id: string): boolean {
   const tooltip = document.getElementById(id);
   if (!tooltip?.matches(":popover-open")) return false;
-  followToggle(tooltip, null, false, { side: "above" });
+  followToggle(tooltip, null, false, { side: "above" }, false);
   tooltip.hidePopover();
   return true;
 }
@@ -45,7 +45,8 @@ export function Tooltip({ content, children, className, ...props }: TooltipProps
     clearTimeout(hiding.get(id));
     if (element().matches(":popover-open")) return;
     element().showPopover();
-    followToggle(element(), control, true, { side: "above", align: "center" });
+    // A tooltip only describes its control, which may say whether it opens something else.
+    followToggle(element(), control, true, { side: "above", align: "center" }, false);
     setShown(true);
   };
   const hide = (at = 100) => {

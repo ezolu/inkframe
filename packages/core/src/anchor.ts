@@ -89,18 +89,22 @@ const stops = new WeakMap<HTMLElement, () => void>();
 
 /**
  * What a popover, a menu or a tooltip does as it opens or closes, called from its
- * `beforetoggle` event. Opening, its trigger says it is open and the overlay goes
- * beside it. Closing with the focus in it, the focus goes back to the trigger.
+ * `beforetoggle` event. Opening, its trigger says it is open, unless `expands` is
+ * false, as for a tooltip, which only describes it, and the overlay goes beside it.
+ * Closing with the focus in it, the focus goes back to the trigger.
  */
 export function followToggle(
   overlay: HTMLElement,
   trigger: Element | null,
   open: boolean,
   placing: Placing,
+  expands = true,
 ): void {
   stops.get(overlay)?.();
   stops.delete(overlay);
-  if (trigger?.hasAttribute("aria-expanded")) trigger.setAttribute("aria-expanded", `${open}`);
+  if (expands && trigger?.hasAttribute("aria-expanded")) {
+    trigger.setAttribute("aria-expanded", `${open}`);
+  }
   if (!trigger) return;
   if (open) {
     // Once it is shown, so that its size is known, and before the browser draws it.

@@ -19,7 +19,8 @@ export function showTooltip(tooltip: HTMLElement, control: Element): void {
   clearTimeout(hiding.get(tooltip));
   if (tooltip.matches(":popover-open")) return;
   tooltip.showPopover();
-  followToggle(tooltip, control, true, { side: "above", align: "center" });
+  // A tooltip only describes its control, which may say whether it opens something else.
+  followToggle(tooltip, control, true, { side: "above", align: "center" }, false);
 }
 
 /** Soon, so that the pointer can move from the control onto the tooltip. */
@@ -27,7 +28,7 @@ export function hideTooltip(tooltip: HTMLElement, at = 100): void {
   clearTimeout(hiding.get(tooltip));
   const hide = () => {
     if (!tooltip.matches(":popover-open")) return;
-    followToggle(tooltip, null, false, { side: "above" });
+    followToggle(tooltip, null, false, { side: "above" }, false);
     tooltip.hidePopover();
   };
   if (at === 0) hide();
