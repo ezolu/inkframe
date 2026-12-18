@@ -1,0 +1,31 @@
+<button
+  type="button"
+  class="ink-button"
+  data-variant="destructive"
+  aria-haspopup="dialog"
+  data-ink-opens="delete"
+>
+  Delete bed
+</button>
+<dialog
+  id="delete"
+  class="ink-dialog"
+  data-ink-require-choice
+  aria-labelledby="delete-title"
+  aria-describedby="delete-what"
+>
+  <form method="dialog" class="ink-dialog-form">
+    <div class="ink-dialog-header">
+      <h2 id="delete-title" class="ink-heading" data-size="section">Delete bed 12?</h2>
+    </div>
+    <div class="ink-dialog-body">
+      <p id="delete-what" class="ink-text">Its notes and plantings go with it.</p>
+    </div>
+    <div class="ink-dialog-footer">
+      <button type="submit" value="" class="ink-button" data-variant="quiet">Keep bed</button>
+      <button type="submit" value="delete" class="ink-button" data-variant="destructive">
+        Delete
+      </button>
+    </div>
+  </form>
+</dialog>

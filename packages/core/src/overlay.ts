@@ -1,0 +1,92 @@
+// What every overlay of InkFrame does with the focus, in HTML and in React alike: a
+// dialog, a drawer or a bottom sheet now, and a popover or a menu later.
+
+/**
+ * Gives the focus back to what had it before, once the overlay closes. A browser
+ * mostly does so itself for a dialog; not every one does, and not for every overlay.
+ */
+export function returnFocus(overlay: HTMLElement, to: Element | null): void {
+  const back = (event: Event) => {
+    // A popover says it opened as well as that it closed.
+    if ((event as ToggleEvent).newState === "open") return;
+    overlay.removeEventListener("close", back);
+    overlay.removeEventListener("toggle", back);
+    if (to instanceof HTMLElement && to.isConnected) to.focus();
+  };
+  overlay.addEventListener("close", back);
+  overlay.addEventListener("toggle", back);
+}
+
+/**
+ * Opens a dialog over the page. The focus moves into it and stays there, the page
+ * behind it cannot be used, and the focus goes back to `trigger` when it closes.
+ */
+export function openModal(
+  dialog: HTMLDialogElement,
+  trigger: Element | null = document.activeElement,
+): void {
+  if (dialog.open) return;
+  returnFocus(dialog, trigger);
+  const release = trapFocus(dialog);
+  dialog.addEventListener("close", release, { once: true });
+  dialog.showModal();
+}
+
+/** What Tab stops at. */
+const focusable = [
+  "a[href]",
+  "button:not([disabled])",
+  "input:not([disabled]):not([type=hidden])",
+  "select:not([disabled])",
+  "textarea:not([disabled])",
+  "summary",
+  '[tabindex]:not([tabindex="-1"])',
+].join(", ");
+
+/**
+ * Tab goes from the last thing in the overlay to the first, and Shift+Tab back. A
+ * browser would otherwise take the focus out to its own buttons, or to nothing.
+ * Gives back a function that undoes it.
+ */
+export function trapFocus(overlay: HTMLElement): () => void {
+  const keydown = (event: KeyboardEvent) => {
+    // Safari moves the focus with Option+Tab, so that is let through.
+    if (event.key !== "Tab" || event.ctrlKey || event.metaKey) return;
+    const stops = [...overlay.querySelectorAll<HTMLElement>(focusable)].filter((each) =>
+      each.checkVisibility(),
+    );
+    const [first, last] = [stops[0], stops.at(-1)];
+    if (!first || !last) return;
+    const at = document.activeElement;
+    const to = event.shiftKey
+      ? at === first || at === overlay
+        ? last
+        : null
+      : at === last
+        ? first
+        : null;
+    if (!to) return;
+    event.preventDefault();
+    to.focus();
+  };
+  overlay.addEventListener("keydown", keydown);
+  return () => overlay.removeEventListener("keydown", keydown);
+}
+
+/**
+ * Escape no longer closes the dialog: the person has to choose one of its actions,
+ * as before something is deleted. Gives back a function that undoes it.
+ */
+export function requireChoice(dialog: HTMLDialogElement): () => void {
+  const cancel = (event: Event) => event.preventDefault();
+  // Some browsers close a dialog on a second Escape, even when the first was refused.
+  const escape = (event: KeyboardEvent) => {
+    if (event.key === "Escape") event.preventDefault();
+  };
+  dialog.addEventListener("cancel", cancel);
+  dialog.addEventListener("keydown", escape);
+  return () => {
+    dialog.removeEventListener("cancel", cancel);
+    dialog.removeEventListener("keydown", escape);
+  };
+}

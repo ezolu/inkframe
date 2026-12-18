@@ -4,8 +4,11 @@ What each version of InkFrame changes for an app, newest first. `make release-pr
 
 ## 0.3.0
 
-Not yet cut. What is new so far, in HTML and in React alike:
+Not released yet.
 
+What is new, in HTML and in React alike:
+
+- Dialogs, drawers and bottom sheets. The focus moves in, stays there and goes back to what opened it. The page behind cannot be used or scrolled, and a dialog can ask for a choice that Escape cannot skip. In HTML the dialog's script alone opens them.
 - Alerts, banners and toasts, in the colours of success, information, warnings and errors that every app shares, whatever its accent. A toast is said by a screen reader without taking the focus, waits while it is pointed at or has the focus, and stays until it is dismissed when it offers an action or says that something failed.
 - `announce` of `@ezolu/inkframe/announce` takes an urgency: `"assertive"` breaks in, for what has gone wrong.
 
