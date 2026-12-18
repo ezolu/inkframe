@@ -89,11 +89,9 @@ export function setUpTabs(tabs: Element): void {
 
 for (const tabs of document.querySelectorAll(".ink-tabs")) setUpTabs(tabs);
 
-/** Shows every panel that something is in, the outermost first. */
+/** Shows every panel that something is in. */
 function bringForward(inside: Element | null): void {
-  const around: (() => void)[] = [];
-  for (let up = inside; up; up = up.parentElement) around.unshift(selects.get(up) ?? (() => {}));
-  for (const select of around) select();
+  for (let up = inside; up; up = up.parentElement) selects.get(up)?.();
 }
 
 // A link elsewhere on the page may lead into a panel that is not shown.
