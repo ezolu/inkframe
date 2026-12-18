@@ -218,5 +218,21 @@
   "{count} members": {
     "ar": "{count} أعضاء",
     "ur": "{count} اراکین"
+  },
+  "Loading members": {
+    "ar": "جارٍ تحميل الأعضاء",
+    "ur": "اراکین لوڈ ہو رہے ہیں"
+  },
+  "Members could not be loaded": {
+    "ar": "تعذّر تحميل الأعضاء",
+    "ur": "اراکین لوڈ نہیں ہو سکے"
+  },
+  "The server did not answer. Nothing was changed.": {
+    "ar": "لم يستجب الخادم. لم يتغير شيء.",
+    "ur": "سرور نے جواب نہیں دیا۔ کچھ تبدیل نہیں ہوا۔"
+  },
+  "Try again": {
+    "ar": "حاول مرة أخرى",
+    "ur": "دوبارہ کوشش کریں"
   }
 }

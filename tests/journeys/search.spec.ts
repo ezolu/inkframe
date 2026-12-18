@@ -31,11 +31,42 @@ for (const version of versions) {
     await expect(page.getByRole("heading", { name: "No members match" })).toBeVisible();
     await expect(page.getByRole("status").last()).toHaveText("No members match");
 
-    await page.getByRole("button", { name: "Clear filters" }).click();
+    await page.getByRole("link", { name: "Clear filters" }).click();
     await expect(rows(page)).toHaveCount(5);
     await expect(pill(page)).toHaveAccessibleName("Status: All");
     await expect(search(page)).toHaveValue("");
     await expect(search(page)).toBeFocused();
+  });
+
+  test(`${version}: the list shows that it is loading, and an error offers to try again`, async ({
+    page,
+  }) => {
+    await page.goto(`/${version}/members.html?offline&q=Chen`);
+    const busy = page.getByRole("group", { name: "Members" });
+    await expect(busy).toHaveAttribute("aria-busy", "true");
+    await expect(busy.getByRole("status")).toHaveText("Loading members");
+
+    const error = page.getByRole("alert");
+    await expect(error.getByRole("heading")).toHaveText("Members could not be loaded");
+    await expect(busy).toBeHidden();
+    await expect(page.getByRole("region", { name: "Members" })).toBeHidden();
+    await error.getByRole("button", { name: "Try again" }).click();
+    await expect(search(page)).toBeFocused();
+    await expect(page.getByRole("group", { name: "Members" })).toBeVisible();
+    await expect(rows(page)).toHaveCount(1);
+    await expect(page.getByRole("status").last()).toHaveText("1 member");
+    await expect(page.getByRole("alert")).toBeHidden();
+  });
+
+  test(`${version}: clearing the filters clears them from the address too`, async ({ page }) => {
+    await page.goto(`/${version}/members.html?q=Zed&status=paid`);
+    await settled(page);
+    await expect(page.getByRole("heading", { name: "No members match" })).toBeVisible();
+    await page.getByRole("link", { name: "Clear filters" }).click();
+    await expect(rows(page)).toHaveCount(5);
+    expect(new URL(page.url()).search).toBe("");
+    await page.reload();
+    await expect(rows(page)).toHaveCount(5);
   });
 
   test(`${version}: on a phone, the filter's choices come up from the bottom`, async ({ page }) => {
@@ -45,6 +76,7 @@ for (const version of versions) {
     await pill(page).click();
     const panel = page.getByRole("dialog", { name: "Status: All" });
     await expect(panel).toBeVisible();
+    expect(await panel.evaluate((each) => each.matches(":modal"))).toBe(true);
     const box = (await panel.boundingBox())!;
     expect(Math.round(box.y + box.height)).toBe(844);
     expect(Math.round(box.width)).toBe(390);
@@ -62,5 +94,16 @@ test("html: without a script, the search and the filter are a form that sends bo
   await page.getByRole("radio", { name: "Paid" }).check();
   await page.getByRole("button", { name: "Apply" }).click();
   await page.waitForURL(/members\.html\?q=Amina&status=paid$/);
+  await context.close();
+});
+
+test("html: without a script, clearing the filters goes to the page without them", async ({
+  browser,
+}) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto("/html/members.html?q=Amina&status=paid");
+  // A server would show the empty state; this page has none to, so the link is read.
+  await expect(page.locator("#no-results a")).toHaveAttribute("href", "members.html");
   await context.close();
 });

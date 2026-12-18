@@ -56,11 +56,10 @@
                   <span class="ink-filter-pill-label">Status</span>
                   <span class="ink-filter-pill-value">All</span>
                 </button>
-                <div
+                <dialog
                   id="status-filter"
                   popover
                   class="ink-popover ink-filter-pill-panel"
-                  role="dialog"
                   aria-labelledby="status-trigger"
                 >
                   <fieldset class="ink-field" role="radiogroup">
@@ -98,7 +97,7 @@
                     </div>
                   </fieldset>
                   <button type="submit" class="ink-button">Apply</button>
-                </div>
+                </dialog>
                 <button type="submit" class="ink-button" data-variant="quiet">Search</button>
               </div>
             </form>
@@ -146,6 +145,49 @@
                 </tbody>
               </table>
             </div>
+            <!-- While the list loads: shown by the script, which fetches it in a real app. -->
+            <div id="loading" hidden>
+              <div
+                class="ink-stack"
+                data-gap="3"
+                role="group"
+                aria-busy="true"
+                aria-label="Members"
+              >
+                <span class="ink-spinner" role="status"
+                  ><span class="ink-spinner-label">Loading members</span></span
+                >
+                <span class="ink-skeleton" data-shape="text" aria-hidden="true"></span>
+                <span class="ink-skeleton" data-shape="text" aria-hidden="true"></span>
+                <span class="ink-skeleton" data-shape="text" aria-hidden="true"></span>
+              </div>
+            </div>
+            <div id="failed" hidden>
+              <div class="ink-error-state" role="alert">
+                <svg
+                  class="ink-icon"
+                  aria-hidden="true"
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  width="16"
+                  height="16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="m15 9-6 6" />
+                  <path d="m9 9 6 6" />
+                </svg>
+                <h2 class="ink-heading" data-size="section">Members could not be loaded</h2>
+                <p class="ink-text">The server did not answer. Nothing was changed.</p>
+                <div class="ink-error-state-actions">
+                  <button type="button" class="ink-button" id="retry">Try again</button>
+                </div>
+              </div>
+            </div>
             <div class="ink-empty-state" data-kind="no-results" id="no-results" hidden>
               <svg
                 class="ink-icon"
@@ -168,9 +210,10 @@
               <h2 class="ink-heading" data-size="section">No members match</h2>
               <p class="ink-text">Try another name, or clear the filters.</p>
               <div class="ink-empty-state-actions">
-                <button type="reset" form="find" class="ink-button" data-variant="quiet">
+                <!-- A link, so that it clears the address too, with or without a script. -->
+                <a class="ink-button" data-variant="quiet" href="members.html" id="clear">
                   Clear filters
-                </button>
+                </a>
               </div>
             </div>
           </div>

@@ -1,6 +1,10 @@
-// Narrows the members to those that match the search and the filter, as a person
-// types and chooses, and says how many there are without moving the focus. Before
-// React has run, the form sends both to the page, as it would to a real app's server.
+// Loads the members, then narrows them to those that match the search and the
+// filter, as a person types and chooses, and says how many there are without moving
+// the focus. Before React has run, the form sends both to the page, as it would to a
+// real app's server.
+//
+// The loading is simulated, as a real app's request for the list would be. With
+// ?offline in the address the first try fails, to show the error and its retry.
 import { announce } from "@ezolu/inkframe/announce";
 import {
   AppName,
@@ -8,19 +12,36 @@ import {
   Button,
   Container,
   EmptyState,
+  ErrorState,
   FilterPill,
   Heading,
   SearchBox,
+  Skeleton,
+  Spinner,
   Stack,
   Table,
 } from "@ezolu/inkframe-react";
-import { type ReactElement, useRef, useState } from "react";
+import { type ReactElement, useCallback, useEffect, useRef, useState } from "react";
 import members from "../app/members.json" with { type: "json" };
 import theme from "../theme/theme.json" with { type: "json" };
 import { useTitle, useWords } from "./language.ts";
 import { show } from "./parts.tsx";
 
 const asked = new URLSearchParams(location.search);
+let offline = asked.has("offline");
+
+/** The list as a real app's request would bring it, a moment later, or not at all. */
+async function fetchMembers(): Promise<typeof members> {
+  await new Promise((done) => setTimeout(done, 600));
+  if (offline) {
+    offline = false;
+    throw new Error("offline");
+  }
+  return members;
+}
+
+/** Asked for once, as the page opens. */
+const first = fetchMembers();
 
 function Members(): ReactElement {
   const t = useWords();
@@ -28,7 +49,22 @@ function Members(): ReactElement {
   const form = useRef<HTMLFormElement>(null);
   const [words, setWords] = useState(asked.get("q") ?? "");
   const [status, setStatus] = useState(asked.get("status") ?? "");
-  const shown = members.filter(
+  const [list, setList] = useState<typeof members | "loading" | "failed">("loading");
+  const load = useCallback(async () => {
+    setList("loading");
+    try {
+      const loaded = await fetchMembers();
+      setList(loaded);
+      return true;
+    } catch {
+      setList("failed");
+      return false;
+    }
+  }, []);
+  useEffect(() => {
+    first.then(setList, () => setList("failed"));
+  }, []);
+  const shown = (Array.isArray(list) ? list : []).filter(
     (member) =>
       member.name.toLocaleLowerCase().includes(words.trim().toLocaleLowerCase()) &&
       (status === "" || member.status === status),
@@ -49,10 +85,19 @@ function Members(): ReactElement {
   }
 
   function clear(): void {
+    const address = new URL(location.href);
+    for (const name of ["q", "status"]) address.searchParams.delete(name);
+    history.replaceState(null, "", address);
     setWords("");
     setStatus("");
     tell("", "");
     form.current!.querySelector("input")!.focus();
+  }
+
+  async function retry(): Promise<void> {
+    // The button goes with the error, so the focus waits in the search.
+    form.current!.querySelector("input")!.focus();
+    if (await load()) tell(words, status);
   }
 
   return (
@@ -72,6 +117,7 @@ function Members(): ReactElement {
               onSubmit={(event) => {
                 event.preventDefault();
                 form.current!.querySelector<HTMLElement>(":popover-open")?.hidePopover();
+                form.current!.querySelector<HTMLDialogElement>("dialog[open]")?.close();
                 tell(words, status);
               }}
             >
@@ -106,7 +152,21 @@ function Members(): ReactElement {
                 </Button>
               </Stack>
             </form>
-            {shown.length > 0 ? (
+            {list === "loading" ? (
+              <Stack gap={3} role="group" aria-busy="true" aria-label={t("Members")}>
+                <Spinner label={t("Loading members")} />
+                <Skeleton shape="text" />
+                <Skeleton shape="text" />
+                <Skeleton shape="text" />
+              </Stack>
+            ) : list === "failed" ? (
+              <ErrorState
+                title={t("Members could not be loaded")}
+                action={<Button onClick={() => void retry()}>{t("Try again")}</Button>}
+              >
+                {t("The server did not answer. Nothing was changed.")}
+              </ErrorState>
+            ) : shown.length > 0 ? (
               <Table aria-label={t("Members")}>
                 <thead>
                   <tr>
@@ -140,9 +200,18 @@ function Members(): ReactElement {
                 kind="no-results"
                 title={t("No members match")}
                 action={
-                  <Button variant="quiet" onClick={clear}>
+                  // A link, so that it clears the address too, before React has run.
+                  <a
+                    className="ink-button"
+                    data-variant="quiet"
+                    href="members.html"
+                    onClick={(event) => {
+                      event.preventDefault();
+                      clear();
+                    }}
+                  >
                     {t("Clear filters")}
-                  </Button>
+                  </a>
                 }
               >
                 {t("Try another name, or clear the filters.")}
