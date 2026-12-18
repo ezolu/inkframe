@@ -1,0 +1,45 @@
+/* A label that a record carries, such as a topic. Unlike a badge it says
+   nothing of a state, so it has no status colour: a fine line round it. */
+.ink-chip {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ink-space-1);
+  max-width: 100%;
+  margin: 0;
+  padding: 3px var(--ink-space-3);
+  border: var(--ink-border-fine) solid var(--ink-color-border);
+  border-radius: var(--ink-radius-pill);
+  background: var(--ink-color-card);
+  color: var(--ink-color-foreground);
+  font: 500 13px/18px var(--ink-font-body);
+  letter-spacing: normal;
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+}
+
+.ink-chip:is(:lang(ar), :lang(ur)) {
+  line-height: 22px;
+}
+
+.ink-chip > .ink-icon {
+  flex: none;
+  width: var(--ink-size-icon-compact);
+  height: var(--ink-size-icon-compact);
+}
+
+/* Chips side by side, which take another line when there is no room. */
+.ink-chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ink-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* An item holds its chip alone, with no line of text round it to make it taller. */
+.ink-chip-list > li {
+  display: flex;
+  min-width: 0;
+}

@@ -10,6 +10,9 @@ What is new, in HTML and in React alike:
 
 - Dialogs, drawers and bottom sheets. The focus moves in, stays there and goes back to what opened it. The page behind cannot be used or scrolled, and a dialog can ask for a choice that Escape cannot skip. In HTML the dialog's script alone opens them.
 - Popovers, tooltips, dropdown menus and split buttons. Each stays beside its control and inside the window, in either reading direction. A menu answers the arrows, Home, End, typing and Escape, and gives the focus back to its button, which says whether it is open. A tooltip shows on hover and keyboard focus, stays while the pointer is on it, and Escape hides it. In HTML each loads only its own small script.
+- Records to read: table (with compact rows and rows selected by their checkbox), list, avatar (with initials when there is no picture), badge in the shared status meanings, chip and stat card.
+- Alerts, banners and toasts, in the colours of success, information, warnings and errors that every app shares, whatever its accent. A toast is said by a screen reader without taking the focus, waits while it is pointed at or has the focus, and stays until it is dismissed when it offers an action or says that something failed.
+- `announce` of `@ezolu/inkframe/announce` takes an urgency: `"assertive"` breaks in, for what has gone wrong.
 
 ## 0.2.0
 

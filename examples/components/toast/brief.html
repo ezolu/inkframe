@@ -1,0 +1,49 @@
+<button type="button" class="ink-button" data-ink-toast="saved">Save changes</button>
+<template id="saved">
+  <div class="ink-toast" data-status="success">
+    <svg
+      class="ink-icon"
+      aria-hidden="true"
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      width="16"
+      height="16"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <circle cx="12" cy="12" r="10" />
+      <path d="m16 9-5.5 5.5L8 12" />
+    </svg>
+    <div class="ink-toast-body">
+      <p class="ink-toast-title">Changes saved</p>
+    </div>
+    <button
+      type="button"
+      class="ink-button ink-icon-button ink-toast-dismiss"
+      data-variant="quiet"
+      data-size="compact"
+      aria-label="Dismiss"
+    >
+      <svg
+        class="ink-icon"
+        aria-hidden="true"
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        width="16"
+        height="16"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M18 6 6 18" />
+        <path d="m6 6 12 12" />
+      </svg>
+    </button>
+  </div>
+</template>
+<section class="ink-toaster" aria-label="Notifications"></section>
