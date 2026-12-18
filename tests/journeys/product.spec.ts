@@ -4,6 +4,7 @@
 // journeys that every version of the library has to pass.
 import type { Page } from "@playwright/test";
 import type { Language } from "../../examples/component-record.ts";
+import { signedInPages } from "../../examples/pages.ts";
 import {
   type Appearance,
   appearances,
@@ -20,7 +21,7 @@ import { button, inLanguage, noticed, open, tabTo, textbox, type } from "../supp
 const rows = (page: Page, t: (text: string) => string) =>
   page.getByRole("region", { name: t("Members") }).locator("tbody tr:visible");
 
-/** From the door to a changed setting, with the keyboard alone. */
+/** From the door to a changed setting, by way of the plan, with the keyboard alone. */
 async function journey(page: Page, version: Version, language: Language) {
   const t = inLanguage(language);
   const seen = [];
@@ -82,6 +83,15 @@ async function journey(page: Page, version: Version, language: Language) {
   await expect(button(page, t("Invite a member"))).toBeFocused();
   seen.push(await noticed(page));
 
+  // Looks at the plan, and goes through its invoices.
+  await tabTo(page, "link", t("Plan and billing"), true);
+  await page.keyboard.press("Enter");
+  await page.waitForURL("**/plan.html");
+  const invoices = page.getByRole("region", { name: t("Invoices") });
+  await expect(invoices.locator("tbody tr")).toHaveCount(3);
+  await tabTo(page, "region", t("Invoices"));
+  seen.push(await noticed(page));
+
   // Changes a setting, and is told that it is saved.
   await tabTo(page, "link", t("Settings"), true);
   await page.keyboard.press("Enter");
@@ -103,7 +113,7 @@ async function journey(page: Page, version: Version, language: Language) {
 for (const language of languages) {
   for (const appearance of appearances) {
     for (const size of ["phone", "desktop"] as const) {
-      test(`${language}, ${appearance}, ${size}: a person signs in, finds a member, leaves a dialog and changes a setting, and both versions tell them the same`, async ({
+      test(`${language}, ${appearance}, ${size}: a person signs in, finds a member, leaves a dialog, sees the plan and changes a setting, and both versions tell them the same`, async ({
         page,
       }) => {
         await setAppearance(page, appearance satisfies Appearance);
@@ -115,7 +125,10 @@ for (const language of languages) {
         expect(react).toEqual(html);
         const t = inLanguage(language);
         expect(html.map(({ title }) => title)).toEqual(
-          ["Sign in", "Beds", "Members", "Members", "Members", "Members", "Your settings"].map(t),
+          [
+            ...["Sign in", "Beds", "Members", "Members", "Members", "Members"],
+            ...["Plan and billing", "Your settings"],
+          ].map(t),
         );
         const direction = language === "en" ? "ltr" : "rtl";
         expect(new Set(html.map((each) => each.language))).toEqual(
@@ -177,15 +190,10 @@ for (const version of versions) {
   });
 
   test(`${version}: every page after signing in shows where the person is`, async ({ page }) => {
-    for (const [file, name] of [
-      ["beds", "Beds"],
-      ["members", "Members"],
-      ["plan", "Plan and billing"],
-      ["index", "Settings"],
-    ]) {
+    for (const [file, name] of signedInPages) {
       await page.goto(`/${version}/${file}.html`);
       const navigation = page.getByRole("navigation", { name: "Main" });
-      await expect(navigation.locator("[aria-current=page]")).toHaveText(name!);
+      await expect(navigation.locator("[aria-current=page]")).toHaveText(name);
     }
   });
 }

@@ -27,7 +27,7 @@ export const textbox = (page: Page, name: string) =>
   page.getByRole("textbox", { name, exact: true });
 export const button = (page: Page, name: string) => page.getByRole("button", { name, exact: true });
 
-type Role = "button" | "checkbox" | "link" | "searchbox" | "switch" | "textbox";
+type Role = "button" | "checkbox" | "link" | "region" | "searchbox" | "switch" | "textbox";
 
 /**
  * Presses Tab until the keyboard is on something, as a person without a mouse does,
