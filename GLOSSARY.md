@@ -90,6 +90,22 @@ _Avoid_: side panel, flyout
 A dialog that rises from the bottom of the window, within a thumb's reach on a phone. It is no sheet of the Ink Frame.
 _Avoid_: action sheet
 
+**Popover**
+A surface beside the button that opens it, which the page goes on beside. Escape and a click outside close it.
+_Avoid_: flyout, popup
+
+**Tooltip**
+A few words over a control, shown while the pointer or the keyboard is on it. It adds to the control's name and never holds what a person must know.
+_Avoid_: hint, title
+
+**Menu**
+A list of actions that opens from a button. Not the navigation of an app.
+_Avoid_: dropdown, context menu
+
+**Split button**
+A button and, joined to it, the button of a menu of other ways to do the same.
+_Avoid_: menu button
+
 **Sheet**
 The rounded surface on the ink that holds an app's content, or its form in the authentication layout.
 _Avoid_: panel, canvas
