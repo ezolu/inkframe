@@ -7,7 +7,14 @@ import { loadCatalogue } from "./load-catalogue.ts";
 
 export type { GeneratedRecord, Token };
 
-const { metadata, releases: choices } = await loadCatalogue(new URL(location.href));
+const { metadata, releases: choices } = await loadCatalogue(new URL(location.href)).catch(
+  // A browser stops what a page fetches as it leaves, and says so. A page that is
+  // staying tries once more, so that what goes wrong is said only if it lasts.
+  async () => {
+    await new Promise((later) => setTimeout(later, 500));
+    return loadCatalogue(new URL(location.href));
+  },
+);
 
 /** The InkFrame these pages describe. */
 export const release = metadata.inkframe;
