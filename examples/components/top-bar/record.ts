@@ -35,7 +35,12 @@ export default {
       means: "The keyboard is on an action",
       do: [{ focus: name }, { press: "Tab" }],
     },
-    { name: "focus-name", means: "The keyboard is on the name", do: [{ press: "Tab" }] },
+    {
+      name: "focus-name",
+      kind: "focus",
+      means: "The keyboard is on the name",
+      do: [{ press: "Tab" }],
+    },
   ],
   keyboard: [
     { keys: "Tab", does: "Moves to the name, when it is a link", then: { focus: name } },

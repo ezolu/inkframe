@@ -66,6 +66,7 @@ export default {
     },
     {
       name: "skip",
+      kind: "focus",
       means: "The keyboard is on the first link, which is not seen before that",
       do: [{ press: "Tab" }],
     },

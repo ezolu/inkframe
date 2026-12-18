@@ -10,7 +10,7 @@ InkFrame is a design system for web apps, one design for plain HTML and for Reac
 | --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
 | `make check-fast`           | Vite+ (`vp check`) for formatting, lint and types, then the repo's own rules (below)                                                          |
 | `make fix`                  | Formats, and fixes what the linter can                                                                                                        |
-| `make test-pkg PKG=react`   | One package's unit tests                                                                                                                      |
+| `make test-pkg PKG=react`   | One package's unit tests, or the catalogue's with `PKG=docs`                                                                                  |
 | `make check`                | `check-fast`, every unit test, every package's build and `test-packed`. CI runs it                                                            |
 | `make test-packed`          | Installs the packed packages into clean HTML and React apps outside the repo, and builds those                                                |
 | `make clean-app-lock`       | Writes `tests/clean-app.lock.yaml` again, which says what the clean React app installs. Run it when `test-packed` asks for it                 |
@@ -18,7 +18,8 @@ InkFrame is a design system for web apps, one design for plain HTML and for Reac
 | `make e2e`                  | Every browser check, with the same options                                                                                                    |
 | `make screenshots`          | Compares every screenshot, or one component's with `SPEC=button`. `SHARD=1/3` runs a part                                                     |
 | `make screenshots-update`   | Takes them again, all or with `SPEC=button`. New ones are marked as awaiting design approval                                                  |
-| `make examples`             | Serves the example apps, at `PORT=4173`                                                                                                       |
+| `make examples`             | Serves the example apps, at `PORT=4173`, and the catalogue that `make build` left at `/catalogue/`                                            |
+| `make catalogue`            | Builds the component catalogue and serves it on this computer alone, at `PORT=4174`. Nothing deploys it                                       |
 | `make release-private`      | Packages the version in `package.json` to try in an app, and checks it in clean apps and every browser. Publishes nothing (`CONTRIBUTING.md`) |
 
 Before a pull request merges, run `make check` in full, then the fuller checks for what changed, and say in the pull request which you ran. CI does not run the fuller checks on a pull request while the repo is private.
@@ -46,6 +47,7 @@ The repo's own rules are in `scripts/repo-checks.ts`:
 - A font, an SVG or a script with icons in it ships with its maker's licence in its folder of `dist/`, or in one above it. A stylesheet with an icon in it names that licence file in a comment that starts with `/*!`, which most builds keep. Each package that ships also has its own copy of `LICENSE.md`.
 - The fonts are copied from Fontsource's packages by `packages/core/scripts/fonts.ts`, which says which files, and which characters bring each one to a page (`docs/adr/0010-the-app-serves-every-font.md`).
 - The icons are Lucide's, made from `packages/icons` (`docs/adr/0009-every-lucide-icon-drawn-in-the-page.md`). A style that depends on the reading direction asks for `[dir="rtl"]` and never `:dir(rtl)`, which an app's build may change.
+- The catalogue, `apps/docs`, is a static site made with Vite and React from InkFrame itself. It reads `examples/generated/records.json` and the generated tokens, so it never names a component: a record is all a component needs for a page. Each example, and each state of its record, is previewed in a frame of its own, `preview.html`, so that the example has a window of its own width, language, direction and appearance; a page's settings for them are kept in its address. What a reader copies is the example's file, as the checks run it, and `tests/journeys/catalogue.spec.ts` checks that. It is a private preview, and says so on every page.
 - The scripts of `tests/package.json` stand behind `make test-packed`, `make e2e` and `make screenshots`.
 - A unit test sits beside its code, named `*.test.ts` or `*.test.tsx`. Import from `vite-plus` and `vite-plus/test`, not from `vite` or `vitest`.
 

@@ -1,4 +1,5 @@
-// Serves the built examples, the files as they are: make examples PORT=4173
+// Serves the built examples, and the catalogue beside them, the files as they
+// are: make examples PORT=4173
 import { createReadStream, statSync } from "node:fs";
 import { createServer, type Server } from "node:http";
 import { extname, join, normalize } from "node:path";
@@ -13,8 +14,11 @@ const types: Record<string, string> = {
   ".woff2": "font/woff2",
 };
 
-/** A server of the files of one folder, as they are. */
-export function siteServer(site: string): Server {
+/**
+ * A server of the files of one folder, as they are. Each of the others is served
+ * under its own name: { catalogue: folder } at /catalogue/.
+ */
+export function siteServer(site: string, others: Record<string, string> = {}): Server {
   return createServer((request, response) => {
     const { pathname, search } = new URL(request.url ?? "/", "http://localhost");
     let path: string;
@@ -25,7 +29,10 @@ export function siteServer(site: string): Server {
       return;
     }
     // normalize() takes out any "..", so nothing outside the site is served.
-    const asked = join(site, normalize(path));
+    const [, first = "", rest = ""] = /^\/([^/]*)(.*)$/.exec(normalize(path)) ?? [];
+    const asked = Object.hasOwn(others, first)
+      ? join(others[first]!, normalize(`/${rest}`))
+      : join(site, normalize(path));
     const found = statSync(asked, { throwIfNoEntry: false });
     if (found?.isDirectory() && !pathname.endsWith("/")) {
       // With one slash at its start: two would name another site.
@@ -45,11 +52,11 @@ export function siteServer(site: string): Server {
 
 if (import.meta.main) {
   const port = Number(process.env.PORT || 4173);
-  siteServer(fileURLToPath(new URL("dist/site/", import.meta.url))).listen(
-    port,
-    "127.0.0.1",
-    () => {
-      console.log(`http://127.0.0.1:${port}/html/ and http://127.0.0.1:${port}/react/`);
-    },
-  );
+  siteServer(fileURLToPath(new URL("dist/site/", import.meta.url)), {
+    // Built by make build, from this checkout.
+    catalogue: fileURLToPath(new URL("../apps/docs/dist/", import.meta.url)),
+  }).listen(port, "127.0.0.1", () => {
+    const at = `http://127.0.0.1:${port}`;
+    console.log(`${at}/html/, ${at}/react/ and the catalogue at ${at}/catalogue/`);
+  });
 }

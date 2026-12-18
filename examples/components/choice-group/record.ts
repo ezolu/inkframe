@@ -106,6 +106,7 @@ export default {
     },
     {
       name: "sent-too-early",
+      kind: "error",
       example: "form",
       means: "The group says that one has to be picked, and the first has the focus",
       do: [{ focus: submit }, { press: "Enter" }],

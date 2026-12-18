@@ -73,6 +73,7 @@ export default {
     },
     {
       name: "sent-too-early",
+      kind: "error",
       example: "form",
       means: "Each field says what is wrong, and the first of them has the focus",
       do: [{ focus: textbox("Full name") }, { press: "Enter" }],

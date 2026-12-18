@@ -6,8 +6,11 @@ What each version of InkFrame changes for an app, newest first. `make release-pr
 
 Not released yet.
 
-What is new, in HTML and in React alike:
+What is new:
 
+- A catalogue of every component, to run on your own computer with `make catalogue`. Each component has a page made from its record: its examples in HTML and in React, in a preview to edit, with the text to copy, exactly as the checks run it; its properties, events, CSS variables, states and keyboard; and how to use it well. The design tokens have pages with their values in Light and in Dark. It says that it is a private preview, and nothing publishes it.
+- The catalogue's previews can be looked at on a screen 320px, 390px, 768px or 1280px wide, in English, Arabic or Urdu, left to right or right to left, in Light or Dark, with usual or long text, and in HTML or React. A preview is a window of that width, so it has the layout of a phone or a desk as wide. The settings change the previews alone, and are kept in the page's address, so that a link shows the same.
+- A component's page shows each of its states in a preview, brought about by the record's steps, under the kinds of state that it has: default, hover, active, focus, disabled, loading, selected, empty, error and success. A state in a record may say its `kind` when its name does not.
 - The example apps are a whole made-up product: signing in, getting a way back in, a first question, a first screen with nothing in it yet, a table of members that can be searched, filtered to none and cleared, a dialog to invite a member, a plan and billing page and settings that save. A navigation at the top leads to each page after signing in. All of it is made up: no card is asked for, and nothing is charged or sent.
 - One journey goes through all of it, from signing in to changing a setting, in HTML and in React, in Chromium, Firefox and WebKit, in Light and Dark, in English, Arabic and Urdu, on a phone and at a desk. Both versions must tell a person the same at each step. These journeys are what every version of the library has to pass.
 - Budgets for what a page of the example apps brings of CSS, JavaScript and fonts, measured with Brotli and checked by the journeys (`tests/budgets.ts`).
