@@ -3,10 +3,10 @@ import type { ReactElement } from "react";
 import { classNames } from "../../class-names.ts";
 
 /** One of the shared status meanings. Neutral, the default, says none. */
-export type Status = "neutral" | "success" | "warning" | "error" | "information";
+export type BadgeStatus = "neutral" | "success" | "warning" | "error" | "information";
 
 export type BadgeProps = useRender.ComponentProps<"span"> & {
-  status?: Status;
+  status?: BadgeStatus;
 };
 
 /** A word or two on a record's state. Its text says what its colour does. */
