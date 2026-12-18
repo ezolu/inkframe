@@ -50,6 +50,8 @@ What a record cannot say, such as exact colours from the design or the arrow key
 
 Every dependency comes from the public npm registry or from this repo, so that anyone can install a clean clone. `make check-fast` fails on a local folder, a git address or another registry in a `package.json`, in pnpm's settings or in the lockfile, and on a path from someone's computer in any file.
 
+`make test-packed` installs the packed packages into a clean React app with the versions of `tests/clean-app.lock.yaml`, so that it tries the same packages each time. It fails when the app would need others, which happens after a dependency or the version changes. `make clean-app-lock` then writes the file again. Look at what changed in it, and commit it with the change.
+
 Code, fonts and icons from others that a package ships keep their licence with them: put the maker's licence file in the same folder of `dist/`, such as `dist/fonts/<family>/LICENSE`. `make check` fails on a font, an SVG or a script with icons in it without one, and on a stylesheet with an icon in it that does not name the licence's file in a comment.
 
 ## Cutting a version
@@ -57,9 +59,10 @@ Code, fonts and icons from others that a package ships keep their licence with t
 Whoever merges the last change of a version cuts it. From an up-to-date `main`, on a branch:
 
 1. Set the version everywhere at once: `pnpm version 0.1.0 --recursive`. It makes no commit and no tag.
-2. Add the version to the top of `CHANGELOG.md`, under `## 0.1.0`: what is new, what changed for an app that has an earlier version, and what it has to do about it.
-3. Run `make check-fast`, commit both and merge them.
-4. On `main`, run `make release-private`. It needs Docker.
+2. Run `make clean-app-lock`, since the clean app's lockfile names the version.
+3. Add the version to the top of `CHANGELOG.md`, under `## 0.1.0`: what is new, what changed for an app that has an earlier version, and what it has to do about it.
+4. Run `make check`, commit all of it and merge it.
+5. On `main`, run `make release-private`. It needs Docker.
 
 The command makes the packages, the archive for apps without Node.js and the release notes. It fails if their versions differ, or if any of them holds a path from your computer, a credential or a dependency that others cannot install. It then installs them in clean HTML and React apps and runs every browser check on those. What passed is in `dist/releases/<version>/`, which git ignores.
 

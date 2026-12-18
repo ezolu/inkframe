@@ -13,6 +13,7 @@ InkFrame is a design system for web apps, one design for plain HTML and for Reac
 | `make test-pkg PKG=react`   | One package's unit tests                                                                                                                      |
 | `make check`                | `check-fast`, every unit test, every package's build and `test-packed`. CI runs it                                                            |
 | `make test-packed`          | Installs the packed packages into clean HTML and React apps outside the repo, and builds those                                                |
+| `make clean-app-lock`       | Writes `tests/clean-app.lock.yaml` again, which says what the clean React app installs. Run it when `test-packed` asks for it                 |
 | `make e2e-spec SPEC=button` | One component's or journey's browser checks, in Docker. `ENGINE=webkit` and `SHARD=1/3` run a part                                            |
 | `make e2e`                  | Every browser check, with the same options                                                                                                    |
 | `make screenshots`          | Compares every screenshot, or one component's with `SPEC=button`. `SHARD=1/3` runs a part                                                     |

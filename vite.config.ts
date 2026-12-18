@@ -5,7 +5,7 @@ const made = ["**/dist/**", "**/generated/**"];
 
 export default defineConfig({
   fmt: {
-    ignorePatterns: [...made, "pnpm-lock.yaml"],
+    ignorePatterns: [...made, "pnpm-lock.yaml", "tests/clean-app.lock.yaml"],
   },
   lint: {
     ignorePatterns: made,

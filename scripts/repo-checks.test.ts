@@ -88,6 +88,32 @@ packages:
   expect(lines).toEqual([11, 12, 16, 17, 19, 20, 22, 23]);
 });
 
+test("the clean app's lockfile may hold this repo's own packed packages, and nothing else from a folder", () => {
+  const text = `importers:
+
+  .:
+    dependencies:
+      '@ezolu/inkframe':
+        specifier: file:../version/ezolu-inkframe-1.2.3.tgz
+        version: file:../version/ezolu-inkframe-1.2.3.tgz
+      near:
+        specifier: file:../version/near-1.2.3.tgz
+        version: file:../version/near-1.2.3.tgz
+
+packages:
+
+  '@ezolu/inkframe-react@file:../version/ezolu-inkframe-react-1.2.3.tgz':
+    resolution: {tarball: file:../version/ezolu-inkframe-react-1.2.3.tgz}
+
+  packed@https://example.com/packed.tgz:
+    resolution: {tarball: https://example.com/packed.tgz}
+`;
+
+  const lines = checkRepo([{ path: "tests/clean-app.lock.yaml", text }]).map(({ line }) => line);
+
+  expect(lines).toEqual([9, 10, 17, 18]);
+});
+
 test.each([
   [".npmrc", "@scope:registry=https://npm.example.com/"],
   ["pnpm-workspace.yaml", 'registries:\n  "@scope": https://npm.example.com/'],

@@ -15,7 +15,7 @@ export ENGINE SHARD WORKERS CONTAINER PORT
 SITE := $(if $(BUILT),,test-packed)
 
 .DEFAULT_GOAL := help
-.PHONY: help check-fast check fix generate build test test-pkg test-packed examples e2e e2e-spec screenshots screenshots-update release-private
+.PHONY: help check-fast check fix generate build test test-pkg test-packed clean-app-lock examples e2e e2e-spec screenshots screenshots-update release-private
 
 help: ## List the commands
 	@sed -n 's/^\([a-z0-9-]*\):.*## \(.*\)/\1|\2/p' $(MAKEFILE_LIST) | awk -F'|' '{ printf "make %-20s %s\n", $$1, $$2 }'
@@ -48,6 +48,9 @@ test-pkg: generate ## Run one package's unit tests: make test-pkg PKG=react
 
 test-packed: build ## Install the packed packages into clean apps, and build those
 	@$(TESTS) packed
+
+clean-app-lock: build ## Write the lockfile of the clean React app again, after a dependency or the version changed
+	@CLEAN_APP_LOCK=update $(TESTS) packed
 
 examples: $(SITE) ## Serve the example apps on this computer: make examples PORT=4173
 	@$(TESTS) serve

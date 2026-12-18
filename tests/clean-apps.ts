@@ -6,6 +6,7 @@
 import { execFile } from "node:child_process";
 import {
   cpSync,
+  existsSync,
   globSync,
   mkdirSync,
   mkdtempSync,
@@ -23,6 +24,7 @@ import { archives } from "../scripts/version-checks.ts";
 
 const repo = fileURLToPath(new URL("../", import.meta.url));
 const work = mkdtempSync(join(tmpdir(), "inkframe-clean-"));
+const lockfile = fileURLToPath(new URL("clean-app.lock.yaml", import.meta.url));
 
 try {
   const given = process.argv[2];
@@ -121,12 +123,37 @@ async function reactApp(
   }
   writeFileSync(manifestFile, JSON.stringify(manifest, null, 2));
 
-  await run("pnpm", ["install", "--prefer-offline", "--strict-peer-dependencies"], examples);
+  await install(examples);
   await Promise.all([
     run("pnpm", ["run", "check"], examples),
     run("pnpm", ["run", "build"], examples),
   ]);
   cpSync(join(examples, "dist/react"), to, { recursive: true });
+}
+
+/**
+ * Installs what the lockfile of the clean app names, so that nothing below what its
+ * package.json asks for is whatever npm has that day. pnpm keeps to the versions of a
+ * lockfile, and reads the two packages again, which differ each time they are packed.
+ * If it then needs anything else, the lockfile is out of date, and this fails.
+ */
+async function install(app: string): Promise<void> {
+  const used = join(app, "pnpm-lock.yaml");
+  if (existsSync(lockfile)) cpSync(lockfile, used);
+  await run(
+    "pnpm",
+    ["install", "--no-prefer-frozen-lockfile", "--prefer-offline", "--strict-peer-dependencies"],
+    app,
+  );
+  // Without the hashes of the two packages, which no two builds share.
+  const needed = readFileSync(used, "utf8").replace(/integrity: \S+, (?=tarball: file:)/g, "");
+  if (process.env.CLEAN_APP_LOCK === "update") writeFileSync(lockfile, needed);
+  else if (!existsSync(lockfile) || needed !== readFileSync(lockfile, "utf8")) {
+    throw new Error(
+      "The clean app needs other packages than tests/clean-app.lock.yaml names. " +
+        "Run make clean-app-lock, look at what changed, and commit it.",
+    );
+  }
 }
 
 /** A browser check sees every request. This sees what a page it never opened would ask for. */

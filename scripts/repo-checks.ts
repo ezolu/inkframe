@@ -77,11 +77,17 @@ const fromElsewhere =
 const otherTarball =
   /(?:@|(?:tarball|specifier|version):\s*['"]?)https?:\/\/(?!registry\.npmjs\.org\/)/;
 
+/** What make test-packed installs: the clean app has this repo's packages as they are packed. */
+const cleanAppLock = "tests/clean-app.lock.yaml";
+const ownArchive = /file:\.\.\/version\/ezolu-inkframe(?:-react)?-[\w.+-]+\.tgz/g;
+
 function lockedDependencies({ path, text }: RepoFile): Problem[] {
-  if (!isNamed(path, "pnpm-lock.yaml")) return [];
+  const ofCleanApp = path === cleanAppLock;
+  if (!isNamed(path, "pnpm-lock.yaml") && !ofCleanApp) return [];
   // A workspace's dependencies are listed under its folder, which a link starts from.
   let workspace = ".";
-  return text.split("\n").flatMap((line, index) => {
+  return text.split("\n").flatMap((whole, index) => {
+    const line = ofCleanApp ? whole.replace(ownArchive, "") : whole;
     workspace = /^ {2}(\S+):$/.exec(line)?.[1] ?? workspace;
     const link = /\blink:([^\s'"]+)/.exec(line)?.[1];
     const outside = link !== undefined && posix.join("/repo", workspace, link);
@@ -92,7 +98,7 @@ function lockedDependencies({ path, text }: RepoFile): Problem[] {
     ) {
       return [];
     }
-    return [{ path, line: index + 1, message: `Not from npm or this repo: ${line.trim()}` }];
+    return [{ path, line: index + 1, message: `Not from npm or this repo: ${whole.trim()}` }];
   });
 }
 
