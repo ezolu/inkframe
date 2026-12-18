@@ -1,0 +1,26 @@
+/* A command palette: an ink-dialog near the top of the page, with an inline
+   ink-combobox of the commands. It wears the dialog's styles too. */
+
+.ink-dialog.ink-command-palette {
+  inline-size: min(100% - 2 * var(--ink-space-4), 36rem);
+  margin-block-start: min(15dvh, 8rem);
+}
+
+.ink-command-palette-body {
+  box-sizing: border-box;
+  inline-size: 100%;
+  padding: var(--ink-space-3);
+}
+
+/* The shortcut, shown beside the name of the button that opens it. */
+.ink-command-palette-shortcut {
+  margin-inline-start: var(--ink-space-2);
+  color: var(--ink-color-muted-foreground);
+  font-family: var(--ink-font-mono);
+  font-size: 0.75em;
+}
+
+/* Its search field, as high as a finger needs on any screen. */
+.ink-command-palette .ink-input {
+  block-size: var(--ink-size-touch);
+}

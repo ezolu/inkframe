@@ -98,6 +98,14 @@ _Avoid_: flyout, popup
 A few words over a control, shown while the pointer or the keyboard is on it. It adds to the control's name and never holds what a person must know.
 _Avoid_: hint, title
 
+**Combobox**
+A text field with a list of options under it, which typing filters. What is chosen is the field's value.
+_Avoid_: autocomplete, typeahead
+
+**Command palette**
+A dialog that searches the product's actions by name and does the one chosen. A button and a keyboard shortcut open it.
+_Avoid_: command menu, launcher
+
 **Menu**
 A list of actions that opens from a button. Not the navigation of an app.
 _Avoid_: dropdown, context menu

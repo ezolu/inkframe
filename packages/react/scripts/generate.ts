@@ -15,6 +15,8 @@ writeFileSync(
 // What the scripts in HTML use as well. It is no part of what an app is offered.
 for (const shared of [
   "anchor.ts",
+  "combobox.ts",
+  "announce.ts",
   "date-picker.ts",
   "dates.ts",
   "menu-keys.ts",
