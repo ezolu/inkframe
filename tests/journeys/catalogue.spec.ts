@@ -1,6 +1,6 @@
 // The catalogue, as a developer uses it: find a component, try it, copy it.
 import { readFileSync } from "node:fs";
-import type { Page } from "@playwright/test";
+import type { Locator, Page } from "@playwright/test";
 import { violations } from "../checks/wcag.ts";
 import { appearances, expect, setAppearance, sizes, test } from "../support/example.ts";
 import { allRecords, recordOf } from "../support/records.ts";
@@ -75,6 +75,17 @@ test("a component without a record is said to be missing", async ({ page: tab })
   await expect(tab.getByRole("link", { name: "Every component" })).toBeVisible();
 });
 
+/** Copies once the preview is in, which may make the page taller and move the button. */
+async function copyFrom(part: Locator, version: string): Promise<void> {
+  const preview = part.frameLocator(`iframe[title="Preview of the ${version}"]`);
+  await expect(preview.locator("body > *").first()).toBeAttached();
+  const copy = part.getByRole("button", { name: `Copy the ${version}` });
+  await expect(async () => {
+    await copy.click();
+    await expect(copy).toHaveAttribute("data-copied", "", { timeout: 1000 });
+  }).toPass();
+}
+
 test("what a reader copies is exactly the example the checks run", async ({ page: tab }) => {
   await keepCopies(tab);
   for (const name of ["button", "file-upload", "tabs"]) {
@@ -82,9 +93,9 @@ test("what a reader copies is exactly the example the checks run", async ({ page
     await tab.goto(page(`?component=${name}`));
     for (const example of record.examples) {
       const part = tab.getByRole("region", { name: example.shows, exact: true });
-      await part.getByRole("button", { name: "Copy the HTML" }).click();
+      await copyFrom(part, "HTML");
       await part.getByRole("tab", { name: "React" }).click();
-      await part.getByRole("button", { name: "Copy the React" }).click();
+      await copyFrom(part, "React");
       await expect
         .poll(() => copies(tab))
         .toEqual([testedFile(name, `${example.id}.html`), testedFile(name, `${example.id}.tsx`)]);
@@ -98,7 +109,7 @@ for (const version of ["HTML", "React"]) {
     await tab.goto(page("?component=button"));
     const part = tab.getByRole("region", { name: "The main action of a form", exact: true });
     await part.getByRole("tab", { name: version }).click();
-    const preview = part.frameLocator("iframe");
+    const preview = part.frameLocator(`iframe[title="Preview of the ${version}"]`);
     await expect(preview.getByRole("button", { name: "Save changes" })).toBeVisible();
 
     await part.getByText("Edit this example").click();
