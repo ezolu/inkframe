@@ -2,7 +2,7 @@
 // logo, accent and fonts, see them on its screens, fix what is too close, and take
 // away the files that both example apps then wear as the preview showed them.
 import { readFileSync } from "node:fs";
-import type { Download, FrameLocator, Page } from "@playwright/test";
+import type { Download, FrameLocator, Locator, Page } from "@playwright/test";
 import {
   type Appearance,
   appearances,
@@ -12,14 +12,17 @@ import {
   test,
   versions,
 } from "../support/example.ts";
-import { renderedColours } from "../support/pixels.ts";
+import { Picture, renderedColours } from "../support/pixels.ts";
 
 const builder = "/catalogue/?theme";
 const file = (name: string) => new URL(`../../examples/theme/${name}`, import.meta.url);
-const logo = (name: string) => ({
+/** A logo of the designer's own, unlike the example app's, in one colour. */
+const logo = (name: string, fill: string) => ({
   name,
   mimeType: "image/svg+xml",
-  buffer: readFileSync(file(name)),
+  buffer: Buffer.from(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="${fill}"><rect width="24" height="24" rx="6" /></svg>`,
+  ),
 });
 
 /** The colours that a theme sets, as the page has them. */
@@ -30,9 +33,17 @@ interface Seen {
   /** The fill of the main action, as people see it. */
   fill: string;
   name: string;
-  /** The logo beside the name in the navigation, which is ink in both appearances. */
-  logo: string;
+  /** The middle of the logo beside the name in the navigation, which is ink in both appearances. */
+  logo: number;
   heading: string;
+}
+
+/** The colour that a part shows at its middle, as 0xrrggbb. */
+async function centre(part: Locator): Promise<number> {
+  await part.scrollIntoViewIfNeeded();
+  const { x, y, width, height } = (await part.boundingBox())!;
+  const area = { x: Math.floor(x), y: Math.floor(y), width, height };
+  return (await Picture.of(part.page(), area)).at(x + width / 2, y + height / 2);
 }
 
 async function seen(where: Page | FrameLocator, action: string): Promise<Seen> {
@@ -47,9 +58,7 @@ async function seen(where: Page | FrameLocator, action: string): Promise<Seen> {
     }, themed),
     fill: (await renderedColours(button)).fill,
     name: await appName.innerText(),
-    logo: await appName
-      .locator(".ink-app-name-logo")
-      .evaluate((mark) => getComputedStyle(mark).backgroundImage),
+    logo: await centre(appName.locator(".ink-app-name-logo")),
     heading: await where
       .getByRole("heading", { level: 1 })
       .evaluate((heading) => getComputedStyle(heading).fontFamily),
@@ -88,15 +97,23 @@ async function wear(page: Page, version: string, theme: { json: string; css: str
     );
     return;
   }
-  // The React app's build puts theme.css in its own styles and theme.json in its script.
-  // The exported styles come after the ones it was built with, which they replace.
+  // The React app's build puts theme.css in its own styles, and theme.json in its script.
+  // Built again, it would have the exported ones there instead: here its own logo rules
+  // are taken out of its styles, and the exported styles come after the rest.
+  await page.route(/\/react\/[^/]*\.html$/, async (route) => {
+    const body = await (await route.fetch()).text();
+    await route.fulfill({
+      contentType: "text/html",
+      body: body.replace("</body>", () => `<style>${theme.css}</style></body>`),
+    });
+  });
   await page.route(/\/react\/assets\/.*\.(?:css|js)$/, async (route) => {
     const body = await (await route.fetch()).text();
     const css = route.request().url().endsWith(".css");
     await route.fulfill({
       contentType: css ? "text/css" : "text/javascript",
       body: css
-        ? `${body}\n${theme.css}`
+        ? body.replaceAll(/[^{}]*\.ink-app-name-logo[^{}]*\{[^{}]*background-image[^{}]*\}/g, "")
         : body.replaceAll(/(name"?:\s*["'`])Tansy Lane/g, `$1${name}`),
     });
   });
@@ -119,8 +136,8 @@ test("a theme is built, exported, and worn by both apps as the preview showed it
   await page.goto(builder);
   await page.getByLabel("App name").fill("Quince Row");
   await page.getByRole("textbox", { name: "Accent", exact: true }).fill("#4f46e5");
-  await page.getByLabel("Logo for a light ground").setInputFiles(logo("logo.svg"));
-  await page.getByLabel("Logo for a dark ground").setInputFiles(logo("logo-dark.svg"));
+  await page.getByLabel("Logo for a light ground").setInputFiles(logo("quince.svg", "#4f46e5"));
+  await page.getByLabel("Logo for a dark ground").setInputFiles(logo("quince-dark.svg", "#c7d2fe"));
   await page.getByLabel("Font for headings").selectOption("system");
   await expect(page.getByRole("button", { name: "Download theme.json" })).toBeEnabled();
 
@@ -133,7 +150,8 @@ test("a theme is built, exported, and worn by both apps as the preview showed it
   }
   expect(shown.get("light")!.fill).toBe("#4f46e5");
   expect(shown.get("light")!.heading).toMatch(/^system-ui/);
-  expect(shown.get("light")!.logo).toContain("data:image/svg+xml");
+  // The designer's logo for a dark ground, since the navigation is ink in both.
+  expect(shown.get("light")!.logo).toBe(0xc7d2fe);
 
   const theme = await exportTheme(page);
   expect(JSON.parse(theme.json)).toMatchObject({
@@ -155,9 +173,9 @@ test("a theme is built, exported, and worn by both apps as the preview showed it
       await setAppearance(page, appearance);
       await page.goto(`/${version}/index.html`);
       await settled(page);
-      expect(await seen(page, "Save changes"), `${version}, ${appearance}`).toEqual(
-        shown.get(appearance),
-      );
+      await expect
+        .poll(() => seen(page, "Save changes"), { message: `${version}, ${appearance}` })
+        .toEqual(shown.get(appearance));
     }
     await page.unrouteAll();
   }
