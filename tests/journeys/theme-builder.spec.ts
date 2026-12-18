@@ -181,6 +181,31 @@ test("a theme is built, exported, and worn by both apps as the preview showed it
   }
 });
 
+test("logos chosen together are both kept", async ({ page }) => {
+  await page.goto(builder);
+  const light = await page.getByLabel("Logo for a light ground").elementHandle();
+  const dark = await page.getByLabel("Logo for a dark ground").elementHandle();
+  // Both chosen before either file is read, as a quick hand or a slow disk may.
+  await page.evaluate(
+    (inputs) => {
+      for (const [input, fill] of inputs) {
+        const files = new DataTransfer();
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="${fill}"><rect width="24" height="24" /></svg>`;
+        files.items.add(new File([svg], `${fill}.svg`, { type: "image/svg+xml" }));
+        (input as HTMLInputElement).files = files.files;
+        input.dispatchEvent(new Event("change", { bubbles: true }));
+      }
+    },
+    [
+      [light!, "#4f46e5"],
+      [dark!, "#c7d2fe"],
+    ] as const,
+  );
+  await expect(page.getByRole("button", { name: /^Take away/ })).toHaveCount(2);
+  const { json } = await exportTheme(page);
+  expect(Object.keys(JSON.parse(json).logo as object)).toEqual(["light", "dark"]);
+});
+
 test("colours too close are named with their ratio and target, and a clear accent is offered", async ({
   page,
 }) => {

@@ -68,7 +68,9 @@ export function ThemePage(): ReactElement {
   const tooClose = useMemo(() => (right ? unclear(theme) : []), [right, theme]);
   const problemAt = (at: string) =>
     problems.find((problem) => problem.at === at || problem.at.startsWith(`${at}.`))?.message;
-  const change = (part: Partial<Draft>) => setDraft((was) => ({ ...was, ...part }));
+  // From the draft as it is then: a logo is read after its choice, when another may have come.
+  const change = (part: Partial<Draft> | ((was: Draft) => Partial<Draft>)) =>
+    setDraft((was) => ({ ...was, ...(typeof part === "function" ? part(was) : part) }));
 
   useEffect(() => {
     document.title = "Build a theme: InkFrame catalogue (private preview)";
@@ -127,15 +129,15 @@ export function ThemePage(): ReactElement {
               label={grounds[ground]}
               value={draft.logo[ground]}
               error={problemAt("logo")}
-              onChange={(logo) => change({ logo: { ...draft.logo, [ground]: logo } })}
+              onChange={(logo) => change((was) => ({ logo: { ...was.logo, [ground]: logo } }))}
             />
           ))}
           {(Object.keys(uses) as (keyof typeof uses)[]).map((use) => (
             <Field key={use} label={`Font for ${uses[use].toLowerCase()}`}>
               <Select
                 value={draft.fonts[use] ?? ""}
-                onChange={(event) =>
-                  change({ fonts: { ...draft.fonts, [use]: event.target.value } })
+                onChange={({ target: { value } }) =>
+                  change((was) => ({ fonts: { ...was.fonts, [use]: value } }))
                 }
               >
                 <option value="">InkFrame&apos;s own</option>
