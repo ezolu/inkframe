@@ -71,7 +71,11 @@ function Members(): ReactElement {
   );
 
   /** Says how many there are once the list has changed, and leaves the focus where it is. */
-  function tell(nextWords: string, nextStatus: string): void {
+  /** The count waits until typing pauses, so that it is said once and not at each letter. */
+  const telling = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useEffect(() => () => clearTimeout(telling.current), []);
+
+  function tell(nextWords: string, nextStatus: string, pause = 0): void {
     const count = members.filter(
       (member) =>
         member.name.toLocaleLowerCase().includes(nextWords.trim().toLocaleLowerCase()) &&
@@ -81,7 +85,8 @@ function Members(): ReactElement {
       count === 0
         ? t("No members match")
         : t(count === 1 ? "1 member" : "{count} members").replace("{count}", `${count}`);
-    announce(message, form.current!);
+    clearTimeout(telling.current);
+    telling.current = setTimeout(() => announce(message, form.current!), pause);
   }
 
   function clear(): void {
@@ -128,7 +133,7 @@ function Members(): ReactElement {
                   value={words}
                   onChange={(event) => {
                     setWords(event.target.value);
-                    tell(event.target.value, status);
+                    tell(event.target.value, status, 500);
                   }}
                 />
                 <FilterPill

@@ -27,8 +27,12 @@ showChoice(panel);
 let loaded = false;
 let offline = asked.has("offline");
 
-function narrow(tell) {
+/** The count waits until typing pauses, so that it is said once and not at each letter. */
+let telling;
+
+function narrow(tell, pause = 0) {
   if (!loaded) return;
+  clearTimeout(telling);
   const words = form.elements.q.value.trim().toLocaleLowerCase();
   const status = form.elements.status.value;
   let count = 0;
@@ -44,7 +48,7 @@ function narrow(tell) {
       count === 0
         ? say("No members match")
         : say(count === 1 ? "1 member" : "{count} members").replace("{count}", count);
-    announce(message, form);
+    telling = setTimeout(() => announce(message, form), pause);
   }
 }
 
@@ -65,7 +69,7 @@ async function load() {
   return true;
 }
 
-form.addEventListener("input", () => narrow(true));
+form.addEventListener("input", (event) => narrow(true, event.target.type === "search" ? 500 : 0));
 form.addEventListener("submit", (event) => {
   event.preventDefault();
   closePanel(panel);

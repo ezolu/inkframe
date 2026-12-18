@@ -38,6 +38,30 @@ for (const version of versions) {
     await expect(search(page)).toBeFocused();
   });
 
+  test(`${version}: the number of members is said once typing pauses, and not at each letter`, async ({
+    page,
+  }) => {
+    await page.goto(`/${version}/members.html`);
+    await settled(page);
+    await expect(rows(page)).toHaveCount(5);
+    await page.evaluate(() => {
+      (window as unknown as { said: string[] }).said = [];
+      new MutationObserver((changes) => {
+        for (const { target } of changes) {
+          const region = target instanceof Element ? target : target.parentElement;
+          if (region?.matches('[role="status"]') && region.textContent) {
+            (window as unknown as { said: string[] }).said.push(region.textContent);
+          }
+        }
+      }).observe(document.body, { subtree: true, childList: true, characterData: true });
+    });
+    await search(page).pressSequentially("nov", { delay: 50 });
+    await expect(page.getByRole("status")).toHaveText("1 member");
+    await page.waitForTimeout(1000);
+    const said = await page.evaluate(() => (window as unknown as { said: string[] }).said);
+    expect(said).toHaveLength(1);
+  });
+
   test(`${version}: the list shows that it is loading, and an error offers to try again`, async ({
     page,
   }) => {
