@@ -11,8 +11,10 @@ async function showBrief(page: Page) {
 for (const version of versions) {
   test.describe(version, () => {
     test("brief news goes by itself after a while", async ({ page }) => {
-      await page.clock.install();
+      await page.clock.install({ time: 0 });
       await openExample(page, "toast", version, { example: "brief" });
+      // Still, so that only runFor moves it, however slowly the browser goes.
+      await page.clock.pauseAt(1000);
       await showBrief(page);
       await page.mouse.move(0, 0);
       await page.clock.runFor(lasts - 500);
@@ -22,8 +24,10 @@ for (const version of versions) {
     });
 
     test("it waits while the pointer or the focus is on it", async ({ page }) => {
-      await page.clock.install();
+      await page.clock.install({ time: 0 });
       await openExample(page, "toast", version, { example: "brief" });
+      // Still, so that only runFor moves it, however slowly the browser goes.
+      await page.clock.pauseAt(1000);
       await showBrief(page);
       await page.locator(".ink-toast").hover();
       await page.clock.runFor(lasts * 3);
@@ -41,8 +45,10 @@ for (const version of versions) {
     });
 
     test("one with an action stays until it is dismissed", async ({ page }) => {
-      await page.clock.install();
+      await page.clock.install({ time: 0 });
       await openExample(page, "toast", version);
+      // Still, so that only runFor moves it, however slowly the browser goes.
+      await page.clock.pauseAt(1000);
       await page.getByRole("button", { name: "Delete page" }).click();
       await page.mouse.move(0, 0);
       await page.clock.runFor(lasts * 10);
