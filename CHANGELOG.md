@@ -18,6 +18,7 @@ What is new:
 - Budgets for what a page of the example apps brings of CSS, JavaScript and fonts, measured with Brotli and checked by the journeys (`tests/budgets.ts`).
 - A theme builder in the catalogue (`?theme`). Try an app's name, logos, accent and fonts on screens of a made-up app, in Light and Dark side by side. A pair of colours without enough contrast is named, with its ratio and the ratio it needs, and the nearest clear accent is offered. Download `theme.json` and `theme.css`, the same files `inkframe-theme` reads and makes, or load a `theme.json` to change it. A logo is read into the page: nothing chosen there leaves the browser.
 - The app's name in a top navigation with nothing at its end is now hit within 44px on a phone, above the sections as well.
+- Records of the controls that had none have states for the focus, and for the pointer over their button: combobox, command palette, date picker, dialog, field, choice group, filter pill, menu, popover, split button, tooltip and the sign-in layout. A record of a control that answers more keys than Tab, or a click, needs a state of the focus kind, or `make check` says so. The filter pill's `active` state, which filters, is of the selected kind. Their new screenshots await design approval.
 - The command palette's shortcut, beside the name of the button that opens it, is clear in Dark under the pointer too: it takes the button's colour there.
 
 ## 0.3.0

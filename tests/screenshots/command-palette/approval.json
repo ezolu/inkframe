@@ -23,6 +23,22 @@
     "design": "awaiting design approval",
     "sha256": "611e004912d3593126977c6d212efa528c602881a20f876ea2d20bbbd1e9bfae"
   },
+  "state-focus-dark.png": {
+    "design": "awaiting design approval",
+    "sha256": "362863d20ae27d774c5765afd5d3ed44d37ce7b208bfe13fccefe6cd652c2218"
+  },
+  "state-focus-light.png": {
+    "design": "awaiting design approval",
+    "sha256": "0413912907440a2d69709158867ea132b221d3071539594752d7acee13638c3e"
+  },
+  "state-hover-dark.png": {
+    "design": "awaiting design approval",
+    "sha256": "bdb2eb49286da0f2aeceb2091f174c3259bbbf8a19f1010ef747113d16997065"
+  },
+  "state-hover-light.png": {
+    "design": "awaiting design approval",
+    "sha256": "6247369ca78aa6ff481428b813701b17f27ea410e84b179ebb83df99bd8a82f5"
+  },
   "state-no-results-dark.png": {
     "design": "awaiting design approval",
     "sha256": "5e7e2366eb80a71a06a2b671a18be54e9ee21065b1541ccbf47b97c25b7352ff"

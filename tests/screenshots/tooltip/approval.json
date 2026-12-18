@@ -15,6 +15,14 @@
     "design": "awaiting design approval",
     "sha256": "e1d246a1ea803d80581f370e103da6aaa31e4af6ca904caef504f18e39458191"
   },
+  "state-focus-dark.png": {
+    "design": "awaiting design approval",
+    "sha256": "49cd705e4245d1694da9a9c1c39c67ae5ff92bf0e1203599237ff9b9ced7afd7"
+  },
+  "state-focus-light.png": {
+    "design": "awaiting design approval",
+    "sha256": "4c750043cd5c8da29609b204d76e1db55f238439e0b063938d247389662555ce"
+  },
   "state-shown-dark.png": {
     "design": "awaiting design approval",
     "sha256": "c22f0e47516d9181eb278e2395bc8adc3f6cc63089525145cea6e3f9797df6bb"

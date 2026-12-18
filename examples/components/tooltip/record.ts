@@ -38,6 +38,11 @@ export default {
   states: [
     { name: "rest", means: "Hidden: the control alone" },
     { name: "shown", means: "Shown over the control under the pointer", do: [{ hover: water }] },
+    {
+      name: "focus",
+      means: "The keyboard is on the control, and the tooltip shows",
+      do: [{ press: "Tab" }],
+    },
   ],
   keyboard: [
     {

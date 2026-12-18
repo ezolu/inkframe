@@ -1,7 +1,11 @@
 import { existsSync, globSync, readFileSync } from "node:fs";
 import { basename } from "node:path";
 import { fileURLToPath } from "node:url";
-import type { ComponentRecord, GeneratedRecord } from "../examples/component-record.ts";
+import {
+  type ComponentRecord,
+  type GeneratedRecord,
+  kindOf,
+} from "../examples/component-record.ts";
 import { readTokens } from "../packages/tokens/src/read.ts";
 import { componentsWith } from "./component-folders.ts";
 
@@ -90,7 +94,15 @@ function recordProblems(name: string, record: ComponentRecord, repo: URL): strin
       .filter((property) => !record.variables?.[property] && !tokenUses.has(property))
       .map((property) => `the record does not say what ${property} is for`),
     ...(Object.values(record.text).some(({ long }) => long) ? [] : ["no text has a long form"]),
+    ...(answers(record) && !record.states.some((state) => kindOf(state) === "focus")
+      ? ["it answers keys or a pointer, and no state of the focus kind shows it"]
+      : []),
   ];
+}
+
+/** Whether a person does more with it than pass over it with Tab. */
+function answers({ keyboard, pointer = [] }: ComponentRecord): boolean {
+  return pointer.length > 0 || keyboard.some(({ keys }) => !/^(?:Shift\+)?Tab$/.test(keys));
 }
 
 async function readRecord(name: string, repo: URL): Promise<ComponentRecord> {

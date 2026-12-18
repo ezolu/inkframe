@@ -23,7 +23,7 @@ Code, fonts or icons made by someone else keep their own licence and notice. Nam
 
 A component can merge when all of this is true. Copy the button's folders to start.
 
-**It is described.** `examples/components/<name>/record.ts` holds its properties, events, states, keyboard behaviour, accessibility guidance, recommended uses and common mistakes. `examples/component-record.ts` says what each field is for. The record has an HTML and a React example, `example.html` and `example.tsx`, and one more pair for each state that needs other markup, such as `disabled.html` and `disabled.tsx`. Each text of the examples is there in Arabic and Urdu, and at least one has a long form.
+**It is described.** `examples/components/<name>/record.ts` holds its properties, events, states, keyboard behaviour, accessibility guidance, recommended uses and common mistakes. `examples/component-record.ts` says what each field is for. The record has an HTML and a React example, `example.html` and `example.tsx`, and one more pair for each state that needs other markup, such as `disabled.html` and `disabled.tsx`. A component that answers more keys than Tab, or a click, has a state of the focus kind among them, and one for the pointer over it where its own styles change there. Each text of the examples is there in Arabic and Urdu, and at least one has a long form.
 
 **It passes every check, in HTML and in React, in Chromium, Firefox and WebKit.** Nothing has to be added for the checks to find it. Forced colours are tried in Chromium and Firefox alone, since Safari has none. Whether it is clear and shows its focus is also tried in the accents of two apps:
 

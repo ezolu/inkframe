@@ -40,6 +40,7 @@ export default {
       means: "What happens next, after asking to get back in",
     },
     { name: "onboarding", example: "onboarding", means: "A first question, which can be skipped" },
+    { name: "focus", means: "The keyboard is on the first field", do: [{ press: "Tab" }] },
   ],
   keyboard: [
     { keys: "Tab", does: "Moves to the first field", then: { focus: email } },

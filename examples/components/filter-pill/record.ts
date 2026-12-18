@@ -68,6 +68,7 @@ export default {
     { name: "open", means: "Its choices, under it", do: [{ click: pill }] },
     {
       name: "active",
+      kind: "selected",
       means: "A solid line and the accent's soft fill: it filters the list, and says by what",
       do: [{ click: pill }, { click: paid }, { press: "Escape" }],
     },
@@ -77,6 +78,18 @@ export default {
       means:
         "Below 768px, its choices in a sheet from the bottom, over the page, which holds the focus until it closes",
       do: [{ click: pill }],
+    },
+    { name: "focus", means: "The keyboard is on it", do: [{ press: "Tab" }] },
+    {
+      name: "hover",
+      means: "The pointer is over it",
+      do: [{ hover: { role: "button", name: "Status: All" } }],
+    },
+    {
+      name: "pressed",
+      kind: "active",
+      means: "It is being pressed",
+      do: [{ hold: { role: "button", name: "Status: All" } }],
     },
   ],
   keyboard: [

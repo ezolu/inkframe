@@ -75,6 +75,16 @@ export default {
       means: "No command holds what is typed",
       do: [...opened, { fill: search, with: "zz" }],
     },
+    {
+      name: "focus",
+      means: "The keyboard is on the button that opens it",
+      do: [{ press: "Tab" }],
+    },
+    {
+      name: "hover",
+      means: "The pointer is over the button that opens it",
+      do: [{ hover: { role: "button", name: "Commands" } }],
+    },
   ],
   keyboard: [
     {

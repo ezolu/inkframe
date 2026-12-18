@@ -75,6 +75,16 @@ export default {
   states: [
     { name: "rest", means: "Closed: the button that opens it" },
     { name: "open", means: "Open under its button, at its first item", do: opened },
+    {
+      name: "focus",
+      means: "The keyboard is on the button that opens it",
+      do: [{ press: "Tab" }],
+    },
+    {
+      name: "hover",
+      means: "The pointer is over the button that opens it",
+      do: [{ hover: { role: "button", name: "Bed actions" } }],
+    },
   ],
   keyboard: [
     {

@@ -71,6 +71,14 @@
     "design": "approved",
     "sha256": "2e291df5bb6c6d7d361094823d8bbbc938fd9ce19773b82e807310cc07c9af6d"
   },
+  "state-focus-dark.png": {
+    "design": "awaiting design approval",
+    "sha256": "fa31fb0d0f19c82fdf8b81c3220681e5529de526e10d7db3167cb4386824a6e6"
+  },
+  "state-focus-light.png": {
+    "design": "awaiting design approval",
+    "sha256": "0e6a4c916000f1720e18656a311c29520d26b4a6b1caf186f711257664e6a8ca"
+  },
   "state-sent-too-early-dark.png": {
     "design": "approved",
     "sha256": "86e8ff51a42a8bbb12adec645ba36211a66b92e135eacdffaac4d1f6a2c497b7"

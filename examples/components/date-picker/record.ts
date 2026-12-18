@@ -93,6 +93,16 @@ export default {
       means: "A date that is not offered, and what is wrong with it",
       do: [{ fill: field, with: "04/18/2031" }, { press: "Tab" }],
     },
+    {
+      name: "focus",
+      means: "The keyboard is on the calendar's button",
+      do: [{ focus: { role: "button", name: "Choose a date" } }],
+    },
+    {
+      name: "hover",
+      means: "The pointer is over the calendar's button",
+      do: [{ hover: { role: "button", name: "Choose a date" } }],
+    },
   ],
   keyboard: [
     {

@@ -83,6 +83,7 @@ export default {
       example: "left-to-right",
       means: "The value runs from left to right, whichever way the page reads",
     },
+    { name: "focus", means: "The keyboard is in the field", do: [{ press: "Tab" }] },
   ],
   keyboard: [
     { keys: "Tab", does: "Moves to the control", then: { focus: shop } },
