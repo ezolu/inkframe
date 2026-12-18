@@ -85,6 +85,43 @@ for (const version of versions) {
   });
 }
 
+test("html: Tab goes round the dialog, past a link it skips and a group of radios", async ({
+  page,
+}) => {
+  await openExample(page, "dialog", "html");
+  await page.getByRole("button", { name: "Rename bed" }).click();
+  const close = page.getByRole("button", { name: "Close" });
+  const save = page.getByRole("button", { name: "Save" });
+  await expect(page.getByRole("dialog")).toBeVisible();
+
+  // A link that Tab skips, after the last button.
+  await page.evaluate(() =>
+    document
+      .querySelector("#rename .ink-dialog-footer")!
+      .insertAdjacentHTML("beforeend", '<a href="#help" tabindex="-1">Help</a>'),
+  );
+  await save.focus();
+  await page.keyboard.press("Tab");
+  await expect(close).toBeFocused();
+
+  // A group of radios is one stop, after which Tab comes round.
+  await page.evaluate(() =>
+    document
+      .querySelector("#rename .ink-dialog-footer")!
+      .insertAdjacentHTML(
+        "beforeend",
+        '<label><input type="radio" name="side" value="north" />North</label><label><input type="radio" name="side" value="south" />South</label>',
+      ),
+  );
+  await save.focus();
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("radio", { name: "North" })).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(close).toBeFocused();
+  await page.keyboard.press("Shift+Tab");
+  await expect(page.locator("#rename :focus")).toHaveCount(1);
+});
+
 test("a dialog in the sidebar has the page's focus ring, and not the ink's", async ({ page }) => {
   await openExample(page, "dialog", "html");
   const ring = await page.evaluate(() => {

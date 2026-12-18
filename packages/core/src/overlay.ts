@@ -55,7 +55,7 @@ export function keepToastsOnTop(): void {
   }
 }
 
-/** What Tab stops at. */
+/** What Tab stops at. tabindex="-1" takes any of them out. */
 const focusable = [
   "a[href]",
   "button:not([disabled])",
@@ -63,8 +63,27 @@ const focusable = [
   "select:not([disabled])",
   "textarea:not([disabled])",
   "summary",
-  '[tabindex]:not([tabindex="-1"])',
-].join(", ");
+  "[tabindex]",
+]
+  .map((each) => `${each}:not([tabindex="-1"])`)
+  .join(", ");
+
+/**
+ * Whether Tab stops at a control. A group of radios is one stop: the radio that is
+ * checked, or the first where none is.
+ */
+function isStop(control: HTMLElement): boolean {
+  if (!control.checkVisibility()) return false;
+  if (!(control instanceof HTMLInputElement) || control.type !== "radio" || !control.name) {
+    return true;
+  }
+  const group = [
+    ...(control.form ?? (control.getRootNode() as ParentNode)).querySelectorAll<HTMLInputElement>(
+      `input[type=radio][name="${CSS.escape(control.name)}"]`,
+    ),
+  ].filter((radio) => radio.form === control.form && !radio.disabled);
+  return control === (group.find((radio) => radio.checked) ?? group[0]);
+}
 
 /**
  * Tab goes from the last thing in the overlay to the first, and Shift+Tab back. A
@@ -75,12 +94,21 @@ export function trapFocus(overlay: HTMLElement): () => void {
   const keydown = (event: KeyboardEvent) => {
     // Safari moves the focus with Option+Tab, so that is let through.
     if (event.key !== "Tab" || event.ctrlKey || event.metaKey) return;
-    const stops = [...overlay.querySelectorAll<HTMLElement>(focusable)].filter((each) =>
-      each.checkVisibility(),
-    );
+    const stops = [...overlay.querySelectorAll<HTMLElement>(focusable)].filter(isStop);
     const [first, last] = [stops[0], stops.at(-1)];
     if (!first || !last) return;
-    const at = document.activeElement;
+    // Anywhere in a group of radios is at its stop.
+    const active = document.activeElement;
+    const at =
+      active instanceof HTMLInputElement && active.type === "radio"
+        ? (stops.find(
+            (stop) =>
+              stop instanceof HTMLInputElement &&
+              stop.type === "radio" &&
+              stop.name === active.name &&
+              stop.form === active.form,
+          ) ?? active)
+        : active;
     const to = event.shiftKey
       ? at === first || at === overlay
         ? last
