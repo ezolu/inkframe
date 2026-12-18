@@ -5,6 +5,7 @@
 // in the field, hidden until now, opens a calendar in a popover beside it.
 //
 // The same in HTML, by the date picker's script, and in React.
+import { announce } from "./announce.ts";
 import { followToggle } from "./anchor.ts";
 import {
   type Day,
@@ -137,7 +138,6 @@ export function enhanceDatePicker(root: HTMLElement): DatePicker | null {
   const title = document.createElement("h2");
   title.id = titleId;
   title.className = "ink-calendar-title";
-  title.setAttribute("aria-live", "polite");
   header.append(previous, title, next);
   const grid = document.createElement("table");
   grid.className = "ink-calendar-grid";
@@ -156,6 +156,7 @@ export function enhanceDatePicker(root: HTMLElement): DatePicker | null {
     each.addEventListener("click", () => {
       focused = addMonths(focused, which === "previous" ? -1 : 1);
       render();
+      sayMonth();
     });
     return each;
   }
@@ -210,6 +211,9 @@ export function enhanceDatePicker(root: HTMLElement): DatePicker | null {
     grid.replaceChildren(head, body);
   }
 
+  /** Another month is shown: said without moving the focus, as the page's news is. */
+  const sayMonth = () => announce(title.textContent ?? "", popover);
+
   const focusDay = () =>
     grid.querySelector<HTMLButtonElement>(`[data-date="${toIso(focused)}"]`)?.focus();
 
@@ -230,6 +234,7 @@ export function enhanceDatePicker(root: HTMLElement): DatePicker | null {
       }
     } else {
       render();
+      sayMonth();
     }
     focusDay();
   });

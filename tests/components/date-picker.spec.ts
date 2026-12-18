@@ -92,6 +92,20 @@ for (const version of versions) {
     await expect(page.locator(":focus")).toHaveAccessibleName("Wednesday, April 14, 2032");
     await expect(page.locator(":focus")).toHaveAttribute("aria-disabled", "true");
   });
+
+  test(`${version}: another month is said without moving the focus`, async ({ page }) => {
+    await openExample(page, "date-picker", version);
+    await page.getByRole("button", { name: "Choose a date" }).click();
+    const calendar = page.getByRole("dialog");
+    // The title is not a live region of its own: the month is said once, as news.
+    await expect(calendar.getByRole("heading")).not.toHaveAttribute("aria-live");
+    await expect(page.locator(":focus")).toHaveAccessibleName("Monday, April 14, 2031");
+    await page.keyboard.press("PageDown");
+    await expect(page.locator(":focus")).toHaveAccessibleName("Wednesday, May 14, 2031");
+    await expect(calendar.getByRole("status")).toHaveText("May 2031");
+    await calendar.getByRole("button", { name: "Next month" }).click();
+    await expect(calendar.getByRole("status").last()).toHaveText("June 2031");
+  });
 }
 
 test("html: without its script it is the browser's date input, and sends the same value", async ({
