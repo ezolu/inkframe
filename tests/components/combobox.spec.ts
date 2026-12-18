@@ -68,6 +68,21 @@ for (const version of versions) {
     if (version === "react") await expect(input).not.toHaveAttribute("data-filled");
   });
 
+  test(`${version}: once an option is chosen, the number of results is no longer said`, async ({
+    page,
+  }) => {
+    await page.clock.install({ time: 0 });
+    await openExample(page, "combobox", version);
+    await page.clock.pauseAt(1000);
+    const input = page.getByRole("combobox", { name: "Herb" });
+    await input.fill("ros");
+    await input.press("ArrowDown");
+    await input.press("Enter");
+    await expect(input).toHaveValue("Rosemary");
+    await page.clock.runFor(2000);
+    await expect(page.getByRole("status")).toHaveCount(0);
+  });
+
   test(`${version}: the number of results is said`, async ({ page }) => {
     await openExample(page, "combobox", version);
     await page.getByRole("combobox", { name: "Herb" }).fill("m");

@@ -183,6 +183,8 @@ export function enhanceCombobox(root: HTMLElement): Combobox {
       input.dispatchEvent(new Event("input", { bubbles: true }));
       input.dispatchEvent(new Event("change", { bubbles: true }));
     }
+    // The number of results is old news once one is chosen, even the input's own.
+    clearTimeout(counting);
     close();
     filter();
     root.dispatchEvent(new CustomEvent("ink-choose", { bubbles: true, detail: value }));
