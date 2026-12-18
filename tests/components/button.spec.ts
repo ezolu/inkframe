@@ -156,6 +156,32 @@ test("in HTML, an app can start and end it, and gets its button back as it was",
   expect(await button.evaluate((element) => element.outerHTML)).toBe(before);
 });
 
+test("in HTML, a button that could not be pressed before it loaded cannot be after", async ({
+  page,
+}) => {
+  await openExample(page, "button", "html");
+  const button = page.getByRole("button");
+  const before = await button.evaluate((element) => {
+    element.setAttribute("aria-disabled", "true");
+    element.setAttribute("aria-description", "Give the page a title first");
+    return element.outerHTML;
+  });
+  const load = (loading: boolean) =>
+    button.evaluate(async (element, loading) => {
+      const script = "/html/inkframe/components/button/script.js";
+      const { setLoading } = (await import(script)) as {
+        setLoading: (button: Element, loading: boolean, label?: string) => void;
+      };
+      setLoading(element, loading, "Saving");
+    }, loading);
+
+  await load(true);
+  await expect(button).toHaveAccessibleDescription("Saving");
+
+  await load(false);
+  expect(await button.evaluate((element) => element.outerHTML)).toBe(before);
+});
+
 test("what is read out is not seen, also where the button's styles are not loaded", async ({
   page,
 }) => {
