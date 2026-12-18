@@ -21,8 +21,8 @@
 }
 
 /* Under the pointer the button's ground is darker in Dark, and muted text no longer clear on it. */
-:hover > .ink-command-palette-shortcut,
-:active > .ink-command-palette-shortcut {
+.ink-button:hover > .ink-command-palette-shortcut,
+.ink-button:active > .ink-command-palette-shortcut {
   color: inherit;
 }
 
