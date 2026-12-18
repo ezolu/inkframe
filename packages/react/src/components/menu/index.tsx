@@ -1,6 +1,7 @@
 import { cloneElement, type ComponentProps, type ReactElement } from "react";
 import { classNames } from "../../class-names.ts";
 import { focusItem, menuKeydown, triggerKeydown } from "../../generated/menu-keys.ts";
+import { mergeRefs } from "../../merge-refs.ts";
 import { usePopover } from "../../use-popover.ts";
 
 export interface MenuProps extends Omit<ComponentProps<"div">, "popover" | "id" | "role"> {
@@ -12,13 +13,14 @@ export interface MenuProps extends Omit<ComponentProps<"div">, "popover" | "id" 
 
 /** Actions to choose from, in a list that opens from a button. */
 export function Menu({ trigger, onOpenChange, className, ...props }: MenuProps): ReactElement {
-  const { ref, id, open } = usePopover({ side: "below" }, onOpenChange, (menu) => {
+  const { ref, triggerRef, id, open } = usePopover({ side: "below" }, onOpenChange, (menu) => {
     if (!menu.contains(document.activeElement)) focusItem(menu, "first");
   });
   const triggerId = trigger.props.id ?? `${id}-trigger`;
   return (
     <>
       {cloneElement(trigger, {
+        ref: mergeRefs(trigger.props.ref, triggerRef),
         id: triggerId,
         popoverTarget: id,
         "aria-haspopup": "menu",

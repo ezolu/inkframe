@@ -33,7 +33,7 @@ export function SplitButton({
   className,
   ...props
 }: SplitButtonProps): ReactElement {
-  const { ref, id, open } = usePopover({ side: "below" }, onOpenChange, (list) => {
+  const { ref, triggerRef, id, open } = usePopover({ side: "below" }, onOpenChange, (list) => {
     if (!list.contains(document.activeElement)) focusItem(list, "first");
   });
   const triggerId = `${id}-trigger`;
@@ -45,6 +45,7 @@ export function SplitButton({
       <ButtonGroup {...named}>
         <Button {...props} variant={variant} size={size} />
         <IconButton
+          ref={triggerRef as React.Ref<HTMLButtonElement>}
           id={triggerId}
           variant={variant ?? "primary"}
           size={size}

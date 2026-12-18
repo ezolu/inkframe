@@ -1,5 +1,6 @@
 import { cloneElement, type ComponentProps, type ReactElement } from "react";
 import { classNames } from "../../class-names.ts";
+import { mergeRefs } from "../../merge-refs.ts";
 import { usePopover } from "../../use-popover.ts";
 
 export interface PopoverProps extends Omit<ComponentProps<"div">, "popover" | "id" | "role"> {
@@ -16,11 +17,12 @@ export function Popover({
   className,
   ...props
 }: PopoverProps): ReactElement {
-  const { ref, id, open } = usePopover({ side: "below" }, onOpenChange);
+  const { ref, triggerRef, id, open } = usePopover({ side: "below" }, onOpenChange);
   const triggerId = `${id}-trigger`;
   return (
     <>
       {cloneElement(trigger, {
+        ref: mergeRefs(trigger.props.ref, triggerRef),
         id: triggerId,
         popoverTarget: id,
         "aria-haspopup": "dialog",
