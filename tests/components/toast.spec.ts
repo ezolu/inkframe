@@ -104,6 +104,26 @@ test("over an open dialog a toast shows, works and is heard", async ({ page }) =
   await expect(page.getByRole("dialog", { name: "Pages" })).toBeVisible();
 });
 
+test("a toast shown as its dialog closes is heard on the page", async ({ page }) => {
+  await openExample(page, "toast", "html");
+  await page.evaluate(() => {
+    const dialog = document.createElement("dialog");
+    dialog.className = "ink-dialog";
+    dialog.setAttribute("aria-label", "Pages");
+    dialog.innerHTML = `<form method="dialog">
+      <button class="ink-button" data-ink-toast="deleted">Delete and close</button>
+    </form>`;
+    document.body.append(dialog);
+    dialog.showModal();
+  });
+  await page.getByRole("button", { name: "Delete and close" }).click();
+  await expect(page.getByRole("dialog", { name: "Pages" })).toBeHidden();
+  await expect(page.locator(".ink-toast")).toBeVisible();
+  await expect(page.getByRole("status").filter({ hasText: "Page deleted" })).toHaveText(
+    "Page deleted. It stays in the bin for 30 days.",
+  );
+});
+
 test("on a phone a toast is clear of the dock", async ({ page }) => {
   await openExample(page, "app-frame", "html", { size: "phone" });
   await page.evaluate(() => {

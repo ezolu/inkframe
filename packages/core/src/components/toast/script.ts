@@ -38,8 +38,11 @@ export function keepToast(
     [...toast.querySelectorAll(".ink-toast-title, .ink-toast-text")]
       .map((part) => part.textContent!.trim())
       .join(". "),
+    // From inside the toaster, which leaves a dialog as it closes, as when the toast
+    // is shown by the button that closes it: a closed dialog is never read.
     toast.parentElement ?? toast,
     urgencyOf(status),
+    toast.parentElement !== null,
   );
 
   const stays = status === "error" || toast.querySelector(".ink-toast-action") !== null;

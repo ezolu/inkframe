@@ -23,11 +23,23 @@ export type Urgency = "polite" | "assertive";
  * open dialog is silent. A message that is also shown, such as a toast, is said
  * this way too, so that it is heard once, whenever it was added to the page.
  */
-export function announce(message: string, control: Element, urgency: Urgency = "polite"): void {
+export function announce(
+  message: string,
+  control: Element,
+  urgency: Urgency = "polite",
+  /**
+   * Said from inside `control` itself, which goes wherever it is moved: the toaster,
+   * which goes back to the page as the dialog it was in closes.
+   */
+  inside = false,
+): void {
   const region = document.createElement("div");
   region.style.cssText = unseen;
   region.setAttribute("role", urgency === "assertive" ? "alert" : "status");
-  (control.closest("dialog, [role=dialog], [role=alertdialog]") ?? document.body).append(region);
+  const at = inside
+    ? control
+    : (control.closest("dialog, [role=dialog], [role=alertdialog]") ?? document.body);
+  at.append(region);
   setTimeout(() => (region.textContent = message), noticed);
   setTimeout(() => region.remove(), readOut);
 }

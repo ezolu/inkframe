@@ -49,7 +49,11 @@ export function keepToastsOnTop(): void {
       if (toaster.parentElement?.closest("dialog")) document.body.append(toaster);
       continue;
     }
-    if (toaster.parentElement !== top) top.append(toaster);
+    if (toaster.parentElement !== top) {
+      top.append(toaster);
+      // Out again as it closes, whatever opened it.
+      top.addEventListener("close", keepToastsOnTop, { once: true });
+    }
     toaster.popover = "manual";
     toaster.showPopover();
   }
