@@ -1,19 +1,19 @@
 {
   "example-desktop-dark.png": {
     "design": "awaiting design approval",
-    "sha256": "df0f138faaeeaa539d333631f183b2204982c5ec2bfab72dc4373db484dd43ad"
+    "sha256": "d928526ab329375034f958376d5c630454c3166b23f3b6ce61a41607e8858898"
   },
   "example-desktop-light.png": {
     "design": "awaiting design approval",
-    "sha256": "20c0376c41d1d334102c74a52f5ac79e73b85b692105bd1b4b699d443499c48b"
+    "sha256": "c188086b5f4f4e721b1ab64ec1e05d5714f054624ad4b4d247acd614f457cf64"
   },
   "example-phone-dark.png": {
     "design": "awaiting design approval",
-    "sha256": "de2b03590e9ab8f424c9f2ab808d677fe09a9f05fa3faa4e3950c896feab0d58"
+    "sha256": "b72aa25f080b01b00785862c348ac3cd6ad4aa244e79922c058f29ea722cd10b"
   },
   "example-phone-light.png": {
     "design": "awaiting design approval",
-    "sha256": "42a8bed3f87c32af30ca36a667fe156abaa28bb3c793982c53a792ffb2eb634e"
+    "sha256": "d1f9a44e60553d7d90095a2e117657e608a3755f5532e3479b6d9d4f44db2d94"
   },
   "state-active-dark.png": {
     "design": "awaiting design approval",
@@ -25,18 +25,18 @@
   },
   "state-open-dark.png": {
     "design": "awaiting design approval",
-    "sha256": "8ccd82b240e83ef851256a9734aa91747a38325676b81145840e2d95ffd18fe2"
+    "sha256": "4e9d3f3ad2bd424a9e829571bd9ca4ef109a6d8d3dc89ca5b96f0e19ecc0a56b"
   },
   "state-open-light.png": {
     "design": "awaiting design approval",
-    "sha256": "02ad675adf93dc8fad5325c6e6c23d64adfde6808c8b8dddc51dd5b41b2e8995"
+    "sha256": "1eca35d1be1974809153fa45ed571b2e1c2cb2666aeada5bb5a4f2aa27d07359"
   },
   "state-sheet-dark.png": {
     "design": "awaiting design approval",
-    "sha256": "0c2ac952b834ad75a1c6d570aaa65f34d5c9570866192968d6567a1202e08671"
+    "sha256": "f8d9937be255d126f259d1ab34db2808b28e6047df4cce8b9ab9aa012382d0d1"
   },
   "state-sheet-light.png": {
     "design": "awaiting design approval",
-    "sha256": "72a90ecd7408e08bc5ee8728ec234380fca5c71cc574b68b43453e5e4e0f2bb1"
+    "sha256": "6109260d4fcf30687bdd375126315e5aa181a9806c2d3ae99ad8c49dbe1f5438"
   }
 }
