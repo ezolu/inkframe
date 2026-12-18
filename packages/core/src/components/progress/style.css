@@ -1,0 +1,78 @@
+/* How far a task has got: its label, the share done, and a bar. Without a known
+   total, a piece of the bar moves along it, so that it does not look stuck. */
+.ink-progress {
+  box-sizing: border-box;
+  min-width: 0;
+  margin: 0;
+}
+
+.ink-progress-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 var(--ink-space-2);
+  padding-block-end: var(--ink-space-1-5);
+  color: var(--ink-color-foreground);
+  font: 400 13px/20px var(--ink-font-body);
+  letter-spacing: normal;
+}
+
+.ink-progress-label {
+  min-width: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.ink-progress-value {
+  color: var(--ink-color-muted-foreground);
+  font-variant-numeric: tabular-nums;
+}
+
+.ink-progress-track {
+  position: relative;
+  box-sizing: border-box;
+  height: 8px;
+  overflow: hidden;
+  /* The outline shows where the bar ends, with nothing done yet. */
+  border: var(--ink-border-fine) solid var(--ink-color-input);
+  border-radius: var(--ink-radius-pill);
+  background: var(--ink-color-background);
+}
+
+.ink-progress-track::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: var(--ink-progress-value, 0%);
+  border-radius: inherit;
+  background: var(--ink-color-primary);
+  transition: width var(--ink-motion-feedback);
+}
+
+/* Without a value the total is not known. Under reduced motion it stands still,
+   a third of the way along, and its label still says what is going on. */
+.ink-progress-track:not([aria-valuenow])::before {
+  width: 33%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ink-progress-track:not([aria-valuenow])::before {
+    animation: ink-progress-along var(--ink-motion-sweep) ease-in-out infinite;
+  }
+}
+
+@keyframes ink-progress-along {
+  from {
+    inset-inline-start: -33%;
+  }
+  to {
+    inset-inline-start: 100%;
+  }
+}
+
+@media (forced-colors: active) {
+  .ink-progress-track::before {
+    background: Highlight;
+  }
+}

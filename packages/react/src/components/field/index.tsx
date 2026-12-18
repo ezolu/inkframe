@@ -1,11 +1,41 @@
 import { Field as BaseField } from "@base-ui/react/field";
-import { Form, type FormProps } from "@base-ui/react/form";
+import { Form as BaseForm, type FormProps } from "@base-ui/react/form";
 import type { ComponentProps, ReactElement, ReactNode } from "react";
+import { bringForward } from "../../bring-forward.ts";
 import { classNames } from "../../class-names.ts";
 import { FieldError, type FieldReason } from "../../field-error.tsx";
 
-/** A form that says in each Field what is wrong with it, and goes to the first one. */
-export { Form, type FormProps };
+export type { FormProps };
+
+/**
+ * A form that says in each Field what is wrong with it, and goes to the first one,
+ * showing first the tab of a panel that it is in. That tab is found from the browser's
+ * own rules, such as required, min or pattern, and from what the app has said is
+ * wrong. A Field's `validate` is run only after that, so a field that only it finds
+ * wrong, in a panel that is not shown, is not brought forward: give such a field a
+ * rule of the browser's, or setCustomValidity, instead.
+ */
+export function Form<Values extends Record<string, unknown> = Record<string, unknown>>({
+  onSubmitCapture,
+  ...props
+}: FormProps<Values>): ReactElement {
+  return (
+    <BaseForm<Values>
+      {...props}
+      onSubmitCapture={(event) => {
+        // Before the form looks for that field, which it can only go to once it is shown.
+        const first = [...event.currentTarget.elements].find(
+          (control) =>
+            control.getAttribute("aria-invalid") === "true" ||
+            ((control as HTMLInputElement).willValidate &&
+              !(control as HTMLInputElement).validity.valid),
+        );
+        bringForward(first);
+        onSubmitCapture?.(event);
+      }}
+    />
+  );
+}
 
 export type { FieldReason };
 

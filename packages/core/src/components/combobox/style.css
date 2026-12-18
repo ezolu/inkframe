@@ -1,0 +1,96 @@
+/* A combobox: an ink-input with a datalist, which its script makes into a list of
+   options under the input that typing filters. The command palette shows the same
+   list inside its dialog (data-inline). */
+
+.ink-combobox {
+  position: relative;
+}
+
+.ink-combobox-popup {
+  /* The page's own focus colours, as a menu's. */
+  --ink-color-ring: var(--ink-page-ring, var(--ink-color-ring));
+  box-sizing: border-box;
+  margin: 0;
+  padding: var(--ink-space-1);
+  color: var(--ink-color-popover-foreground);
+  font-family: var(--ink-font-body);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.ink-combobox-popup[popover] {
+  position: fixed;
+  inset: 0 auto auto 0;
+  translate: var(--ink-anchor-x, 0) var(--ink-anchor-y, 0);
+  inline-size: var(--ink-anchor-width, 16rem);
+  max-block-size: min(15rem, 100dvh - 2 * var(--ink-space-2));
+  border: var(--ink-border-fine) solid var(--ink-color-border);
+  border-radius: var(--ink-radius-card);
+  background: var(--ink-color-popover);
+  box-shadow: var(--ink-shadow-overlay);
+  overflow: auto;
+}
+
+.ink-combobox[data-inline] .ink-combobox-popup {
+  max-block-size: min(20rem, 60dvh);
+  margin-block-start: var(--ink-space-2);
+  padding: 0;
+  overflow: auto;
+}
+
+.ink-combobox-option {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  min-block-size: var(--ink-size-touch);
+  padding: var(--ink-space-2) var(--ink-space-3);
+  border-radius: var(--ink-radius-input);
+  text-align: start;
+  cursor: pointer;
+}
+
+.ink-combobox-option[hidden] {
+  display: none;
+}
+
+.ink-combobox-option:hover,
+.ink-combobox-option[aria-selected="true"] {
+  background: var(--ink-color-accent);
+  color: var(--ink-color-accent-foreground);
+}
+
+/* The option the arrows are at, seen as the focus is, while the focus stays in the input. */
+.ink-combobox-option[aria-selected="true"] {
+  outline: var(--ink-border-focus) solid var(--ink-color-ring);
+  outline-offset: calc(-1 * var(--ink-border-focus));
+}
+
+.ink-combobox-option[aria-disabled="true"] {
+  color: var(--ink-color-muted-foreground);
+  cursor: default;
+}
+
+.ink-combobox-message {
+  margin: 0;
+  padding: var(--ink-space-2) var(--ink-space-3);
+  color: var(--ink-color-muted-foreground);
+  font-size: 13px;
+}
+
+.ink-combobox-message[hidden] {
+  display: none;
+}
+
+.ink-combobox[data-state="error"] .ink-combobox-message {
+  color: var(--ink-color-error);
+}
+
+@media (forced-colors: active) {
+  .ink-combobox-popup[popover] {
+    border-color: CanvasText;
+  }
+
+  .ink-combobox-option[aria-selected="true"] {
+    outline-color: Highlight;
+  }
+}

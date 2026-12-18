@@ -1,0 +1,74 @@
+/* A few views of the same list side by side, one of them chosen. Each is a radio,
+   which a form sends without a script. */
+.ink-segmented-control {
+  box-sizing: border-box;
+  display: inline-flex;
+  gap: var(--ink-space-0-5);
+  max-width: 100%;
+  margin: 0;
+  padding: var(--ink-space-0-5);
+  border: var(--ink-border-fine) solid var(--ink-color-input);
+  border-radius: var(--ink-radius-input);
+  background: var(--ink-color-background);
+}
+
+.ink-segmented-control label {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--ink-size-touch);
+  min-height: calc(var(--ink-size-default) - 2 * var(--ink-space-0-5) - 2 * var(--ink-border-fine));
+  margin: 0;
+  padding: 0 var(--ink-space-3);
+  border-radius: calc(var(--ink-radius-input) - var(--ink-space-0-5));
+  color: var(--ink-color-muted-foreground);
+  font: 500 14px/20px var(--ink-font-body);
+  letter-spacing: normal;
+  text-align: center;
+  overflow-wrap: break-word;
+  cursor: pointer;
+  transition:
+    background-color var(--ink-motion-feedback),
+    color var(--ink-motion-feedback);
+}
+
+/* The radio covers its label and a little more, so that a finger can hit it. */
+.ink-segmented-control input {
+  position: absolute;
+  inset: min(0px, (100% - var(--ink-size-touch)) / 2) 0;
+  width: 100%;
+  height: max(100%, var(--ink-size-touch));
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+@media (hover: hover) {
+  .ink-segmented-control label:hover {
+    background: var(--ink-color-accent);
+    color: var(--ink-color-accent-foreground);
+  }
+}
+
+.ink-segmented-control label:has(:checked) {
+  background: var(--ink-color-foreground);
+  color: var(--ink-color-background);
+  font-weight: 600;
+}
+
+.ink-segmented-control label:has(:focus-visible) {
+  outline: var(--ink-border-focus) solid var(--ink-color-ring);
+  /* Just outside the control's own border, which would hide half of it. */
+  outline-offset: calc(var(--ink-space-0-5) + var(--ink-border-fine));
+}
+
+@media (forced-colors: active) {
+  .ink-segmented-control label:has(:checked) {
+    background: SelectedItem;
+    color: SelectedItemText;
+    forced-color-adjust: none;
+  }
+}

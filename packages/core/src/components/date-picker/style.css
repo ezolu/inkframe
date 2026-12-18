@@ -1,0 +1,149 @@
+/* A date field with the button of its calendar at its end, and the calendar, an
+   ink-popover too, that the date picker's script makes. */
+
+.ink-date-picker {
+  display: flex;
+  gap: var(--ink-space-2);
+  align-items: center;
+  min-width: 0;
+}
+
+.ink-date-picker > .ink-input {
+  flex: 1 1 auto;
+}
+
+.ink-date-picker > button {
+  flex: none;
+}
+
+/* Until the script shows it: without one, the browser's own date input has a calendar. */
+.ink-date-picker > button[hidden] {
+  display: none;
+}
+
+.ink-popover.ink-calendar {
+  max-inline-size: calc(100vw - 2 * var(--ink-space-2));
+  padding: var(--ink-space-2);
+}
+
+.ink-calendar-header {
+  display: flex;
+  gap: var(--ink-space-2);
+  align-items: center;
+  justify-content: space-between;
+  margin-block-end: var(--ink-space-2);
+}
+
+.ink-calendar-title {
+  margin: 0;
+  font: 600 14px/20px var(--ink-font-body);
+  text-align: center;
+}
+
+/* Arrows of two strokes, as the select draws its own, pointing back and on along the line. */
+.ink-calendar-previous::after,
+.ink-calendar-next::after {
+  content: "";
+  box-sizing: content-box;
+  flex: none;
+  inline-size: 7px;
+  block-size: 7px;
+  border-block-start: 2px solid currentColor;
+  border-inline-start: 2px solid currentColor;
+  rotate: -45deg;
+  translate: 2px 0;
+}
+
+.ink-calendar-next::after {
+  rotate: 135deg;
+  translate: -2px 0;
+}
+
+/* Logical borders put the corner of each arrow at the other side in a right-to-left
+   page, where back points the other way too: so each arrow turns the other way. */
+.ink-calendar:where([dir="rtl"] *):not(:where([dir="rtl"] [dir="ltr"] *))
+  .ink-calendar-previous::after {
+  rotate: 45deg;
+  translate: -2px 0;
+}
+
+.ink-calendar:where([dir="rtl"] *):not(:where([dir="rtl"] [dir="ltr"] *))
+  .ink-calendar-next::after {
+  rotate: -135deg;
+  translate: 2px 0;
+}
+
+.ink-calendar-grid {
+  border-collapse: collapse;
+  font: 400 14px/20px var(--ink-font-body);
+}
+
+.ink-calendar-weekday {
+  block-size: 32px;
+  padding: 0;
+  color: var(--ink-color-muted-foreground);
+  font-weight: 500;
+  text-align: center;
+}
+
+.ink-calendar-cell {
+  padding: 0;
+}
+
+.ink-calendar-day {
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  /* As big as a finger needs, and smaller only on a screen too narrow for a week of them. */
+  inline-size: min(44px, (100vw - 4 * var(--ink-space-2)) / 7);
+  block-size: 44px;
+  margin: 0;
+  padding: 0;
+  border: var(--ink-border-fine) solid transparent;
+  border-radius: var(--ink-radius-input);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .ink-calendar-day:hover {
+    background: var(--ink-color-secondary-hover);
+  }
+}
+
+.ink-calendar-day:focus-visible {
+  outline: 2px solid var(--ink-color-ring);
+  outline-offset: 1px;
+}
+
+.ink-calendar-day[aria-current]:not([aria-current="false"]) {
+  border-color: var(--ink-color-border);
+  font-weight: 600;
+}
+
+.ink-calendar-cell[aria-selected="true"] > .ink-calendar-day {
+  background: var(--ink-color-primary);
+  color: var(--ink-color-primary-foreground);
+}
+
+.ink-calendar-day[aria-disabled="true"] {
+  background: transparent;
+  color: var(--ink-color-muted-foreground);
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+
+@media (forced-colors: active) {
+  .ink-calendar-cell[aria-selected="true"] > .ink-calendar-day {
+    border-color: Highlight;
+    background: Highlight;
+    color: HighlightText;
+  }
+
+  .ink-calendar-day[aria-disabled="true"] {
+    color: GrayText;
+  }
+}

@@ -1,8 +1,11 @@
 import { Link, Tab, TabList, TabPanel, Tabs, Text } from "@ezolu/inkframe-react";
+import { useState } from "react";
 
 export default function Example() {
+  // The app keeps which tab is shown, as it would to put it in the address.
+  const [shown, setShown] = useState("about");
   return (
-    <Tabs defaultValue="about">
+    <Tabs value={shown} onValueChange={setShown}>
       <TabList aria-label="Bed 12">
         <Tab value="about">About</Tab>
         <Tab value="planting">Planting</Tab>

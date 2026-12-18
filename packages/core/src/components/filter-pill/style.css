@@ -1,0 +1,124 @@
+/* A button that shows what a list is filtered by. It opens a popover of choices
+   beside it, which a phone shows as a sheet from the bottom instead. */
+.ink-filter-pill {
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ink-space-1);
+  max-width: 100%;
+  min-height: var(--ink-size-default);
+  margin: 0;
+  padding: 0 var(--ink-space-3);
+  border: var(--ink-border-fine) dashed var(--ink-color-input);
+  border-radius: var(--ink-radius-pill);
+  background: var(--ink-color-background);
+  color: var(--ink-color-muted-foreground);
+  font: 500 14px/20px var(--ink-font-body);
+  letter-spacing: normal;
+  cursor: pointer;
+  transition:
+    background-color var(--ink-motion-feedback),
+    border-color var(--ink-motion-feedback);
+}
+
+/* A finger hits it within 44px, though it is 36px tall. */
+.ink-filter-pill::before {
+  content: "";
+  position: absolute;
+  inset: min(0px, (100% - var(--ink-size-touch)) / 2);
+}
+
+/* Read out too: "Status: Paid". */
+.ink-filter-pill-label::after {
+  content: ":";
+}
+
+.ink-filter-pill-value {
+  color: var(--ink-color-foreground);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* It filters something: a solid line and the accent's soft fill. */
+.ink-filter-pill[data-active] {
+  border-style: solid;
+  border-color: var(--ink-color-primary);
+  background: var(--ink-color-primary-soft);
+  color: var(--ink-color-primary-soft-foreground);
+}
+
+/* Its choice wears the accent's colour too. */
+.ink-filter-pill[data-active] .ink-filter-pill-value {
+  color: inherit;
+}
+
+/* Not while its choices are open: under a sheet the page cannot be pointed at, and
+   a browser may keep the hover of the last pointer there. */
+@media (hover: hover) {
+  .ink-filter-pill:hover:not([aria-expanded="true"]) {
+    border-color: var(--ink-color-foreground);
+  }
+}
+
+.ink-filter-pill:focus-visible {
+  outline: var(--ink-border-focus) solid var(--ink-color-ring);
+  outline-offset: 2px;
+}
+
+.ink-filter-pill-panel {
+  min-inline-size: 14rem;
+}
+
+.ink-filter-pill-panel > * + * {
+  margin-block-start: var(--ink-space-4);
+}
+
+/* A panel that is a <dialog> is shown by its popover beside the pill too, which a
+   dialog that is not open would hide. */
+.ink-filter-pill-panel:popover-open {
+  display: block;
+}
+
+/* On a phone, a sheet along the bottom of the screen, which a thumb reaches: over
+   the page, which waits behind a scrim, when the script opens it as a dialog
+   (:modal), and pinned to the bottom when there is no script to. */
+@media (width < 768px) {
+  .ink-filter-pill-panel.ink-popover:is(:popover-open, :modal) {
+    inset: auto 0 0;
+    translate: 0 0;
+    inline-size: 100%;
+    max-inline-size: 100%;
+    max-block-size: calc(100dvh - var(--ink-space-12));
+    margin: 0;
+    padding-block-end: max(var(--ink-space-6), env(safe-area-inset-bottom));
+    border-block-end: 0;
+    border-radius: var(--ink-radius-sheet) var(--ink-radius-sheet) 0 0;
+  }
+}
+
+.ink-filter-pill-panel:modal {
+  display: block;
+  opacity: 1;
+  transition:
+    translate var(--ink-motion-drawer),
+    overlay var(--ink-motion-drawer) allow-discrete,
+    display var(--ink-motion-drawer) allow-discrete;
+}
+
+@starting-style {
+  .ink-filter-pill-panel:modal {
+    translate: 0 100%;
+  }
+}
+
+/* Only the sheet dims the page: the popover beside the pill leaves it as it is. */
+.ink-filter-pill-panel:modal::backdrop {
+  background: var(--ink-color-scrim);
+}
+
+@media (forced-colors: active) {
+  .ink-filter-pill[data-active] {
+    border-width: var(--ink-border-focus);
+  }
+}

@@ -2,6 +2,33 @@
 
 What each version of InkFrame changes for an app, newest first. `make release-private` takes a version's release notes from here.
 
+## 0.3.0
+
+Not released yet.
+
+What is new, in HTML and in React alike:
+
+- Dialogs, drawers and bottom sheets. The focus moves in, stays there and goes back to what opened it. The page behind cannot be used or scrolled, and a dialog can ask for a choice that Escape cannot skip. In HTML the dialog's script alone opens them.
+- Popovers, tooltips, dropdown menus and split buttons. Each stays beside its control and inside the window, in either reading direction. A menu answers the arrows, Home, End, typing and Escape, and gives the focus back to its button, which says whether it is open. A tooltip shows on hover and keyboard focus, stays while the pointer is on it, and Escape hides it. In HTML each loads only its own small script.
+- Records to read: table (with compact rows and rows selected by their checkbox), list, avatar (with initials when there is no picture), badge in the shared status meanings, chip and stat card.
+- Alerts, banners and toasts, in the colours of success, information, warnings and errors that every app shares, whatever its accent. A toast is said by a screen reader without taking the focus, waits while it is pointed at or has the focus, and stays until it is dismissed when it offers an action or says that something failed.
+- Code blocks, keyboard shortcuts and copy buttons. A code block runs from left to right in every language, and a long line scrolls inside it, by keyboard too, without widening the page. A copy button copies the exact value and says whether it did; the text can still be selected where a browser cannot copy. A shortcut names Command and Option on Apple's computers and Control and Alt elsewhere, and a screen reader hears each key by its name.
+- A React `Form` sent with a field that is not valid in a tab panel that is not shown now shows that panel and goes to the field, as HTML does. Give each such `TabPanel` `keepMounted`, so that its fields are in the form.
+- A date picker. A date is typed in the page's language or chosen from a calendar that has its month and day names, digits and first day of the week, and answers the arrows, Page Up and Page Down (with Shift, by a year), Home, End and Escape. The earliest, the latest and days that are not offered are refused in words of the app's own. It always sends the date as 2031-04-14, which no time zone moves. Without a script, the HTML is the browser's own date input.
+- A combobox and a command palette. Typing filters the options, without needing accents or Arabic vowel marks, and while an input method composes nothing is chosen. The arrows move, Enter chooses and Escape closes, and a screen reader hears how many options are left and the one the arrows are at. Loading, no results and an error each say so. Without a script, the HTML combobox is the browser's own input with suggestions, and a form sends it as any field. The command palette opens from its button and from a shortcut, Ctrl+K or ⌘K unless the app changes or turns it off, and gives the focus back when it closes. The product supplies the options and the commands.
+- `announce` of `@ezolu/inkframe/announce` takes an urgency: `"assertive"` breaks in, for what has gone wrong.
+- File upload: a chooser that is an ordinary form field without a script, and with one lists each file as waiting, uploading, uploaded, rejected (saying what is allowed) or failed, with Remove and Retry, each named after its file (Remove report.pdf). The app supplies the upload, through the `ink-upload` event in HTML and `upload` in React. Each change is read out once, not each percentage, and a rejected or failed file breaks in.
+- Progress, with or without a known total, and meters for an amount within a range.
+- Search and filtering: a search box, filter pills and a segmented control, which are fields of an ordinary form without a script. A filter pill shows what it filters by and its choice, and opens its choices beside it, or below 768px as a sheet from the bottom, over the page, which holds the focus until it closes. Its panel is a `<dialog>` with `popover`. Skeletons and spinners for what is loading, which stay still for who asks for less motion, and empty and error states that say what to do next. The example apps have a page of members that loads, can fail and be tried again, and can be searched, filtered to none and cleared, which says how many there are without moving the focus.
+- The dock's More: a button at its end that opens a menu of links to the sections that do not fit.
+- Motion tokens for what loops: `--ink-motion-spin`, `--ink-motion-sweep` and `--ink-motion-pulse`, which are `0ms` under reduced motion like the others.
+
+What an app has to know:
+
+- A React `Form` shows the tab of a field that the browser's own rules or the app's `error` find wrong. A Field's `validate` runs too late for that: in a tab panel, use a rule of the browser's, or `setCustomValidity`.
+- A file upload's form sends only the files that wait for it. A file the app takes on, to upload itself, is not sent with the form as well, nor is one that was rejected.
+- React `Tabs` without `value` or `defaultValue` now throws, naming them. It showed the first tab before, as long as nothing brought another forward; a `Form` now does.
+
 ## 0.2.0
 
 The first version, and a private one: nothing is published.
@@ -24,4 +51,3 @@ What an app has to know:
 
 - React `Tabs` needs `value` or `defaultValue`, since a server cannot find the first tab.
 - HTML tabs show the panel of a field that is not valid on any `invalid` event, `checkValidity()` included.
-- In React, a form with a field that is not valid inside a tab panel that is not shown does not yet show that panel on submit. HTML does.

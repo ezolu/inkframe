@@ -1,0 +1,118 @@
+<div class="ink-field">
+  <label class="ink-field-label" for="documents">Documents</label>
+  <input
+    class="ink-file-upload"
+    type="file"
+    id="documents"
+    name="documents"
+    multiple
+    aria-controls="documents-files"
+  />
+  <ul class="ink-file-list" id="documents-files">
+    <li class="ink-file" data-state="waiting">
+      <span class="ink-file-name" id="document-1">lease-2026.pdf</span>
+      <span class="ink-file-status">Waiting</span>
+      <span class="ink-file-actions">
+        <button
+          type="button"
+          class="ink-button"
+          data-variant="quiet"
+          data-size="compact"
+          data-file-action="remove"
+          id="document-1-remove"
+          aria-labelledby="document-1-remove document-1"
+        >
+          Remove
+        </button>
+      </span>
+    </li>
+    <li class="ink-file" data-state="uploading">
+      <span class="ink-file-name" id="document-2">floor-plan.png</span>
+      <span class="ink-file-status">Uploading</span>
+      <div
+        class="ink-file-bar"
+        role="progressbar"
+        aria-labelledby="document-2"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="40"
+        style="--ink-file-progress: 40%"
+      ></div>
+      <span class="ink-file-actions">
+        <button
+          type="button"
+          class="ink-button"
+          data-variant="quiet"
+          data-size="compact"
+          data-file-action="remove"
+          id="document-2-remove"
+          aria-labelledby="document-2-remove document-2"
+        >
+          Remove
+        </button>
+      </span>
+    </li>
+    <li class="ink-file" data-state="complete">
+      <span class="ink-file-name" id="document-3">insurance.pdf</span>
+      <span class="ink-file-status">Uploaded</span>
+      <span class="ink-file-actions">
+        <button
+          type="button"
+          class="ink-button"
+          data-variant="quiet"
+          data-size="compact"
+          data-file-action="remove"
+          id="document-3-remove"
+          aria-labelledby="document-3-remove document-3"
+        >
+          Remove
+        </button>
+      </span>
+    </li>
+    <li class="ink-file" data-state="rejected">
+      <span class="ink-file-name" id="document-4">site-video.mov</span>
+      <span class="ink-file-status">Choose a PDF or PNG of up to 2 MB</span>
+      <span class="ink-file-actions">
+        <button
+          type="button"
+          class="ink-button"
+          data-variant="quiet"
+          data-size="compact"
+          data-file-action="remove"
+          id="document-4-remove"
+          aria-labelledby="document-4-remove document-4"
+        >
+          Remove
+        </button>
+      </span>
+    </li>
+    <li class="ink-file" data-state="failed">
+      <span class="ink-file-name" id="document-5">invoice-march.pdf</span>
+      <span class="ink-file-status">The connection was lost</span>
+      <span class="ink-file-actions">
+        <button
+          type="button"
+          class="ink-button"
+          data-variant="quiet"
+          data-size="compact"
+          data-file-action="retry"
+          id="document-5-retry"
+          aria-labelledby="document-5-retry document-5"
+        >
+          Retry
+        </button>
+        <button
+          type="button"
+          class="ink-button"
+          data-variant="quiet"
+          data-size="compact"
+          data-file-action="remove"
+          id="document-5-remove"
+          aria-labelledby="document-5-remove document-5"
+        >
+          Remove
+        </button>
+      </span>
+    </li>
+  </ul>
+</div>

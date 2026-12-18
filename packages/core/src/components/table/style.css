@@ -1,0 +1,120 @@
+/* Records in rows, and what each one holds in columns. A table wider than its
+   place scrolls inside it, so that the page itself never does. */
+.ink-table-scroll {
+  box-sizing: border-box;
+  max-width: 100%;
+  margin: 0;
+  border: var(--ink-border-fine) solid var(--ink-color-border);
+  border-radius: var(--ink-radius-input);
+  background: var(--ink-color-card);
+  /* Room under the last row, which the scroll would otherwise cut a finger's reach from. */
+  padding-block-end: var(--ink-space-1);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+}
+
+.ink-table-scroll:focus-visible {
+  outline: var(--ink-border-focus) solid var(--ink-color-ring);
+  outline-offset: var(--ink-border-focus);
+}
+
+.ink-table {
+  --ink-table-row: 56px;
+
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  color: var(--ink-color-card-foreground);
+  font: 400 14px/20px var(--ink-font-body);
+  letter-spacing: normal;
+  text-align: start;
+}
+
+.ink-table[data-density="compact"] {
+  --ink-table-row: var(--ink-size-touch);
+}
+
+.ink-table > caption {
+  padding: var(--ink-space-3) var(--ink-space-4) 0;
+  color: var(--ink-color-card-foreground);
+  font: 600 14px/20px var(--ink-font-body);
+  text-align: start;
+}
+
+.ink-table :is(th, td) {
+  box-sizing: border-box;
+  /* A cell's height is the least its row takes. */
+  height: var(--ink-table-row);
+  padding: var(--ink-space-1) var(--ink-space-2);
+  border-block-end: var(--ink-border-fine) solid var(--ink-color-border);
+  text-align: start;
+  vertical-align: middle;
+  /* A column is never narrower than its longest word: a table too wide for its
+     place scrolls, rather than break its names a letter at a time. */
+  overflow-wrap: break-word;
+}
+
+.ink-table .ink-badge {
+  white-space: nowrap;
+}
+
+.ink-table :is(th, td):first-child {
+  padding-inline-start: var(--ink-space-4);
+}
+
+.ink-table :is(th, td):last-child {
+  padding-inline-end: var(--ink-space-4);
+}
+
+.ink-table thead th {
+  height: auto;
+  padding-block: var(--ink-space-3) var(--ink-space-2);
+  color: var(--ink-color-muted-foreground);
+  font: 600 13px/18px var(--ink-font-body);
+}
+
+.ink-table tbody th {
+  font-weight: 600;
+}
+
+.ink-table:is(:lang(ar), :lang(ur)) :is(th, td, caption) {
+  line-height: 24px;
+}
+
+.ink-table tbody tr:last-child > :is(th, td) {
+  border-block-end: 0;
+}
+
+/* Numbers, amounts and dates end on one line, and keep their own order in Arabic
+   and Urdu. Their figures are all one width, so that columns line up. */
+.ink-table :is(th, td)[data-numeric] {
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+  unicode-bidi: isolate;
+}
+
+/* A number is never broken; its heading may take two lines. */
+.ink-table td[data-numeric] {
+  white-space: nowrap;
+}
+
+/* A cell that holds only a checkbox or an action is as narrow as it. */
+.ink-table :is(th, td)[data-control] {
+  width: 1px;
+  white-space: nowrap;
+}
+
+/* A selected row says so with its checkbox; the colour is only a help. */
+.ink-table tbody tr:has(> * > :is(.ink-checkbox:checked, .ink-checkbox[aria-checked="true"])) {
+  background: var(--ink-color-accent);
+  color: var(--ink-color-accent-foreground);
+}
+
+@media (forced-colors: active) {
+  .ink-table tbody tr:has(> * > :is(.ink-checkbox:checked, .ink-checkbox[aria-checked="true"])) {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}

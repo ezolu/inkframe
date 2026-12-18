@@ -1,0 +1,47 @@
+<button type="button" class="ink-button" aria-haspopup="dialog" data-ink-opens="rename">
+  Rename bed
+</button>
+<dialog id="rename" class="ink-dialog" aria-labelledby="rename-title">
+  <form method="dialog" class="ink-dialog-form">
+    <div class="ink-dialog-header">
+      <h2 id="rename-title" class="ink-heading" data-size="section">Rename bed</h2>
+      <button
+        type="submit"
+        value=""
+        formnovalidate
+        class="ink-button ink-icon-button"
+        data-variant="quiet"
+        aria-label="Close"
+      >
+        <svg
+          class="ink-icon"
+          aria-hidden="true"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          width="16"
+          height="16"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M18 6 6 18" />
+          <path d="m6 6 12 12" />
+        </svg>
+      </button>
+    </div>
+    <div class="ink-dialog-body">
+      <div class="ink-field">
+        <label class="ink-field-label" for="bed-name">Name</label>
+        <input class="ink-input" id="bed-name" name="name" value="Bed 12" />
+      </div>
+    </div>
+    <div class="ink-dialog-footer">
+      <button type="submit" value="" formnovalidate class="ink-button" data-variant="quiet">
+        Cancel
+      </button>
+      <button type="submit" value="save" class="ink-button">Save</button>
+    </div>
+  </form>
+</dialog>

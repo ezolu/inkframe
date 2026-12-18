@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Members</title>
+    <script src="inkframe/appearance-head.js"></script>
+    <link rel="stylesheet" href="inkframe/inkframe.css" />
+    <link rel="stylesheet" href="inkframe/base.css" />
+    <link rel="stylesheet" href="theme/theme.css" />
+    <link rel="stylesheet" href="app.css" />
+    <script type="module" blocking="render" src="language.js"></script>
+    <script type="module" src="inkframe/components/filter-pill/script.js"></script>
+    <script type="module" src="inkframe/components/radio/script.js"></script>
+    <script type="module" src="members.js"></script>
+  </head>
+  <body>
+    <div class="ink-container">
+      <div class="ink-stack" data-gap="8">
+        <header>
+          <span class="ink-app-name"><span class="ink-app-name-logo"></span></span>
+        </header>
+        <main>
+          <div class="ink-stack" data-gap="6">
+            <h1 class="ink-heading">Members</h1>
+            <!-- Without a script, the form sends the search to the page, as a server would have it. -->
+            <form id="find" role="search" aria-label="Members" action="members.html">
+              <div class="ink-stack" data-direction="row" data-gap="3" data-align="center">
+                <label class="ink-search-box">
+                  <svg
+                    class="ink-icon"
+                    aria-hidden="true"
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    width="16"
+                    height="16"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="m21 21-4.34-4.34" />
+                    <circle cx="11" cy="11" r="8" />
+                  </svg>
+                  <input class="ink-input" type="search" name="q" aria-label="Search members" />
+                </label>
+                <button
+                  type="button"
+                  id="status-trigger"
+                  class="ink-filter-pill"
+                  popovertarget="status-filter"
+                  aria-haspopup="dialog"
+                  aria-expanded="false"
+                >
+                  <span class="ink-filter-pill-label">Status</span>
+                  <span class="ink-filter-pill-value">All</span>
+                </button>
+                <dialog
+                  id="status-filter"
+                  popover
+                  class="ink-popover ink-filter-pill-panel"
+                  aria-labelledby="status-trigger"
+                >
+                  <fieldset class="ink-field" role="radiogroup">
+                    <legend class="ink-field-label">Status</legend>
+                    <div class="ink-choice">
+                      <label class="ink-field-label" for="status-all">All</label>
+                      <input
+                        class="ink-radio"
+                        type="radio"
+                        id="status-all"
+                        name="status"
+                        value=""
+                        checked
+                      />
+                    </div>
+                    <div class="ink-choice">
+                      <label class="ink-field-label" for="status-paid">Paid</label>
+                      <input
+                        class="ink-radio"
+                        type="radio"
+                        id="status-paid"
+                        name="status"
+                        value="paid"
+                      />
+                    </div>
+                    <div class="ink-choice">
+                      <label class="ink-field-label" for="status-owing">Owing</label>
+                      <input
+                        class="ink-radio"
+                        type="radio"
+                        id="status-owing"
+                        name="status"
+                        value="owing"
+                      />
+                    </div>
+                  </fieldset>
+                  <button type="submit" class="ink-button">Apply</button>
+                </dialog>
+                <button type="submit" class="ink-button" data-variant="quiet">Search</button>
+              </div>
+            </form>
+            <div
+              class="ink-table-scroll"
+              role="region"
+              tabindex="0"
+              aria-label="Members"
+              id="results"
+            >
+              <table class="ink-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Name</th>
+                    <th scope="col">Status</th>
+                    <th scope="col" data-numeric>Paid this year</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr data-status="paid">
+                    <th scope="row"><bdi>Amina Yusuf</bdi></th>
+                    <td><span class="ink-badge" data-status="success">Paid</span></td>
+                    <td data-numeric><bdi dir="ltr">£120.00</bdi></td>
+                  </tr>
+                  <tr data-status="owing">
+                    <th scope="row"><bdi>Bilal Haddad</bdi></th>
+                    <td><span class="ink-badge" data-status="warning">Owing</span></td>
+                    <td data-numeric><bdi dir="ltr">£40.00</bdi></td>
+                  </tr>
+                  <tr data-status="paid">
+                    <th scope="row"><bdi>Chen Wei</bdi></th>
+                    <td><span class="ink-badge" data-status="success">Paid</span></td>
+                    <td data-numeric><bdi dir="ltr">£120.00</bdi></td>
+                  </tr>
+                  <tr data-status="owing">
+                    <th scope="row"><bdi>Dara Novak</bdi></th>
+                    <td><span class="ink-badge" data-status="warning">Owing</span></td>
+                    <td data-numeric><bdi dir="ltr">£0.00</bdi></td>
+                  </tr>
+                  <tr data-status="paid">
+                    <th scope="row"><bdi>Ines Okafor</bdi></th>
+                    <td><span class="ink-badge" data-status="success">Paid</span></td>
+                    <td data-numeric><bdi dir="ltr">£120.00</bdi></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <!-- While the list loads: shown by the script, which fetches it in a real app. -->
+            <div id="loading" hidden>
+              <div
+                class="ink-stack"
+                data-gap="3"
+                role="group"
+                aria-busy="true"
+                aria-label="Members"
+              >
+                <span class="ink-spinner" role="status"
+                  ><span class="ink-spinner-label">Loading members</span></span
+                >
+                <span class="ink-skeleton" data-shape="text" aria-hidden="true"></span>
+                <span class="ink-skeleton" data-shape="text" aria-hidden="true"></span>
+                <span class="ink-skeleton" data-shape="text" aria-hidden="true"></span>
+              </div>
+            </div>
+            <div id="failed" hidden>
+              <div class="ink-error-state" role="alert">
+                <svg
+                  class="ink-icon"
+                  aria-hidden="true"
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  width="16"
+                  height="16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="m15 9-6 6" />
+                  <path d="m9 9 6 6" />
+                </svg>
+                <h2 class="ink-heading" data-size="section">Members could not be loaded</h2>
+                <p class="ink-text">The server did not answer. Nothing was changed.</p>
+                <div class="ink-error-state-actions">
+                  <button type="button" class="ink-button" id="retry">Try again</button>
+                </div>
+              </div>
+            </div>
+            <div class="ink-empty-state" data-kind="no-results" id="no-results" hidden>
+              <svg
+                class="ink-icon"
+                aria-hidden="true"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                width="16"
+                height="16"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="m13.5 8.5-5 5" />
+                <path d="m8.5 8.5 5 5" />
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+              </svg>
+              <h2 class="ink-heading" data-size="section">No members match</h2>
+              <p class="ink-text">Try another name, or clear the filters.</p>
+              <div class="ink-empty-state-actions">
+                <!-- A link, so that it clears the address too, with or without a script. -->
+                <a class="ink-button" data-variant="quiet" href="members.html" id="clear">
+                  Clear filters
+                </a>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

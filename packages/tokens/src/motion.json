@@ -15,6 +15,21 @@
       "use": "Drawers and bottom sheets",
       "value": "300ms",
       "reduced": "0ms"
+    },
+    "spin": {
+      "use": "One turn of a spinner, again and again",
+      "value": "1000ms",
+      "reduced": "0ms"
+    },
+    "sweep": {
+      "use": "An indeterminate bar crossing its track, again and again",
+      "value": "1400ms",
+      "reduced": "0ms"
+    },
+    "pulse": {
+      "use": "A skeleton fading and coming back, again and again",
+      "value": "1500ms",
+      "reduced": "0ms"
     }
   }
 }

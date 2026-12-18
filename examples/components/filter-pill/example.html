@@ -1,0 +1,36 @@
+<form action="">
+  <button
+    type="button"
+    id="status-trigger"
+    class="ink-filter-pill"
+    popovertarget="status-filter"
+    aria-haspopup="dialog"
+    aria-expanded="false"
+  >
+    <span class="ink-filter-pill-label">Status</span>
+    <span class="ink-filter-pill-value">All</span>
+  </button>
+  <dialog
+    id="status-filter"
+    popover
+    class="ink-popover ink-filter-pill-panel"
+    aria-labelledby="status-trigger"
+  >
+    <fieldset class="ink-field" role="radiogroup">
+      <legend class="ink-field-label">Status</legend>
+      <div class="ink-choice">
+        <label class="ink-field-label" for="status-all">All</label>
+        <input class="ink-radio" type="radio" id="status-all" name="status" value="" checked />
+      </div>
+      <div class="ink-choice">
+        <label class="ink-field-label" for="status-paid">Paid</label>
+        <input class="ink-radio" type="radio" id="status-paid" name="status" value="paid" />
+      </div>
+      <div class="ink-choice">
+        <label class="ink-field-label" for="status-owing">Owing</label>
+        <input class="ink-radio" type="radio" id="status-owing" name="status" value="owing" />
+      </div>
+    </fieldset>
+    <button type="submit" class="ink-button">Apply</button>
+  </dialog>
+</form>

@@ -1,6 +1,17 @@
 import { DirectionProvider, useDirection } from "@base-ui/react/direction-provider";
 import { Tabs as Base } from "@base-ui/react/tabs";
-import { type ComponentProps, type ReactElement, useState } from "react";
+import {
+  type ComponentProps,
+  createContext,
+  type ReactElement,
+  useCallback,
+  useContext,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
+import { flushSync } from "react-dom";
+import { canBringForward } from "../../bring-forward.ts";
 import { classNames } from "../../class-names.ts";
 import type { Named } from "../../named.ts";
 
@@ -27,21 +38,50 @@ export type TabsProps = Omit<ComponentProps<"div">, "defaultValue" | "onChange">
     onValueChange?: (value: string) => void;
   };
 
+/** Shows a tab at once, before anything else happens: a form goes to a field in it next. */
+const Show = createContext<(value: string) => void>(() => {});
+
 /** Parts of one thing, shown one at a time. */
-export function Tabs({ onValueChange, className, ...props }: TabsProps): ReactElement {
+export function Tabs({
+  value,
+  defaultValue,
+  onValueChange,
+  className,
+  ...props
+}: TabsProps): ReactElement {
+  if (value === undefined && defaultValue === undefined) {
+    throw new Error("Tabs needs value or defaultValue, to say which tab is shown at the start");
+  }
   // The arrow keys follow the line as the page has it, so an app need not say it twice.
   const [direction, setDirection] = useState(useDirection());
+  // Kept here too where the app does not keep it, so that a form can bring a tab forward.
+  const [own, setOwn] = useState(defaultValue);
+  const shown = value ?? own;
+  const change = (next: string) => {
+    if (value === undefined) setOwn(next);
+    onValueChange?.(next);
+  };
+  const latest = useRef({ shown, change });
+  useLayoutEffect(() => {
+    latest.current = { shown, change };
+  });
+  const show = useCallback((next: string) => {
+    if (next !== latest.current.shown) flushSync(() => latest.current.change(next));
+  }, []);
   return (
     <DirectionProvider direction={direction}>
-      <Base.Root
-        {...props}
-        onFocusCapture={(event) => {
-          setDirection(getComputedStyle(event.currentTarget).direction === "rtl" ? "rtl" : "ltr");
-          props.onFocusCapture?.(event);
-        }}
-        onValueChange={onValueChange}
-        className={classNames("ink-tabs", className)}
-      />
+      <Show value={show}>
+        <Base.Root
+          {...props}
+          value={shown}
+          onFocusCapture={(event) => {
+            setDirection(getComputedStyle(event.currentTarget).direction === "rtl" ? "rtl" : "ltr");
+            props.onFocusCapture?.(event);
+          }}
+          onValueChange={(next) => change(String(next))}
+          className={classNames("ink-tabs", className)}
+        />
+      </Show>
     </DirectionProvider>
   );
 }
@@ -81,6 +121,24 @@ export interface TabPanelProps extends ComponentProps<"div"> {
 }
 
 /** What a tab shows. */
-export function TabPanel({ className, ...props }: TabPanelProps): ReactElement {
-  return <Base.Panel {...props} className={classNames("ink-tab-panel", className)} />;
+export function TabPanel({ className, ref, ...props }: TabPanelProps): ReactElement {
+  const show = useContext(Show);
+  const { value } = props;
+  const register = useCallback(
+    (panel: HTMLDivElement | null) => {
+      if (typeof ref === "function") ref(panel);
+      else if (ref) ref.current = panel;
+      if (!panel) return;
+      const forget = canBringForward(panel, () => show(value));
+      return () => {
+        forget();
+        if (typeof ref === "function") ref(null);
+        else if (ref) ref.current = null;
+      };
+    },
+    [ref, show, value],
+  );
+  return (
+    <Base.Panel {...props} ref={register} className={classNames("ink-tab-panel", className)} />
+  );
 }

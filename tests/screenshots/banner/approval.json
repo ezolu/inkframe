@@ -1,0 +1,26 @@
+{
+  "example-desktop-dark.png": {
+    "design": "awaiting design approval",
+    "sha256": "e15099669bc5c088b8463351922e4f116373e5012c9241cc7d26a121f654bc2b"
+  },
+  "example-desktop-light.png": {
+    "design": "awaiting design approval",
+    "sha256": "42218786018c43711510a008d5c1f53672a833604a2fa5f7b23a38bdf619f87d"
+  },
+  "example-phone-dark.png": {
+    "design": "awaiting design approval",
+    "sha256": "c25a5f969f971637c8f8ef0f4ef086d24f67c49cedb43e295d4ede4344f34d0b"
+  },
+  "example-phone-light.png": {
+    "design": "awaiting design approval",
+    "sha256": "d4b5a71abe74ae28819beae75d16642dfbdce193e7f1e5be7547ea52dbc66278"
+  },
+  "state-focus-dark.png": {
+    "design": "awaiting design approval",
+    "sha256": "b21a92bb2ba53656d3bf62f135d54696cbeebc19b533fe62f75dc8bee5547a00"
+  },
+  "state-focus-light.png": {
+    "design": "awaiting design approval",
+    "sha256": "c629dc19c8f5124588c51e716daa294565870144b30e6c51e15eed48caf784d7"
+  }
+}

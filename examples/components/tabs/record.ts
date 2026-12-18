@@ -125,7 +125,7 @@ export default {
   mistakes: [
     "Tabs that lead to other pages. Those are links: use a navigation.",
     "Steps that have to be done in order, or parts that a person has to compare. Put them under each other.",
-    "One form over several panels. What is wrong may be in one that is not shown.",
+    "One form over several panels without keepMounted on each TabPanel in React. What is not in the page is not sent.",
     "A panel that takes long to load. The arrow keys show every tab on their way.",
   ],
   examples: {
@@ -139,6 +139,18 @@ export default {
   - tab "Notes"
 - tabpanel "About":
   - paragraph: Four metres by one, in the sun from noon.`,
+    },
+    form: {
+      shows:
+        "One form over two panels. Sent with a field wrong in a panel that is not shown, it shows that panel and goes to the field",
+      tree: `
+- tablist "Bed 12":
+  - tab "About" [selected]
+  - tab "Watering"
+- tabpanel "About":
+  - text: Bed name
+  - textbox "Bed name" [required]: Bed 12
+- button "Save"`,
     },
   },
   text: {
@@ -179,6 +191,10 @@ export default {
       ar: "تبقى الزاوية البعيدة رطبة.",
       ur: "دور والا کونا گیلا رہتا ہے۔",
     },
+    "Bed name": { ar: "اسم الحوض", ur: "کیاری کا نام" },
+    "Litres each evening": { ar: "اللترات كل مساء", ur: "ہر شام کتنے لیٹر" },
+    "Say how many litres": { ar: "اذكر عدد اللترات", ur: "بتائیں کتنے لیٹر" },
+    Save: { ar: "حفظ", ur: "محفوظ کریں" },
     "Plan a drain": { ar: "التخطيط لمصرف", ur: "نکاسی کا منصوبہ بنائیں" },
   },
 } satisfies ComponentRecord;

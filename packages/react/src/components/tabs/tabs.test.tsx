@@ -32,3 +32,10 @@ test("the tab that is shown at the start has to be said, since a server cannot f
   expect(neither.props).not.toHaveProperty("defaultValue");
   expect(kept.props).toHaveProperty("value", "about");
 });
+
+test("tabs without the one shown at the start say so, rather than losing a tab later", () => {
+  // An app without types: the tabs would start with no tab kept, and a form that
+  // brings one forward would then turn them into tabs the app keeps.
+  const Untyped = Tabs as (props: object) => ReturnType<typeof Tabs>;
+  expect(() => renderToStaticMarkup(<Untyped />)).toThrow(/value or defaultValue/);
+});

@@ -1,0 +1,34 @@
+<button
+  type="button"
+  class="ink-button"
+  data-variant="quiet"
+  aria-haspopup="dialog"
+  aria-keyshortcuts="Control+K"
+  data-ink-opens="commands"
+>
+  Commands<kbd class="ink-command-palette-shortcut" aria-hidden="true">Ctrl+K</kbd>
+</button>
+<dialog
+  id="commands"
+  class="ink-dialog ink-command-palette"
+  aria-label="Commands"
+  data-ink-shortcut="Mod+K"
+>
+  <div class="ink-command-palette-body">
+    <div class="ink-combobox" data-inline>
+      <input
+        class="ink-input"
+        aria-label="Search commands"
+        list="command-options"
+        autocomplete="off"
+      />
+      <datalist id="command-options">
+        <option value="new-bed" label="New bed"></option>
+        <option value="sow" label="Sow seeds"></option>
+        <option value="water" label="Water every bed"></option>
+        <option value="harvest" label="Record a harvest"></option>
+        <option value="settings" label="Open settings"></option>
+      </datalist>
+    </div>
+  </div>
+</dialog>

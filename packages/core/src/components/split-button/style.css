@@ -1,0 +1,8 @@
+/* A button and the button of a menu of other ways to do it, joined in a button
+   group. The menu is outside the group, which takes its round ends from its first
+   and last child. */
+.ink-split-button {
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: top;
+}
