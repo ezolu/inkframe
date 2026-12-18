@@ -50,14 +50,14 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
-// Its button is a dialog's, which the dialog's script opens. This empties it first.
+// Its button is a dialog's. This opens it emptied first, before the dialog's script,
+// which then finds it open and leaves it. The click goes on to the app's own listeners.
 document.addEventListener(
   "click",
   (event) => {
     const trigger = (event.target as Element).closest?.("[data-ink-opens]");
     const dialog = trigger && document.getElementById(trigger.getAttribute("data-ink-opens")!);
     if (dialog instanceof HTMLDialogElement && dialog.matches(".ink-command-palette")) {
-      event.stopPropagation();
       openPalette(dialog, trigger);
     }
   },

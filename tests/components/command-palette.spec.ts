@@ -19,6 +19,17 @@ test("html: without data-ink-shortcut, the keys do nothing and the button still 
   await expect(page.getByRole("dialog", { name: "Commands" })).toBeVisible();
 });
 
+test("html: the app's own click on its button still comes", async ({ page }) => {
+  await openExample(page, "command-palette", "html");
+  const button = page.getByRole("button", { name: "Commands" });
+  await button.evaluate((element) =>
+    element.addEventListener("click", () => element.setAttribute("data-clicked", "")),
+  );
+  await button.click();
+  await expect(page.getByRole("dialog", { name: "Commands" })).toBeVisible();
+  await expect(button).toHaveAttribute("data-clicked", "");
+});
+
 for (const version of versions) {
   test(`${version}: it opens afresh, with nothing typed`, async ({ page }) => {
     await openExample(page, "command-palette", version);
