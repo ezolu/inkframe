@@ -7,6 +7,7 @@
 // A button with data-ink-toast, naming the id of a template that holds a toast, shows
 // that toast when it is pressed. For anything else the app calls showToast.
 import { announce } from "../../announce.ts";
+import { keepToastsOnTop } from "../../overlay.ts";
 
 /** Long enough to read a sentence or two, twice. */
 export const toastLasts = 6000;
@@ -31,6 +32,7 @@ export function keepToast(
   remove: () => void,
 ): { dismiss: () => void; stop: () => void } {
   const status = toast.dataset.status;
+  keepToastsOnTop();
   announce(
     [...toast.querySelectorAll(".ink-toast-title, .ink-toast-text")]
       .map((part) => part.textContent!.trim())
@@ -117,12 +119,16 @@ export function keepToast(
   return { dismiss, stop };
 }
 
-function toasterOf(page: Document): HTMLElement {
+/**
+ * The page's toaster, which is made if the page has none. It is the script's own, so
+ * that it can go into a dialog that opens, and React puts its toasts in it.
+ */
+export function toasterOf(page: Document, label = "Notifications"): HTMLElement {
   let toaster = page.querySelector<HTMLElement>(".ink-toaster");
   if (toaster) return toaster;
   toaster = page.createElement("section");
   toaster.className = "ink-toaster";
-  toaster.setAttribute("aria-label", "Notifications");
+  toaster.setAttribute("aria-label", label);
   page.body.append(toaster);
   return toaster;
 }

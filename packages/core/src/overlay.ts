@@ -29,7 +29,30 @@ export function openModal(
   returnFocus(dialog, trigger);
   const release = trapFocus(dialog);
   dialog.addEventListener("close", release, { once: true });
+  dialog.addEventListener("close", keepToastsOnTop, { once: true });
   dialog.showModal();
+  keepToastsOnTop();
+}
+
+/**
+ * Toasts stay where they can be seen, pressed and heard. While a dialog is open the
+ * page behind it cannot be used, so the toaster goes into the last dialog to open,
+ * and into the top layer as a popover, where the dialog does not clip it. It goes
+ * back to the page when the dialogs close. Call it when a toast is shown.
+ */
+export function keepToastsOnTop(): void {
+  const top = [...document.querySelectorAll("dialog:modal")].at(-1);
+  for (const toaster of document.querySelectorAll<HTMLElement>(".ink-toaster")) {
+    if (toaster.matches(":popover-open")) toaster.hidePopover();
+    if (!top) {
+      toaster.removeAttribute("popover");
+      if (toaster.parentElement?.closest("dialog")) document.body.append(toaster);
+      continue;
+    }
+    if (toaster.parentElement !== top) top.append(toaster);
+    toaster.popover = "manual";
+    toaster.showPopover();
+  }
 }
 
 /** What Tab stops at. */

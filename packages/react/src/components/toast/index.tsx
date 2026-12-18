@@ -1,4 +1,4 @@
-import { keepToast } from "@ezolu/inkframe/components/toast";
+import { keepToast, toasterOf } from "@ezolu/inkframe/components/toast";
 import {
   createContext,
   type ReactElement,
@@ -10,6 +10,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { createPortal } from "react-dom";
 import { XIcon } from "../../generated/icons/index.ts";
 import type { Status } from "../../status.tsx";
 import { StatusIcon } from "../../status.tsx";
@@ -102,18 +103,24 @@ export function Toaster({ label, children }: ToasterProps): ReactElement {
     [],
   );
   const value = useMemo(() => show, [show]);
+  // The region is there before any toast, as a screen reader expects.
+  useEffect(() => void toasterOf(document, label), [label]);
   return (
     <Show.Provider value={value}>
       {children}
-      <section className="ink-toaster" aria-label={label}>
-        {toasts.map(({ id, ...toast }) => (
-          <Toast
-            key={id}
-            {...toast}
-            onDismiss={() => setToasts((all) => all.filter((each) => each.id !== id))}
-          />
-        ))}
-      </section>
+      {/* In the script's toaster, which goes into a dialog while one is open, so that
+          its toasts can still be used. There are toasts only in a browser. */}
+      {toasts.length > 0 &&
+        createPortal(
+          toasts.map(({ id, ...toast }) => (
+            <Toast
+              key={id}
+              {...toast}
+              onDismiss={() => setToasts((all) => all.filter((each) => each.id !== id))}
+            />
+          )),
+          toasterOf(document, label),
+        )}
     </Show.Provider>
   );
 }

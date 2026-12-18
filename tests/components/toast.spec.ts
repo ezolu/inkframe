@@ -82,6 +82,28 @@ for (const version of versions) {
   });
 }
 
+test("over an open dialog a toast shows, works and is heard", async ({ page }) => {
+  await openExample(page, "toast", "html");
+  await page.evaluate(() => {
+    const dialog = document.createElement("dialog");
+    dialog.className = "ink-dialog";
+    dialog.setAttribute("aria-label", "Pages");
+    dialog.innerHTML = `<button type="button" class="ink-button" data-ink-toast="deleted">Delete this page</button>`;
+    document.body.append(dialog);
+    dialog.showModal();
+  });
+  await page.getByRole("button", { name: "Delete this page" }).click();
+  const toast = page.locator(".ink-toast");
+  await expect(toast).toBeVisible();
+  await expect(page.getByRole("status").filter({ hasText: "Page deleted" })).toHaveText(
+    "Page deleted. It stays in the bin for 30 days.",
+  );
+  // Nothing covers it: the pointer reaches it, and not the dialog's backdrop.
+  await page.getByRole("button", { name: "Undo" }).click();
+  await expect(toast).toHaveCount(0);
+  await expect(page.getByRole("dialog", { name: "Pages" })).toBeVisible();
+});
+
 test("on a phone a toast is clear of the dock", async ({ page }) => {
   await openExample(page, "app-frame", "html", { size: "phone" });
   await page.evaluate(() => {
