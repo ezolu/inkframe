@@ -35,6 +35,22 @@ test.each([
   ["a logo from any scheme", { name: "x", logo: "//cdn.test/a.svg" }, "logo", /itself/],
   ["data that is no image", { name: "x", logo: "data:text/html,hi" }, "logo", /itself/],
   [
+    "a logo that ends its line",
+    { name: "x", logo: "a.png\r} body{display:none} .x{" },
+    "logo",
+    /control/,
+  ],
+  ["a logo that ends its page", { name: "x", logo: "a.png\f} .x{" }, "logo", /control/],
+  ["a tab in a logo's slashes", { name: "x", logo: "/\t/cdn.test/a.svg" }, "logo", /control/],
+  ["a tab in a logo's scheme", { name: "x", logo: "ht\ttps://cdn.test/a.svg" }, "logo", /control/],
+  [
+    "a control character before a logo",
+    { name: "x", logo: "\u0001https://cdn.test/a.svg" },
+    "logo",
+    /control/,
+  ],
+  ["a new line in a logo's slashes", { name: "x", logo: "/\n/cdn.test/a.svg" }, "logo", /control/],
+  [
     "a font for nothing",
     { name: "x", fonts: { title: "A" } },
     "fonts.title",

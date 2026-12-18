@@ -166,8 +166,9 @@ function logoCss(logo: string | Pair): string {
   ].join("\n");
 }
 
+/** A new line of any kind would end the string, so those are written as numbers too. */
 const escaped = (address: string) =>
-  address.replace(/["\\<\n]/g, (sign) => `\\${sign.charCodeAt(0).toString(16)} `);
+  address.replace(/["\\<\n\r\f]/g, (sign) => `\\${sign.charCodeAt(0).toString(16)} `);
 
 /** Every shade of the app's colour in one appearance, around the colour itself. */
 function shades(primary: string, appearance: Appearance): Colours {
@@ -285,6 +286,9 @@ function accentProblem(value: unknown): string | undefined {
 
 function logoProblem(value: unknown): string | undefined {
   if (typeof value !== "string" || !value.trim()) return "Needs the address of an image file";
+  // A browser takes a tab or a new line out of an address, and others from its start:
+  // "/\t/cdn.test" is another site to it. A new line would also end the declaration.
+  if (/\p{Cc}/u.test(value)) return "Cannot have a control character in it";
   const elsewhere = /^\s*(?:[\\/]{2}|[a-z][a-z\d+.-]*:)/i.test(value);
   if (!elsewhere || /^data:image\//i.test(value)) return undefined;
   return "Needs a file that the app serves itself, or a data:image address";
