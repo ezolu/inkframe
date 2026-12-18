@@ -1,0 +1,51 @@
+/* Where a list would be when it could not be loaded. It is laid out as the empty
+   state is, in the colours of an error, with a way to try again. */
+.ink-error-state {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--ink-space-2);
+  padding: var(--ink-space-10) var(--ink-space-4);
+  border: var(--ink-border-fine) dashed var(--ink-color-border);
+  border-radius: var(--ink-radius-card);
+  text-align: center;
+}
+
+.ink-error-state > .ink-icon {
+  width: var(--ink-size-icon-comfortable);
+  height: var(--ink-size-icon-comfortable);
+  margin-block-end: var(--ink-space-2);
+  color: var(--ink-color-muted-foreground);
+}
+
+.ink-error-state > :is(.ink-heading, .ink-text) {
+  max-width: 32rem;
+  margin: 0;
+}
+
+.ink-error-state > .ink-text {
+  color: var(--ink-color-muted-foreground);
+}
+
+.ink-error-state-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--ink-space-2);
+  margin-block-start: var(--ink-space-3);
+}
+
+.ink-error-state {
+  border-style: solid;
+  border-color: var(--ink-color-error);
+  background: var(--ink-color-error-soft);
+}
+
+.ink-error-state > .ink-icon {
+  color: var(--ink-color-error);
+}
+
+.ink-error-state > .ink-text {
+  color: var(--ink-color-foreground);
+}
