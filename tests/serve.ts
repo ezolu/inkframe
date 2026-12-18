@@ -1,6 +1,6 @@
 // Serves the built examples, and the catalogue beside them, the files as they
 // are: make examples PORT=4173
-import { createReadStream, existsSync, mkdtempSync, statSync } from "node:fs";
+import { createReadStream, existsSync, mkdtempSync, rmSync, statSync } from "node:fs";
 import { createServer, type Server } from "node:http";
 import { tmpdir } from "node:os";
 import { extname, join, normalize } from "node:path";
@@ -56,8 +56,11 @@ if (import.meta.main) {
   const port = Number(process.env.PORT || 4173);
   // Built by make build, from this checkout.
   const catalogue = fileURLToPath(new URL("../apps/docs/dist/", import.meta.url));
-  // Outside the clone, which the browser checks may only read.
-  const releases = join(mkdtempSync(join(tmpdir(), "inkframe-releases-")), "site");
+  // Outside the clone, which the browser checks may only read, and taken away again.
+  const aside = mkdtempSync(join(tmpdir(), "inkframe-releases-"));
+  const releases = join(aside, "site");
+  process.once("exit", () => rmSync(aside, { recursive: true, force: true }));
+  for (const signal of ["SIGINT", "SIGTERM"] as const) process.once(signal, () => process.exit());
   if (existsSync(join(catalogue, "catalogue.json"))) sampleReleases(catalogue, releases);
   siteServer(fileURLToPath(new URL("dist/site/", import.meta.url)), {
     catalogue,
