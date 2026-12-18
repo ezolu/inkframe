@@ -1,0 +1,12 @@
+/* An icon button that copies. It shows a tick for a moment once it has. */
+.ink-copy-button .ink-copy-button-done {
+  display: none;
+}
+
+.ink-copy-button[data-copied=""] .ink-copy-button-done {
+  display: inline-block;
+}
+
+.ink-copy-button[data-copied=""] .ink-copy-button-copy {
+  display: none;
+}

@@ -1,0 +1,55 @@
+/* Lines of code, such as a command or a file. They run from left to right in every
+   language, and a long line scrolls inside the block, by keyboard too, instead of
+   widening the page. A copy button sits at its end. */
+.ink-code-block {
+  position: relative;
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  border: 1px solid var(--ink-color-border);
+  border-radius: var(--ink-radius-input);
+  background: var(--ink-color-muted);
+  color: var(--ink-color-foreground);
+  /* The button stays at the end of the code, which runs from left to right. */
+  direction: ltr;
+}
+
+.ink-code-block > pre {
+  box-sizing: border-box;
+  margin: 0;
+  padding: var(--ink-space-3) var(--ink-space-4);
+  overflow-x: auto;
+  border-radius: inherit;
+  font-family: var(--ink-font-code);
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 400;
+  letter-spacing: normal;
+  white-space: pre;
+  text-align: start;
+  direction: ltr;
+  unicode-bidi: isolate;
+  tab-size: 2;
+  user-select: text;
+}
+
+.ink-code-block > pre:focus-visible {
+  outline: var(--ink-border-focus) solid var(--ink-color-ring);
+  outline-offset: var(--ink-border-focus);
+}
+
+.ink-code-block > pre > code {
+  font: inherit;
+}
+
+/* Room at the end of the lines for the button. */
+.ink-code-block:has(> .ink-copy-button) > pre {
+  padding-inline-end: calc(var(--ink-size-icon-compact) + var(--ink-space-4));
+}
+
+.ink-code-block > .ink-copy-button {
+  position: absolute;
+  inset-block-start: var(--ink-space-1-5);
+  inset-inline-end: var(--ink-space-1-5);
+}
