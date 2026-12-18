@@ -102,21 +102,21 @@ export default {
 - list:
   - listitem:
     - text: lease-2026.pdf Waiting
-    - button "Remove lease-2026.pdf"
+    - button "Remove lease-2026.pdf": Remove
   - listitem:
     - text: floor-plan.png Uploading
     - progressbar "floor-plan.png"
-    - button "Remove floor-plan.png"
+    - button "Remove floor-plan.png": Remove
   - listitem:
     - text: insurance.pdf Uploaded
-    - button "Remove insurance.pdf"
+    - button "Remove insurance.pdf": Remove
   - listitem:
     - text: site-video.mov Choose a PDF or PNG of up to 2 MB
-    - button "Remove site-video.mov"
+    - button "Remove site-video.mov": Remove
   - listitem:
     - text: invoice-march.pdf The connection was lost
-    - button "Retry invoice-march.pdf"
-    - button "Remove invoice-march.pdf"`,
+    - button "Retry invoice-march.pdf": Retry
+    - button "Remove invoice-march.pdf": Remove`,
     },
   },
   text: {
