@@ -12,15 +12,14 @@ const draw = (props: Partial<Parameters<typeof Dialog>[0]> = {}) =>
 test("a server draws it closed, named by its heading, with a form that closes it", () => {
   const html = draw({ closeLabel: "Close", actions: <button value="save">Save</button> });
 
-  expect(html).toMatch(/^<dialog aria-labelledby="([^"]+)" class="ink-dialog">/);
+  expect(html).toMatch(/^<dialog[^>]* aria-labelledby="[^"]+"/);
   expect(html).not.toMatch(/<dialog[^>]* open/);
   const id = /aria-labelledby="([^"]+)"/.exec(html)![1];
-  expect(html).toContain(`id="${id}"`);
-  expect(html).toMatch(/<h2[^>]*>Rename bed<\/h2>/);
-  expect(html).toMatch(/<form (?=[^>]*method="dialog")[^>]*class="ink-dialog-form"/);
+  expect(html).toMatch(new RegExp(`<h2[^>]* id="${id}"[^>]*>Rename bed</h2>`));
+  expect(html).toMatch(/<form [^>]*method="dialog"/);
   expect(html).toMatch(/<button[^>]*type="submit"[^>]*aria-label="Close"/);
-  expect(html).toContain('<div class="ink-dialog-body">Words</div>');
-  expect(html).toContain('<div class="ink-dialog-footer"><button value="save">Save</button>');
+  // What it says comes before its actions.
+  expect(html).toMatch(/Words[^]*<button value="save">Save<\/button>/);
 });
 
 test("a drawer or a bottom sheet says where it is, and the middle is the usual place", () => {

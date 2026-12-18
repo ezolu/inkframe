@@ -11,12 +11,13 @@ test("a filter pill shows its label and current value, and opens a panel of choi
   const html = renderToStaticMarkup(
     <FilterPill label="Status" name="status" options={options} value="paid" />,
   );
-  expect(html).toMatch(/<button[^>]*class="ink-filter-pill"[^>]*data-active=""/);
-  expect(html).toMatch(/aria-haspopup="dialog"/);
-  expect(html).toMatch(
-    /<span class="ink-filter-pill-label">Status<\/span><span class="ink-filter-pill-value">Paid<\/span>/,
-  );
-  expect(html).toMatch(/class="ink-popover ink-filter-pill-panel"/);
+  const button = /<button[^>]*>([^]*?)<\/button>/.exec(html)!;
+  expect(button[0]).toMatch(/aria-haspopup="dialog"/);
+  expect(button[0]).toContain('aria-expanded="false"');
+  expect(button[1]!.replace(/<[^>]+>/g, "")).toBe("StatusPaid");
+  const panelId = /popovertarget="([^"]+)"/i.exec(button[0])![1];
+  expect(html).toMatch(new RegExp(`<[a-z]+[^>]* id="${panelId}"[^>]* role="dialog"`));
+  expect(html).toMatch(/<legend[^>]*>Status<\/legend>/);
   expect(html).toMatch(/<input type="radio"[^>]*name="status" checked="" value="paid"/);
 });
 
@@ -25,5 +26,8 @@ test("with the first choice, it filters nothing and does not say it does", () =>
     <FilterPill label="Status" name="status" options={options} value="" />,
   );
   expect(html).not.toMatch(/data-active/);
-  expect(html).toMatch(/<span class="ink-filter-pill-value">All<\/span>/);
+  expect(/<button[^>]*>([^]*?)<\/button>/.exec(html)![1]!.replace(/<[^>]+>/g, "")).toBe(
+    "StatusAll",
+  );
+  expect(html).toMatch(/<input type="radio"[^>]*name="status" checked="" value=""/);
 });

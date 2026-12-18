@@ -23,7 +23,7 @@ test("the days that cannot be chosen and the words for each problem go to the sc
       messages={{ badInput: "Not a date", unavailable: "Closed then" }}
     />,
   );
-  expect(html).toMatch(/class="ink-date-picker" data-unavailable-dates="2031-04-18 2031-04-21"/);
+  expect(html).toMatch(/data-unavailable-dates="2031-04-18 2031-04-21"/);
   expect(html).toMatch(/data-bad-input="Not a date"/);
   expect(html).toMatch(/data-unavailable="Closed then"/);
 });

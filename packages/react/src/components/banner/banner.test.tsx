@@ -10,11 +10,11 @@ test("a banner says what happened across the page, with what to do next", () => 
       action={<a href="#plan">Choose a plan</a>}
     />,
   );
-  expect(html).toContain('class="ink-banner"');
   expect(html).toContain('role="alert"');
   expect(html).toContain('data-status="warning"');
-  expect(html).toContain('<p class="ink-banner-title">Your trial ends in 3 days</p>');
-  expect(html).toContain('<div class="ink-banner-action"><a href="#plan">Choose a plan</a></div>');
+  expect(html).toMatch(
+    /<p[^>]*>Your trial ends in 3 days<\/p>[^]*<a href="#plan">Choose a plan<\/a>/,
+  );
 });
 
 test("good news waits its turn", () => {

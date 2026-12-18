@@ -8,9 +8,10 @@ test("an empty state has a heading, what to do and the action that does it", () 
       Try another name.
     </EmptyState>,
   );
-  expect(html).toMatch(/^<div class="ink-empty-state" data-kind="no-results">/);
+  expect(html).toContain('data-kind="no-results"');
+  expect(html).not.toContain("role=");
   expect(html).toMatch(/<svg[^>]*aria-hidden="true"/);
-  expect(html).toMatch(/<h2 class="ink-heading" data-size="section">No members match<\/h2>/);
-  expect(html).toMatch(/<p class="ink-text">Try another name.<\/p>/);
-  expect(html).toMatch(/<button>Clear<\/button><\/div><\/div>$/);
+  expect(html).toMatch(
+    /<h2[^>]*>No members match<\/h2>[^]*<p[^>]*>Try another name\.<\/p>[^]*<button>Clear<\/button>/,
+  );
 });

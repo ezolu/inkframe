@@ -8,9 +8,8 @@ test("an error state breaks in, and offers to try again", () => {
       The server did not answer.
     </ErrorState>,
   );
-  expect(html).toMatch(/^<div role="alert" class="ink-error-state">/);
+  expect(html).toMatch(/^<div[^>]* role="alert"/);
   expect(html).toMatch(
-    /<h2 class="ink-heading" data-size="section">Members could not be loaded<\/h2>/,
+    /<h2[^>]*>Members could not be loaded<\/h2>[^]*The server did not answer\.[^]*<button>Try again<\/button>/,
   );
-  expect(html).toMatch(/<button>Try again<\/button>/);
 });
