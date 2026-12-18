@@ -13,6 +13,7 @@ import {
   versions,
 } from "../support/example.ts";
 import { Picture, renderedColours } from "../support/pixels.ts";
+import { rebuiltReact, serveReact, type ThemeFiles } from "../support/rebuilt.ts";
 
 const builder = "/catalogue/?theme";
 const file = (name: string) => new URL(`../../examples/theme/${name}`, import.meta.url);
@@ -73,7 +74,7 @@ async function saved(download: Promise<Download>): Promise<string> {
   return readFileSync((await (await download).path())!, "utf8");
 }
 
-async function exportTheme(page: Page): Promise<{ json: string; css: string }> {
+async function exportTheme(page: Page): Promise<ThemeFiles> {
   const take = (name: string) => {
     const download = page.waitForEvent("download");
     return page
@@ -85,8 +86,7 @@ async function exportTheme(page: Page): Promise<{ json: string; css: string }> {
 }
 
 /** Gives the example app the exported theme in place of its own, as its maker would. */
-async function wear(page: Page, version: string, theme: { json: string; css: string }) {
-  const { name } = JSON.parse(theme.json) as { name: string };
+async function wear(page: Page, version: string, theme: ThemeFiles): Promise<() => void> {
   if (version === "html") {
     // The HTML app loads theme.css, and takes its name from theme.json.
     await page.route(/\/html\/theme\/theme\.css$/, (route) =>
@@ -95,28 +95,12 @@ async function wear(page: Page, version: string, theme: { json: string; css: str
     await page.route(/\/html\/theme\/theme\.json$/, (route) =>
       route.fulfill({ contentType: "application/json", body: theme.json }),
     );
-    return;
+    return () => {};
   }
-  // The React app's build puts theme.css in its own styles, and theme.json in its script.
-  // Built again, it would have the exported ones there instead: here its own logo rules
-  // are taken out of its styles, and the exported styles come after the rest.
-  await page.route(/\/react\/[^/]*\.html$/, async (route) => {
-    const body = await (await route.fetch()).text();
-    await route.fulfill({
-      contentType: "text/html",
-      body: body.replace("</body>", () => `<style>${theme.css}</style></body>`),
-    });
-  });
-  await page.route(/\/react\/assets\/.*\.(?:css|js)$/, async (route) => {
-    const body = await (await route.fetch()).text();
-    const css = route.request().url().endsWith(".css");
-    await route.fulfill({
-      contentType: css ? "text/css" : "text/javascript",
-      body: css
-        ? body.replaceAll(/[^{}]*\.ink-app-name-logo[^{}]*\{[^{}]*background-image[^{}]*\}/g, "")
-        : body.replaceAll(/(name"?:\s*["'`])Tansy Lane/g, `$1${name}`),
-    });
-  });
+  // The React app's build puts both in itself, so it is built again with them.
+  const { folder, remove } = await rebuiltReact(theme);
+  await serveReact(page, folder);
+  return remove;
 }
 
 /** Every request the page makes, to show that nothing chosen leaves the browser. */
@@ -152,6 +136,9 @@ test("a theme is built, exported, and worn by both apps as the preview showed it
   expect(shown.get("light")!.heading).toMatch(/^system-ui/);
   // The designer's logo for a dark ground, since the navigation is ink in both.
   expect(shown.get("light")!.logo).toBe(0xc7d2fe);
+  // And the one for a light ground where the name is on the page's own ground.
+  const entry = preview(page, "Signing in, on the page's own ground", "light");
+  expect(await centre(entry.locator(".ink-app-name-logo").first())).toBe(0x4f46e5);
 
   const theme = await exportTheme(page);
   expect(JSON.parse(theme.json)).toMatchObject({
@@ -168,7 +155,7 @@ test("a theme is built, exported, and worn by both apps as the preview showed it
   }
 
   for (const version of versions) {
-    await wear(page, version, theme);
+    const remove = await wear(page, version, theme);
     for (const appearance of appearances) {
       await setAppearance(page, appearance);
       await page.goto(`/${version}/index.html`);
@@ -178,6 +165,7 @@ test("a theme is built, exported, and worn by both apps as the preview showed it
         .toEqual(shown.get(appearance));
     }
     await page.unrouteAll();
+    remove();
   }
 });
 
