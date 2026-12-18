@@ -1,5 +1,11 @@
 import { expect, test } from "vite-plus/test";
-import { conditionsOf, previewAddress, shownBy, withConditions } from "./preview-address.ts";
+import {
+  conditionsOf,
+  editedKey,
+  previewAddress,
+  shownBy,
+  withConditions,
+} from "./preview-address.ts";
 
 test("a page without settings shows previews as a new visitor has them", () => {
   expect(conditionsOf("?component=button")).toEqual({
@@ -96,4 +102,10 @@ test("a frame told nothing more shows the example as it is", () => {
     language: "en",
     long: false,
   });
+});
+
+test("an example edited in one release waits for that release's frames alone", () => {
+  const shown = { name: "button", example: "example", version: "html" } as const;
+  expect(editedKey(shown, "1.0.0")).not.toBe(editedKey(shown, "1.1.0"));
+  expect(editedKey(shown, "1.0.0")).toBe(editedKey({ ...shown }, "1.0.0"));
 });

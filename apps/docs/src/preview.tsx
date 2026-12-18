@@ -6,7 +6,7 @@
 import type { ComponentType } from "react";
 import { createRoot } from "react-dom/client";
 import { translate } from "../../../tests/support/translate.ts";
-import { recordOf } from "./catalogue.ts";
+import { recordOf, release } from "./catalogue.ts";
 import { editedKey, shownBy } from "./preview-address.ts";
 import "./preview.css";
 
@@ -23,7 +23,8 @@ const scripts = import.meta.glob("../../../packages/core/src/components/*/script
 
 const shown = shownBy(location.search);
 const file = `${components}/${shown.name}/${shown.example}.${shown.version === "html" ? "html" : "tsx"}`;
-const edited = sessionStorage.getItem(editedKey(shown));
+// A state is brought about as the checks do it, in the example as it was tested.
+const edited = shown.state ? null : sessionStorage.getItem(editedKey(shown, release));
 const record = recordOf(shown.name);
 const state = record?.states.find(({ name }) => name === shown.state);
 
@@ -35,8 +36,12 @@ try {
     await showReact(edited === null ? (await load(reactExamples)).default : await compile(edited));
   if (state?.do) {
     const { act, moment } = await import("./act.ts");
-    // React draws the example a moment after it starts.
-    while (document.querySelector("#root")?.childElementCount === 0) await moment();
+    // React draws the example a moment after it starts, if it draws anything.
+    const drawing = Date.now();
+    while (document.querySelector("#root")?.childElementCount === 0) {
+      if (Date.now() - drawing > 2000) throw new Error("The example shows nothing to act on");
+      await moment();
+    }
     await document.fonts.ready;
     await moment();
     await act(state.do);

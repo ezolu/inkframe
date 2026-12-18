@@ -114,12 +114,12 @@ export function shownBy(search: string): Shown {
 
 /**
  * Where an example that the reader has changed waits for its frame, in this tab
- * alone. Without it, the frame shows the example as it was tested.
+ * alone, for the release it was changed in: the releases of a site share the tab.
+ * Without it, the frame shows the example as it was tested.
  */
-export function editedKey({
-  name,
-  example,
-  version,
-}: Pick<Shown, "name" | "example" | "version">): string {
-  return `ink-catalogue-edited:${name}/${example}.${version}`;
+export function editedKey(
+  { name, example, version }: Pick<Shown, "name" | "example" | "version">,
+  release: string,
+): string {
+  return `ink-catalogue-edited:${release}:${name}/${example}.${version}`;
 }

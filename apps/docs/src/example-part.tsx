@@ -13,7 +13,7 @@ import {
   Textarea,
 } from "@ezolu/inkframe-react";
 import { type ReactElement, useEffect, useId, useRef, useState } from "react";
-import type { GeneratedRecord } from "./catalogue.ts";
+import { type GeneratedRecord, release } from "./catalogue.ts";
 import {
   type Conditions,
   editedKey,
@@ -87,7 +87,7 @@ interface VersionProps {
 }
 
 function Version({ shown, tested, width, fillsScreen }: VersionProps): ReactElement {
-  const key = editedKey(shown);
+  const key = editedKey(shown, release);
   const [source, setSource] = useState(() => sessionStorage.getItem(key) ?? tested);
   const [shownSource, setShownSource] = useState(source);
   const name = names[shown.version];

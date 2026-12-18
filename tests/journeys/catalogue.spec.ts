@@ -130,6 +130,11 @@ for (const version of ["HTML", "React"]) {
     const editor = part.getByRole("textbox", { name: `The ${version}` });
     await editor.fill((await editor.inputValue()).replace("Save changes", "Send it now"));
     await expect(preview.getByRole("button", { name: "Send it now" })).toBeVisible();
+    // A state is brought about in the example as the checks run it, edited or not.
+    const hover = tab.locator(`iframe[title="Preview of hover, in ${version}"]`);
+    await hover.scrollIntoViewIfNeeded();
+    await expect(hover.contentFrame().getByRole("button", { name: "Save changes" })).toBeVisible();
+    await part.scrollIntoViewIfNeeded();
 
     await editor.fill(`${await editor.inputValue()}<`);
     await expect(preview.getByRole("alert")).toBeVisible();
