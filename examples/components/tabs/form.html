@@ -1,0 +1,28 @@
+<form style="display: grid; gap: 16px; max-width: 400px">
+  <div class="ink-tabs">
+    <div role="group" aria-label="Bed 12" class="ink-tab-list">
+      <a class="ink-tab" href="#bed-about">About</a>
+      <a class="ink-tab" href="#bed-watering">Watering</a>
+    </div>
+    <section id="bed-about" class="ink-tab-panel">
+      <div class="ink-field">
+        <label class="ink-field-label" for="bed-name">Bed name</label>
+        <input class="ink-input" id="bed-name" name="bed-name" value="Bed 12" required />
+      </div>
+    </section>
+    <section id="bed-watering" class="ink-tab-panel">
+      <div class="ink-field">
+        <label class="ink-field-label" for="litres">Litres each evening</label>
+        <input
+          class="ink-input"
+          id="litres"
+          name="litres"
+          type="number"
+          required
+          data-value-missing="Say how many litres"
+        />
+      </div>
+    </section>
+  </div>
+  <button type="submit" class="ink-button">Save</button>
+</form>

@@ -12,6 +12,22 @@ const isWhole = (tab: Locator) =>
   });
 
 for (const version of versions) {
+  test(`${version}: a form shows the tab of a field that is wrong, and goes to it`, async ({
+    page,
+  }) => {
+    await openExample(page, "tabs", version, { example: "form" });
+    await expect(page.getByRole("tab", { name: "About" })).toHaveAttribute("aria-selected", "true");
+
+    await page.getByRole("button", { name: "Save" }).click();
+
+    await expect(page.getByRole("tab", { name: "Watering" })).toHaveAttribute(
+      "aria-selected",
+      "true",
+    );
+    await expect(page.getByRole("alert")).toHaveText("Say how many litres");
+    await expect(page.getByRole("spinbutton", { name: "Litres each evening" })).toBeFocused();
+  });
+
   test(`${version}: the arrow keys follow the direction of the line`, async ({ page }) => {
     for (const language of ["ar", "ur"] as const) {
       await openExample(page, "tabs", version, { language });

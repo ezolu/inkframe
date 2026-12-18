@@ -1,0 +1,42 @@
+/* Keys to press together, each drawn as a key. */
+.ink-shortcut {
+  display: inline-flex;
+  gap: var(--ink-space-1);
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  font: inherit;
+  direction: ltr;
+  unicode-bidi: isolate;
+  vertical-align: baseline;
+}
+
+.ink-shortcut-key {
+  box-sizing: border-box;
+  display: inline-block;
+  min-width: 20px;
+  margin: 0;
+  padding: 0 var(--ink-space-1-5);
+  border: 1px solid var(--ink-color-border);
+  border-block-end-width: 2px;
+  border-radius: var(--ink-space-1);
+  background: var(--ink-color-background);
+  color: var(--ink-color-foreground);
+  font-family: var(--ink-font-body);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  letter-spacing: normal;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* Said, and not seen: the symbol beside it is seen. */
+.ink-shortcut-said {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
