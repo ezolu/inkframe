@@ -23,6 +23,10 @@ What is new, in HTML and in React alike:
 - The dock's More: a button at its end that opens a menu of links to the sections that do not fit.
 - Motion tokens for what loops: `--ink-motion-spin`, `--ink-motion-sweep` and `--ink-motion-pulse`, which are `0ms` under reduced motion like the others.
 
+What an app has to know:
+
+- React `Tabs` without `value` or `defaultValue` now throws, naming them. It showed the first tab before, as long as nothing brought another forward; a `Form` now does.
+
 ## 0.2.0
 
 The first version, and a private one: nothing is published.

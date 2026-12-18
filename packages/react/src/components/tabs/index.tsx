@@ -49,6 +49,9 @@ export function Tabs({
   className,
   ...props
 }: TabsProps): ReactElement {
+  if (value === undefined && defaultValue === undefined) {
+    throw new Error("Tabs needs value or defaultValue, to say which tab is shown at the start");
+  }
   // The arrow keys follow the line as the page has it, so an app need not say it twice.
   const [direction, setDirection] = useState(useDirection());
   // Kept here too where the app does not keep it, so that a form can bring a tab forward.
