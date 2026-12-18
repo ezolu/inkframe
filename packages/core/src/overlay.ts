@@ -113,3 +113,39 @@ export function requireChoice(dialog: HTMLDialogElement): () => void {
     dialog.removeEventListener("keydown", escape);
   };
 }
+
+/**
+ * Below the width at which the Ink Frame turns into its phone layout, an overlay that
+ * is beside its button on a wider screen comes up from the bottom as a sheet instead.
+ */
+export const narrowScreen = "(width < 768px)";
+
+/**
+ * Opens a dialog that is a popover beside `trigger` on a wide screen as a bottom
+ * sheet: over the page, with the focus held in it, as openModal() does. The trigger
+ * says it is open until it closes, and a tap on the page around it closes it, as a
+ * click outside closes the popover.
+ */
+export function openSheet(dialog: HTMLDialogElement, trigger: HTMLElement): void {
+  if (dialog.open) return;
+  if (dialog.matches(":popover-open")) dialog.hidePopover();
+  const outside = (event: MouseEvent) => {
+    if (event.target !== dialog) return;
+    const box = dialog.getBoundingClientRect();
+    const inside =
+      event.clientX >= box.left &&
+      event.clientX <= box.right &&
+      event.clientY >= box.top &&
+      event.clientY <= box.bottom;
+    // A key that clicks a button has no place on the screen.
+    if (!inside && event.detail > 0) dialog.close();
+  };
+  const closed = () => {
+    dialog.removeEventListener("click", outside);
+    if (trigger.hasAttribute("aria-expanded")) trigger.setAttribute("aria-expanded", "false");
+  };
+  dialog.addEventListener("click", outside);
+  dialog.addEventListener("close", closed, { once: true });
+  if (trigger.hasAttribute("aria-expanded")) trigger.setAttribute("aria-expanded", "true");
+  openModal(dialog, trigger);
+}

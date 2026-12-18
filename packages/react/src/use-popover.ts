@@ -6,17 +6,17 @@ import { followToggle, type Placing } from "./generated/anchor.ts";
  * is `triggerRef`: kept beside it, with the focus given back to it, as the HTML
  * scripts do. `opened` runs once it is open.
  */
-export function usePopover(
+export function usePopover<Popover extends HTMLElement = HTMLDivElement>(
   placing: Placing,
   onOpenChange?: (open: boolean) => void,
-  opened?: (popover: HTMLDivElement) => void,
+  opened?: (popover: Popover) => void,
 ): {
-  ref: RefObject<HTMLDivElement | null>;
+  ref: RefObject<Popover | null>;
   triggerRef: RefObject<HTMLElement | null>;
   id: string;
   open: boolean;
 } {
-  const ref = useRef<HTMLDivElement>(null);
+  const ref = useRef<Popover>(null);
   const triggerRef = useRef<HTMLElement>(null);
   const id = useId();
   const [open, setOpen] = useState(false);

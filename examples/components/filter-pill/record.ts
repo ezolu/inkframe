@@ -2,6 +2,7 @@ import type { ComponentRecord, Part } from "../../component-record.ts";
 
 const pill: Part = { role: "button", name: "Status: All" };
 const paid: Part = { role: "radio", name: "Paid" };
+const all: Part = { role: "radio", name: "All" };
 
 const open = `
 - 'button "Status: All" [expanded]'
@@ -73,7 +74,8 @@ export default {
     {
       name: "sheet",
       size: "phone",
-      means: "On a phone, its choices in a sheet from the bottom",
+      means:
+        "Below 768px, its choices in a sheet from the bottom, over the page, which holds the focus until it closes",
       do: [{ click: pill }],
     },
   ],
@@ -81,8 +83,8 @@ export default {
     {
       keys: "Enter",
       from: pill,
-      does: "Opens its choices, which say what the pill does",
-      then: { focus: pill, tree: open },
+      does: "Opens its choices, at the one that is made",
+      then: { focus: all, tree: open },
     },
     {
       keys: "Escape",
@@ -101,6 +103,7 @@ export default {
     },
   ],
   accessibility: [
+    "Its panel is a dialog, which opens at the choice that is made. Below 768px it is a sheet over the page, and Tab stays in it until Escape, Apply or a tap outside closes it.",
     "Its name is what it filters by and the choice, such as Status: Paid, so it says what the list shows without being opened.",
     "The choices are the browser's own radios, in a group named after the filter.",
     "Say how many results there are once the list changes, with announce(), and leave the focus where it is.",

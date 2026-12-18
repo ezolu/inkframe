@@ -16,7 +16,9 @@ test("a filter pill shows its label and current value, and opens a panel of choi
   expect(button[0]).toContain('aria-expanded="false"');
   expect(button[1]!.replace(/<[^>]+>/g, "")).toBe("StatusPaid");
   const panelId = /popovertarget="([^"]+)"/i.exec(button[0])![1];
-  expect(html).toMatch(new RegExp(`<[a-z]+[^>]* id="${panelId}"[^>]* role="dialog"`));
+  // A dialog, which a phone opens as a sheet over the page.
+  expect(html).toMatch(new RegExp(`<dialog[^>]* id="${panelId}"[^>]* popover="auto"`));
+  expect(html).not.toMatch(/<dialog[^>]* open/);
   expect(html).toMatch(/<legend[^>]*>Status<\/legend>/);
   expect(html).toMatch(/<input type="radio"[^>]*name="status" checked="" value="paid"/);
 });

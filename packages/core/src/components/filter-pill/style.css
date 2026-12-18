@@ -57,8 +57,10 @@
   color: inherit;
 }
 
+/* Not while its choices are open: under a sheet the page cannot be pointed at, and
+   a browser may keep the hover of the last pointer there. */
 @media (hover: hover) {
-  .ink-filter-pill:hover {
+  .ink-filter-pill:hover:not([aria-expanded="true"]) {
     border-color: var(--ink-color-foreground);
   }
 }
@@ -76,18 +78,47 @@
   margin-block-start: var(--ink-space-4);
 }
 
-/* On a phone, a sheet along the bottom of the screen, which a thumb reaches. */
-@media (max-width: 40rem) {
-  .ink-filter-pill-panel.ink-popover {
+/* A panel that is a <dialog> is shown by its popover beside the pill too, which a
+   dialog that is not open would hide. */
+.ink-filter-pill-panel:popover-open {
+  display: block;
+}
+
+/* On a phone, a sheet along the bottom of the screen, which a thumb reaches: over
+   the page, which waits behind a scrim, when the script opens it as a dialog
+   (:modal), and pinned to the bottom when there is no script to. */
+@media (width < 768px) {
+  .ink-filter-pill-panel.ink-popover:is(:popover-open, :modal) {
     inset: auto 0 0;
     translate: 0 0;
     inline-size: 100%;
     max-inline-size: 100%;
     max-block-size: calc(100dvh - var(--ink-space-12));
+    margin: 0;
     padding-block-end: max(var(--ink-space-6), env(safe-area-inset-bottom));
     border-block-end: 0;
     border-radius: var(--ink-radius-sheet) var(--ink-radius-sheet) 0 0;
   }
+}
+
+.ink-filter-pill-panel:modal {
+  display: block;
+  opacity: 1;
+  transition:
+    translate var(--ink-motion-drawer),
+    overlay var(--ink-motion-drawer) allow-discrete,
+    display var(--ink-motion-drawer) allow-discrete;
+}
+
+@starting-style {
+  .ink-filter-pill-panel:modal {
+    translate: 0 100%;
+  }
+}
+
+/* Only the sheet dims the page: the popover beside the pill leaves it as it is. */
+.ink-filter-pill-panel:modal::backdrop {
+  background: var(--ink-color-scrim);
 }
 
 @media (forced-colors: active) {

@@ -1,5 +1,6 @@
-import { type ReactElement, type ReactNode, useState } from "react";
+import { type ReactElement, type ReactNode, useEffect, useState } from "react";
 import { classNames } from "../../class-names.ts";
+import { narrowScreen, openSheet } from "../../generated/overlay.ts";
 import { usePopover } from "../../use-popover.ts";
 
 export interface FilterOption {
@@ -24,6 +25,13 @@ export interface FilterPillProps {
   className?: string;
 }
 
+function focusChoice(panel: HTMLElement): void {
+  const radio = "input[type=radio]";
+  (
+    panel.querySelector<HTMLElement>(`${radio}:checked`) ?? panel.querySelector<HTMLElement>(radio)
+  )?.focus();
+}
+
 /**
  * A button that shows what a list is filtered by, and opens its choices: beside it
  * on a wide screen, and as a sheet from the bottom on a phone.
@@ -38,7 +46,19 @@ export function FilterPill({
   children,
   className,
 }: FilterPillProps): ReactElement {
-  const { ref, id, open } = usePopover({ side: "below" });
+  const { ref, triggerRef, id, open } = usePopover<HTMLDialogElement>(
+    { side: "below" },
+    undefined,
+    // At the choice that is made, as Tab into the group would, and not at the first.
+    focusChoice,
+  );
+  const [sheet, setSheet] = useState(false);
+  useEffect(() => {
+    const panel = ref.current!;
+    const closed = () => setSheet(false);
+    panel.addEventListener("close", closed);
+    return () => panel.removeEventListener("close", closed);
+  }, [ref]);
   const [own, setOwn] = useState(defaultValue);
   const chosen = value ?? own;
   const shown = options.find((option) => option.value === chosen) ?? options[0];
@@ -47,21 +67,29 @@ export function FilterPill({
     <>
       <button
         type="button"
+        ref={triggerRef as React.Ref<HTMLButtonElement>}
         id={triggerId}
         className={classNames("ink-filter-pill", className)}
         data-active={chosen !== options[0]?.value ? "" : undefined}
         popoverTarget={id}
         aria-haspopup="dialog"
-        aria-expanded={open}
+        aria-expanded={open || sheet}
+        onClick={(event) => {
+          // On a phone, a sheet over the page instead of the popover.
+          if (!matchMedia(narrowScreen).matches) return;
+          event.preventDefault();
+          setSheet(true);
+          openSheet(ref.current!, event.currentTarget);
+          focusChoice(ref.current!);
+        }}
       >
         <span className="ink-filter-pill-label">{label}</span>
         <span className="ink-filter-pill-value">{shown?.label}</span>
       </button>
-      <div
+      <dialog
         ref={ref}
         id={id}
         popover="auto"
-        role="dialog"
         aria-labelledby={triggerId}
         className="ink-popover ink-filter-pill-panel"
       >
@@ -88,7 +116,7 @@ export function FilterPill({
           ))}
         </fieldset>
         {children}
-      </div>
+      </dialog>
     </>
   );
 }
