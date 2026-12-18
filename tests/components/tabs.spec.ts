@@ -113,6 +113,76 @@ test("html: tabs that are added later can be set up", async ({ page }) => {
   await expect(shown(page)).toHaveText([/Four metres/, "On the hook"]);
 });
 
+test("html: tabs that come with their roles, and nothing behind them, are set up too", async ({
+  page,
+}) => {
+  await openExample(page, "tabs", "html");
+  await page.evaluate(async () => {
+    const script = "/html/inkframe/components/tabs/script.js";
+    const { setUpTabs } = (await import(script)) as { setUpTabs: (tabs: Element) => void };
+    // As a page that was kept has them, or one whose server wrote the roles.
+    document.body.insertAdjacentHTML(
+      "beforeend",
+      `<div class="ink-tabs">
+        <div role="tablist" aria-label="Shed" class="ink-tab-list">
+          <a role="tab" class="ink-tab" href="#tools">Tools</a>
+          <a role="tab" class="ink-tab" href="#keys">Keys</a>
+        </div>
+        <section id="tools" class="ink-tab-panel">Spades</section>
+        <section id="keys" class="ink-tab-panel">On the hook</section>
+      </div>`,
+    );
+    setUpTabs(document.body.lastElementChild!);
+    setUpTabs(document.body.lastElementChild!);
+  });
+  await expect(shown(page)).toHaveText([/Four metres/, "Spades"]);
+  await page.getByRole("tab", { name: "Keys" }).click();
+  await expect(shown(page)).toHaveText([/Four metres/, "On the hook"]);
+});
+
+test("html: a form shows the tab of the first field that is wrong, and goes to it", async ({
+  page,
+}) => {
+  await openExample(page, "tabs", "html");
+  await page.evaluate(() => {
+    const form = document.createElement("form");
+    document.querySelector(".ink-tabs")!.replaceWith(form);
+    form.innerHTML = `<div class="ink-tabs">
+        <div role="group" aria-label="Shed" class="ink-tab-list">
+          <a class="ink-tab" href="#tools">Tools</a>
+          <a class="ink-tab" href="#keys">Keys</a>
+          <a class="ink-tab" href="#rent">Rent</a>
+        </div>
+        <section id="tools" class="ink-tab-panel">Spades</section>
+        <section id="keys" class="ink-tab-panel">
+          <div class="ink-field">
+            <label class="ink-field-label" for="hook">Hook</label>
+            <input class="ink-input" id="hook" required data-value-missing="Say which hook" />
+          </div>
+        </section>
+        <section id="rent" class="ink-tab-panel">
+          <div class="ink-field">
+            <label class="ink-field-label" for="paid">Paid until</label>
+            <input class="ink-input" id="paid" required />
+          </div>
+        </section>
+      </div>
+      <button class="ink-button">Save</button>`;
+  });
+  await page.evaluate(async () => {
+    const script = "/html/inkframe/components/tabs/script.js";
+    const { setUpTabs } = (await import(script)) as { setUpTabs: (tabs: Element) => void };
+    setUpTabs(document.querySelector(".ink-tabs")!);
+  });
+  await expect(page.getByRole("tab", { name: "Tools" })).toHaveAttribute("aria-selected", "true");
+
+  await page.getByRole("button", { name: "Save" }).click();
+
+  await expect(page.getByRole("tab", { name: "Keys" })).toHaveAttribute("aria-selected", "true");
+  await expect(page.getByRole("alert")).toHaveText("Say which hook");
+  await expect(page.getByRole("textbox", { name: "Hook" })).toBeFocused();
+});
+
 test.describe("html without JavaScript", () => {
   test.use({ javaScriptEnabled: false });
 

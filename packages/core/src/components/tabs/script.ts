@@ -4,6 +4,8 @@
 
 /** Brings a panel's own tab forward. */
 const selects = new WeakMap<Element, () => void>();
+/** The lists that are set up. A role says nothing: it may have come with the page. */
+const setUp = new WeakSet<Element>();
 let ids = 0;
 
 /** What the end of an address names. The browser has no :target yet when this script runs. */
@@ -27,7 +29,8 @@ function reveal(list: Element, tab: Element): void {
 /** Sets up one group of tabs. Shows the part that the address names, or the first. */
 export function setUpTabs(tabs: Element): void {
   const list = tabs.querySelector(":scope > .ink-tab-list");
-  if (!list || list.role === "tablist") return;
+  if (!list || setUp.has(list)) return;
+  setUp.add(list);
   const parts = [...list.querySelectorAll<HTMLAnchorElement>(".ink-tab")].flatMap((tab) => {
     const panel = partAt(tab.hash);
     return panel ? [{ tab, panel }] : [];
@@ -86,9 +89,32 @@ export function setUpTabs(tabs: Element): void {
 
 for (const tabs of document.querySelectorAll(".ink-tabs")) setUpTabs(tabs);
 
+/** Shows every panel that something is in, the outermost first. */
+function bringForward(inside: Element | null): void {
+  const around: (() => void)[] = [];
+  for (let up = inside; up; up = up.parentElement) around.unshift(selects.get(up) ?? (() => {}));
+  for (const select of around) select();
+}
+
 // A link elsewhere on the page may lead into a panel that is not shown.
 window.addEventListener("hashchange", () => {
   const target = partAt(location.hash);
-  for (let up: Element | null = target; up; up = up.parentElement) selects.get(up)?.();
+  bringForward(target);
   target?.scrollIntoView();
 });
+
+// A form that is not valid goes to the first control that is wrong, which may be in a
+// panel that is not shown. On the window, so that it is there before anything on the
+// page gives it the focus. An invalid event does not bubble.
+window.addEventListener(
+  "invalid",
+  ({ target }) => {
+    const control = target as HTMLInputElement;
+    const first = [...(control.form?.elements ?? [])].find(
+      (each) =>
+        (each as HTMLInputElement).willValidate && !(each as HTMLInputElement).validity.valid,
+    );
+    if (!first || first === control) bringForward(control);
+  },
+  { capture: true },
+);
