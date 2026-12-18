@@ -2,19 +2,9 @@ import { globSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { basename, dirname, join } from "node:path";
 import { defineConfig, type Plugin } from "vite";
+import { appearanceHead } from "../../examples/vite.config.ts";
 
 const resolve = createRequire(import.meta.url).resolve;
-
-/** Puts InkFrame's small script in each page, so that a saved Light or Dark is there at once. */
-function appearanceHead(): Plugin {
-  const file = resolve("@ezolu/inkframe/appearance-head.js");
-  return {
-    name: "appearance-head",
-    transformIndexHtml: () => [
-      { tag: "script", children: readFileSync(file, "utf8"), injectTo: "head-prepend" },
-    ],
-  };
-}
 
 /**
  * What goes beside the pages: the metadata of the release and the list of releases
