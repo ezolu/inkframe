@@ -16,7 +16,7 @@
 .ink-command-palette-shortcut {
   margin-inline-start: var(--ink-space-2);
   color: var(--ink-color-muted-foreground);
-  font-family: var(--ink-font-mono);
+  font-family: var(--ink-font-code);
   font-size: 0.75em;
 }
 
