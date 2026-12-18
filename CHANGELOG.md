@@ -2,6 +2,17 @@
 
 What each version of InkFrame changes for an app, newest first. `make release-private` takes a version's release notes from here.
 
+## 0.4.0
+
+Not released yet.
+
+What is new, in HTML and in React alike:
+
+- The example apps are a whole made-up product: signing in, getting a way back in, a first question, a first screen with nothing in it yet, a table of members that can be searched, filtered to none and cleared, a dialog to invite a member, a plan and billing page and settings that save. A navigation at the top leads to each page after signing in. All of it is made up: no card is asked for, and nothing is charged or sent.
+- One journey goes through all of it, from signing in to changing a setting, in HTML and in React, in Chromium, Firefox and WebKit, in Light and Dark, in English, Arabic and Urdu, on a phone and at a desk. Both versions must tell a person the same at each step. These journeys are what every version of the library has to pass.
+- Budgets for what a page of the example apps brings of CSS, JavaScript and fonts, measured with Brotli and checked by the journeys (`tests/budgets.ts`).
+- The app's name in a top navigation with nothing at its end is now hit within 44px on a phone, above the sections as well.
+
 ## 0.3.0
 
 Not released yet.
