@@ -1,0 +1,26 @@
+<button
+  type="button"
+  id="bed-actions-trigger"
+  class="ink-button"
+  data-variant="quiet"
+  popovertarget="bed-actions"
+  aria-haspopup="menu"
+  aria-expanded="false"
+>
+  Bed actions
+</button>
+<div id="bed-actions" popover class="ink-menu" role="menu" aria-labelledby="bed-actions-trigger">
+  <button type="button" role="menuitem" tabindex="-1" class="ink-menu-item">Rename</button>
+  <button type="button" role="menuitem" tabindex="-1" class="ink-menu-item">Move</button>
+  <button type="button" role="menuitem" tabindex="-1" class="ink-menu-item">Mulch</button>
+  <hr role="separator" class="ink-menu-separator" />
+  <button
+    type="button"
+    role="menuitem"
+    tabindex="-1"
+    class="ink-menu-item"
+    data-variant="destructive"
+  >
+    Delete
+  </button>
+</div>

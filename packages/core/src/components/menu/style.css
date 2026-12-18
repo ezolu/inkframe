@@ -1,0 +1,101 @@
+/* A dropdown menu: a native popover of role="menu" beside the button that opens it
+   (popovertarget). Its script moves the focus between its items. */
+
+.ink-menu {
+  /* The page's own focus and quiet buttons: one opened from the sidebar or the top
+     bar would otherwise have those of the ink. */
+  --ink-color-ring: var(--ink-page-ring);
+  --ink-color-secondary: var(--ink-page-secondary);
+  --ink-color-secondary-hover: var(--ink-page-secondary-hover);
+  --ink-color-secondary-active: var(--ink-page-secondary-active);
+  --ink-color-secondary-foreground: var(--ink-page-secondary-foreground);
+  box-sizing: border-box;
+  position: fixed;
+  inset: 0 auto auto 0;
+  translate: var(--ink-anchor-x, 0) var(--ink-anchor-y, 0);
+  min-inline-size: 12rem;
+  max-inline-size: min(100vw - 2 * var(--ink-space-2), 20rem);
+  max-block-size: calc(100dvh - 2 * var(--ink-space-2));
+  margin: 0;
+  padding: var(--ink-space-1);
+  border: var(--ink-border-fine) solid var(--ink-color-border);
+  border-radius: var(--ink-radius-card);
+  background: var(--ink-color-popover);
+  color: var(--ink-color-popover-foreground);
+  box-shadow: var(--ink-shadow-overlay);
+  font-family: var(--ink-font-body);
+  overflow: auto;
+  opacity: 0;
+  transition:
+    opacity var(--ink-motion-feedback),
+    overlay var(--ink-motion-feedback) allow-discrete,
+    display var(--ink-motion-feedback) allow-discrete;
+}
+
+.ink-menu:popover-open {
+  opacity: 1;
+}
+
+@starting-style {
+  .ink-menu:popover-open {
+    opacity: 0;
+  }
+}
+
+@media (forced-colors: active) {
+  .ink-menu {
+    border-color: CanvasText;
+  }
+}
+
+/* An item is a button or a link, a whole row high enough for a finger. */
+.ink-menu-item {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--ink-space-2);
+  inline-size: 100%;
+  min-block-size: var(--ink-size-touch);
+  margin: 0;
+  padding: var(--ink-space-2) var(--ink-space-3);
+  border: 0;
+  border-radius: var(--ink-radius-input);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.ink-menu-item:hover,
+.ink-menu-item:focus-visible {
+  background: var(--ink-color-accent);
+  color: var(--ink-color-accent-foreground);
+}
+
+.ink-menu-item:focus-visible {
+  outline: var(--ink-border-focus) solid var(--ink-color-ring);
+  outline-offset: calc(-1 * var(--ink-border-focus));
+}
+
+.ink-menu-item[data-variant="destructive"] {
+  color: var(--ink-color-error);
+}
+
+.ink-menu-item > .ink-icon {
+  flex: none;
+}
+
+.ink-menu-separator {
+  block-size: var(--ink-border-fine);
+  margin: var(--ink-space-1) 0;
+  border: 0;
+  background: var(--ink-color-border);
+}
+
+@media (forced-colors: active) {
+  .ink-menu-item:focus-visible {
+    outline-color: Highlight;
+  }
+}

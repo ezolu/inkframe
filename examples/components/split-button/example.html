@@ -1,0 +1,39 @@
+<div class="ink-split-button">
+  <div role="group" aria-label="Saving" class="ink-button-group">
+    <button type="button" class="ink-button">Save</button>
+    <button
+      type="button"
+      id="save-more-trigger"
+      class="ink-button ink-icon-button"
+      data-variant="primary"
+      popovertarget="save-more"
+      aria-haspopup="menu"
+      aria-expanded="false"
+      aria-label="More ways to save"
+    >
+      <svg
+        class="ink-icon"
+        aria-hidden="true"
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        width="16"
+        height="16"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="m6 9 6 6 6-6" />
+      </svg>
+    </button>
+  </div>
+  <div id="save-more" popover class="ink-menu" role="menu" aria-labelledby="save-more-trigger">
+    <button type="button" role="menuitem" tabindex="-1" class="ink-menu-item">
+      Save as a copy
+    </button>
+    <button type="button" role="menuitem" tabindex="-1" class="ink-menu-item">
+      Save as a template
+    </button>
+  </div>
+</div>

@@ -1,0 +1,44 @@
+/* A short explanation over a control, a manual popover that the control names in
+   aria-describedby. Its script shows it on hover and keyboard focus. */
+
+.ink-tooltip {
+  box-sizing: border-box;
+  position: fixed;
+  inset: 0 auto auto 0;
+  translate: var(--ink-anchor-x, 0) var(--ink-anchor-y, 0);
+  inline-size: max-content;
+  max-inline-size: min(100vw - 2 * var(--ink-space-2), 16rem);
+  max-block-size: calc(100dvh - 2 * var(--ink-space-2));
+  margin: 0;
+  padding: var(--ink-space-1) var(--ink-space-2);
+  border: var(--ink-border-fine) solid var(--ink-color-border);
+  border-radius: var(--ink-radius-input);
+  background: var(--ink-color-popover);
+  color: var(--ink-color-popover-foreground);
+  box-shadow: var(--ink-shadow-overlay);
+  font-family: var(--ink-font-body);
+  font-size: 13px;
+  line-height: 20px;
+  overflow: auto;
+  opacity: 0;
+  transition:
+    opacity var(--ink-motion-feedback),
+    overlay var(--ink-motion-feedback) allow-discrete,
+    display var(--ink-motion-feedback) allow-discrete;
+}
+
+.ink-tooltip:popover-open {
+  opacity: 1;
+}
+
+@starting-style {
+  .ink-tooltip:popover-open {
+    opacity: 0;
+  }
+}
+
+@media (forced-colors: active) {
+  .ink-tooltip {
+    border-color: CanvasText;
+  }
+}

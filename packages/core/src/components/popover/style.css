@@ -1,0 +1,57 @@
+/* A native popover beside the button that opens it (popovertarget), which its script
+   places. Escape and a click outside close it. */
+
+.ink-popover {
+  /* The page's own focus and quiet buttons: one opened from the sidebar or the top
+     bar would otherwise have those of the ink. */
+  --ink-color-ring: var(--ink-page-ring);
+  --ink-color-secondary: var(--ink-page-secondary);
+  --ink-color-secondary-hover: var(--ink-page-secondary-hover);
+  --ink-color-secondary-active: var(--ink-page-secondary-active);
+  --ink-color-secondary-foreground: var(--ink-page-secondary-foreground);
+  box-sizing: border-box;
+  position: fixed;
+  inset: 0 auto auto 0;
+  translate: var(--ink-anchor-x, 0) var(--ink-anchor-y, 0);
+  inline-size: max-content;
+  max-inline-size: min(100vw - 2 * var(--ink-space-2), 20rem);
+  max-block-size: calc(100dvh - 2 * var(--ink-space-2));
+  margin: 0;
+  padding: var(--ink-space-4);
+  border: var(--ink-border-fine) solid var(--ink-color-border);
+  border-radius: var(--ink-radius-card);
+  background: var(--ink-color-popover);
+  color: var(--ink-color-popover-foreground);
+  box-shadow: var(--ink-shadow-overlay);
+  font-family: var(--ink-font-body);
+  overflow: auto;
+  opacity: 0;
+  transition:
+    opacity var(--ink-motion-feedback),
+    overlay var(--ink-motion-feedback) allow-discrete,
+    display var(--ink-motion-feedback) allow-discrete;
+}
+
+.ink-popover:popover-open {
+  opacity: 1;
+}
+
+@starting-style {
+  .ink-popover:popover-open {
+    opacity: 0;
+  }
+}
+
+.ink-popover > :first-child {
+  margin-block-start: 0;
+}
+
+.ink-popover > :last-child {
+  margin-block-end: 0;
+}
+
+@media (forced-colors: active) {
+  .ink-popover {
+    border-color: CanvasText;
+  }
+}
