@@ -8,6 +8,7 @@ Not released yet.
 
 What is new, in HTML and in React alike:
 
+- Dialogs, drawers and bottom sheets. The focus moves in, stays there and goes back to what opened it. The page behind cannot be used or scrolled, and a dialog can ask for a choice that Escape cannot skip. In HTML the dialog's script alone opens them.
 - Records to read: table (with compact rows and rows selected by their checkbox), list, avatar (with initials when there is no picture), badge in the shared status meanings, chip and stat card.
 
 ## 0.2.0
