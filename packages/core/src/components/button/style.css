@@ -79,6 +79,12 @@
   background: var(--ink-button-fill-active);
 }
 
+/* Nothing behind an open dialog answers the pointer. Safari may otherwise keep the
+   button that opened it hovered or pressed, under the scrim, until the pointer moves. */
+.ink-button:where(:has(dialog:modal) *):not(dialog:modal *) {
+  background: var(--ink-button-fill);
+}
+
 /* It keeps its colours, since it is still the same action, and answers nothing. */
 .ink-button[data-loading] {
   --ink-button-fill-hover: var(--ink-button-fill);
