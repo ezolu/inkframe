@@ -163,6 +163,35 @@ test("a state brought about in its preview leaves the page where the reader has 
   expect(await tab.evaluate(() => scrollY)).toBe(0);
 });
 
+test("focus in a preview that fills a screen scrolls the preview, and not the page", async ({
+  page: tab,
+}) => {
+  await tab.setViewportSize({ width: 1280, height: 600 });
+  // On a phone the section is taller than its frame, and scrolls inside it.
+  await tab.goto(page("?component=app-frame&width=390"));
+  const region = tab.getByRole("region", { name: "One section of an app", exact: true });
+  const frame = region.locator('iframe[title="Preview of the HTML"]');
+  await frame.scrollIntoViewIfNeeded();
+  const before = await tab.evaluate(() => scrollY);
+  // The last thing that takes focus, below the frame's 560px.
+  const shown = await frame
+    .contentFrame()
+    .locator("html")
+    .evaluate(() => {
+      const all = [
+        ...document.querySelectorAll<HTMLElement>("main a[href], main button, main input"),
+      ];
+      const last = all.filter((each) => each.checkVisibility()).at(-1)!;
+      last.focus();
+      const { top, bottom } = last.getBoundingClientRect();
+      return { top, bottom, height: innerHeight, focused: document.activeElement === last };
+    });
+  expect(shown.focused).toBe(true);
+  expect(shown.bottom).toBeLessThanOrEqual(shown.height);
+  expect(shown.top).toBeGreaterThanOrEqual(0);
+  expect(await tab.evaluate(() => scrollY)).toBe(before);
+});
+
 test("an HTML preview runs the component's script", async ({ page: tab }) => {
   await tab.goto(page("?component=tabs"));
   const preview = tab

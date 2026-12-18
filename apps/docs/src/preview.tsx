@@ -48,14 +48,34 @@ try {
 /**
  * Focus in a frame scrolls the catalogue's page to the frame as well, so a state's
  * steps, or an example's script, would pull the page from under the reader as its
- * frame opens. The frame is as high as its example, so nothing in it needs the scroll.
+ * frame opens. So focus scrolls nothing, and what takes it is then brought into
+ * view within the frame alone: an example that fills a screen scrolls inside it.
  */
 function keepPagePut(): void {
   for (const kind of [HTMLElement, SVGElement]) {
     const { value: focus } = Object.getOwnPropertyDescriptor(kind.prototype, "focus")!;
     kind.prototype.focus = function (this: HTMLElement | SVGElement, options?: FocusOptions) {
       Reflect.apply(focus as HTMLElement["focus"], this, [{ ...options, preventScroll: true }]);
+      if (!options?.preventScroll && document.activeElement === this) reveal(this);
     };
+  }
+}
+
+/** Scrolls each box around a part, inside this frame, as little as shows it. */
+function reveal(part: Element): void {
+  for (let box = part.parentElement; box; box = box.parentElement) {
+    const outer = box === document.documentElement;
+    const { overflowY, overflowX } = getComputedStyle(box);
+    const scrolls = (overflow: string) => outer || /auto|scroll/.test(overflow);
+    const seen = outer
+      ? { top: 0, bottom: innerHeight, left: 0, right: innerWidth }
+      : box.getBoundingClientRect();
+    const { top, bottom, left, right } = part.getBoundingClientRect();
+    const by = (start: number, end: number, from: number, to: number) =>
+      start < from ? start - from : end > to ? Math.min(end - to, start - from) : 0;
+    const down = scrolls(overflowY) ? by(top, bottom, seen.top, seen.bottom) : 0;
+    const across = scrolls(overflowX) ? by(left, right, seen.left, seen.right) : 0;
+    if (down || across) (outer ? window : box).scrollBy(across, down);
   }
 }
 
