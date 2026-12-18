@@ -33,6 +33,17 @@ test("Mod in a shortcut is Command on Apple's computers and Control elsewhere", 
   ).toBe(true);
 });
 
+test("a shortcut is the same key on any keyboard layout, as Ctrl+K is on an Arabic one", () => {
+  // The key that is K in English writes ن in Arabic and л in Russian.
+  expect(isShortcut("Mod+K", key({ key: "ن", code: "KeyK", ctrlKey: true }), false)).toBe(true);
+  expect(isShortcut("Mod+K", key({ key: "л", code: "KeyK", metaKey: true }), true)).toBe(true);
+  expect(isShortcut("Mod+1", key({ key: "١", code: "Digit1", ctrlKey: true }), false)).toBe(true);
+  expect(isShortcut("Mod+K", key({ key: "ن", code: "KeyJ", ctrlKey: true }), false)).toBe(false);
+  // Dvorak writes Latin letters elsewhere: its own K is the shortcut, and not the key there.
+  expect(isShortcut("Mod+K", key({ key: "t", code: "KeyK", ctrlKey: true }), false)).toBe(false);
+  expect(isShortcut("Mod+K", key({ key: "k", code: "KeyV", ctrlKey: true }), false)).toBe(true);
+});
+
 test("a shortcut is said and shown as each computer writes it", () => {
   expect(describeShortcut("Mod+K", true)).toEqual({ aria: "Meta+K", shown: "⌘K" });
   expect(describeShortcut("Mod+K", false)).toEqual({ aria: "Control+K", shown: "Ctrl+K" });

@@ -308,7 +308,16 @@ export function enhanceAll(within: ParentNode, selector: string): void {
 export function isShortcut(shortcut: string, event: KeyboardEvent, apple: boolean): boolean {
   const keys = shortcut.split("+").map((key) => key.trim().toLowerCase());
   const key = keys.pop();
-  if (!key || event.key.toLowerCase() !== key) return false;
+  if (!key) return false;
+  // A layout that writes no Latin letter there, such as the Arabic one, which writes
+  // ن where K is, has the key where it is on an English keyboard.
+  const where = /^[a-z]$/.test(key)
+    ? `Key${key.toUpperCase()}`
+    : /^\d$/.test(key)
+      ? `Digit${key}`
+      : "";
+  const latin = /^[a-z0-9]$/i.test(event.key);
+  if (event.key.toLowerCase() !== key && (latin || !where || event.code !== where)) return false;
   const wants = (name: string) =>
     keys.includes(name) || (keys.includes("mod") && name === (apple ? "meta" : "control"));
   return (
