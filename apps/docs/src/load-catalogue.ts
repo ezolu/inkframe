@@ -48,7 +48,9 @@ export async function releasesWith(
   const has = await Promise.all(
     releases.map(async (version) => {
       try {
-        const answer = await get(new URL(`../${version}/${metadataFile}`, here));
+        const answer = await get(
+          new URL(`../${encodeURIComponent(version)}/${metadataFile}`, here),
+        );
         if (!answer.ok) return false;
         const { components } = (await answer.json()) as CatalogueMetadata;
         return components.some((component) => component.name === name);

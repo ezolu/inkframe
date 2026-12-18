@@ -71,3 +71,11 @@ test("the releases that have a component are found from their metadata", async (
   expect(await releasesWith("tabs", ["1.1.0", "1.0.0"], here, site)).toEqual(["1.1.0"]);
   expect(await releasesWith("dialog", ["1.1.0", "1.0.0"], here, site)).toEqual([]);
 });
+
+test("a release's folder is asked for by its version written into an address", async () => {
+  const here = new URL("https://example.com/releases/1.1.0/?component=tabs");
+  const site = serving({
+    "/releases/1.0.0%2Bbuild%3F/catalogue.json": metadata("1.0.0+build?", ["tabs"]),
+  });
+  expect(await releasesWith("tabs", ["1.0.0+build?"], here, site)).toEqual(["1.0.0+build?"]);
+});
