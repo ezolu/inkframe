@@ -86,4 +86,15 @@ for (const version of versions) {
     await expect(chooser).toBeFocused();
     expect(await chooser.evaluate((input: HTMLInputElement) => input.files!.length)).toBe(0);
   });
+
+  test(`${version}: the focus stays on a file's button while its upload goes on`, async ({
+    page,
+  }) => {
+    await openExample(page, "file-upload", version);
+    await page.getByRole("button", { name: "Receipts" }).setInputFiles([pdf("hotel.pdf")]);
+    const remove = page.getByRole("button", { name: "Remove hotel.pdf" });
+    await remove.focus();
+    await expect(page.getByRole("listitem")).toContainText("Uploaded");
+    await expect(remove).toBeFocused();
+  });
 }

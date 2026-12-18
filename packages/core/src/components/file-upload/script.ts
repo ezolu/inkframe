@@ -91,7 +91,15 @@ function show(row: HTMLLIElement, state: FileState, message?: string): void {
     bar.setAttribute("aria-valuemax", "100");
     parts.push(bar);
   }
+  // The row is made again: the focus stays on the same button, or goes to Remove.
+  const focused = row.contains(document.activeElement) ? document.activeElement!.id : null;
   row.replaceChildren(...parts, actions);
+  if (focused !== null) {
+    (
+      row.querySelector<HTMLElement>(`[id="${CSS.escape(focused)}"]`) ??
+      row.querySelector<HTMLElement>('[data-file-action="remove"]')
+    )?.focus();
+  }
 }
 
 function start(row: HTMLLIElement): void {
