@@ -18,6 +18,23 @@ test("the metadata names its release, and holds every component by name and ever
   });
 });
 
+test("each state says its kind, as the catalogue reads it from the record", () => {
+  const states = [
+    { name: "rest", means: "Ready" },
+    { name: "quiet-hover", means: "The pointer is over the quiet one" },
+    { name: "open", means: "Its panel shows" },
+    { name: "pressed", means: "It is on", kind: "selected" },
+  ] as GeneratedRecord["states"];
+  const [button] = catalogueMetadata("1.2.0", [{ ...record("button"), states }], tokens).components;
+
+  expect(button!.states.map(({ name, kind }) => [name, kind])).toEqual([
+    ["rest", "default"],
+    ["quiet-hover", "hover"],
+    ["open", undefined],
+    ["pressed", "selected"],
+  ]);
+});
+
 test("metadata of the release that is packed has no problems", () => {
   const text = JSON.stringify(catalogueMetadata("1.2.0", [record("button")], tokens));
 

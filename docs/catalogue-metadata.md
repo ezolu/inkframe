@@ -27,21 +27,23 @@ interface CatalogueMetadata {
 
 A component is its record, as `examples/component-record.ts` describes it in `GeneratedRecord`:
 
-| Field           | What it holds                                                                                                                                            |
-| --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `name`          | Its name, in kebab-case: `icon-button`                                                                                                                   |
-| `use`           | What it is for, in a sentence                                                                                                                            |
-| `properties`    | Each property: `name` and `type` in React, `default`, `use`, and `html`, how HTML says the same                                                          |
-| `events`        | `when` it happens, and its name in `html` and in `react`                                                                                                 |
-| `variables`     | Each CSS custom property that its styles read, with its `use`                                                                                            |
-| `states`        | Each state it can be in: `name`, its `kind` if its name does not say it, what it `means`, the `example` that shows it, and the steps that bring it about |
-| `keyboard`      | Each key: `keys`, as Playwright names them, and what it `does`                                                                                           |
-| `pointer`       | Each click, if any, and what it does                                                                                                                     |
-| `accessibility` | What someone who uses it must do for it to be accessible                                                                                                 |
-| `recommended`   | When to use it                                                                                                                                           |
-| `mistakes`      | What to avoid                                                                                                                                            |
-| `examples`      | Each example: `id`, what it `shows`, its accessibility `tree`, and its source, `html` and `react`, as tested                                             |
-| `text`          | Each text of the examples in Arabic (`ar`) and Urdu (`ur`), and some in a `long` form                                                                    |
+| Field           | What it holds                                                                                                                                                    |
+| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `name`          | Its name, in kebab-case: `icon-button`                                                                                                                           |
+| `use`           | What it is for, in a sentence                                                                                                                                    |
+| `properties`    | Each property: `name` and `type` in React, `default`, `use`, and `html`, how HTML says the same                                                                  |
+| `events`        | `when` it happens, and its name in `html` and in `react`                                                                                                         |
+| `variables`     | Each CSS custom property that its styles read, with its `use`                                                                                                    |
+| `states`        | Each state it can be in: `name`, its `kind`, what it `means`, the `example` that shows it, the `size` of screen it is seen on, and the steps that bring it about |
+| `keyboard`      | Each key: `keys`, as Playwright names them, and what it `does`                                                                                                   |
+| `pointer`       | Each click, if any, and what it does                                                                                                                             |
+| `accessibility` | What someone who uses it must do for it to be accessible                                                                                                         |
+| `recommended`   | When to use it                                                                                                                                                   |
+| `mistakes`      | What to avoid                                                                                                                                                    |
+| `examples`      | Each example: `id`, what it `shows`, whether it `fillsScreen`, its accessibility `tree`, and its source, `html` and `react`, as tested                           |
+| `text`          | Each text of the examples in Arabic (`ar`) and Urdu (`ur`), and some in a `long` form                                                                            |
+
+A state's `kind` is one of `default`, `hover`, `active`, `focus`, `disabled`, `loading`, `selected`, `empty`, `error` and `success`: the kind its record gives, or else the one its name says, or its name's last word, where `rest` is `default`, `invalid` is `error` and `no-results` is `empty` (`docs/adr/0012-a-states-kind-is-read-from-its-name.md`). A state of no kind has no `kind`. A state's `example` is `example` when it is left out, and its `size`, `phone` or `desktop`, is `desktop`. An example's `fillsScreen` is `true` when it takes a whole window, as a page's layout does, and is absent otherwise.
 
 The source of an example is the file that the checks of that release ran, word for word. An example's `react` imports from `@ezolu/inkframe-react` and, for icons, `@ezolu/inkframe-react/icons`.
 

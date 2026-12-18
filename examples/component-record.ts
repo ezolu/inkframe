@@ -97,6 +97,25 @@ export const stateKinds = [
 ] as const;
 export type StateKind = (typeof stateKinds)[number];
 
+/** What the records call some kinds, in the words of their components. */
+const otherWords: Record<string, StateKind> = {
+  rest: "default",
+  invalid: "error",
+  "no-results": "empty",
+};
+
+function kindNamed(word: string): StateKind | undefined {
+  return otherWords[word] ?? stateKinds.find((kind) => kind === word);
+}
+
+/**
+ * A state's kind: the one it gives, or the one its name or its name's last word
+ * says (docs/adr/0012-a-states-kind-is-read-from-its-name.md). None for the rest.
+ */
+export function kindOf(state: State): StateKind | undefined {
+  return state.kind ?? kindNamed(state.name) ?? kindNamed(state.name.split("-").at(-1)!);
+}
+
 interface Behaviour extends Where {
   does: string;
   /** What comes before it, such as opening a menu. */

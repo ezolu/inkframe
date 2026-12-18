@@ -1,7 +1,7 @@
 // The catalogue's metadata: every component and every design token of one
 // release, in one file that ships in each part of it. docs/catalogue-metadata.md
 // describes the format. Nothing of Node.js goes in here: the catalogue reads it too.
-import type { GeneratedRecord } from "../examples/component-record.ts";
+import { type GeneratedRecord, kindOf } from "../examples/component-record.ts";
 
 /** Its name, in each part of a release. */
 export const metadataFile = "catalogue.json";
@@ -36,9 +36,20 @@ export function catalogueMetadata(
   return {
     format: metadataFormat,
     inkframe: version,
-    components: records.toSorted((a, b) => a.name.localeCompare(b.name)),
+    components: records
+      .toSorted((a, b) => a.name.localeCompare(b.name))
+      .map((record) => ({
+        ...record,
+        ...(record.states && { states: record.states.map(kinded) }),
+      })),
     tokens: Object.entries(tokens).map(([name, values]) => ({ name, ...values })),
   };
+}
+
+/** A state with its kind written in, so that a reader need not work it out from its name. */
+function kinded(state: GeneratedRecord["states"][number]): GeneratedRecord["states"][number] {
+  const kind = kindOf(state);
+  return kind ? { ...state, kind } : state;
 }
 
 /** What keeps the text of a metadata file from describing this version. */
