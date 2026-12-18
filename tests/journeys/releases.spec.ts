@@ -2,7 +2,7 @@
 // that tests/sample-releases.ts makes.
 import { violations } from "../checks/wcag.ts";
 import { appearances, expect, setAppearance, test } from "../support/example.ts";
-import { newInLatest, samples } from "../sample-releases.ts";
+import { earlierButton, newInLatest, samples } from "../sample-releases.ts";
 
 const { earlier, latest } = samples;
 const site = "/releases/";
@@ -22,6 +22,9 @@ test("choosing a release changes the previews, examples and metadata together", 
   const components = tab.getByRole("list", { name: "Components" });
   await expect(components.getByRole("link", { name: newInLatest, exact: true })).toBeVisible();
   await components.getByRole("link", { name: "button", exact: true }).click();
+  const example = tab.getByRole("region", { name: "The main action of a form", exact: true });
+  const shown = example.frameLocator('iframe[title="Preview of the HTML"]');
+  await expect(shown.getByRole("button", { name: "Save changes" })).toBeVisible();
 
   await tab.getByRole("button", { name: `Release ${latest}` }).click();
   await expect(tab.getByRole("menuitem", { name: `${latest} (latest)` })).toBeVisible();
@@ -30,6 +33,16 @@ test("choosing a release changes the previews, examples and metadata together", 
   await expect(tab).toHaveURL(`${site}${earlier}/?component=button`);
   await expect(tab.getByRole("link", { name: `InkFrame ${earlier}` })).toBeVisible();
   await expect(tab.getByRole("heading", { level: 1 })).toHaveText("button");
+  // The previews and the examples to copy are this release's.
+  await expect(shown.getByRole("button", { name: earlierButton })).toBeVisible();
+  await expect(example.getByRole("code").first()).toContainText(earlierButton);
+  await example.getByRole("tab", { name: "React" }).click();
+  await expect(
+    example
+      .frameLocator('iframe[title="Preview of the React"]')
+      .getByRole("button", { name: earlierButton }),
+  ).toBeVisible();
+  await example.getByRole("tab", { name: "HTML" }).click();
   // Each preview is a page of this release's own catalogue.
   const preview = tab.locator('iframe[title="Preview of the HTML"]').first();
   await expect(preview).toHaveAttribute("src", /^preview\.html\?/);

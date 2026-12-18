@@ -1,5 +1,6 @@
 // The page inside a preview's frame: one example, in HTML or in React, as the
-// tested file has it, or as the reader has changed it. The frame is a window of
+// metadata of the release holds the tested file, or as the reader has changed it.
+// So a release's previews are its own examples. The frame is a window of
 // its own, so the example meets the width, the styles and the scripts that it
 // would in an app, and the language, direction and appearance the reader chose.
 // Asked for a state, it brings it about by the record's steps.
@@ -10,19 +11,10 @@ import { recordOf, release } from "./catalogue.ts";
 import { editedKey, shownBy } from "./preview-address.ts";
 import "./preview.css";
 
-const components = "../../../examples/components";
-const htmlExamples = import.meta.glob<string>("../../../examples/components/*/*.html", {
-  query: "?raw",
-  import: "default",
-});
-const reactExamples = import.meta.glob<{ default: ComponentType }>(
-  "../../../examples/components/*/*.tsx",
-);
 /** Every component's script, as the HTML example apps load them all. */
 const scripts = import.meta.glob("../../../packages/core/src/components/*/script.ts");
 
 const shown = shownBy(location.search);
-const file = `${components}/${shown.name}/${shown.example}.${shown.version === "html" ? "html" : "tsx"}`;
 // A state is brought about as the checks do it, in the example as it was tested.
 const edited = shown.state ? null : sessionStorage.getItem(editedKey(shown, release));
 const record = recordOf(shown.name);
@@ -31,9 +23,9 @@ const state = record?.states.find(({ name }) => name === shown.state);
 surround();
 keepPagePut();
 try {
-  if (shown.version === "html") await showHtml(edited ?? (await load(htmlExamples)));
-  else
-    await showReact(edited === null ? (await load(reactExamples)).default : await compile(edited));
+  const source = edited ?? tested();
+  if (shown.version === "html") await showHtml(source);
+  else await showReact(await compile(source));
   if (state?.do) {
     const { act, moment } = await import("./act.ts");
     // React draws the example a moment after it starts, if it draws anything.
@@ -100,10 +92,11 @@ function surround(): void {
   addEventListener("storage", () => (root.dataset.inkAppearance = appearance));
 }
 
-async function load<T>(files: Record<string, () => Promise<T>>): Promise<T> {
-  const found = files[file];
-  if (!found) throw new Error(`There is no example ${shown.example} of ${shown.name}`);
-  return found();
+/** The example as the checks of this release ran it. */
+function tested(): string {
+  const example = record?.examples.find(({ id }) => id === shown.example);
+  if (!example) throw new Error(`There is no example ${shown.example} of ${shown.name}`);
+  return example[shown.version];
 }
 
 async function showHtml(source: string): Promise<void> {
