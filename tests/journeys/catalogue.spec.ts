@@ -1,6 +1,6 @@
 // The catalogue, as a developer uses it: find a component, try it, copy it.
 import { readFileSync } from "node:fs";
-import type { Locator, Page } from "@playwright/test";
+import { type Locator, type Page, test as plainTest } from "@playwright/test";
 import { violations } from "../checks/wcag.ts";
 import { appearances, expect, setAppearance, sizes, test } from "../support/example.ts";
 import { allRecords, recordOf } from "../support/records.ts";
@@ -79,6 +79,13 @@ test("a page shows everything its record says", async ({ page: tab }) => {
     for (const line of record[list])
       await expect(tab.getByText(line, { exact: true })).toBeVisible();
   }
+});
+
+// Without the page's own checks, since the browser reports what it could not fetch.
+plainTest("a catalogue whose metadata cannot be read says so", async ({ page: tab }) => {
+  await tab.route(/\/catalogue\.json$/, (route) => route.fulfill({ status: 404 }));
+  await tab.goto(page("?component=button"));
+  await expect(tab.getByRole("alert")).toContainText("could not be read");
 });
 
 test("a component without a record is said to be missing", async ({ page: tab }) => {

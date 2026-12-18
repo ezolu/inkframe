@@ -7,14 +7,27 @@ import { loadCatalogue } from "./load-catalogue.ts";
 
 export type { GeneratedRecord, Token };
 
-const { metadata, releases: choices } = await loadCatalogue(new URL(location.href)).catch(
-  // A browser stops what a page fetches as it leaves, and says so. A page that is
-  // staying tries once more, so that what goes wrong is said only if it lasts.
-  async () => {
-    await new Promise((later) => setTimeout(later, 500));
-    return loadCatalogue(new URL(location.href));
-  },
-);
+const { metadata, releases: choices } = await loadCatalogue(new URL(location.href))
+  .catch(
+    // A browser stops what a page fetches as it leaves, and says so. A page that is
+    // staying tries once more, so that what goes wrong is said only if it lasts.
+    async () => {
+      await new Promise((later) => setTimeout(later, 500));
+      return loadCatalogue(new URL(location.href));
+    },
+  )
+  .catch((error: unknown) => unread(error));
+
+/** Says on the page that the catalogue could not be read, and goes no further. */
+function unread(error: unknown): never {
+  const problem = document.createElement("p");
+  problem.role = "alert";
+  const reason = error instanceof Error ? ` ${error.message}.` : "";
+  problem.textContent = `This catalogue could not be read.${reason} Open the page again.`;
+  document.body.replaceChildren(problem);
+  // What reads the catalogue then does not run without it.
+  throw new Error("The catalogue could not be read", { cause: error });
+}
 
 /** The InkFrame these pages describe. */
 export const release = metadata.inkframe;
