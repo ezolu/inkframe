@@ -13,7 +13,7 @@ writeFileSync(
 );
 
 // What the scripts in HTML use as well. It is no part of what an app is offered.
-for (const shared of ["press.ts", "radio-arrows.ts"]) {
+for (const shared of ["overlay.ts", "press.ts", "radio-arrows.ts"]) {
   copyFileSync(new URL(`../../core/src/${shared}`, import.meta.url), new URL(shared, out));
 }
 

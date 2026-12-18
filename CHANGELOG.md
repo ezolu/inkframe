@@ -2,6 +2,14 @@
 
 What each version of InkFrame changes for an app, newest first. `make release-private` takes a version's release notes from here.
 
+## 0.3.0
+
+Not released yet.
+
+What is new, in HTML and in React alike:
+
+- Dialogs, drawers and bottom sheets. The focus moves in, stays there and goes back to what opened it. The page behind cannot be used or scrolled, and a dialog can ask for a choice that Escape cannot skip. In HTML the dialog's script alone opens them.
+
 ## 0.2.0
 
 The first version, and a private one: nothing is published.
