@@ -1,0 +1,48 @@
+/* A person's picture, or their initials when there is none or it does not load.
+   The initials lie under the picture, which covers them once it has loaded. */
+.ink-avatar {
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--ink-size-default);
+  height: var(--ink-size-default);
+  margin: 0;
+  /* Seen only in forced colours, where a background is not. */
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: var(--ink-color-primary-soft);
+  color: var(--ink-color-primary-soft-foreground);
+  font: 600 13px/1 var(--ink-font-body);
+  letter-spacing: normal;
+  overflow: hidden;
+  vertical-align: middle;
+  user-select: none;
+}
+
+.ink-avatar[data-size="compact"] {
+  width: var(--ink-size-compact);
+  height: var(--ink-size-compact);
+  font-size: 12px;
+}
+
+.ink-avatar[data-size="comfortable"] {
+  width: var(--ink-size-comfortable);
+  height: var(--ink-size-comfortable);
+  font-size: 15px;
+}
+
+.ink-avatar > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Its script marks a picture that did not load. */
+.ink-avatar > img[data-ink-failed] {
+  display: none;
+}

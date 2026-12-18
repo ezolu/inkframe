@@ -2,6 +2,14 @@
 
 What each version of InkFrame changes for an app, newest first. `make release-private` takes a version's release notes from here.
 
+## 0.3.0
+
+Not released yet.
+
+What is new, in HTML and in React alike:
+
+- Records to read: table (with compact rows and rows selected by their checkbox), list, avatar (with initials when there is no picture), badge in the shared status meanings, chip and stat card.
+
 ## 0.2.0
 
 The first version, and a private one: nothing is published.
