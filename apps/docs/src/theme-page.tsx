@@ -50,6 +50,9 @@ const families = [
 ]
   .filter((family) => family !== "Noto Sans Arabic")
   .toSorted();
+/** InkFrame's families, and one of the app's own that a loaded theme names. */
+const familiesWith = (chosen?: string) =>
+  !chosen || chosen === "system" || families.includes(chosen) ? families : [...families, chosen];
 const uses = { heading: "Headings", body: "Text", code: "Code" } as const;
 const grounds = { light: "Logo for a light ground", dark: "Logo for a dark ground" } as const;
 const appearances = { light: "Light", dark: "Dark" } as const;
@@ -149,7 +152,7 @@ export function ThemePage(): ReactElement {
               >
                 <option value="">InkFrame&apos;s own</option>
                 <option value="system">The computer&apos;s own</option>
-                {families.map((family) => (
+                {familiesWith(draft.fonts[use]).map((family) => (
                   <option key={family}>{family}</option>
                 ))}
               </Select>

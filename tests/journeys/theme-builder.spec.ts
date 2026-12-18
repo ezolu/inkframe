@@ -253,6 +253,17 @@ test("a theme the app has is loaded, changed and shown", async ({ page }) => {
   await accent.fill("#c4402f");
   await expect.poll(() => primary(frame)).toBe("#c4402f");
 
+  // A family that the app serves itself is kept, and shown as chosen.
+  await page.getByLabel("Change a theme you have").setInputFiles({
+    name: "theme.json",
+    mimeType: "application/json",
+    buffer: Buffer.from('{ "name": "Tansy Lane", "fonts": { "heading": "Fraunces" } }'),
+  });
+  await expect(page.getByLabel("Font for headings")).toHaveValue("Fraunces");
+  await expect(page.getByLabel("Font for headings").locator("option:checked")).toHaveText(
+    "Fraunces",
+  );
+
   await page.getByLabel("Change a theme you have").setInputFiles({
     name: "theme.json",
     mimeType: "application/json",
