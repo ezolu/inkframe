@@ -1,0 +1,99 @@
+/* Brief news in a corner of the screen, over the page. The toaster holds them, the
+   newest last, and lets the pointer through between them. On a phone it is clear of
+   the dock. A status has the same colours in every app, whatever its accent. */
+.ink-toaster {
+  position: fixed;
+  z-index: 3;
+  inset-block-end: calc(var(--ink-space-4) + env(safe-area-inset-bottom, 0px));
+  inset-inline: var(--ink-space-3);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--ink-space-2);
+  margin: 0;
+  padding: 0;
+  pointer-events: none;
+}
+
+/* Above the dock, which is as high as its items and the room around them. The toaster
+   may be anywhere in the page. */
+.ink-toaster:where(body:has(.ink-app-frame > .ink-dock) *) {
+  inset-block-end: calc(
+    2 * var(--ink-space-4) + 64px + var(--ink-space-2) + env(safe-area-inset-bottom, 0px)
+  );
+}
+
+@media (min-width: 768px) {
+  .ink-toaster,
+  .ink-toaster:where(body:has(.ink-app-frame > .ink-dock) *) {
+    inset-block-end: calc(var(--ink-space-6) + env(safe-area-inset-bottom, 0px));
+    inset-inline: auto var(--ink-space-6);
+    width: 380px;
+  }
+}
+
+.ink-toast {
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ink-space-2);
+  min-width: 0;
+  margin: 0;
+  padding-block: var(--ink-space-2);
+  padding-inline: var(--ink-space-4) var(--ink-space-2);
+  border: var(--ink-border-fine) solid var(--ink-color-border);
+  border-radius: var(--ink-radius-card);
+  background: var(--ink-color-popover);
+  box-shadow: var(--ink-shadow-floating);
+  color: var(--ink-color-popover-foreground);
+  font: 400 14px/20px var(--ink-font-body);
+  letter-spacing: normal;
+  overflow-wrap: break-word;
+  pointer-events: auto;
+}
+
+/* In the middle of the first line, which is as high as the buttons beside it. */
+.ink-toast > .ink-icon {
+  margin-block: 8px;
+  margin-inline-end: var(--ink-space-1);
+  color: var(--ink-color-information);
+}
+
+.ink-toast[data-status="success"] > .ink-icon {
+  color: var(--ink-color-success);
+}
+
+.ink-toast[data-status="warning"] > .ink-icon {
+  color: var(--ink-color-warning);
+}
+
+.ink-toast[data-status="error"] > .ink-icon {
+  color: var(--ink-color-error);
+}
+
+.ink-toast-body {
+  display: grid;
+  flex: 1;
+  gap: var(--ink-space-1);
+  min-width: 0;
+  padding-block: 6px;
+}
+
+.ink-toast-title,
+.ink-toast-text {
+  margin: 0;
+}
+
+.ink-toast-title {
+  font-weight: 600;
+}
+
+.ink-toast-text {
+  color: var(--ink-color-muted-foreground);
+}
+
+.ink-toast-action,
+.ink-toast-dismiss {
+  flex: none;
+}

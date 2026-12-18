@@ -1,0 +1,91 @@
+import type { Page } from "@playwright/test";
+import { expect, openExample, test, versions } from "../support/example.ts";
+
+const lasts = 6000;
+
+async function showBrief(page: Page) {
+  await page.getByRole("button", { name: "Save changes" }).click();
+  await expect(page.locator(".ink-toast")).toBeVisible();
+}
+
+for (const version of versions) {
+  test.describe(version, () => {
+    test("brief news goes by itself after a while", async ({ page }) => {
+      await page.clock.install();
+      await openExample(page, "toast", version, { example: "brief" });
+      await showBrief(page);
+      await page.mouse.move(0, 0);
+      await page.clock.runFor(lasts - 500);
+      await expect(page.locator(".ink-toast")).toBeVisible();
+      await page.clock.runFor(1000);
+      await expect(page.locator(".ink-toast")).toHaveCount(0);
+    });
+
+    test("it waits while the pointer or the focus is on it", async ({ page }) => {
+      await page.clock.install();
+      await openExample(page, "toast", version, { example: "brief" });
+      await showBrief(page);
+      await page.locator(".ink-toast").hover();
+      await page.clock.runFor(lasts * 3);
+      await expect(page.locator(".ink-toast")).toBeVisible();
+
+      await page.getByRole("button", { name: "Dismiss" }).focus();
+      await page.mouse.move(0, 0);
+      await page.clock.runFor(lasts * 3);
+      await expect(page.locator(".ink-toast")).toBeVisible();
+
+      // Off it again, it has at least a second left.
+      await page.getByRole("button", { name: "Save changes" }).focus();
+      await page.clock.runFor(500);
+      await expect(page.locator(".ink-toast")).toBeVisible();
+    });
+
+    test("one with an action stays until it is dismissed", async ({ page }) => {
+      await page.clock.install();
+      await openExample(page, "toast", version);
+      await page.getByRole("button", { name: "Delete page" }).click();
+      await page.mouse.move(0, 0);
+      await page.clock.runFor(lasts * 10);
+      await expect(page.getByRole("button", { name: "Undo" })).toBeVisible();
+      await page.getByRole("button", { name: "Undo" }).click();
+      await expect(page.getByRole("button", { name: "Undo" })).toHaveCount(0);
+    });
+
+    test("Escape or its button dismisses it", async ({ page }) => {
+      await openExample(page, "toast", version);
+      const deletePage = page.getByRole("button", { name: "Delete page" });
+      await deletePage.click();
+      await page.getByRole("button", { name: "Undo" }).focus();
+      await page.keyboard.press("Escape");
+      await expect(page.locator(".ink-toast")).toHaveCount(0);
+      await deletePage.click();
+      await page.getByRole("button", { name: "Dismiss" }).click();
+      await expect(page.locator(".ink-toast")).toHaveCount(0);
+    });
+
+    test("a screen reader hears it, and the focus stays put", async ({ page }) => {
+      await openExample(page, "toast", version);
+      const button = page.getByRole("button", { name: "Delete page" });
+      await button.focus();
+      await page.keyboard.press("Enter");
+      await expect(button).toBeFocused();
+      await expect(page.getByRole("status").filter({ hasText: "Page deleted" })).toHaveText(
+        "Page deleted. It stays in the bin for 30 days.",
+      );
+    });
+  });
+}
+
+test("on a phone a toast is clear of the dock", async ({ page }) => {
+  await openExample(page, "app-frame", "html", { size: "phone" });
+  await page.evaluate(() => {
+    const toaster = document.createElement("section");
+    toaster.className = "ink-toaster";
+    toaster.setAttribute("aria-label", "Notifications");
+    toaster.innerHTML = '<div class="ink-toast"><div class="ink-toast-body">Saved</div></div>';
+    document.body.append(toaster);
+  });
+  const toast = (await page.locator(".ink-toast").boundingBox())!;
+  const dock = (await page.locator(".ink-dock > ul").boundingBox())!;
+  expect(toast.y + toast.height).toBeLessThanOrEqual(dock.y);
+});

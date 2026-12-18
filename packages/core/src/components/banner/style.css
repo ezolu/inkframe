@@ -1,0 +1,83 @@
+/* What concerns the whole app, such as a trial that ends, across the top of the page or of
+   the sheet. It is an alert from edge to edge, with a line under it. A status has the
+   same colours in every app, whatever its accent. */
+.ink-banner {
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ink-space-3);
+  min-width: 0;
+  margin: 0;
+  padding: var(--ink-space-3) var(--ink-space-4);
+  width: 100%;
+  border: 0 solid;
+  border-block-end-width: var(--ink-border-fine);
+  border-radius: 0;
+  color: var(--ink-color-foreground);
+  font: 400 14px/20px var(--ink-font-body);
+  letter-spacing: normal;
+  overflow-wrap: break-word;
+}
+
+.ink-banner[data-status="success"] {
+  border-color: var(--ink-color-success);
+  background: var(--ink-color-success-soft);
+}
+
+.ink-banner[data-status="information"] {
+  border-color: var(--ink-color-information);
+  background: var(--ink-color-information-soft);
+}
+
+.ink-banner[data-status="warning"] {
+  border-color: var(--ink-color-warning);
+  background: var(--ink-color-warning-soft);
+}
+
+.ink-banner[data-status="error"] {
+  border-color: var(--ink-color-error);
+  background: var(--ink-color-error-soft);
+}
+
+/* In the middle of the first line. */
+.ink-banner > .ink-icon {
+  margin-block: 2px;
+  color: var(--ink-color-information);
+}
+
+.ink-banner[data-status="success"] > .ink-icon {
+  color: var(--ink-color-success);
+}
+
+.ink-banner[data-status="warning"] > .ink-icon {
+  color: var(--ink-color-warning);
+}
+
+.ink-banner[data-status="error"] > .ink-icon {
+  color: var(--ink-color-error);
+}
+
+.ink-banner-body {
+  display: grid;
+  flex: 1;
+  gap: var(--ink-space-1);
+  min-width: 0;
+}
+
+.ink-banner-title {
+  margin: 0;
+  font-weight: 600;
+}
+
+.ink-banner-text,
+:where(.ink-banner-text) > p {
+  margin: 0;
+}
+
+.ink-banner-action {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ink-space-3) var(--ink-space-6);
+  /* A link on its own line is hit 12px around it, which stays inside the message. */
+  margin-block: var(--ink-space-2) var(--ink-space-1);
+}
