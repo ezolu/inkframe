@@ -29,7 +29,7 @@ check-fast: generate ## Format, lint, types and the repo's own rules, in seconds
 
 check: check-fast test test-packed ## Everything CI runs: check-fast, every unit test, every build, the packed packages
 
-fix: $(VP) ## Format, and fix what the linter can
+fix: generate ## Format, and fix what the linter can
 	@$(VP) check --fix
 
 generate: $(VP) ## Run every package's generate script
