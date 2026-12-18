@@ -18,12 +18,12 @@ function Welcome(): ReactElement {
   return (
     <Entry
       end={
-        <a className="ink-button" data-variant="quiet" href="index.html">
+        <a className="ink-button" data-variant="quiet" href="beds.html">
           {t("Skip")}
         </a>
       }
     >
-      <Stack gap={6} render={<Form action="index.html" />}>
+      <Stack gap={6} render={<Form action="beds.html" />}>
         <Heading level={1}>{t("Welcome to the garden")}</Heading>
         <CheckboxGroup
           label={t("What should we remind you of?")}

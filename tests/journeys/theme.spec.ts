@@ -19,7 +19,9 @@ const theme = JSON.parse(
 ) as { name: string };
 
 const button = (page: Page) => page.getByRole("button", { name: "Save changes" });
-const logo = (page: Page) => page.locator("header span span");
+/** The app's name in the page's header, whose first part is the logo. */
+const appName = (page: Page) => page.getByRole("banner").locator(".ink-app-name");
+const logo = (page: Page) => appName(page).locator("span");
 
 async function open(page: Page, version: string, appearance: Appearance): Promise<void> {
   await setAppearance(page, appearance);
@@ -47,7 +49,7 @@ async function pixel(page: Page, part: Locator): Promise<number> {
 
 test.use({ deviceScaleFactor: 4 });
 
-const pages = ["index", "sign-in", "recover", "welcome"];
+const pages = ["index", "sign-in", "recover", "welcome", "beds", "members", "plan"];
 const nameIn = (page: Page, name: string) =>
   page.getByRole("banner").getByText(name, { exact: true });
 
@@ -92,10 +94,11 @@ for (const version of versions) {
     ] as const) {
       await open(page, version, appearance);
 
-      await expect(page.locator("header")).toHaveText(theme.name);
+      await expect(appName(page)).toHaveText(theme.name);
       expect((await renderedColours(button(page))).fill).toBe(accent);
-      // The middle of the mark's upper leaf, which has another colour in each file.
-      expect(await pixel(page, logo(page))).toBe(appearance === "light" ? 0x0f766e : 0x5eead4);
+      // The middle of the mark's upper leaf, which has another colour in each file. Every
+      // page of the app has its name on ink, which takes the file for a dark ground.
+      expect(await pixel(page, logo(page))).toBe(0x5eead4);
     }
   });
 
@@ -139,7 +142,7 @@ test("the HTML and the React app have the same colours and the same name on the 
         colours,
         fill: (await renderedColours(button(page))).fill,
         logo: await pixel(page, logo(page)),
-        name: await page.locator("header").innerText(),
+        name: await appName(page).innerText(),
       });
     }
     expect(seen[0]).toEqual(seen[1]);
