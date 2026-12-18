@@ -5,9 +5,13 @@
 import { Heading, SegmentedControl, Stack, Text } from "@ezolu/inkframe-react";
 import { type ReactElement, useId, useState } from "react";
 import {
+  appearanceNames,
+  appearances,
   type Conditions,
   conditionsOf,
   type Surroundings,
+  versionNames,
+  versions,
   widths,
   withConditions,
 } from "./preview-address.ts";
@@ -81,8 +85,7 @@ export function PreviewSettings({
       value: conditions.appearance ?? "",
       options: [
         { value: "", label: "As the catalogue" },
-        { value: "light", label: "Light" },
-        { value: "dark", label: "Dark" },
+        ...appearances.map((value) => ({ value, label: appearanceNames[value] })),
       ],
       change: (value) => ({ appearance: (value || undefined) as Conditions["appearance"] }),
     },
@@ -98,10 +101,7 @@ export function PreviewSettings({
     {
       label: "Made with",
       value: conditions.version,
-      options: [
-        { value: "html", label: "HTML" },
-        { value: "react", label: "React" },
-      ],
+      options: versions.map((value) => ({ value, label: versionNames[value] })),
       change: (value) => ({ version: value as Conditions["version"] }),
     },
   ];

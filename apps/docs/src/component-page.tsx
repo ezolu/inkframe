@@ -5,7 +5,7 @@ import { type ReactElement, type ReactNode, useEffect, useId, useState } from "r
 import { type GeneratedRecord, recordOf, release, releases } from "./catalogue.ts";
 import { ExamplePart, Preview } from "./example-part.tsx";
 import { releaseAddress, releasesWith } from "./load-catalogue.ts";
-import type { Conditions } from "./preview-address.ts";
+import { type Conditions, versionNames } from "./preview-address.ts";
 import { PreviewSettings, surroundingsOf, useConditions } from "./preview-settings.tsx";
 import { addressOf } from "./route.ts";
 import { statesByKind, type StateKind } from "./state-kinds.ts";
@@ -106,7 +106,7 @@ function States({
   record: GeneratedRecord;
   conditions: Conditions;
 }): ReactElement {
-  const version = conditions.version === "html" ? "HTML" : "React";
+  const version = versionNames[conditions.version];
   return (
     <Part title="States">
       <Text tone="muted">

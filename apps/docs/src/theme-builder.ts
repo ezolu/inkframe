@@ -2,6 +2,7 @@
 // as theme.json, and back. It runs in the browser alone, so that a logo and the
 // rest never leave the designer's computer.
 import { contrastProblems, type Theme, themeCss, themeProblems } from "@ezolu/inkframe/theme";
+import { appearanceNames } from "./preview-address.ts";
 
 type Uses = "heading" | "body" | "code";
 
@@ -73,14 +74,12 @@ export function exported(theme: Theme): { "theme.json": string; "theme.css": str
   return { "theme.json": `${JSON.stringify(theme, null, 2)}\n`, "theme.css": themeCss(theme) };
 }
 
-const named = { light: "Light", dark: "Dark" };
-
 /** Each pair of colours that the theme leaves too close, as the inkframe-theme command says it. */
 export function unclear(theme: Theme): string[] {
   return contrastProblems(theme).map(
     ({ appearance, front, back, ratio, target }) =>
       // Cut off and not rounded, so that 2.996 does not read as 3.
-      `${named[appearance]}: ${front} on ${back} has ${(Math.floor(ratio * 100) / 100).toFixed(2)}:1, needs ${target}:1`,
+      `${appearanceNames[appearance]}: ${front} on ${back} has ${(Math.floor(ratio * 100) / 100).toFixed(2)}:1, needs ${target}:1`,
   );
 }
 

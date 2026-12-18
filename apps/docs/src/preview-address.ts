@@ -13,6 +13,10 @@ export type Direction = (typeof directions)[number];
 export const appearances = ["light", "dark"] as const;
 export type Appearance = (typeof appearances)[number];
 
+/** How a reader is told each version and each appearance. */
+export const versionNames: Record<Version, string> = { html: "HTML", react: "React" };
+export const appearanceNames: Record<Appearance, string> = { light: "Light", dark: "Dark" };
+
 /** The widths a preview can have, as screens of phones, tablets and desks have them. */
 export const widths = [320, 390, 768, 1280] as const;
 export type Width = (typeof widths)[number];
@@ -52,7 +56,7 @@ function oneOf<T extends string | number>(
   return offered.find((each) => String(each) === asked);
 }
 
-function surroundingsOf(asked: URLSearchParams): Surroundings {
+function surroundingsAsked(asked: URLSearchParams): Surroundings {
   const dir = oneOf(directions, asked.get("dir"));
   const appearance = oneOf(appearances, asked.get("appearance"));
   return {
@@ -75,7 +79,7 @@ export function conditionsOf(search: string): Conditions {
   const width = oneOf(widths, asked.get("width"));
   return {
     ...(width && { width }),
-    ...surroundingsOf(asked),
+    ...surroundingsAsked(asked),
     version: oneOf(versions, asked.get("version")) ?? "html",
   };
 }
@@ -108,7 +112,7 @@ export function shownBy(search: string): Shown {
     example: asked.get("example") ?? "example",
     version: oneOf(versions, asked.get("version")) ?? "html",
     ...(state && { state }),
-    ...surroundingsOf(asked),
+    ...surroundingsAsked(asked),
   };
 }
 

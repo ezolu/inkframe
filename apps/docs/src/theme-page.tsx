@@ -39,6 +39,7 @@ import {
   unclear,
   type Worn,
 } from "./theme-builder.ts";
+import { appearanceNames } from "./preview-address.ts";
 
 /** Where the draft is kept while the tab is open, so that a reload keeps it. */
 const draftKey = "ink-catalogue-theme-draft";
@@ -55,7 +56,6 @@ const familiesWith = (chosen?: string) =>
   !chosen || chosen === "system" || families.includes(chosen) ? families : [...families, chosen];
 const uses = { heading: "Headings", body: "Text", code: "Code" } as const;
 const grounds = { light: "Logo for a light ground", dark: "Logo for a dark ground" } as const;
-const appearances = { light: "Light", dark: "Dark" } as const;
 const notes = {
   light: "Alone, it is the logo on a dark ground too.",
   dark: "It needs one for a light ground.",
@@ -340,7 +340,7 @@ function Preview({ theme, right }: { theme: Theme; right: boolean }): ReactEleme
           (["light", "dark"] as const).map((appearance) => (
             <iframe
               key={`${screen}-${appearance}`}
-              title={`${screens[screen]}, in ${appearances[appearance]}`}
+              title={`${screens[screen]}, in ${appearanceNames[appearance]}`}
               src={screenAddress(screen, appearance)}
               className="catalogue-preview"
               data-screen={screen}

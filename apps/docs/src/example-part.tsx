@@ -19,14 +19,12 @@ import {
   editedKey,
   previewAddress,
   type Shown,
-  type Version,
+  versionNames,
   versions,
 } from "./preview-address.ts";
 import { surroundingsOf } from "./preview-settings.tsx";
 
 type Example = GeneratedRecord["examples"][number];
-
-const names: Record<Version, string> = { html: "HTML", react: "React" };
 
 interface ExamplePartProps {
   name: string;
@@ -90,7 +88,7 @@ function Version({ shown, tested, width, fillsScreen }: VersionProps): ReactElem
   const key = editedKey(shown, release);
   const [source, setSource] = useState(() => sessionStorage.getItem(key) ?? tested);
   const [shownSource, setShownSource] = useState(source);
-  const name = names[shown.version];
+  const name = versionNames[shown.version];
 
   // The frame opens again once the reader stops typing for a moment.
   useEffect(() => {
