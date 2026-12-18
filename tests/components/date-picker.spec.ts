@@ -84,6 +84,20 @@ for (const version of versions) {
     }
   });
 
+  test(`${version}: a day chosen from the calendar takes away the error of what was typed`, async ({
+    page,
+  }) => {
+    await openExample(page, "date-picker", version);
+    await field(page).fill("04/18/2031");
+    await field(page).press("Tab");
+    await expect(page.getByRole("alert")).toHaveText("We do not deliver on that day");
+    await page.getByRole("button", { name: "Choose a date" }).click();
+    await page.getByRole("button", { name: "Tuesday, April 15, 2031" }).click();
+    await expect(field(page)).toHaveValue("04/15/2031");
+    await expect(page.getByRole("alert")).toHaveCount(0);
+    await expect(field(page)).not.toHaveAttribute("aria-invalid", "true");
+  });
+
   test(`${version}: Shift with Page Down moves on a year`, async ({ page }) => {
     await openExample(page, "date-picker", version);
     await page.getByRole("button", { name: "Choose a date" }).click();

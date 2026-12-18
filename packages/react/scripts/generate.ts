@@ -19,6 +19,7 @@ for (const shared of [
   "announce.ts",
   "date-picker.ts",
   "dates.ts",
+  "input-value.ts",
   "menu-keys.ts",
   "overlay.ts",
   "press.ts",

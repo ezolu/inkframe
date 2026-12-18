@@ -7,6 +7,7 @@
 // The same in HTML, by the date picker's script, and in React.
 import { announce } from "./announce.ts";
 import { followToggle, release } from "./anchor.ts";
+import { setInputValue } from "./input-value.ts";
 import {
   type Day,
   type DayProblem,
@@ -91,7 +92,8 @@ export function enhanceDatePicker(root: HTMLElement): DatePicker | null {
   const show = (day: Day | null) => {
     chosen = day;
     hidden.value = day ? toIso(day) : "";
-    input.value = day ? formatDay(day, locale()) : "";
+    // As typing would, so that React and its Field hear a day chosen from the calendar.
+    setInputValue(input, day ? formatDay(day, locale()) : "");
     input.setCustomValidity("");
   };
 
@@ -118,7 +120,7 @@ export function enhanceDatePicker(root: HTMLElement): DatePicker | null {
   const committed = () => {
     const day = read();
     // Written again as the language writes it, keeping what was wrong with it.
-    if (day) input.value = formatDay(day, locale());
+    if (day) setInputValue(input, formatDay(day, locale()));
   };
   input.addEventListener("input", typed);
   input.addEventListener("change", committed);
@@ -287,7 +289,7 @@ export function enhanceDatePicker(root: HTMLElement): DatePicker | null {
       input.setCustomValidity("");
       if (was.type) input.setAttribute("type", was.type);
       if (was.name) input.setAttribute("name", was.name);
-      input.value = hidden.value;
+      setInputValue(input, hidden.value);
       button.hidden = true;
       root.removeAttribute("data-ready");
     },

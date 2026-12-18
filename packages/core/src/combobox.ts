@@ -4,6 +4,7 @@
 // and that a screen reader counts. The command palette uses it too, with the list
 // always shown.
 import { announce } from "./announce.ts";
+import { setInputValue } from "./input-value.ts";
 
 /** Letters that are written alike in Arabic and in Urdu, or with and without hamza. */
 const alike: Record<string, string> = {
@@ -178,8 +179,7 @@ export function enhanceCombobox(root: HTMLElement): Combobox {
     if (option.getAttribute("aria-disabled") === "true") return;
     const value = option.dataset.value!;
     if (!inline) {
-      // Through the input's own setter, so that React, which watches it, sees the change.
-      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!.set!.call(input, value);
+      setInputValue(input, value);
       input.dispatchEvent(new Event("input", { bubbles: true }));
       input.dispatchEvent(new Event("change", { bubbles: true }));
     }
@@ -214,7 +214,7 @@ export function enhanceCombobox(root: HTMLElement): Combobox {
         close();
       } else if (input.value) {
         event.preventDefault();
-        input.value = "";
+        setInputValue(input, "");
         input.dispatchEvent(new Event("input", { bubbles: true }));
       }
     } else if (event.key === "Tab") close();

@@ -56,6 +56,18 @@ for (const version of versions) {
     await expect(page.getByRole("option")).toHaveText(["Mint"]);
   });
 
+  test(`${version}: Escape empties the input, and the app hears it`, async ({ page }) => {
+    await openExample(page, "combobox", version);
+    const input = page.getByRole("combobox", { name: "Herb" });
+    await input.fill("m");
+    if (version === "react") await expect(input).toHaveAttribute("data-filled");
+    await input.press("Escape");
+    await input.press("Escape");
+    await expect(input).toHaveValue("");
+    // What the app's field knows of it: React's Field marks a field that holds a value.
+    if (version === "react") await expect(input).not.toHaveAttribute("data-filled");
+  });
+
   test(`${version}: the number of results is said`, async ({ page }) => {
     await openExample(page, "combobox", version);
     await page.getByRole("combobox", { name: "Herb" }).fill("m");

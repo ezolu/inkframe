@@ -4,6 +4,7 @@
 // is Command on Apple's computers and Control elsewhere. Choosing a command closes
 // it, with the command's value as the dialog's returnValue.
 import { describeShortcut, enhanceAll, isShortcut, onApple } from "../../combobox.ts";
+import { setInputValue } from "../../input-value.ts";
 import { openModal } from "../../overlay.ts";
 
 const selector = ".ink-command-palette .ink-combobox";
@@ -15,7 +16,7 @@ function openPalette(dialog: HTMLDialogElement, trigger: Element | null): void {
   enhanceAll(dialog, ".ink-combobox");
   const input = dialog.querySelector<HTMLInputElement>(".ink-combobox input")!;
   if (input.value) {
-    input.value = "";
+    setInputValue(input, "");
     input.dispatchEvent(new Event("input", { bubbles: true }));
   }
   dialog.returnValue = "";
