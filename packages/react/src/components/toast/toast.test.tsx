@@ -2,10 +2,8 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { expect, test } from "vite-plus/test";
 import { Toast, Toaster } from "./index.tsx";
 
-test("the toaster is a region of its own, named in the page's language", () => {
-  expect(renderToStaticMarkup(<Toaster label="Notifications">page</Toaster>)).toBe(
-    'page<section class="ink-toaster" aria-label="Notifications"></section>',
-  );
+test("on a server the toaster is left to the browser, which can move it into a dialog", () => {
+  expect(renderToStaticMarkup(<Toaster label="Notifications">page</Toaster>)).toBe("page");
 });
 
 test("a toast has its icon, its words, its action and a way to dismiss it", () => {

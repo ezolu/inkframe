@@ -14,6 +14,14 @@
   margin: 0;
   padding: 0;
   pointer-events: none;
+  /* Over an open dialog it is a popover, without a popover's own box. */
+  inset-block-start: auto;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  border: 0;
+  background: none;
+  color: inherit;
 }
 
 /* Above the dock, which is as high as its items and the room around them. The toaster

@@ -18,7 +18,7 @@ export default {
       name: "Toaster: label",
       type: "string",
       use: "What a screen reader calls the toasts, such as Notifications. Put the Toaster round the app once",
-      html: "aria-label, on a section element with the class ink-toaster at the end of the body. The script components/toast makes one named Notifications if there is none",
+      html: "aria-label, on a section element with the class ink-toaster at the end of the body. The script components/toast makes one named Notifications if there is none, and moves it into a dialog while one is open",
     },
     {
       name: "useToast()",
