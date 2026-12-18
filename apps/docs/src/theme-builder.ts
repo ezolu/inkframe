@@ -12,7 +12,10 @@ export interface Draft {
   accent: string;
   /** Its own accent for Dark, or empty to have one made from the accent. */
   darkAccent?: string;
-  /** A file of the app, or a data:image address, for each ground. */
+  /**
+   * A file of the app, or a data:image address, for each ground. One for a light
+   * ground alone is the logo for both; one for a dark ground needs it.
+   */
   logo: { light?: string; dark?: string };
   /** "system", the name of a family that the app serves, or empty. */
   fonts: Partial<Record<Uses, string>>;
@@ -24,7 +27,8 @@ export function themeOf({ name, accent, darkAccent, logo, fonts }: Draft): Theme
   const chosen = Object.entries(fonts).filter(([, family]) => family?.trim());
   return {
     name: name.trim(),
-    ...(light || dark ? { logo: light && dark ? { light, dark } : (light || dark)! } : {}),
+    // A dark one alone is left as a pair without a light one, which themeProblems names.
+    ...(dark ? { logo: { light: light ?? "", dark } } : light ? { logo: light } : {}),
     ...(accent.trim() && {
       accent: darkAccent?.trim()
         ? { light: accent.trim(), dark: darkAccent.trim() }
@@ -54,7 +58,8 @@ export function draftOf(text: string): { draft: Draft } | { problems: string[] }
       name,
       accent: accent === undefined ? "" : pair(accent).light,
       ...(typeof accent === "object" && { darkAccent: accent.dark }),
-      logo: logo === undefined ? {} : pair(logo),
+      // One logo stays one, so that a theme loaded and not changed is saved as it was.
+      logo: typeof logo === "object" ? logo : logo === undefined ? {} : { light: logo },
       fonts,
     },
   };

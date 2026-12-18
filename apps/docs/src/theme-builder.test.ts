@@ -45,7 +45,31 @@ test("what is left as InkFrame has it is not in the theme", () => {
 
 test("one logo serves both appearances", () => {
   expect(themeOf({ ...draft, logo: { light: logo } }).logo).toBe(logo);
-  expect(themeOf({ ...draft, logo: { light: "", dark: darkLogo } }).logo).toBe(darkLogo);
+});
+
+test("a logo for a dark ground alone asks for one for a light ground", () => {
+  const theme = themeOf({ ...draft, logo: { light: "", dark: darkLogo } });
+  expect(themeProblems(theme)).toEqual([
+    { at: "logo.light", message: "Needs the address of an image file" },
+  ]);
+});
+
+test("a theme loaded and not changed is exported as it was", () => {
+  const themes = [
+    { name: "Tansy Lane", logo: "logo.svg", accent: "#0f766e" },
+    { name: "Tansy Lane", logo: { light: "logo.svg", dark: "logo.svg" }, accent: "#0f766e" },
+    {
+      name: "Tansy Lane",
+      accent: { light: "#4f46e5", dark: "#929eff" },
+      fonts: { code: "system" },
+    },
+  ];
+  for (const theme of themes) {
+    const text = exported(theme)["theme.json"];
+    const loaded = draftOf(text);
+    if (!("draft" in loaded)) throw new Error(loaded.problems.join());
+    expect(exported(themeOf(loaded.draft))["theme.json"]).toBe(text);
+  }
 });
 
 test("a dark accent of its own makes a pair", () => {
@@ -64,7 +88,7 @@ test("an app's theme.json can be loaded to change it", () => {
     draft: {
       name: "Tansy Lane",
       accent: "",
-      logo: { light: "logo.svg", dark: "logo.svg" },
+      logo: { light: "logo.svg" },
       fonts: {},
     },
   });
