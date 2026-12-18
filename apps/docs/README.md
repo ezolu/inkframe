@@ -2,7 +2,7 @@
 
 The site that shows every component with its examples, and the design tokens. It is a private preview: `make catalogue` builds it and serves it at http://127.0.0.1:4174/, on this computer alone, and nothing deploys it.
 
-It is a static site, made with Vite and React from InkFrame itself. Every page is `index.html` with a query: `?component=button`, `?tokens=color`.
+It is a static site, made with Vite and React from InkFrame itself. Every page is `index.html` with a query: `?component=button`, `?tokens=color`, `?theme`.
 
 - **A component's page** is made from its record in `examples/components/<name>/record.ts`, through `examples/generated/records.json`, which `make generate` writes. A new component needs nothing here.
 - **Each example** is shown in a frame of its own, `preview.html?name=button&example=example&version=html`, with InkFrame's styles and, for HTML, every component's script, as the example apps have them. The reader can edit it, and the frame shows what it then says. An edited React example is compiled in the browser, and may import from `react`, `@ezolu/inkframe-react` and `@ezolu/inkframe-react/icons`, as the examples do.
@@ -10,5 +10,6 @@ It is a static site, made with Vite and React from InkFrame itself. Every page i
 - **Each state** of the record is shown in a frame, `preview.html?...&state=hover`, under its kind of state (`src/state-kinds.ts`). The frame takes the record's steps itself (`src/act.ts`): it sends the events a pointer or a key would, and makes the styles of `:hover`, `:active` and `:focus-visible` hold for the part a step points at, since a page cannot move the pointer.
 - **The copy buttons** copy the example's file as it is, which is what the browser checks run and the clean apps are built from.
 - **The token pages** show the values of `@ezolu/inkframe/tokens`.
+- **The theme builder**, `?theme`, makes a theme with `@ezolu/inkframe/theme`, in the browser alone (`src/theme-builder.ts`, `src/theme-page.tsx`). Its screens are frames of their own, `screen.html?screen=app&appearance=dark`, which take the theme's styles from this tab's `sessionStorage`, so that they reach those screens and not the catalogue. A logo is read into the page as a `data:image` address, and nothing is uploaded. What it downloads is `theme.json` and the `theme.css` that `inkframe-theme` makes of it; `tests/journeys/theme-builder.spec.ts` has both example apps wear them and compares their colours with the preview.
 
-While you work on it, `pnpm --dir apps/docs run dev` serves it with changes shown at once. `make test-pkg PKG=docs` runs its unit tests, and `make e2e-spec SPEC=catalogue` its browser checks.
+While you work on it, `pnpm --dir apps/docs run dev` serves it with changes shown at once. `make test-pkg PKG=docs` runs its unit tests, and `make e2e-spec SPEC=catalogue` and `SPEC=theme-builder` its browser checks.

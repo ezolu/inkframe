@@ -15,6 +15,7 @@ import { release } from "./catalogue.ts";
 import { ComponentPage } from "./component-page.tsx";
 import { HomePage } from "./home-page.tsx";
 import { addressOf, routeOf, type Route } from "./route.ts";
+import { ThemePage } from "./theme-page.tsx";
 import { TokensPage } from "./tokens-page.tsx";
 
 function Catalogue({ route }: { route: Route }): ReactElement {
@@ -26,7 +27,10 @@ function Catalogue({ route }: { route: Route }): ReactElement {
           name={<AppName href={addressOf({ page: "home" })}>InkFrame {release}</AppName>}
           end={<AppearanceSwitch />}
         >
-          <TopNavigationLink href={addressOf({ page: "home" })} current={route.page !== "tokens"}>
+          <TopNavigationLink
+            href={addressOf({ page: "home" })}
+            current={route.page === "home" || route.page === "component"}
+          >
             Components
           </TopNavigationLink>
           <TopNavigationLink
@@ -34,6 +38,9 @@ function Catalogue({ route }: { route: Route }): ReactElement {
             current={route.page === "tokens"}
           >
             Tokens
+          </TopNavigationLink>
+          <TopNavigationLink href={addressOf({ page: "theme" })} current={route.page === "theme"}>
+            Theme
           </TopNavigationLink>
         </TopNavigation>
       }
@@ -57,6 +64,8 @@ function Page({ route }: { route: Route }): ReactElement {
       return <ComponentPage name={route.name} />;
     case "tokens":
       return <TokensPage group={route.group} />;
+    case "theme":
+      return <ThemePage />;
   }
 }
 

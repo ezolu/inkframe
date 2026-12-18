@@ -158,6 +158,10 @@ _Avoid_: snapshot, beta, pre-release
 The site that shows every component with its examples.
 _Avoid_: storybook, docs site
 
+**Theme builder**
+The catalogue's page where a designer tries a theme on an app's screens and downloads its `theme.json` and `theme.css`.
+_Avoid_: theme editor, theme generator
+
 **Starter**
 A small app to copy and own. Later versions of InkFrame never change the copy.
 _Avoid_: template, boilerplate

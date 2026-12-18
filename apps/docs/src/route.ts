@@ -5,7 +5,8 @@
 export type Route =
   | { page: "home" }
   | { page: "component"; name: string }
-  | { page: "tokens"; group: string };
+  | { page: "tokens"; group: string }
+  | { page: "theme" };
 
 export function routeOf(search: string): Route {
   const asked = new URLSearchParams(search);
@@ -13,6 +14,7 @@ export function routeOf(search: string): Route {
   if (name) return { page: "component", name };
   const group = asked.get("tokens");
   if (group) return { page: "tokens", group };
+  if (asked.has("theme")) return { page: "theme" };
   return { page: "home" };
 }
 
@@ -25,5 +27,7 @@ export function addressOf(route: Route): string {
       return `?${new URLSearchParams({ component: route.name })}`;
     case "tokens":
       return `?${new URLSearchParams({ tokens: route.group })}`;
+    case "theme":
+      return "?theme";
   }
 }

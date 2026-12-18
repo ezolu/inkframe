@@ -13,8 +13,9 @@ function appearanceHead(): Plugin {
   };
 }
 
-// The catalogue is plain files: index.html for every page, and preview.html for
-// each example in its own frame, where the window is that of the example alone.
+// The catalogue is plain files: index.html for every page, preview.html for each
+// example in its own frame, where the window is that of the example alone, and
+// screen.html for each screen that the theme builder shows a theme on.
 export default defineConfig({
   base: "./",
   plugins: [appearanceHead()],
@@ -25,7 +26,7 @@ export default defineConfig({
     // Every record and every icon, for a site that is read on this computer.
     chunkSizeWarningLimit: 1024,
     rolldownOptions: {
-      input: ["index.html", "preview.html"],
+      input: ["index.html", "preview.html", "screen.html"],
       // Base UI marks its modules for React's servers, which a static site has none of.
       onLog: (level, log, handle) => {
         if (log.code !== "MODULE_LEVEL_DIRECTIVE") handle(level, log);

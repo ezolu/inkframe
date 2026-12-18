@@ -157,7 +157,13 @@ test("a token page shows the generated values", async ({ page: tab }) => {
 for (const appearance of appearances) {
   test(`the catalogue meets WCAG 2.2 AA, ${appearance}`, async ({ page: tab }) => {
     await setAppearance(tab, appearance);
-    for (const query of ["", "?component=button", "?tokens=color", "?component=missing"]) {
+    for (const query of [
+      "",
+      "?component=button",
+      "?tokens=color",
+      "?component=missing",
+      "?theme",
+    ]) {
       await tab.goto(page(query));
       expect(await violations(tab), query || "start").toEqual([]);
     }
@@ -166,7 +172,7 @@ for (const appearance of appearances) {
 
 test("on a phone nothing is wider than the screen", async ({ page: tab }) => {
   await tab.setViewportSize(sizes.phone);
-  for (const query of ["", "?component=table", "?tokens=color"]) {
+  for (const query of ["", "?component=table", "?tokens=color", "?theme"]) {
     await tab.goto(page(query));
     const width = await tab.evaluate(() => document.documentElement.scrollWidth);
     expect(width, query || "start").toBeLessThanOrEqual(sizes.phone.width);

@@ -16,3 +16,8 @@ test("each page has an address that leads back to it", () => {
 test("what else the address holds is left for the page", () => {
   expect(routeOf("?component=button&language=ar")).toEqual({ page: "component", name: "button" });
 });
+
+test("the theme builder has a page of its own", () => {
+  expect(routeOf("?theme")).toEqual({ page: "theme" });
+  expect(addressOf({ page: "theme" })).toBe("?theme");
+});

@@ -103,3 +103,43 @@
 .catalogue-frame > .catalogue-preview {
   max-inline-size: none;
 }
+
+/* The theme builder: its choices beside the screens that wear them, side by side when there is room. */
+.catalogue-theme {
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+}
+
+@media (min-width: 1100px) {
+  .catalogue-theme {
+    grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
+  }
+}
+
+.catalogue-grow {
+  flex: 1;
+}
+
+/* As tall as a control of a field, and hit within 44px. */
+.catalogue-colour {
+  inline-size: 44px;
+  block-size: 44px;
+  padding: 0;
+  border: var(--ink-border-fine) solid var(--ink-color-border);
+  border-radius: var(--ink-radius-input);
+  background: var(--ink-color-background);
+}
+
+.catalogue-theme-frames {
+  display: grid;
+  gap: var(--ink-space-4);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+}
+
+.catalogue-theme-frames iframe {
+  block-size: 1000px;
+}
+
+.catalogue-theme-frames iframe[data-screen="entry"] {
+  block-size: 460px;
+}
