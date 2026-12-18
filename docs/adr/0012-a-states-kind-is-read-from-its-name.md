@@ -3,7 +3,7 @@
 A reader of the catalogue looks for the same kinds of state in every component: default, hover, active, focus, disabled, loading, selected, empty, error and success. A record names its states in the words of its own component, such as `rest`, `quiet-hover`, `invalid-focus` or `no-results`, and those names also name its screenshots. So each state has a kind, which the catalogue reads from its name, and a record gives one only when the name does not say it.
 
 - **The kinds are a fixed list**, `stateKinds` in `examples/component-record.ts`, in the order the catalogue shows them. A page shows the kinds that its component has, and leaves out the rest.
-- **A name says its kind**, or its last word does: `quiet-hover` is hover, and `invalid-focus` is focus. A few words of the records stand for a kind: `rest` is default, `invalid` is error, and `no-results` is empty. They are listed once, in `apps/docs/src/state-kinds.ts`.
+- **A name says its kind**, or its last word does: `quiet-hover` is hover, and `invalid-focus` is focus. A few words of the records stand for a kind: `rest` is default, `invalid` is error, and `no-results` is empty. They are listed once, beside the record types in `examples/component-record.ts`, and the catalogue's metadata holds the kind worked out from them.
 - **`kind` in a state overrides its name**, as `copied` says success and `sent-too-early` says error. A state that is of no kind, such as `open` or `wide`, is shown after the others.
 - **Names stay as they are**, and so do the screenshots they name, and their approvals.
 
