@@ -12,6 +12,7 @@ import type { ReactElement } from "react";
 import { createRoot } from "react-dom/client";
 import "./app.css";
 import { release } from "./catalogue.ts";
+import { ReleaseMenu } from "./release-menu.tsx";
 import { ComponentPage } from "./component-page.tsx";
 import { HomePage } from "./home-page.tsx";
 import { addressOf, routeOf, type Route } from "./route.ts";
@@ -25,7 +26,12 @@ function Catalogue({ route }: { route: Route }): ReactElement {
         <TopNavigation
           aria-label="Catalogue"
           name={<AppName href={addressOf({ page: "home" })}>InkFrame {release}</AppName>}
-          end={<AppearanceSwitch />}
+          end={
+            <>
+              <ReleaseMenu />
+              <AppearanceSwitch />
+            </>
+          }
         >
           <TopNavigationLink
             href={addressOf({ page: "home" })}

@@ -20,7 +20,9 @@ for (const file of ["inkframe.css", "base.css", "tokens.css", "fonts.css", "tail
 for (const folder of ["fonts/", "icons/"]) {
   cpSync(new URL(`generated/${folder}`, source), new URL(folder, dist), { recursive: true });
 }
-copyFileSync(new URL("appearance-head.js", source), new URL("appearance-head.js", dist));
+for (const file of ["appearance-head.js", "generated/catalogue.json"]) {
+  copyFileSync(new URL(file, source), new URL(file.replace("generated/", ""), dist));
+}
 for (const name of componentsWith("style.css", new URL("components/", source))) {
   const css = readFileSync(new URL(`components/${name}/style.css`, source), "utf8");
   mkdirSync(new URL(`components/${name}/`, dist), { recursive: true });

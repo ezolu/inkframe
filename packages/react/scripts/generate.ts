@@ -47,3 +47,9 @@ export type { Icon, IconProps } from "../../components/icon/create-icon.tsx";
 ${icons.join("")}`,
 );
 writeFileSync(new URL("icons/LICENSE", out), licence);
+
+// The catalogue's metadata, the same file in both packages.
+copyFileSync(
+  new URL("../../core/src/generated/catalogue.json", import.meta.url),
+  new URL("catalogue.json", out),
+);

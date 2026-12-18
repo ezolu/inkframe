@@ -1,5 +1,5 @@
 import { execFile } from "node:child_process";
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, globSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { basename, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -24,8 +24,9 @@ export function repoVersion(): string {
 
 /**
  * Writes the version the packages have now into a folder: both packages, the
- * archive for apps without Node.js, and the notes. Throws, naming every
- * problem, if any of it may not be given to anyone. The packages must be built.
+ * archive for apps without Node.js, the catalogue, and the notes. Throws, naming
+ * every problem, if any of it may not be given to anyone. The packages and the
+ * catalogue must be built.
  */
 export async function packageVersion(notes: string, to: string): Promise<void> {
   const version = repoVersion();
@@ -34,6 +35,7 @@ export async function packageVersion(notes: string, to: string): Promise<void> {
   await Promise.all(["core", "react"].map((name) => pnpmPack(join(repo, "packages", name), to)));
   if (!existsSync(join(to, names.core))) throw new Error(`pnpm did not make ${names.core}`);
   writeFileSync(join(to, names.html), await withoutNode(join(to, names.core), version));
+  writeFileSync(join(to, names.catalogue), await catalogue(join(repo, "apps", "docs", "dist")));
   writeFileSync(join(to, notesFile), notes);
 
   const problems = checkVersion(version, await filesOf(to), [repo, homedir()]);
@@ -66,6 +68,22 @@ async function withoutNode(core: string, version: string): Promise<Uint8Array> {
     mtime: kept[0]?.header.mtime,
   };
   return gzipSync(await packTar([...kept, { header, body }]));
+}
+
+/** The built catalogue, in one folder to serve as it is. */
+async function catalogue(built: string): Promise<Uint8Array> {
+  if (!existsSync(join(built, "index.html"))) throw new Error("Build the catalogue first");
+  // A fixed date, so that the same files make the same archive.
+  const mtime = new Date("2000-01-01T00:00:00Z");
+  const files = globSync("**/*", { cwd: built, withFileTypes: true })
+    .filter((entry) => entry.isFile())
+    .map((entry) => join(entry.parentPath, entry.name).slice(built.length + 1))
+    .toSorted();
+  const entries = files.map((path) => {
+    const body = readFileSync(join(built, path));
+    return { header: { name: `catalogue/${path}`, size: body.length, mtime }, body };
+  });
+  return gzipSync(await packTar(entries));
 }
 
 /** Every file of a version, and of the archives in it. */
