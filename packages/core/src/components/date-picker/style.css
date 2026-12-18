@@ -59,11 +59,18 @@
   translate: -2px 0;
 }
 
-/* Logical borders already turn the arrows round in a right-to-left page; the rotation
-   does not, so it is turned back. */
+/* Logical borders put the corner of each arrow at the other side in a right-to-left
+   page, where back points the other way too: so each arrow turns the other way. */
 .ink-calendar:where([dir="rtl"] *):not(:where([dir="rtl"] [dir="ltr"] *))
-  :is(.ink-calendar-previous, .ink-calendar-next)::after {
-  scale: -1 1;
+  .ink-calendar-previous::after {
+  rotate: 45deg;
+  translate: -2px 0;
+}
+
+.ink-calendar:where([dir="rtl"] *):not(:where([dir="rtl"] [dir="ltr"] *))
+  .ink-calendar-next::after {
+  rotate: -135deg;
+  translate: 2px 0;
 }
 
 .ink-calendar-grid {

@@ -98,6 +98,29 @@ for (const version of versions) {
     await expect(field(page)).not.toHaveAttribute("aria-invalid", "true");
   });
 
+  test(`${version}: the month's arrows point back and on along the line`, async ({ page }) => {
+    for (const language of ["en", "ar"] as const) {
+      await openExample(page, "date-picker", version, { language });
+      await page.getByRole("button", { name: /^(Choose a date|اختر تاريخًا)$/ }).click();
+      // Which way the corner of each arrow's two strokes points, across the screen.
+      const across = (which: "previous" | "next") =>
+        page.locator(`.ink-calendar-${which}`).evaluate((button) => {
+          const style = getComputedStyle(button, "::after");
+          const drawn = (side: string) =>
+            parseFloat(style.getPropertyValue(`border-${side}-width`)) > 0;
+          const [x, y] = [drawn("left") ? -1 : drawn("right") ? 1 : 0, drawn("top") ? -1 : 1];
+          const [sx = 1, sy = sx] =
+            style.scale === "none" ? [] : style.scale.split(" ").map(Number);
+          const turn = ((style.rotate === "none" ? 0 : parseFloat(style.rotate)) * Math.PI) / 180;
+          const [ax, ay] = [x * sx, y * sy];
+          return Math.sign(Math.round(ax * Math.cos(turn) - ay * Math.sin(turn)));
+        });
+      const back = language === "ar" ? 1 : -1;
+      expect(await across("previous"), `${language}: previous`).toBe(back);
+      expect(await across("next"), `${language}: next`).toBe(-back);
+    }
+  });
+
   test(`${version}: Shift with Page Down moves on a year`, async ({ page }) => {
     await openExample(page, "date-picker", version);
     await page.getByRole("button", { name: "Choose a date" }).click();
