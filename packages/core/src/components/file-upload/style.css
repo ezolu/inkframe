@@ -1,0 +1,178 @@
+/* A file chooser, and under it the files chosen, each with how its upload goes.
+   The chooser is the browser's own input, so that it works without a script. */
+.ink-file-upload {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  min-height: var(--ink-size-touch);
+  margin: 0;
+  padding: var(--ink-space-1);
+  border: var(--ink-border-fine) solid var(--ink-color-input);
+  border-radius: var(--ink-radius-input);
+  background: var(--ink-color-background);
+  color: var(--ink-color-muted-foreground);
+  font: 400 14px/20px var(--ink-font-body);
+  letter-spacing: normal;
+  cursor: pointer;
+}
+
+/* Drawn as a quiet button. */
+.ink-file-upload::file-selector-button {
+  box-sizing: border-box;
+  min-height: var(--ink-size-default);
+  margin-block: 0;
+  margin-inline: 0 var(--ink-space-3);
+  padding: 7px var(--ink-space-4);
+  border: 1px solid transparent;
+  border-radius: var(--ink-radius-pill);
+  background: var(--ink-color-secondary);
+  color: var(--ink-color-secondary-foreground);
+  font: 600 14px/20px var(--ink-font-body);
+  letter-spacing: normal;
+  cursor: pointer;
+  transition: background-color var(--ink-motion-feedback);
+}
+
+@media (hover: hover) {
+  .ink-file-upload:hover::file-selector-button {
+    background: var(--ink-color-secondary-hover);
+  }
+}
+
+.ink-file-upload:active::file-selector-button {
+  background: var(--ink-color-secondary-active);
+}
+
+.ink-file-upload:focus-visible {
+  outline: var(--ink-border-focus) solid var(--ink-color-ring);
+  outline-offset: var(--ink-border-focus);
+}
+
+@media (forced-colors: active) {
+  .ink-file-upload::file-selector-button {
+    border-color: ButtonText;
+  }
+}
+
+.ink-file-upload:disabled,
+.ink-file-upload:disabled::file-selector-button {
+  cursor: not-allowed;
+}
+
+/* An empty list is not there, for a screen reader either. */
+.ink-file-list {
+  box-sizing: border-box;
+  display: grid;
+  gap: var(--ink-space-2);
+  margin: var(--ink-space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ink-file-list:empty {
+  display: none;
+}
+
+.ink-file {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--ink-space-1) var(--ink-space-3);
+  min-width: 0;
+  padding: var(--ink-space-2) var(--ink-space-3);
+  border: var(--ink-border-fine) solid var(--ink-color-border);
+  border-radius: var(--ink-radius-input);
+  background: var(--ink-color-card);
+  color: var(--ink-color-card-foreground);
+  font: 400 13px/20px var(--ink-font-body);
+  letter-spacing: normal;
+}
+
+.ink-file-name {
+  grid-column: 1;
+  min-width: 0;
+  font-weight: 600;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.ink-file-status {
+  grid-column: 1;
+  min-width: 0;
+  color: var(--ink-color-muted-foreground);
+  overflow-wrap: anywhere;
+}
+
+.ink-file[data-state="complete"] > .ink-file-status {
+  color: var(--ink-color-success);
+}
+
+.ink-file:is([data-state="rejected"], [data-state="failed"]) {
+  border-color: var(--ink-color-error);
+}
+
+.ink-file:is([data-state="rejected"], [data-state="failed"]) > .ink-file-status {
+  color: var(--ink-color-error);
+  font-weight: 600;
+}
+
+.ink-file-actions {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: end;
+  gap: var(--ink-space-2);
+}
+
+.ink-file-bar {
+  position: relative;
+  grid-column: 1;
+  box-sizing: border-box;
+  height: 8px;
+  overflow: hidden;
+  border: var(--ink-border-fine) solid var(--ink-color-input);
+  border-radius: var(--ink-radius-pill);
+  background: var(--ink-color-background);
+}
+
+.ink-file-bar::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: var(--ink-file-progress, 0%);
+  border-radius: inherit;
+  background: var(--ink-color-primary);
+  transition: width var(--ink-motion-feedback);
+}
+
+.ink-file-bar:not([aria-valuenow])::before {
+  width: 33%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ink-file-bar:not([aria-valuenow])::before {
+    animation: ink-file-along 1.4s ease-in-out infinite;
+  }
+}
+
+@keyframes ink-file-along {
+  from {
+    inset-inline-start: -33%;
+  }
+  to {
+    inset-inline-start: 100%;
+  }
+}
+
+@media (forced-colors: active) {
+  .ink-file:is([data-state="rejected"], [data-state="failed"]) {
+    border-color: CanvasText;
+  }
+
+  .ink-file-bar::before {
+    background: Highlight;
+  }
+}

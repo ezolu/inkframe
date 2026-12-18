@@ -1,0 +1,36 @@
+<div class="ink-field">
+  <label class="ink-field-label" for="receipts">Receipts</label>
+  <input
+    class="ink-file-upload"
+    type="file"
+    id="receipts"
+    name="receipts"
+    multiple
+    accept=".pdf,.png"
+    data-max-size="2000000"
+    data-rejected="Choose a PDF or PNG of up to 2 MB"
+    aria-controls="receipts-files"
+    aria-describedby="receipts-help"
+  />
+  <ul class="ink-file-list" id="receipts-files"></ul>
+  <p class="ink-field-help" id="receipts-help">PDF or PNG, up to 2 MB each</p>
+</div>
+<script type="module">
+  // A simulated upload: your app sends the file instead. A file named "unstable"
+  // fails the first time, to show a retry.
+  const tried = new Set();
+  document.addEventListener("ink-upload", (event) => {
+    const { name, progress, complete, fail } = event.detail;
+    event.preventDefault();
+    let done = 0;
+    const step = setInterval(() => {
+      done += 25;
+      if (done < 100) return progress(done);
+      clearInterval(step);
+      if (name.includes("unstable") && !tried.has(name)) {
+        tried.add(name);
+        fail("The connection was lost");
+      } else complete();
+    }, 300);
+  });
+</script>

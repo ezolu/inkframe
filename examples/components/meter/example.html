@@ -1,0 +1,34 @@
+<div style="display: grid; gap: 24px">
+  <div class="ink-meter">
+    <div class="ink-meter-header">
+      <span class="ink-meter-label" id="seats-label">Seats used</span>
+      <span class="ink-meter-value" aria-hidden="true">12 of 20</span>
+    </div>
+    <div
+      class="ink-meter-track"
+      role="meter"
+      aria-labelledby="seats-label"
+      aria-valuemin="0"
+      aria-valuemax="20"
+      aria-valuenow="12"
+      aria-valuetext="12 of 20"
+      style="--ink-meter-value: 60%"
+    ></div>
+  </div>
+  <div class="ink-meter" data-status="warning">
+    <div class="ink-meter-header">
+      <span class="ink-meter-label" id="storage-label">Storage</span>
+      <span class="ink-meter-value" aria-hidden="true">9.2 GB of 10 GB</span>
+    </div>
+    <div
+      class="ink-meter-track"
+      role="meter"
+      aria-labelledby="storage-label"
+      aria-valuemin="0"
+      aria-valuemax="10"
+      aria-valuenow="9.2"
+      aria-valuetext="9.2 GB of 10 GB"
+      style="--ink-meter-value: 92%"
+    ></div>
+  </div>
+</div>
