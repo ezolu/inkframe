@@ -23,3 +23,12 @@ test("a server draws the panel that is shown at the start, and what is to be kep
   expect(html).toMatch(/<div[^>]* hidden=""[^>]*>Beans/);
   expect(html).toMatch(/<div(?![^>]* hidden)[^>]* class="ink-tab-panel mt-4"[^>]*>The far corner/);
 });
+
+test("the tab that is shown at the start has to be said, since a server cannot find the first", () => {
+  // @ts-expect-error Neither value nor defaultValue.
+  const neither = <Tabs />;
+  const kept = <Tabs value="about" onValueChange={() => {}} />;
+
+  expect(neither.props).not.toHaveProperty("defaultValue");
+  expect(kept.props).toHaveProperty("value", "about");
+});

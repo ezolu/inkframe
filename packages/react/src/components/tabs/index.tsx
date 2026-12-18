@@ -4,14 +4,28 @@ import { type ComponentProps, type ReactElement, useState } from "react";
 import { classNames } from "../../class-names.ts";
 import type { Named } from "../../named.ts";
 
-export interface TabsProps extends Omit<ComponentProps<"div">, "defaultValue" | "onChange"> {
-  /** The tab that is shown, where the app keeps it. */
-  value?: string;
-  /** The tab that is shown at the start. The first one, if it is left out. */
-  defaultValue?: string;
-  /** The person, or the app itself, has brought another tab forward. */
-  onValueChange?: (value: string) => void;
-}
+/**
+ * Which tab is shown: kept by the app, or only named for the start. One of the two has
+ * to be given. A page that a server draws would otherwise come without a panel, since
+ * which tab is the first is known only in the browser.
+ */
+type Shown =
+  | {
+      /** The tab that is shown, where the app keeps it. */
+      value: string;
+      defaultValue?: never;
+    }
+  | {
+      value?: never;
+      /** The tab that is shown at the start. */
+      defaultValue: string;
+    };
+
+export type TabsProps = Omit<ComponentProps<"div">, "defaultValue" | "onChange"> &
+  Shown & {
+    /** The person, or the app itself, has brought another tab forward. */
+    onValueChange?: (value: string) => void;
+  };
 
 /** Parts of one thing, shown one at a time. */
 export function Tabs({ onValueChange, className, ...props }: TabsProps): ReactElement {

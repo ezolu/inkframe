@@ -16,13 +16,12 @@ export default {
     {
       name: "value",
       type: "string",
-      use: "Of Tabs: the tab that is shown, where the app keeps it, with onValueChange to change it",
+      use: "Of Tabs: the tab that is shown, where the app keeps it, with onValueChange to change it. Tabs has to have this or defaultValue",
     },
     {
       name: "defaultValue",
       type: "string",
-      default: "the first tab's",
-      use: "Of Tabs: the tab that is shown at the start. Give it where a server draws the page, which then has the right panel at once",
+      use: "Of Tabs: the tab that is shown at the start, where the app does not keep it. A page that a server draws then has the right panel at once",
       html: "The part that the page's address names, as in /beds/12#notes, or the first",
     },
     {

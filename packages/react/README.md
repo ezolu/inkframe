@@ -288,7 +288,7 @@ import {
 <Pagination aria-label="Pages" page={6} pages={12} link={(page) => `?page=${page}`} />;
 ```
 
-- An arrow key shows the tab it moves to, in the direction that the page has there. `value` and `onValueChange` keep the open tab in the app, and `keepMounted` keeps a panel that is not shown.
+- An arrow key shows the tab it moves to, in the direction that the page has there. `Tabs` has to be told which tab is shown: `defaultValue` names it for the start, or `value` and `onValueChange` keep it in the app. `keepMounted` keeps a panel that is not shown.
 - `link` of `Pagination` gives an address, or an element such as `<RouterLink to={...} />`. `labels` has its words in the page's language.
 
 ## Light, Dark and System
