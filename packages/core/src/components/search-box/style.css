@@ -1,0 +1,27 @@
+/* A search input with a magnifier at its start. The input is an ordinary
+   .ink-input of type search, which a form sends without a script. */
+.ink-search-box {
+  position: relative;
+  display: block;
+  flex: 1 1 12rem;
+  min-width: 0;
+  /* It is a label round its input, a little taller than it, so that a finger
+     that misses the input by a little still reaches it. */
+  padding-block: calc((var(--ink-size-touch) - var(--ink-size-default)) / 2);
+  margin-block: calc((var(--ink-size-default) - var(--ink-size-touch)) / 2);
+}
+
+.ink-search-box > .ink-icon {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: var(--ink-space-3);
+  width: var(--ink-size-icon);
+  height: var(--ink-size-icon);
+  translate: 0 -50%;
+  color: var(--ink-color-muted-foreground);
+  pointer-events: none;
+}
+
+.ink-search-box > .ink-input {
+  padding-inline-start: calc(var(--ink-space-3) + var(--ink-size-icon) + var(--ink-space-2));
+}

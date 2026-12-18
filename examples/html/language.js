@@ -59,3 +59,9 @@ export function retitle(heading) {
   english.set(document, english.get(heading.firstChild));
   document.title = heading.textContent;
 }
+
+/** A text that a script writes, in the language of the page. */
+export function say(text) {
+  const language = document.documentElement.lang;
+  return language === "en" ? text : words[text][language];
+}

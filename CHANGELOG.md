@@ -19,6 +19,7 @@ What is new, in HTML and in React alike:
 - `announce` of `@ezolu/inkframe/announce` takes an urgency: `"assertive"` breaks in, for what has gone wrong.
 - File upload: a chooser that is an ordinary form field without a script, and with one lists each file as waiting, uploading, uploaded, rejected (saying what is allowed) or failed, with Remove and Retry. The app supplies the upload, through the `ink-upload` event in HTML and `upload` in React. Each change is read out once, not each percentage.
 - Progress, with or without a known total, and meters for an amount within a range.
+- Search and filtering: a search box, filter pills and a segmented control, which are fields of an ordinary form without a script. A filter pill shows what it filters by and its choice, and opens its choices beside it, or as a sheet from the bottom on a phone. Skeletons and spinners for what is loading, which stay still for who asks for less motion, and empty and error states that say what to do next. The example apps have a page of members to search, filter to none and clear, which says how many there are without moving the focus.
 
 ## 0.2.0
 

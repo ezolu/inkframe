@@ -1,0 +1,97 @@
+/* A button that shows what a list is filtered by. It opens a popover of choices
+   beside it, which a phone shows as a sheet from the bottom instead. */
+.ink-filter-pill {
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ink-space-1);
+  max-width: 100%;
+  min-height: var(--ink-size-default);
+  margin: 0;
+  padding: 0 var(--ink-space-3);
+  border: var(--ink-border-fine) dashed var(--ink-color-input);
+  border-radius: var(--ink-radius-pill);
+  background: var(--ink-color-background);
+  color: var(--ink-color-muted-foreground);
+  font: 500 14px/20px var(--ink-font-body);
+  letter-spacing: normal;
+  cursor: pointer;
+  transition:
+    background-color var(--ink-motion-feedback),
+    border-color var(--ink-motion-feedback);
+}
+
+/* A finger hits it within 44px, though it is 36px tall. */
+.ink-filter-pill::before {
+  content: "";
+  position: absolute;
+  inset: min(0px, (100% - var(--ink-size-touch)) / 2);
+}
+
+/* Read out too: "Status: Paid". */
+.ink-filter-pill-label::after {
+  content: ":";
+}
+
+.ink-filter-pill-value {
+  color: var(--ink-color-foreground);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* It filters something: a solid line and the accent's soft fill. */
+.ink-filter-pill[data-active] {
+  border-style: solid;
+  border-color: var(--ink-color-primary);
+  background: var(--ink-color-primary-soft);
+  color: var(--ink-color-primary-soft-foreground);
+}
+
+.ink-filter-pill[data-active] /* Read out too: "Status: Paid". */
+.ink-filter-pill-label::after {
+  content: ":";
+}
+
+.ink-filter-pill-value {
+  color: inherit;
+}
+
+@media (hover: hover) {
+  .ink-filter-pill:hover {
+    border-color: var(--ink-color-foreground);
+  }
+}
+
+.ink-filter-pill:focus-visible {
+  outline: var(--ink-border-focus) solid var(--ink-color-ring);
+  outline-offset: 2px;
+}
+
+.ink-filter-pill-panel {
+  min-inline-size: 14rem;
+}
+
+.ink-filter-pill-panel > * + * {
+  margin-block-start: var(--ink-space-4);
+}
+
+/* On a phone, a sheet along the bottom of the screen, which a thumb reaches. */
+@media (max-width: 40rem) {
+  .ink-filter-pill-panel.ink-popover {
+    inset: auto 0 0;
+    translate: 0 0;
+    inline-size: 100%;
+    max-inline-size: 100%;
+    max-block-size: calc(100dvh - var(--ink-space-12));
+    padding-block-end: max(var(--ink-space-6), env(safe-area-inset-bottom));
+    border-block-end: 0;
+    border-radius: var(--ink-radius-sheet) var(--ink-radius-sheet) 0 0;
+  }
+}
+
+@media (forced-colors: active) {
+  .ink-filter-pill[data-active] {
+    border-width: var(--ink-border-focus);
+  }
+}
