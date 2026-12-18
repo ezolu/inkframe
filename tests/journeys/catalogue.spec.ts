@@ -139,6 +139,30 @@ for (const version of ["HTML", "React"]) {
   });
 }
 
+test("a state brought about in its preview leaves the page where the reader has it", async ({
+  page: tab,
+}) => {
+  let letThrough!: () => void;
+  const held = new Promise<void>((resolve) => (letThrough = resolve));
+  let asked!: () => void;
+  const opening = new Promise<void>((resolve) => (asked = resolve));
+  await tab.route(/preview\.html\?.*&state=/, async (route) => {
+    if (new URL(route.request().url()).searchParams.get("state") === "focus") asked();
+    await held;
+    await route.continue();
+  });
+  await tab.goto(page("?component=tabs"));
+  // A state's frame opens once the reader comes near it, and may act once they have gone on.
+  const frame = tab.locator('iframe[title="Preview of focus, in HTML"]');
+  await frame.scrollIntoViewIfNeeded();
+  await opening;
+  await tab.evaluate(() => scrollTo(0, 0));
+  letThrough();
+  const about = frame.contentFrame().getByRole("tab", { name: "About" });
+  await expect(about).toHaveAttribute("data-catalogue-state", /focus-visible/);
+  expect(await tab.evaluate(() => scrollY)).toBe(0);
+});
+
 test("an HTML preview runs the component's script", async ({ page: tab }) => {
   await tab.goto(page("?component=tabs"));
   const preview = tab
