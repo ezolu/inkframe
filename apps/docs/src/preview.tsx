@@ -28,6 +28,7 @@ const record = recordOf(shown.name);
 const state = record?.states.find(({ name }) => name === shown.state);
 
 surround();
+keepPagePut();
 try {
   if (shown.version === "html") await showHtml(edited ?? (await load(htmlExamples)));
   else
@@ -42,6 +43,20 @@ try {
   }
 } catch (error) {
   showProblem(error);
+}
+
+/**
+ * Focus in a frame scrolls the catalogue's page to the frame as well, so a state's
+ * steps, or an example's script, would pull the page from under the reader as its
+ * frame opens. The frame is as high as its example, so nothing in it needs the scroll.
+ */
+function keepPagePut(): void {
+  for (const kind of [HTMLElement, SVGElement]) {
+    const { value: focus } = Object.getOwnPropertyDescriptor(kind.prototype, "focus")!;
+    kind.prototype.focus = function (this: HTMLElement | SVGElement, options?: FocusOptions) {
+      Reflect.apply(focus as HTMLElement["focus"], this, [{ ...options, preventScroll: true }]);
+    };
+  }
 }
 
 /** The language, direction and appearance the reader chose, for this frame alone. */
