@@ -1,0 +1,53 @@
+/* A word or two on a record's state. Its colour is one of the shared status
+   meanings, and its text says the same, for whoever cannot tell the colours apart. */
+.ink-badge {
+  --ink-badge-fill: var(--ink-color-muted);
+  --ink-badge-text: var(--ink-color-foreground);
+
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ink-space-1);
+  max-width: 100%;
+  margin: 0;
+  padding: 2px var(--ink-space-2);
+  /* Seen only in forced colours, where a background is not. */
+  border: 1px solid transparent;
+  border-radius: var(--ink-radius-pill);
+  background: var(--ink-badge-fill);
+  color: var(--ink-badge-text);
+  font: 600 12px/16px var(--ink-font-body);
+  letter-spacing: normal;
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+}
+
+.ink-badge:is(:lang(ar), :lang(ur)) {
+  line-height: 20px;
+}
+
+.ink-badge[data-status="success"] {
+  --ink-badge-fill: var(--ink-color-success-soft);
+  --ink-badge-text: var(--ink-color-success);
+}
+
+.ink-badge[data-status="warning"] {
+  --ink-badge-fill: var(--ink-color-warning-soft);
+  --ink-badge-text: var(--ink-color-warning);
+}
+
+.ink-badge[data-status="error"] {
+  --ink-badge-fill: var(--ink-color-error-soft);
+  --ink-badge-text: var(--ink-color-error);
+}
+
+.ink-badge[data-status="information"] {
+  --ink-badge-fill: var(--ink-color-information-soft);
+  --ink-badge-text: var(--ink-color-information);
+}
+
+.ink-badge > .ink-icon {
+  flex: none;
+  width: var(--ink-size-icon-compact);
+  height: var(--ink-size-icon-compact);
+}

@@ -1,0 +1,66 @@
+/* Records one under another, each on a row with a line between them. */
+.ink-list {
+  box-sizing: border-box;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ink-list-item {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--ink-space-3);
+  min-height: 56px;
+  margin: 0;
+  padding: var(--ink-space-2) 0;
+  border-block-end: var(--ink-border-fine) solid var(--ink-color-border);
+}
+
+.ink-list-item:last-child {
+  border-block-end: 0;
+}
+
+.ink-list[data-density="compact"] > .ink-list-item {
+  min-height: var(--ink-size-touch);
+  padding-block: var(--ink-space-1);
+}
+
+/* What the row is about takes the room that is left, and gives it up first. */
+.ink-list-item-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.ink-list-item-title {
+  margin: 0;
+  color: var(--ink-color-foreground);
+  font: 600 14px/20px var(--ink-font-body);
+  overflow-wrap: anywhere;
+}
+
+.ink-list-item-description {
+  margin: 0;
+  color: var(--ink-color-muted-foreground);
+  font: 400 13px/18px var(--ink-font-body);
+  overflow-wrap: anywhere;
+}
+
+.ink-list-item :is(.ink-list-item-title, .ink-list-item-description):is(:lang(ar), :lang(ur)) {
+  line-height: 24px;
+}
+
+/* At the end of the row: a badge, a number or a date, and its actions. */
+.ink-list-item-end {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--ink-space-2);
+  color: var(--ink-color-muted-foreground);
+  font: 400 13px/18px var(--ink-font-body);
+  font-variant-numeric: tabular-nums;
+  unicode-bidi: isolate;
+}

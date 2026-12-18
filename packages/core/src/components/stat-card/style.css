@@ -1,0 +1,38 @@
+/* One number that matters, with what it is and how it has changed. An ink-card too. */
+.ink-stat-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--ink-space-1);
+}
+
+.ink-stat-card-label {
+  margin: 0;
+  color: var(--ink-color-muted-foreground);
+  font: 500 13px/18px var(--ink-font-body);
+}
+
+.ink-stat-card-value {
+  margin: 0;
+  color: var(--ink-color-card-foreground);
+  font: 600 28px/36px var(--ink-font-heading);
+  letter-spacing: normal;
+  /* Figures of one width, so that numbers of two cards line up. */
+  font-variant-numeric: tabular-nums;
+  unicode-bidi: isolate;
+  overflow-wrap: anywhere;
+}
+
+.ink-stat-card-detail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ink-space-2);
+  margin: var(--ink-space-1) 0 0;
+  color: var(--ink-color-muted-foreground);
+  font: 400 13px/18px var(--ink-font-body);
+}
+
+.ink-stat-card :is(.ink-stat-card-label, .ink-stat-card-detail):is(:lang(ar), :lang(ur)) {
+  line-height: 22px;
+}
