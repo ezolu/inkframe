@@ -11,14 +11,15 @@ for (const version of versions) {
     page,
   }) => {
     await openExample(page, "file-upload", version);
-    // Everything read out, as it is said.
+    // Everything read out, as it is said: what breaks in is marked "!".
     await page.evaluate(() => {
       (window as unknown as { said: string[] }).said = [];
       new MutationObserver((changes) => {
         for (const { target } of changes) {
           const region = target instanceof Element ? target : target.parentElement;
-          if (region?.matches('[role="status"]') && region.textContent) {
-            (window as unknown as { said: string[] }).said.push(region.textContent);
+          if (region?.matches('[role="status"], [role="alert"]') && region.textContent) {
+            const urgent = region.getAttribute("role") === "alert" ? "! " : "";
+            (window as unknown as { said: string[] }).said.push(urgent + region.textContent);
           }
         }
       }).observe(document.body, { subtree: true, childList: true, characterData: true });
@@ -40,7 +41,10 @@ for (const version of versions) {
     // The rejected file is not sent with the form.
     expect(await chooser.evaluate((input: HTMLInputElement) => input.files!.length)).toBe(2);
 
-    await row("unstable-taxi.pdf").getByRole("button", { name: "Retry" }).focus();
+    // Each button says which file it is for.
+    await row("unstable-taxi.pdf")
+      .getByRole("button", { name: "Retry unstable-taxi.pdf", exact: true })
+      .focus();
     await page.keyboard.press("Enter");
     await expect(row("unstable-taxi.pdf").getByRole("progressbar")).toBeVisible();
     await expect(row("unstable-taxi.pdf").getByRole("button", { name: "Remove" })).toBeFocused();
@@ -52,8 +56,8 @@ for (const version of versions) {
         expect.arrayContaining([
           "hotel.pdf: Uploading",
           "hotel.pdf: Uploaded",
-          "notes.txt: Choose a PDF or PNG of up to 2 MB",
-          "unstable-taxi.pdf: The connection was lost",
+          "! notes.txt: Choose a PDF or PNG of up to 2 MB",
+          "! unstable-taxi.pdf: The connection was lost",
         ]),
       );
     const said = await page.evaluate(() => (window as unknown as { said: string[] }).said);

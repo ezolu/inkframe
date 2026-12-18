@@ -1,6 +1,14 @@
 import { Input as BaseInput } from "@base-ui/react/input";
-import { announce } from "@ezolu/inkframe/announce";
 import { allowed } from "@ezolu/inkframe/file-check";
+import {
+  actionLabel,
+  type FileState,
+  type FileWords,
+  fileWords,
+  keepListed,
+  sayState,
+  statusOf,
+} from "@ezolu/inkframe/file-upload";
 import {
   type CSSProperties,
   type ReactElement,
@@ -12,8 +20,7 @@ import {
 } from "react";
 import { classNames } from "../../class-names.ts";
 
-/** Where a file has got: chosen, on its way, there, refused by the rules, or lost on the way. */
-export type FileState = "waiting" | "uploading" | "complete" | "rejected" | "failed";
+export type { FileState };
 
 /** One file in the list of an upload. */
 export interface FileEntry {
@@ -36,26 +43,9 @@ export interface UploadJob {
 }
 
 /** Every word of an upload, in the page's language. */
-export interface FileUploadLabels {
-  waiting: string;
-  uploading: string;
-  complete: string;
-  failed: string;
-  /** What is allowed, said of a file that is not. */
-  rejected: string;
-  remove: string;
-  retry: string;
-}
+export type FileUploadLabels = FileWords;
 
-export const fileUploadLabels: FileUploadLabels = {
-  waiting: "Waiting",
-  uploading: "Uploading",
-  complete: "Uploaded",
-  failed: "The upload failed",
-  rejected: "This file is not allowed",
-  remove: "Remove",
-  retry: "Retry",
-};
+export const fileUploadLabels: FileUploadLabels = fileWords;
 
 export interface FileUploadProps extends Omit<
   BaseInput.Props,
@@ -100,16 +90,13 @@ export function FileUpload({
 
   // What a form sends is what the list holds.
   const sync = (all: Keyed[]) => {
-    if (!input.current) return;
-    const kept = new DataTransfer();
-    for (const { file, state } of all) if (file && state !== "rejected") kept.items.add(file);
-    input.current.files = kept.files;
+    if (input.current) keepListed(input.current, all);
   };
 
   const start = (entry: Keyed) => {
     if (!upload) return;
     change(entry.key, { state: "uploading", progress: undefined, message: undefined });
-    announce(`${entry.name}: ${labels.uploading}`, input.current!);
+    sayState(entry.name, "uploading", labels.uploading, input.current!);
     upload({
       name: entry.name,
       file: entry.file,
@@ -117,12 +104,12 @@ export function FileUpload({
     }).then(
       () => {
         change(entry.key, { state: "complete" });
-        announce(`${entry.name}: ${labels.complete}`, input.current!);
+        sayState(entry.name, "complete", labels.complete, input.current!);
       },
       (error: unknown) => {
         const message = error instanceof Error && error.message ? error.message : labels.failed;
         change(entry.key, { state: "failed", message });
-        announce(`${entry.name}: ${message}`, input.current!);
+        sayState(entry.name, "failed", message, input.current!);
       },
     );
   };
@@ -137,8 +124,9 @@ export function FileUpload({
     setFiles(entries);
     sync(entries);
     for (const entry of entries) {
-      if (entry.state === "rejected") announce(`${entry.name}: ${labels.rejected}`, input.current!);
-      else start(entry);
+      if (entry.state === "rejected") {
+        sayState(entry.name, "rejected", labels.rejected, input.current!);
+      } else start(entry);
     }
   };
 
@@ -211,12 +199,7 @@ function FileItem({
   "data-key": number;
 }): ReactElement {
   const id = useId();
-  const status =
-    state === "rejected"
-      ? (message ?? labels.rejected)
-      : state === "failed"
-        ? (message ?? labels.failed)
-        : labels[state];
+  const status = statusOf(state, labels, message);
   const known = progress !== undefined;
   const done = known ? Math.round(Math.min(100, Math.max(0, progress))) : 0;
   return (
@@ -246,7 +229,7 @@ function FileItem({
             data-variant="quiet"
             data-size="compact"
             data-file-action="retry"
-            aria-describedby={id}
+            {...actionLabel(id, "retry")}
             onClick={onRetry}
           >
             {labels.retry}
@@ -258,7 +241,7 @@ function FileItem({
           data-variant="quiet"
           data-size="compact"
           data-file-action="remove"
-          aria-describedby={id}
+          {...actionLabel(id, "remove")}
           onClick={onRemove}
         >
           {labels.remove}

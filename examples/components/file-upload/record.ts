@@ -1,7 +1,7 @@
 import type { ComponentRecord, Part } from "../../component-record.ts";
 
 const chooser: Part = { role: "button", name: "Receipts" };
-const retry: Part = { role: "button", name: "Retry" };
+const retry: Part = { role: "button", name: "Retry invoice-march.pdf" };
 
 export default {
   use: "Lets a person choose files to send, and shows how each one's upload goes, with a way to remove a file or try a failed one again.",
@@ -75,7 +75,7 @@ export default {
     "Its name comes from the label of the field it is in. The help says what is allowed before a person chooses.",
     "Each file's state is said once as it changes: uploading, uploaded, rejected or failed. Its percentage is on its bar, and is not read out each time.",
     "A rejected file says what is allowed, so that a person knows what to choose instead.",
-    "Remove and Retry are described by their file's name. After a file is removed, the focus goes to the next file, or back to the chooser.",
+    "Remove and Retry are named after their file too, such as Remove lease.pdf, so that a list of them can be told apart. After a file is removed, the focus goes to the next file, or back to the chooser.",
   ],
   recommended: [
     "The rules in the help, and the same rules in accept and maxSize. The server checks them again.",
@@ -102,21 +102,21 @@ export default {
 - list:
   - listitem:
     - text: lease-2026.pdf Waiting
-    - button "Remove"
+    - button "Remove lease-2026.pdf"
   - listitem:
     - text: floor-plan.png Uploading
     - progressbar "floor-plan.png"
-    - button "Remove"
+    - button "Remove floor-plan.png"
   - listitem:
     - text: insurance.pdf Uploaded
-    - button "Remove"
+    - button "Remove insurance.pdf"
   - listitem:
     - text: site-video.mov Choose a PDF or PNG of up to 2 MB
-    - button "Remove"
+    - button "Remove site-video.mov"
   - listitem:
     - text: invoice-march.pdf The connection was lost
-    - button "Retry"
-    - button "Remove"`,
+    - button "Retry invoice-march.pdf"
+    - button "Remove invoice-march.pdf"`,
     },
   },
   text: {

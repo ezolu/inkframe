@@ -9,10 +9,18 @@
 // A file's words come from the input's data-* attributes, in the page's language:
 // data-waiting, data-uploading, data-complete, data-failed, data-rejected (what is
 // allowed, said of a file that is not), data-remove and data-retry.
-import { announce } from "../../announce.ts";
 import { allowed } from "../../file-check.ts";
+import {
+  actionLabel,
+  type FileState,
+  type FileWords,
+  fileWords,
+  keepListed,
+  sayState,
+  statusOf,
+} from "../../file-upload.ts";
 
-export type FileState = "waiting" | "uploading" | "complete" | "rejected" | "failed";
+export type { FileState };
 
 /** What an "ink-upload" event carries. */
 export interface UploadDetail {
@@ -26,21 +34,10 @@ export interface UploadDetail {
   fail: (message?: string) => void;
 }
 
-const english = {
-  waiting: "Waiting",
-  uploading: "Uploading",
-  complete: "Uploaded",
-  failed: "The upload failed",
-  rejected: "This file is not allowed",
-  remove: "Remove",
-  retry: "Retry",
-};
-type Words = typeof english;
-
-const words = (input: HTMLInputElement): Words =>
+const words = (input: HTMLInputElement): FileWords =>
   Object.fromEntries(
-    Object.entries(english).map(([key, text]) => [key, input.dataset[key] ?? text]),
-  ) as Words;
+    Object.entries(fileWords).map(([key, text]) => [key, input.dataset[key] ?? text]),
+  ) as unknown as FileWords;
 
 /** The files chosen, kept so that a form sends only those still listed. */
 const chosen = new WeakMap<HTMLLIElement, File>();
@@ -56,14 +53,16 @@ function inputOf(row: Element): HTMLInputElement | null {
   return list?.id ? document.querySelector(`input[aria-controls="${list.id}"]`) : null;
 }
 
-function button(action: "remove" | "retry", text: string, describedBy: string): HTMLButtonElement {
+function button(action: "remove" | "retry", text: string, nameId: string): HTMLButtonElement {
   const made = document.createElement("button");
+  const { id, "aria-labelledby": labelledBy } = actionLabel(nameId, action);
+  made.id = id;
+  made.setAttribute("aria-labelledby", labelledBy);
   made.type = "button";
   made.className = "ink-button";
   made.dataset.variant = "quiet";
   made.dataset.size = "compact";
   made.dataset.fileAction = action;
-  made.setAttribute("aria-describedby", describedBy);
   made.textContent = text;
   return made;
 }
@@ -77,9 +76,7 @@ function show(row: HTMLLIElement, state: FileState, message?: string): void {
   row.dataset.state = state;
   const status = document.createElement("span");
   status.className = "ink-file-status";
-  status.textContent =
-    message ??
-    (state === "rejected" ? said.rejected : state === "failed" ? said.failed : said[state]);
+  status.textContent = statusOf(state, said, message);
   const actions = document.createElement("span");
   actions.className = "ink-file-actions";
   if (state === "failed") actions.append(button("retry", said.retry, name.id));
@@ -116,7 +113,7 @@ function start(row: HTMLLIElement): void {
     over = true;
     show(row, state, state === "failed" ? message : undefined);
     // Said once the app's handler is over, after "Uploading".
-    queueMicrotask(() => announce(`${name}: ${message}`, input));
+    queueMicrotask(() => sayState(name, state, message, input));
   };
   const detail: UploadDetail = {
     name,
@@ -136,17 +133,18 @@ function start(row: HTMLLIElement): void {
   if (over) return;
   show(row, "uploading");
   draw();
-  announce(`${name}: ${said.uploading}`, input);
+  sayState(name, "uploading", said.uploading, input);
 }
 
 /** What a form sends is what the list holds. */
 function sync(input: HTMLInputElement, list: HTMLElement): void {
-  const kept = new DataTransfer();
-  for (const row of list.querySelectorAll<HTMLLIElement>(".ink-file")) {
-    const file = chosen.get(row);
-    if (file && row.dataset.state !== "rejected") kept.items.add(file);
-  }
-  input.files = kept.files;
+  keepListed(
+    input,
+    [...list.querySelectorAll<HTMLLIElement>(".ink-file")].map((row) => ({
+      file: chosen.get(row),
+      state: row.dataset.state as FileState,
+    })),
+  );
 }
 
 document.addEventListener("change", ({ target }) => {
@@ -175,7 +173,7 @@ document.addEventListener("change", ({ target }) => {
   sync(target, list);
   for (const row of rows) {
     const name = row.querySelector(".ink-file-name")!.textContent;
-    if (row.dataset.state === "rejected") announce(`${name}: ${said.rejected}`, target);
+    if (row.dataset.state === "rejected") sayState(name ?? "", "rejected", said.rejected, target);
     else start(row);
   }
 });

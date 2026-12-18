@@ -13,6 +13,7 @@
     "./appearance": "./src/appearance.ts",
     "./announce": "./src/announce.ts",
     "./file-check": "./src/file-check.ts",
+    "./file-upload": "./src/file-upload.ts",
     "./appearance-head.js": "./src/appearance-head.js",
     "./theme": "./src/theme.ts",
     "./components/*": "./src/components/*/script.ts",
@@ -41,6 +42,10 @@
       "./file-check": {
         "types": "./dist/file-check.d.ts",
         "default": "./dist/file-check.js"
+      },
+      "./file-upload": {
+        "types": "./dist/file-upload.d.ts",
+        "default": "./dist/file-upload.js"
       },
       "./appearance-head.js": "./dist/appearance-head.js",
       "./theme": {
