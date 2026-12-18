@@ -34,6 +34,10 @@ _Avoid_: mixed, tri-state
 The machine-readable description of one component: its properties, states, keyboard behaviour, guidance and both examples.
 _Avoid_: manifest, metadata file
 
+**Kind of state**
+One of the states a reader looks for in every component: default, hover, active, focus, disabled, loading, selected, empty, error or success. A record's state has one when its name, or its name's last word, says it, or its `kind` does (`docs/adr/0012-a-states-kind-is-read-from-its-name.md`).
+_Avoid_: state type, state category
+
 **Component standard**
 What every component must have and pass before it can merge, in `CONTRIBUTING.md`.
 _Avoid_: definition of done, checklist
