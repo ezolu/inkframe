@@ -1,9 +1,10 @@
 /* Three quarters of a ring, as a loading button draws it, which says that
    something is on its way. Its label is for a screen reader alone. It turns only
-   for who has not asked for less motion. */
+   for who has not asked for less motion. It is a block, so that its height is
+   its own and not the line height of the page around it. */
 .ink-spinner {
   box-sizing: border-box;
-  display: inline-block;
+  display: block;
   flex: none;
   width: var(--ink-size-icon-comfortable);
   height: var(--ink-size-icon-comfortable);
@@ -11,7 +12,6 @@
   border-radius: 50%;
   color: var(--ink-color-muted-foreground);
   clip-path: polygon(50% 50%, 100% 0, 100% 100%, 0 100%, 0 0);
-  vertical-align: top;
 }
 
 .ink-spinner-label {
