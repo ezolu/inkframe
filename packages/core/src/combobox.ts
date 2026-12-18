@@ -250,7 +250,11 @@ export function enhanceCombobox(root: HTMLElement): Combobox {
   const focusout = (event: FocusEvent) => {
     if (!root.contains(event.relatedTarget as Node | null)) close();
   };
-  const scrolled = () => isOpen() && place();
+  const scrolled = () => {
+    // A combobox taken out of the page, as an app takes out a part of it, goes with it.
+    if (!root.isConnected) combobox.destroy();
+    else if (isOpen()) place();
+  };
 
   input.addEventListener("keydown", keydown);
   input.addEventListener("input", typed);
@@ -273,7 +277,7 @@ export function enhanceCombobox(root: HTMLElement): Combobox {
   build();
   root.setAttribute("data-ink-ready", "");
 
-  return {
+  const combobox: Combobox = {
     destroy() {
       clearTimeout(counting);
       watch.disconnect();
@@ -294,6 +298,7 @@ export function enhanceCombobox(root: HTMLElement): Combobox {
       root.removeAttribute("data-ink-ready");
     },
   };
+  return combobox;
 }
 
 /** Sets up every combobox in `within` that is not set up yet. */

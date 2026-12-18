@@ -89,3 +89,26 @@ for (const version of versions) {
     await expect(page.getByRole("status")).toHaveText("3 herbs");
   });
 }
+
+test("html: a combobox taken out of the page stops listening to it", async ({ page }) => {
+  await openExample(page, "combobox", "html");
+  await page.getByRole("combobox", { name: "Herb" }).focus();
+  const left = await page.evaluate(async () => {
+    // What the window still listens for, of scrolling and of its size.
+    let listening = 0;
+    const [add, remove] = [window.addEventListener, window.removeEventListener];
+    window.removeEventListener = function (...args: Parameters<typeof remove>) {
+      if (args[0] === "scroll" || args[0] === "resize") listening--;
+      return remove.apply(this, args);
+    };
+    window.addEventListener = function (...args: Parameters<typeof add>) {
+      if (args[0] === "scroll" || args[0] === "resize") listening++;
+      return add.apply(this, args);
+    };
+    document.querySelector(".ink-combobox")!.remove();
+    dispatchEvent(new Event("resize"));
+    await new Promise((done) => setTimeout(done, 50));
+    return listening;
+  });
+  expect(left).toBe(-2);
+});
