@@ -1,6 +1,25 @@
 import { expect, openExample, test, versions } from "../support/example.ts";
 
 for (const version of versions) {
+  test(`${version}: its choice stands out until it filters, and then wears the pill's colour`, async ({
+    page,
+  }) => {
+    await openExample(page, "filter-pill", version);
+    const pill = page.getByRole("button", { name: /^Status:/ }).first();
+    const colours = () =>
+      pill.evaluate((button) => [
+        getComputedStyle(button).color,
+        getComputedStyle(button.querySelector(".ink-filter-pill-value")!).color,
+        getComputedStyle(button.querySelector(".ink-filter-pill-label")!, "::after").content,
+      ]);
+    const [own, choice, colon] = await colours();
+    expect(choice).not.toBe(own);
+    expect(colon).toBe('":"');
+    await pill.evaluate((button) => button.setAttribute("data-active", ""));
+    const [active, activeChoice] = await colours();
+    expect(activeChoice).toBe(active);
+  });
+
   test(`${version}: below 768px its choices are a sheet over the page, which holds the focus`, async ({
     page,
   }) => {

@@ -48,12 +48,8 @@
   color: var(--ink-color-primary-soft-foreground);
 }
 
-.ink-filter-pill[data-active] /* Read out too: "Status: Paid". */
-.ink-filter-pill-label::after {
-  content: ":";
-}
-
-.ink-filter-pill-value {
+/* Its choice wears the accent's colour too. */
+.ink-filter-pill[data-active] .ink-filter-pill-value {
   color: inherit;
 }
 
