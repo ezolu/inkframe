@@ -58,7 +58,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .ink-progress-track:not([aria-valuenow])::before {
-    animation: ink-progress-along 1.4s ease-in-out infinite;
+    animation: ink-progress-along var(--ink-motion-sweep) ease-in-out infinite;
   }
 }
 

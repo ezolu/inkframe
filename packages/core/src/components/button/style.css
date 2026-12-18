@@ -114,18 +114,37 @@
   }
 }
 
-/* Three quarters of a ring, where the icon was. Cut out and not left transparent,
-   which forced colours would fill in. */
-.ink-button[data-loading]::after {
-  content: "";
+/* Three quarters of a ring, which says that something is on its way: where a
+   loading button's icon was, and the spinner. Cut out and not left transparent,
+   which forced colours would fill in. It turns only for who has not asked for
+   less motion. The spinner's own size and colour are in its stylesheet. */
+.ink-button[data-loading]::after,
+.ink-spinner {
   box-sizing: border-box;
   flex: none;
-  order: -1;
-  width: var(--ink-size-icon);
-  height: var(--ink-size-icon);
   border: 2px solid currentColor;
   border-radius: 50%;
   clip-path: polygon(50% 50%, 100% 0, 100% 100%, 0 100%, 0 0);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ink-button[data-loading]::after,
+  .ink-spinner {
+    animation: ink-ring-turn var(--ink-motion-spin) linear infinite;
+  }
+}
+
+@keyframes ink-ring-turn {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+.ink-button[data-loading]::after {
+  content: "";
+  order: -1;
+  width: var(--ink-size-icon);
+  height: var(--ink-size-icon);
 }
 
 .ink-button[data-loading][data-size="compact"]::after {
@@ -140,16 +159,4 @@
 
 .ink-button[data-loading] > .ink-icon {
   display: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .ink-button[data-loading]::after {
-    animation: ink-button-turn 1s linear infinite;
-  }
-}
-
-@keyframes ink-button-turn {
-  to {
-    transform: rotate(1turn);
-  }
 }

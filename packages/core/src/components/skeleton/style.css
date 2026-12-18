@@ -28,7 +28,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .ink-skeleton {
-    animation: ink-skeleton-pulse 1.5s ease-in-out infinite;
+    animation: ink-skeleton-pulse var(--ink-motion-pulse) ease-in-out infinite;
   }
 }
 

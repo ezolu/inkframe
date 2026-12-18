@@ -44,11 +44,9 @@ test("a themed token follows the system until Light or Dark is chosen", () => {
 test("every timing stops for a person who asks for less motion", () => {
   const motion = readTokens().find(({ name }) => name === "motion")!;
 
-  expect(Object.values(motion.tokens).map((token) => "reduced" in token && token.reduced)).toEqual([
-    "0ms",
-    "0ms",
-    "0ms",
-  ]);
+  const reduced = Object.values(motion.tokens).map((token) => "reduced" in token && token.reduced);
+  expect(reduced.length).toBeGreaterThan(0);
+  for (const each of reduced) expect(each).toBe("0ms");
 });
 
 test("Tailwind's dark: utilities follow the choice as well", async () => {

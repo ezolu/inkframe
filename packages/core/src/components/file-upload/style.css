@@ -154,7 +154,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .ink-file-bar:not([aria-valuenow])::before {
-    animation: ink-file-along 1.4s ease-in-out infinite;
+    animation: ink-file-along var(--ink-motion-sweep) ease-in-out infinite;
   }
 }
 
