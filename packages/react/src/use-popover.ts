@@ -1,5 +1,5 @@
 import { type RefObject, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
-import { followToggle, type Placing } from "./generated/anchor.ts";
+import { followToggle, type Placing, release } from "./generated/anchor.ts";
 
 /**
  * A native popover opened by the button whose popoverTarget is `id`, and whose ref
@@ -35,7 +35,11 @@ export function usePopover<Popover extends HTMLElement = HTMLDivElement>(
       latest.current.onOpenChange?.(isOpen);
     };
     popover.addEventListener("beforetoggle", toggle);
-    return () => popover.removeEventListener("beforetoggle", toggle);
+    return () => {
+      popover.removeEventListener("beforetoggle", toggle);
+      // Taken out of the page while it is open, it hears nothing of closing.
+      release(popover);
+    };
   }, []);
 
   return { ref, triggerRef, id, open };

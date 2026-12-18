@@ -86,6 +86,19 @@ export function anchorTo(overlay: HTMLElement, trigger: Element, placing: Placin
 }
 
 const stops = new WeakMap<HTMLElement, () => void>();
+/** The frame each overlay waits for before it is placed, so that a later toggle cancels it. */
+const frames = new WeakMap<HTMLElement, number>();
+
+/**
+ * Stops placing an overlay. Call it when one that may be open leaves the page, since
+ * an overlay taken out of the page while it is open says nothing of closing.
+ */
+export function release(overlay: HTMLElement): void {
+  cancelAnimationFrame(frames.get(overlay) ?? 0);
+  frames.delete(overlay);
+  stops.get(overlay)?.();
+  stops.delete(overlay);
+}
 
 /**
  * What a popover, a menu or a tooltip does as it opens or closes, called from its
@@ -100,8 +113,7 @@ export function followToggle(
   placing: Placing,
   expands = true,
 ): void {
-  stops.get(overlay)?.();
-  stops.delete(overlay);
+  release(overlay);
   if (expands && trigger?.hasAttribute("aria-expanded")) {
     trigger.setAttribute("aria-expanded", `${open}`);
   }
@@ -109,9 +121,14 @@ export function followToggle(
   if (open) {
     // Once it is shown, so that its size is known, and before the browser draws it.
     // A popover's button shows it only after this event, and after its microtasks.
-    requestAnimationFrame(() => {
-      if (overlay.matches(":popover-open")) stops.set(overlay, anchorTo(overlay, trigger, placing));
-    });
+    frames.set(
+      overlay,
+      requestAnimationFrame(() => {
+        frames.delete(overlay);
+        if (overlay.matches(":popover-open"))
+          stops.set(overlay, anchorTo(overlay, trigger, placing));
+      }),
+    );
   } else if (overlay.contains(document.activeElement) && trigger instanceof HTMLElement) {
     queueMicrotask(() => trigger.focus());
   }

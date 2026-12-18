@@ -8,7 +8,7 @@ import {
   useState,
 } from "react";
 import { classNames } from "../../class-names.ts";
-import { followToggle } from "../../generated/anchor.ts";
+import { followToggle, release } from "../../generated/anchor.ts";
 
 export interface TooltipProps extends Omit<
   ComponentProps<"div">,
@@ -70,7 +70,14 @@ export function Tooltip({ content, children, className, ...props }: TooltipProps
     return () => document.removeEventListener("keydown", escape);
   }, [shown, id]);
 
-  useEffect(() => () => clearTimeout(hiding.get(id)), [id]);
+  useEffect(() => {
+    // Taken out of the page while it is shown, it hears nothing of closing.
+    const tooltip = document.getElementById(id);
+    return () => {
+      clearTimeout(hiding.get(id));
+      if (tooltip) release(tooltip);
+    };
+  }, [id]);
 
   const control = children.props;
   return (

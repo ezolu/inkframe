@@ -6,7 +6,7 @@
 //
 // The same in HTML, by the date picker's script, and in React.
 import { announce } from "./announce.ts";
-import { followToggle } from "./anchor.ts";
+import { followToggle, release } from "./anchor.ts";
 import {
   type Day,
   type DayProblem,
@@ -281,6 +281,7 @@ export function enhanceDatePicker(root: HTMLElement): DatePicker | null {
     destroy() {
       input.removeEventListener("input", typed);
       input.removeEventListener("change", committed);
+      release(popover);
       popover.remove();
       if (!given) hidden.remove();
       input.setCustomValidity("");
