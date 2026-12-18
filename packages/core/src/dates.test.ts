@@ -1,6 +1,10 @@
 import { expect, test } from "vite-plus/test";
 import {
   addMonths,
+  dayName,
+  dayNumber,
+  monthTitle,
+  weekdayNames,
   firstDayOfWeek,
   formatDay,
   fromIso,
@@ -44,6 +48,18 @@ test("a date is shown as it would be typed, and read back the same", () => {
     expect(parseDay(formatDay(day, locale), locale)).toEqual(day);
   }
   expect(formatDay(day, "en-GB")).toBe("05/12/2026");
+});
+
+test("a language whose own calendar is not the Gregorian still shows the Gregorian days", () => {
+  const day = { year: 2026, month: 12, day: 5 };
+  // Thai counts years in the Buddhist era, and Persian has its own months.
+  for (const locale of ["th", "fa", "ar-SA"]) {
+    expect(parseDay(formatDay(day, locale), locale), locale).toEqual(day);
+    expect(monthTitle(2026, 12, locale), locale).toMatch(/2026|٢٠٢٦|۲۰۲۶/);
+    expect(dayName(day, locale), locale).toMatch(/2026|٢٠٢٦|۲۰۲۶/);
+    expect(dayNumber(day, locale), locale).toMatch(/^(5|٥|۵)$/);
+  }
+  expect(weekdayNames("fa", 6)).toHaveLength(7);
 });
 
 test("the week starts on the language's own first day", () => {

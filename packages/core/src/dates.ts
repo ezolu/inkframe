@@ -121,6 +121,7 @@ const numeric = (locale: string) =>
     month: "2-digit",
     day: "2-digit",
     timeZone: "UTC",
+    calendar: "gregory",
   });
 
 /** As a person of that language would type it: 05/12/2026, or 12/05/2026 in American English. */
@@ -152,25 +153,40 @@ export function monthTitle(year: number, month: number, locale: string): string 
     year: "numeric",
     month: "long",
     timeZone: "UTC",
+    calendar: "gregory",
   }).format(instant({ year, month, day: 1 }));
 }
 
 /** Saturday 5 December 2026, in the language, as a screen reader says a day. */
 export function dayName(date: Day, locale: string): string {
-  return new Intl.DateTimeFormat(locale, { dateStyle: "full", timeZone: "UTC" }).format(
-    instant(date),
-  );
+  return new Intl.DateTimeFormat(locale, {
+    dateStyle: "full",
+    timeZone: "UTC",
+    calendar: "gregory",
+  }).format(instant(date));
 }
 
 /** The day of the month in the language's digits. */
 export function dayNumber(date: Day, locale: string): string {
-  return new Intl.DateTimeFormat(locale, { day: "numeric", timeZone: "UTC" }).format(instant(date));
+  return new Intl.DateTimeFormat(locale, {
+    day: "numeric",
+    timeZone: "UTC",
+    calendar: "gregory",
+  }).format(instant(date));
 }
 
 /** The days of the week from its first, short and in full. */
 export function weekdayNames(locale: string, firstDay: number): { short: string; long: string }[] {
-  const short = new Intl.DateTimeFormat(locale, { weekday: "narrow", timeZone: "UTC" });
-  const long = new Intl.DateTimeFormat(locale, { weekday: "long", timeZone: "UTC" });
+  const short = new Intl.DateTimeFormat(locale, {
+    weekday: "narrow",
+    timeZone: "UTC",
+    calendar: "gregory",
+  });
+  const long = new Intl.DateTimeFormat(locale, {
+    weekday: "long",
+    timeZone: "UTC",
+    calendar: "gregory",
+  });
   // 5 January 2026 is a Monday.
   return Array.from({ length: 7 }, (_, index) => {
     const date = instant({ year: 2026, month: 1, day: 5 + ((firstDay - 1 + index) % 7) });
