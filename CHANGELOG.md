@@ -18,6 +18,7 @@ What is new:
 - Budgets for what a page of the example apps brings of CSS, JavaScript and fonts, measured with Brotli and checked by the journeys (`tests/budgets.ts`).
 - A theme builder in the catalogue (`?theme`). Try an app's name, logos, accent and fonts on screens of a made-up app, in Light and Dark side by side. A pair of colours without enough contrast is named, with its ratio and the ratio it needs, and the nearest clear accent is offered. Download `theme.json` and `theme.css`, the same files `inkframe-theme` reads and makes, or load a `theme.json` to change it. A logo is read into the page: nothing chosen there leaves the browser.
 - The app's name in a top navigation with nothing at its end is now hit within 44px on a phone, above the sections as well.
+- The command palette's shortcut, beside the name of the button that opens it, is clear in Dark under the pointer too: it takes the button's colour there.
 
 ## 0.3.0
 
