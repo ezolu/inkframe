@@ -38,10 +38,13 @@ for (const version of versions) {
       await page.clock.runFor(lasts * 3);
       await expect(page.locator(".ink-toast")).toBeVisible();
 
-      // Off it again, it has at least a second left.
+      // Off it again, it has what was left of its time, and then it goes: here all of
+      // it, since it was pointed at as soon as it came.
       await page.getByRole("button", { name: "Save changes" }).focus();
       await page.clock.runFor(500);
       await expect(page.locator(".ink-toast")).toBeVisible();
+      await page.clock.runFor(lasts);
+      await expect(page.locator(".ink-toast")).toHaveCount(0);
     });
 
     test("one with an action stays until it is dismissed", async ({ page }) => {
