@@ -2,6 +2,8 @@ import type { ComponentRecord, Part } from "../../component-record.ts";
 
 const beds: Part = { role: "link", name: "Beds" };
 const visits: Part = { role: "link", name: "Visits" };
+const more: Part = { role: "button", name: "More" };
+const seeds: Part = { role: "menuitem", name: "Seeds" };
 
 export default {
   use: "Leads to the main sections of an app from a bar that floats at the bottom of a phone.",
@@ -61,8 +63,31 @@ export default {
     { keys: "Tab", does: "Moves to the first section", then: { focus: beds } },
     { keys: "Tab", from: beds, does: "Moves to the next section", then: { focus: visits } },
     { keys: "Enter", from: visits, does: "Goes to the section", then: { event: "click" } },
+    {
+      example: "more",
+      keys: "Enter",
+      from: more,
+      does: "Opens the menu of the other sections, at its first",
+      then: {
+        focus: seeds,
+        tree: `
+- button "More" [expanded]
+- menu "More":
+  - menuitem "Seeds"
+  - menuitem "Tools"
+  - menuitem "Settings"`,
+      },
+    },
   ],
-  pointer: [{ click: visits, does: "Goes to the section", then: { event: "click" } }],
+  pointer: [
+    { click: visits, does: "Goes to the section", then: { event: "click" } },
+    {
+      example: "more",
+      click: more,
+      does: "Opens the menu of the other sections, above it where there is no room below",
+      then: { tree: `- button "More" [expanded]` },
+    },
+  ],
   accessibility: [
     "Every icon has its name under it, since an icon alone is a guess.",
     "Say which section is the current one. A screen reader says it, and the fill, the type and the bar show it without depending on colour.",
@@ -71,7 +96,7 @@ export default {
   recommended: [
     "In an app frame, where it is there below 768px, after the content and clear of its last line.",
     "Names of one short word. A longer one takes a second line.",
-    "With more than five sections, the four most used and then More, which leads to the others.",
+    "With more than five sections, the four most used and then More, a button that opens a menu of links to the others.",
   ],
   mistakes: [
     "An action, such as sending or deleting. The dock goes to places.",
@@ -96,8 +121,28 @@ export default {
       - link "Settings":
         - /url: "#settings"`,
     },
+    more: {
+      shows: "Three sections, then More, whose menu leads to the others",
+      tree: `
+- navigation "Main":
+  - list:
+    - listitem:
+      - link "Beds":
+        - /url: "#beds"
+    - listitem:
+      - link "Visits":
+        - /url: "#visits"
+    - listitem:
+      - link "Members":
+        - /url: "#members"
+    - listitem:
+      - button "More"`,
+    },
   },
   text: {
+    More: { ar: "المزيد", ur: "مزید" },
+    Seeds: { ar: "البذور", ur: "بیج" },
+    Tools: { ar: "الأدوات", ur: "اوزار" },
     Main: { ar: "الرئيسية", ur: "مرکزی" },
     Beds: { ar: "الأحواض", ur: "کیاریاں" },
     Visits: { ar: "الزيارات", ur: "دورے" },
