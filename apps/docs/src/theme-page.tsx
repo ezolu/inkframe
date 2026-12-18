@@ -53,6 +53,10 @@ const families = [
 const uses = { heading: "Headings", body: "Text", code: "Code" } as const;
 const grounds = { light: "Logo for a light ground", dark: "Logo for a dark ground" } as const;
 const appearances = { light: "Light", dark: "Dark" } as const;
+const notes = {
+  light: "Alone, it is the logo on a dark ground too.",
+  dark: "It needs one for a light ground.",
+} as const;
 
 function keptDraft(): Draft {
   const kept = sessionStorage.getItem(draftKey);
@@ -66,8 +70,9 @@ export function ThemePage(): ReactElement {
   const problems = useMemo(() => themeProblems(theme), [theme]);
   const right = problems.length === 0;
   const tooClose = useMemo(() => (right ? unclear(theme) : []), [right, theme]);
-  const problemAt = (at: string) =>
-    problems.find((problem) => problem.at === at || problem.at.startsWith(`${at}.`))?.message;
+  /** What is wrong at any of the places in the theme that one field fills. */
+  const problemAt = (...at: string[]) =>
+    problems.find((problem) => at.includes(problem.at))?.message;
   // From the draft as it is then: a logo is read after its choice, when another may have come.
   const change = (part: Partial<Draft> | ((was: Draft) => Partial<Draft>)) =>
     setDraft((was) => ({ ...was, ...(typeof part === "function" ? part(was) : part) }));
@@ -114,21 +119,23 @@ export function ThemePage(): ReactElement {
             label="Accent"
             help="As #rrggbb. Empty, InkFrame's own."
             value={draft.accent}
-            error={problemAt("accent")}
+            error={problemAt("accent", "accent.light")}
             onChange={(accent) => change({ accent })}
           />
           <Colour
             label="Accent in Dark"
             help="Empty, one is made from the accent."
             value={draft.darkAccent ?? ""}
+            error={problemAt("accent.dark")}
             onChange={(darkAccent) => change({ darkAccent })}
           />
           {(["light", "dark"] as const).map((ground) => (
             <Logo
               key={ground}
               label={grounds[ground]}
+              note={notes[ground]}
               value={draft.logo[ground]}
-              error={problemAt("logo")}
+              error={ground === "light" ? problemAt("logo", "logo.light") : problemAt("logo.dark")}
               onChange={(logo) => change((was) => ({ logo: { ...was.logo, [ground]: logo } }))}
             />
           ))}
@@ -220,11 +227,12 @@ function Colour(props: {
 
 function Logo(props: {
   label: string;
+  note?: string;
   value?: string;
   error?: string;
   onChange: (logo: string) => void;
 }): ReactElement {
-  const { label, value, error, onChange } = props;
+  const { label, note, value, error, onChange } = props;
   const chosen = useRef<HTMLInputElement>(null);
   const help: ReactNode =
     value && !value.startsWith("data:") ? (
@@ -232,7 +240,7 @@ function Logo(props: {
         Now <Code>{value}</Code>, a file of the app. Choose it here to see it.
       </>
     ) : (
-      "An image file. It is read here, not uploaded."
+      `An image file. It is read here, not uploaded.${note ? ` ${note}` : ""}`
     );
   return (
     <Stack direction="row" gap={2} align="start">

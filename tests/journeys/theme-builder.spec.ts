@@ -194,6 +194,27 @@ test("logos chosen together are both kept", async ({ page }) => {
   expect(Object.keys(JSON.parse(json).logo as object)).toEqual(["light", "dark"]);
 });
 
+test("what is wrong is said at the field that holds it", async ({ page }) => {
+  await page.goto(builder);
+  const accent = page.getByRole("textbox", { name: "Accent", exact: true });
+  const dark = page.getByRole("textbox", { name: "Accent in Dark", exact: true });
+  await accent.fill("#4f46e5");
+  await dark.fill("#92");
+  await dark.blur();
+  await expect(dark).toHaveAccessibleDescription(/Needs a colour written as #rrggbb/);
+  await expect(accent).not.toHaveAccessibleDescription(/Needs/);
+
+  await page
+    .getByLabel("Logo for a dark ground", { exact: true })
+    .setInputFiles(logo("quince-dark.svg", "#c7d2fe"));
+  await expect(
+    page.getByLabel("Logo for a light ground", { exact: true }),
+  ).toHaveAccessibleDescription(/Needs the address of an image file/);
+  await expect(
+    page.getByLabel("Logo for a dark ground", { exact: true }),
+  ).not.toHaveAccessibleDescription(/Needs/);
+});
+
 test("colours too close are named with their ratio and target, and a clear accent is offered", async ({
   page,
 }) => {
