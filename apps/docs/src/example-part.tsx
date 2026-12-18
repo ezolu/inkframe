@@ -1,0 +1,144 @@
+// One example of a component: its preview, a place to change it and see the
+// preview follow, and the tested text to copy, in HTML and in React.
+import {
+  Button,
+  CodeBlock,
+  Field,
+  Heading,
+  Stack,
+  Tab,
+  TabList,
+  TabPanel,
+  Tabs,
+  Textarea,
+} from "@ezolu/inkframe-react";
+import { type ReactElement, useEffect, useId, useRef, useState } from "react";
+import type { GeneratedRecord } from "./catalogue.ts";
+import { editedKey, previewAddress, type Shown, type Version } from "./preview-address.ts";
+
+type Example = GeneratedRecord["examples"][number];
+
+const names: Record<Version, string> = { html: "HTML", react: "React" };
+
+export function ExamplePart({ name, example }: { name: string; example: Example }): ReactElement {
+  const heading = useId();
+  const [version, setVersion] = useState<string>("html");
+  return (
+    <section aria-labelledby={heading} className="catalogue-example">
+      <Stack gap={3}>
+        <Heading level={3} size="part" id={heading}>
+          {example.shows}
+        </Heading>
+        <Tabs value={version} onValueChange={setVersion}>
+          <TabList aria-label={`${example.shows}, in`}>
+            <Tab value="html">HTML</Tab>
+            <Tab value="react">React</Tab>
+          </TabList>
+          {(["html", "react"] as const).map((each) => (
+            <TabPanel key={each} value={each}>
+              <Version
+                shown={{ name, example: example.id, version: each }}
+                tested={example[each]}
+                fillsScreen={example.fillsScreen}
+              />
+            </TabPanel>
+          ))}
+        </Tabs>
+      </Stack>
+    </section>
+  );
+}
+
+interface VersionProps {
+  shown: Shown;
+  /** The text of the file that the checks run. */
+  tested: string;
+  fillsScreen?: boolean;
+}
+
+function Version({ shown, tested, fillsScreen }: VersionProps): ReactElement {
+  const key = editedKey(shown);
+  const [source, setSource] = useState(() => sessionStorage.getItem(key) ?? tested);
+  const [shownSource, setShownSource] = useState(source);
+  const name = names[shown.version];
+
+  // The frame opens again once the reader stops typing for a moment.
+  useEffect(() => {
+    const wait = setTimeout(() => {
+      if (source === tested) sessionStorage.removeItem(key);
+      else sessionStorage.setItem(key, source);
+      setShownSource(source);
+    }, 300);
+    return () => clearTimeout(wait);
+  }, [key, source, tested]);
+
+  return (
+    <Stack gap={3}>
+      <Preview shown={shown} source={shownSource} fillsScreen={fillsScreen} />
+      <details className="catalogue-edit">
+        <summary>Edit this example</summary>
+        <Stack gap={2}>
+          <Field label={`The ${name}`} help="The preview shows what it says now.">
+            <Textarea
+              className="catalogue-editor"
+              value={source}
+              onChange={(event) => setSource(event.target.value)}
+              rows={Math.min(24, source.split("\n").length + 1)}
+              spellCheck={false}
+              autoCapitalize="off"
+              autoCorrect="off"
+              dir="ltr"
+            />
+          </Field>
+          <div>
+            <Button variant="quiet" disabled={source === tested} onClick={() => setSource(tested)}>
+              Undo my changes
+            </Button>
+          </div>
+        </Stack>
+      </details>
+      <CodeBlock
+        label={`The ${name} of this example`}
+        copyLabel={`Copy the ${name}`}
+        copiedLabel={`The ${name} is copied`}
+      >
+        {tested}
+      </CodeBlock>
+    </Stack>
+  );
+}
+
+interface PreviewProps {
+  shown: Shown;
+  /** Only to open the frame again when it changes: the frame reads it where the page left it. */
+  source: string;
+  fillsScreen?: boolean;
+}
+
+/** The example in a frame of its own, as high as what is in it. */
+function Preview({ shown, source, fillsScreen }: PreviewProps): ReactElement {
+  const frame = useRef<HTMLIFrameElement>(null);
+  const [height, setHeight] = useState(fillsScreen ? 560 : 96);
+
+  function measure(): void {
+    if (fillsScreen) return;
+    const page = frame.current?.contentDocument?.documentElement;
+    if (!page) return;
+    const follow = new ResizeObserver(() => setHeight(Math.max(96, page.scrollHeight)));
+    follow.observe(page);
+    frame.current!.contentWindow!.addEventListener("pagehide", () => follow.disconnect());
+  }
+
+  return (
+    <iframe
+      // A new frame for each text, so that every script starts again on it alone.
+      key={source}
+      ref={frame}
+      className="catalogue-preview"
+      title={`Preview of the ${names[shown.version]}`}
+      src={previewAddress(shown)}
+      style={{ height }}
+      onLoad={measure}
+    />
+  );
+}

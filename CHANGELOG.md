@@ -2,6 +2,14 @@
 
 What each version of InkFrame changes for an app, newest first. `make release-private` takes a version's release notes from here.
 
+## 0.4.0
+
+Not released yet.
+
+What is new:
+
+- A catalogue of every component, to run on your own computer with `make catalogue`. Each component has a page made from its record: its examples in HTML and in React, in a preview to edit, with the text to copy, exactly as the checks run it; its properties, events, CSS variables, states and keyboard; and how to use it well. The design tokens have pages with their values in Light and in Dark. It says that it is a private preview, and nothing publishes it.
+
 ## 0.3.0
 
 Not released yet.

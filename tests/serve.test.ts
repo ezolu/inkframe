@@ -50,3 +50,23 @@ test("a folder is never sent on to another site", async () => {
 
   expect(location).toBe("/html/");
 });
+
+test("another folder is served under its own name, beside the site", async () => {
+  const site = mkdtempSync(join(tmpdir(), "site-"));
+  const catalogue = mkdtempSync(join(tmpdir(), "catalogue-"));
+  writeFileSync(join(catalogue, "index.html"), "<h1>Catalogue</h1>");
+  const server = siteServer(site, { catalogue });
+  onTestFinished(() => {
+    server.close();
+    rmSync(site, { recursive: true });
+    rmSync(catalogue, { recursive: true });
+  });
+  await new Promise<void>((listening) => server.listen(0, "127.0.0.1", listening));
+  const at = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
+
+  expect(await (await fetch(`${at}/catalogue/?component=button`)).text()).toBe(
+    "<h1>Catalogue</h1>",
+  );
+  expect((await fetch(`${at}/catalogue/../catalogue/index.html`)).status).toBe(200);
+  expect((await fetch(`${at}/catalogue/none.html`)).status).toBe(404);
+});

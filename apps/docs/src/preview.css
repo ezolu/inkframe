@@ -1,0 +1,15 @@
+@import "@ezolu/inkframe/inkframe.css";
+@import "@ezolu/inkframe/base.css";
+
+/* In the layer of base.css, as the example apps have it. */
+@layer base {
+  body {
+    margin: 0;
+    padding: 24px;
+  }
+}
+
+.catalogue-preview-problem {
+  font-family: var(--ink-font-code);
+  white-space: pre-wrap;
+}
