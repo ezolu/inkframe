@@ -6,6 +6,7 @@ import {
 } from "@ezolu/inkframe/appearance";
 import { type ComponentProps, type ReactElement, useId, useSyncExternalStore } from "react";
 import { classNames } from "../../class-names.ts";
+import { turnArrows } from "../../generated/radio-arrows.ts";
 
 export type { Appearance };
 
@@ -33,6 +34,7 @@ const english = { light: "Light", dark: "Dark", system: "System" };
 export function AppearanceSwitch({
   labels = english,
   className,
+  onKeyDown,
   ...props
 }: AppearanceSwitchProps): ReactElement {
   const name = useId();
@@ -42,6 +44,11 @@ export function AppearanceSwitch({
       aria-label="Appearance"
       {...props}
       role="radiogroup"
+      onKeyDown={(event) => {
+        onKeyDown?.(event);
+        // From right to left, the left arrow goes to the next choice in every browser.
+        turnArrows(event.nativeEvent);
+      }}
       className={classNames("ink-appearance-switch", className)}
     >
       {choices.map((choice) => (

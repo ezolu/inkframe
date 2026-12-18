@@ -1,5 +1,12 @@
 import type { Page } from "@playwright/test";
-import { expect, exampleUrl, test, versions, type Version } from "../support/example.ts";
+import {
+  expect,
+  exampleUrl,
+  openExample,
+  test,
+  versions,
+  type Version,
+} from "../support/example.ts";
 
 // The page behind everything, as the design has it.
 const light = "rgb(255, 249, 243)";
@@ -134,6 +141,21 @@ for (const version of versions) {
       await expect(page.locator("body")).toHaveCSS("background-color", dark);
     });
 
+    test("from right to left, the left arrow goes to the next choice", async ({ page }) => {
+      await openExample(page, "appearance-switch", version, { language: "ar" });
+      const choices = page.getByRole("radio");
+      await choices.first().focus();
+
+      await page.keyboard.press("ArrowLeft");
+      await expect(choices.nth(1)).toBeFocused();
+      await expect(choices.nth(1)).toBeChecked();
+      await expect(page.locator("body")).toHaveCSS("background-color", dark);
+
+      await page.keyboard.press("ArrowRight");
+      await expect(choices.first()).toBeFocused();
+      await expect(choices.first()).toBeChecked();
+    });
+
     test("moves only for a person who has not asked for less motion", async ({ page }) => {
       await page.emulateMedia({ reducedMotion: "no-preference" });
       await open(page, version);
@@ -146,3 +168,31 @@ for (const version of versions) {
     });
   });
 }
+
+test("html: a switch that is added later can be set up", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "light" });
+  await open(page, "html");
+  await choice(page, "Dark").check();
+  await page.evaluate(async () => {
+    const script = "/html/inkframe/components/appearance-switch/script.js";
+    const { setUpAppearanceSwitch } = (await import(script)) as {
+      setUpAppearanceSwitch: (group: Element) => void;
+    };
+    document.body.insertAdjacentHTML(
+      "beforeend",
+      `<div role="radiogroup" aria-label="In the menu" class="ink-appearance-switch" hidden>
+        <label><input type="radio" name="in-menu" value="light" />Day</label>
+        <label><input type="radio" name="in-menu" value="dark" />Night</label>
+        <label><input type="radio" name="in-menu" value="system" />As the system</label>
+      </div>`,
+    );
+    setUpAppearanceSwitch(document.body.lastElementChild!);
+  });
+  await expect(page.getByRole("radiogroup", { name: "In the menu" })).toBeVisible();
+  await expect(choice(page, "Night")).toBeChecked();
+
+  await choice(page, "Day").check();
+
+  await expect(page.locator("body")).toHaveCSS("background-color", light);
+  await expect(choice(page, "Light")).toBeChecked();
+});

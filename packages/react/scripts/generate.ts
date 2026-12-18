@@ -12,8 +12,10 @@ writeFileSync(
   names.map((name) => `export * from "../components/${name}/index.tsx";\n`).join(""),
 );
 
-// What the field's script in HTML uses as well. It is no part of what an app is offered.
-copyFileSync(new URL("../../core/src/press.ts", import.meta.url), new URL("press.ts", out));
+// What the scripts in HTML use as well. It is no part of what an app is offered.
+for (const shared of ["press.ts", "radio-arrows.ts"]) {
+  copyFileSync(new URL(`../../core/src/${shared}`, import.meta.url), new URL(shared, out));
+}
 
 /** `arrow-down-0-1` is ArrowDown01Icon. */
 const componentName = (name: string) =>
