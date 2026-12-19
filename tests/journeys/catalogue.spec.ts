@@ -31,11 +31,19 @@ const testedFile = (name: string, file: string) =>
  * Waits for the page and its fonts. A page waits for its release's metadata before
  * it shows anything, and Firefox reports a font that the next page stopped as an error.
  */
+/**
+ * Waits for the fonts of the page and of the frames it has opened. Firefox reports
+ * one that a page leaves before it has come. A frame not opened yet is not waited for.
+ */
 async function fontsIn(tab: Page): Promise<void> {
   await expect(tab.getByRole("heading", { level: 1 })).toBeVisible();
-  await tab.evaluate(async () => {
-    await document.fonts.ready;
-  });
+  const ready = () => document.fonts.ready.then(() => undefined);
+  await tab.evaluate(ready);
+  const opened = tab.frames().filter((frame) => frame !== tab.mainFrame() && frame.url());
+  const gone = new Promise<void>((done) => setTimeout(done, 2000));
+  await Promise.all(
+    opened.map((frame) => Promise.race([frame.evaluate(ready).catch(() => {}), gone])),
+  );
 }
 
 test("every page says it is a private preview", async ({ page: tab }) => {
@@ -137,14 +145,17 @@ for (const version of ["HTML", "React"]) {
     const editor = part.getByRole("textbox", { name: `The ${version}` });
     await editor.fill((await editor.inputValue()).replace("Save changes", "Send it now"));
     await expect(preview.getByRole("button", { name: "Send it now" })).toBeVisible();
-    // A state is brought about in the example as the checks run it, edited or not.
-    const hover = tab.locator(`iframe[title="Preview of hover, in ${version}"]`);
-    await hover.scrollIntoViewIfNeeded();
-    await expect(hover.contentFrame().getByRole("button", { name: "Save changes" })).toBeVisible();
-    await part.scrollIntoViewIfNeeded();
 
     await editor.fill(`${await editor.inputValue()}<`);
     await expect(preview.getByRole("alert")).toBeVisible();
+
+    await editor.fill((await editor.inputValue()).slice(0, -1));
+    await expect(preview.getByRole("button", { name: "Send it now" })).toBeVisible();
+    // A state is brought about in the example as the checks run it, edited or not. A
+    // state's frame takes the focus as it acts, so the editing is done by then.
+    const hover = tab.locator(`iframe[title="Preview of hover, in ${version}"]`);
+    await hover.scrollIntoViewIfNeeded();
+    await expect(hover.contentFrame().getByRole("button", { name: "Save changes" })).toBeVisible();
 
     await part.getByRole("button", { name: "Undo my changes" }).click();
     await expect(preview.getByRole("button", { name: "Save changes" })).toBeVisible();
@@ -242,6 +253,7 @@ for (const appearance of appearances) {
       "?theme",
     ]) {
       await tab.goto(page(query));
+      await fontsIn(tab);
       expect(await violations(tab), query || "start").toEqual([]);
     }
   });
@@ -408,6 +420,8 @@ test("a state of no kind is shown after the kinds, and empty and error by their 
   const states = tab.getByRole("region", { name: "States", exact: true });
   await expect(states.getByRole("heading", { level: 3 })).toHaveText([
     "Default",
+    "Hover",
+    "Focus",
     "Loading",
     "Empty",
     "Error",
