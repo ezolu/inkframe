@@ -28,16 +28,21 @@ export function sampleReleases(built: string, to: string): void {
       const components = metadata.components
         .filter(({ name }) => version === samples.latest || name !== newInLatest)
         .map((record) =>
-          version === samples.latest || record.name !== "button"
+          record.name !== "button"
             ? record
-            : {
-                ...record,
-                examples: record.examples.map((example) => ({
-                  ...example,
-                  html: example.html.replaceAll("Save changes", earlierButton),
-                  react: example.react.replaceAll("Save changes", earlierButton),
-                })),
-              },
+            : version === samples.latest
+              ? {
+                  ...record,
+                  deprecations: [{ api: "Action", replacement: "Button", since: "1.1.0" }],
+                }
+              : {
+                  ...record,
+                  examples: record.examples.map((example) => ({
+                    ...example,
+                    html: example.html.replaceAll("Save changes", earlierButton),
+                    react: example.react.replaceAll("Save changes", earlierButton),
+                  })),
+                },
         );
       const sample: CatalogueMetadata = { ...metadata, inkframe: version, components };
       writeFileSync(join(folder, "catalogue.json"), JSON.stringify(sample));

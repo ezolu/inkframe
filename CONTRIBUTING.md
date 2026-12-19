@@ -9,6 +9,14 @@ Thank you for helping. InkFrame is open source under the MIT licence (`LICENSE.m
 
 A control that only one app could need belongs in that app. Charts, rich-text editors and drag and drop wait until there is a real need to design for.
 
+### Propose a component
+
+A task shared across apps, such as choosing a date by keyboard, can belong here. An app decides which dates a person may book, who may book them and what the form says.
+
+Use the [proposal form](.github/ISSUE_TEMPLATE/component.yml) in GitHub Issues. Show a task you have actually needed on a screen with a small example, sketch or steps, using made-up data. Show which parts you tried together and where they fell short. Say what other apps could share in HTML and React, what stays in the app, and how the states, keyboard, touch and reading direction would work.
+
+Get the design maintainer's approval before adding a component or changing a shared design rule, appearance or interaction. Explain any such change in the proposal. A routine fix that restores the agreed behaviour, tests and documentation go through normal review.
+
 ## How to send a change
 
 1. Fork `ezolu/inkframe` and make a branch. `README.md` says how to set it up.
@@ -53,6 +61,16 @@ Every dependency comes from the public npm registry or from this repo, so that a
 `make test-packed` installs the packed packages into a clean React app with the versions of `tests/clean-app.lock.yaml`, so that it tries the same packages each time. It fails when the app would need others, which happens after a dependency or the version changes. `make clean-app-lock` then writes the file again. Look at what changed in it, and commit it with the change.
 
 Code, fonts and icons from others that a package ships keep their licence with them: put the maker's licence file in the same folder of `dist/`, such as `dist/fonts/<family>/LICENSE`. `make check` fails on a font, an SVG or a script with icons in it without one, and on a stylesheet with an icon in it that does not name the licence's file in a comment.
+
+## Compatibility after the first stable release
+
+Both packages, the assets and the catalogue move together ([ADR 0002](docs/adr/0002-one-repo-one-version-and-mit.md)).
+
+- A patch fixes a problem compatibly, including an accessibility bug.
+- A minor release adds a component, variant or optional feature.
+- A major release is required for incompatible changes, including removed APIs, incompatible tokens and breaking layout changes. Include a [migration guide](docs/migrations/template.md) and link it in the changelog. See the [worked example](docs/migrations/sample.md).
+
+Keep an old API working alongside its replacement, marked deprecated for at least one minor release before removal in a major release. For a typed component API put `/** @deprecated Use Button. */` immediately above the old export or property, replacing Button with the replacement name. Add the matching [deprecation](docs/catalogue-metadata.md) to the component record. Packaging checks the emitted declaration and adds the notice to the release notes. The catalogue shows it on the component page. Remove the notice with the API and document the removal in the changelog.
 
 ## Cutting a version
 

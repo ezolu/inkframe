@@ -33,6 +33,7 @@ A component is its record, as `examples/component-record.ts` describes it in `Ge
 | --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `name`          | Its name, in kebab-case: `icon-button`                                                                                                                           |
 | `use`           | What it is for, in a sentence                                                                                                                                    |
+| `deprecations`  | Optional list of typed APIs still supported, each with `api` (old identifier), `replacement` and `since` (first version deprecated), all strings                 |
 | `properties`    | Each property: `name` and `type` in React, `default`, `use`, and `html`, how HTML says the same                                                                  |
 | `events`        | `when` it happens, and its name in `html` and in `react`                                                                                                         |
 | `variables`     | Each CSS custom property that its styles read, with its `use`                                                                                                    |

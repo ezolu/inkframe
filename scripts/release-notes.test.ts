@@ -1,5 +1,5 @@
 import { expect, test } from "vite-plus/test";
-import { releaseNotes } from "./release-notes.ts";
+import { releaseNotes, deprecationNotes } from "./release-notes.ts";
 
 const changelog = `# Changes
 
@@ -34,4 +34,16 @@ test.each(["0.3.0", "0.1", "0.2.0-beta.1"])(
 
 test("an empty part is no notes", () => {
   expect(() => releaseNotes("## 0.2.0\n\n## 0.1.0\n\nOne.\n", "0.2.0")).toThrow("no notes");
+});
+
+test("a deprecation names its replacement in the release notes and published types", () => {
+  const component = {
+    name: "button",
+    deprecations: [{ api: "Action", replacement: "Button", since: "1.1.0" }],
+  };
+  const types = "/** @deprecated Use Button. */\nexport declare const Action: typeof Button;";
+  expect(deprecationNotes([component], () => types)).toContain("Action (since 1.1.0). Use Button.");
+  expect(() =>
+    deprecationNotes([component], () => types.replace("Use Button", "Use Link")),
+  ).toThrow("Action");
 });
