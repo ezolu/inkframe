@@ -19,11 +19,13 @@ export function archives(version: string) {
     react: `ezolu-inkframe-react-${version}.tgz`,
     html: `inkframe-html-${version}.tar.gz`,
     catalogue: `inkframe-catalogue-${version}.tar.gz`,
+    starterHtml: `inkframe-starter-html-${version}.tar.gz`,
+    starterReact: `inkframe-starter-react-${version}.tar.gz`,
   };
 }
 
-/** Where each archive holds the catalogue's metadata, from the archive's own folder. */
-const metadataPaths = {
+/** Where an archive holds the catalogue's metadata, from its own folder. One that is not here has none. */
+const metadataPaths: Partial<Record<keyof ReturnType<typeof archives>, string>> = {
   core: `dist/${metadataFile}`,
   react: `dist/${metadataFile}`,
   html: metadataFile,
@@ -45,11 +47,16 @@ export function checkVersion(
 ): Problem[] {
   // The rules of the repo hold here too. They compare every package with this one.
   const expected = { path: "package.json", text: JSON.stringify({ version, license: "MIT" }) };
+  // What the HTML starter holds of InkFrame is compared with the archive it came from,
+  // where every other rule is applied to it.
+  const library = starterLibrary(version);
+  const each = files.filter(({ path }) => !path.startsWith(library));
   return [
-    ...checkRepo([expected, ...files]),
+    ...checkRepo([expected, ...each]),
     ...parts(version, files),
     ...metadata(version, files),
-    ...files.flatMap((file) => [
+    ...starterUpdate(version, files),
+    ...each.flatMap((file) => [
       ...statedVersion(version, file),
       ...manifest(version, file),
       ...secrets(file),
@@ -85,8 +92,9 @@ function metadata(version: string, files: VersionFile[]): Problem[] {
   const problems: Problem[] = [];
   const read: VersionFile[] = [];
   for (const [part, archive] of Object.entries(archives(version))) {
-    if (!found.has(archive)) continue;
-    const path = `${archive}/${metadataPaths[part as keyof typeof metadataPaths]}`;
+    const inside = metadataPaths[part as keyof typeof metadataPaths];
+    if (!inside || !found.has(archive)) continue;
+    const path = `${archive}/${inside}`;
     const file = files.find((each) => each.path === path);
     if (!file) problems.push(problem(archive, `No ${metadataFile}`));
     else {
@@ -105,6 +113,62 @@ function metadata(version: string, files: VersionFile[]): Problem[] {
   return problems;
 }
 
+/** The folder of the HTML starter that holds InkFrame. */
+const starterLibrary = (version: string) => `${archives(version).starterHtml}/inkframe/`;
+
+/**
+ * An update of the HTML starter replaces its folder inkframe/, and one of the React starter
+ * changes the two versions in its package.json. So that folder is the archive for apps
+ * without Node.js, that package.json names both packages, and no other file says a version.
+ */
+function starterUpdate(version: string, files: VersionFile[]): Problem[] {
+  const { starterHtml, starterReact } = archives(version);
+  const library = starterLibrary(version);
+  const manifestFile = `${starterReact}/package.json`;
+  const named = new RegExp(`(?<![\\d.])${version.replaceAll(".", "\\.")}(?!\\d)`);
+  return [
+    ...heldLibrary(version, files),
+    ...files
+      .filter(({ path }) => path === manifestFile)
+      .flatMap(({ text }) => {
+        const { dependencies = {} } = JSON.parse(text) as Manifest;
+        return shippedPackages.filter((name) => !(name in dependencies));
+      })
+      .map((name) => problem(manifestFile, `Names no ${name}`)),
+    ...files
+      .filter(
+        ({ path }) =>
+          (path.startsWith(`${starterHtml}/`) && !path.startsWith(library)) ||
+          (path.startsWith(`${starterReact}/`) && path !== manifestFile),
+      )
+      .filter(({ text }) => named.test(text))
+      .map(({ path }) =>
+        problem(path, `Names version ${version}, which an update would leave behind`),
+      ),
+  ];
+}
+
+/** Where the folder inkframe/ of the HTML starter is not the archive that it came from. */
+function heldLibrary(version: string, files: VersionFile[]): Problem[] {
+  const { html, starterHtml } = archives(version);
+  const library = starterLibrary(version);
+  const shipped = new Map(files.map(({ path, text }) => [path, text]));
+  // A part that is not there at all is reported as that.
+  const there = (part: string) => files.some(({ path }) => path.startsWith(`${part}/`));
+  if (!there(html) || !there(starterHtml)) return [];
+  return [
+    ...files
+      .filter(({ path }) => path.startsWith(`${html}/`))
+      .map(({ path }) => path.replace(`${html}/`, library))
+      .filter((path) => !shipped.has(path))
+      .map((path) => problem(path, "Missing")),
+    ...files
+      .filter(({ path }) => path.startsWith(library))
+      .filter(({ path, text }) => shipped.get(path.replace(library, `${html}/`)) !== text)
+      .map(({ path }) => problem(path, `Not the same as in ${html}`)),
+  ];
+}
+
 function statedVersion(version: string, { path, text }: VersionFile): Problem[] {
   if (path === `${archives(version).html}/${versionFile}` && text.trim() !== version) {
     return [problem(path, `Version ${text.trim()}, not ${version}`)];
@@ -115,6 +179,9 @@ function statedVersion(version: string, { path, text }: VersionFile): Problem[] 
   }
   return [];
 }
+
+/** The packages that an app installs. */
+const shippedPackages = ["@ezolu/inkframe", "@ezolu/inkframe-react"];
 
 function manifest(version: string, { path, text }: VersionFile): Problem[] {
   if (posix.basename(path) !== "package.json") return [];
@@ -127,8 +194,10 @@ function manifest(version: string, { path, text }: VersionFile): Problem[] {
   for (const [name, specifier] of asked.flatMap((field) => Object.entries(field ?? {}))) {
     if (/^(?:workspace|catalog):/.test(specifier)) {
       problems.push(problem(path, `Only this repo can install ${name} ${specifier}`));
-    } else if (name === "@ezolu/inkframe" && specifier !== version) {
-      problems.push(problem(path, `Asks for ${name} ${specifier}, not ${version}`));
+    } else if (shippedPackages.includes(name)) {
+      if (specifier !== version) {
+        problems.push(problem(path, `Asks for ${name} ${specifier}, not ${version}`));
+      }
     } else if (name.startsWith("@ezolu/inkframe-")) {
       problems.push(problem(path, `${name} does not ship`));
     }
@@ -156,7 +225,11 @@ const script = /\.[cm]?js$/;
 /** The outline of a shape, as an icon that was compiled into a script has it. */
 const drawing = /\bd["']?\s*[:=]\s*["'`][Mm]\s*-?[\d.]/;
 
+/** The made-up logo of a starter, which was drawn here and is under our own licence. */
+const ownLogo = /^inkframe-starter-[^/]+\/theme\/logo(?:-dark)?\.svg$/;
+
 function makersLicence({ path, text }: VersionFile, files: VersionFile[]): Problem[] {
+  if (ownLogo.test(path)) return [];
   if (!fontOrIcon.test(path) && !(script.test(path) && drawing.test(text))) return [];
   // The archive's own folder holds our licence, so a maker's has to be deeper.
   const licensed = files.some(

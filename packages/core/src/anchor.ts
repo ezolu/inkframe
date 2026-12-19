@@ -98,6 +98,7 @@ export function release(overlay: HTMLElement): void {
   frames.delete(overlay);
   stops.get(overlay)?.();
   stops.delete(overlay);
+  overlay.style.removeProperty("pointer-events");
 }
 
 /**
@@ -121,12 +122,16 @@ export function followToggle(
   if (open) {
     // Once it is shown, so that its size is known, and before the browser draws it.
     // A popover's button shows it only after this event, and after its microtasks.
+    // Until then it is at the corner of the page, maybe over its own trigger, where it
+    // must not take the pointer.
+    overlay.style.setProperty("pointer-events", "none");
     frames.set(
       overlay,
       requestAnimationFrame(() => {
         frames.delete(overlay);
         if (overlay.matches(":popover-open"))
           stops.set(overlay, anchorTo(overlay, trigger, placing));
+        overlay.style.removeProperty("pointer-events");
       }),
     );
   } else if (overlay.contains(document.activeElement) && trigger instanceof HTMLElement) {

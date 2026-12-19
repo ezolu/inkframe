@@ -1,0 +1,11 @@
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Made from theme/theme.json by the theme, dev and build scripts
+theme/theme.css
+
+# Secrets and local environment
+.env
+.env.*
+!.env.example

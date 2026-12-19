@@ -15,7 +15,7 @@ import {
 } from "@ezolu/inkframe-react";
 import type { ReactElement } from "react";
 import account from "../app/account.json" with { type: "json" };
-import { useTitle, useWords } from "./language.ts";
+import { Said, useTitle, useWords } from "./language.ts";
 import { Preferences, show, Signed } from "./parts.tsx";
 
 function Settings(): ReactElement {
@@ -28,11 +28,7 @@ function Settings(): ReactElement {
           <Form
             action="index.html"
             onFormSubmit={() =>
-              showToast({
-                status: "success",
-                title: t("Settings saved"),
-                dismissLabel: t("Dismiss"),
-              })
+              showToast({ status: "success", title: <Said text="Settings saved" /> })
             }
           />
         }

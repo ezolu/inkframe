@@ -1,6 +1,6 @@
 # The catalogue's metadata
 
-Every release of InkFrame describes itself in `catalogue.json`, for tools and coding agents to read offline, and for the catalogue to draw its pages from. It is the same file in every part of a release (`docs/adr/0013-every-part-of-a-release-carries-its-catalogue.md`):
+Every release of InkFrame describes itself in `catalogue.json`, for tools and coding agents to read offline, and for the catalogue to draw its pages from. It is the same file in both packages, the HTML archive and the catalogue (`docs/adr/0013-every-part-of-a-release-carries-its-catalogue.md`, narrowed by `docs/adr/0014-a-starter-is-a-part-of-a-release.md`):
 
 | Part                                  | Where                                                    |
 | ------------------------------------- | -------------------------------------------------------- |
@@ -8,6 +8,8 @@ Every release of InkFrame describes itself in `catalogue.json`, for tools and co
 | `@ezolu/inkframe-react`               | `@ezolu/inkframe-react/catalogue.json`                   |
 | `inkframe-html-<version>.tar.gz`      | `inkframe/catalogue.json`, beside `VERSION`              |
 | `inkframe-catalogue-<version>.tar.gz` | `catalogue/catalogue.json`, beside the catalogue's pages |
+
+The HTML starter has the HTML archive in its folder `inkframe/`, and so `inkframe/catalogue.json`. The React starter has no copy of its own: it gets the file with the two packages that it names.
 
 In this repo `make generate` writes it to `packages/core/src/generated/catalogue.json`, from the component records and the design tokens.
 

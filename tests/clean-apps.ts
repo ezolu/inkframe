@@ -1,7 +1,8 @@
 // Installs a version into copies of the example apps outside this repo, builds
 // those and leaves the result in dist/site for the browser checks. Nothing of
 // this repo is in reach of a copy, so a dependency that was not declared fails
-// here. The version is in the folder it is given, as make release-private gives
+// here. A starter is taken from the version itself, as someone who copies it has it.
+// The version is in the folder it is given, as make release-private gives
 // it, or is packaged from the packages as they are now.
 import { execFile } from "node:child_process";
 import {
@@ -21,6 +22,7 @@ import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 import { packageVersion, pnpmPack, repoVersion } from "../scripts/package-version.ts";
 import { archives } from "../scripts/version-checks.ts";
+import { checkAddOnStyles } from "./add-on-styles.ts";
 
 const repo = fileURLToPath(new URL("../", import.meta.url));
 const work = mkdtempSync(join(tmpdir(), "inkframe-clean-"));
@@ -35,15 +37,14 @@ try {
     given ? cpSync(given, version, { recursive: true }) : packageVersion(notes, version),
   ]);
   await unpack(examples, join(work, "examples"));
-  const { core, react, html } = archives(repoVersion());
+  const { core, react, html, starterHtml, starterReact } = archives(repoVersion());
   const site = join(work, "site");
+  const packages = { "@ezolu/inkframe": core, "@ezolu/inkframe-react": react };
   await Promise.all([
     htmlApp(join(work, "examples"), join(version, html), join(site, "html")),
-    reactApp(
-      join(work, "examples"),
-      { "@ezolu/inkframe": core, "@ezolu/inkframe-react": react },
-      join(site, "react"),
-    ),
+    reactApp(join(work, "examples"), packages, "dist/react", join(site, "react")),
+    starterHtmlApp(join(version, starterHtml), join(site, "starter-html")),
+    starterReactApp(join(version, starterReact), packages, join(site, "starter-react")),
   ]);
   refuseThirdParties(site);
   replaceSite(site);
@@ -87,6 +88,23 @@ async function htmlApp(examples: string, archive: string, to: string): Promise<v
   }
 }
 
+/** The starter as its archive has it. Nothing is run, since it needs neither a build nor Node.js. */
+async function starterHtmlApp(archive: string, to: string): Promise<void> {
+  await unpack(archive, to);
+}
+
+/** The starter as its archive has it, installed and built, and then with an add-on beside it. */
+async function starterReactApp(
+  archive: string,
+  packages: Record<string, string>,
+  to: string,
+): Promise<void> {
+  const app = join(work, "starter-react");
+  await unpack(archive, app);
+  await reactApp(app, packages, "dist", to);
+  await checkAddOnStyles(app, run);
+}
+
 /** An example may hold other components too, so its page has every component's script. */
 function htmlPage(title: string, example: string, scripts: string[]): string {
   const modules = scripts.map(
@@ -109,12 +127,14 @@ ${example}  </body>
 `;
 }
 
+/** Installs the version in an app and builds it. Nothing else in the app is changed. */
 async function reactApp(
-  examples: string,
+  app: string,
   packages: Record<string, string>,
+  built: string,
   to: string,
 ): Promise<void> {
-  const manifestFile = join(examples, "package.json");
+  const manifestFile = join(app, "package.json");
   const manifest = JSON.parse(readFileSync(manifestFile, "utf8")) as {
     dependencies: Record<string, string>;
   };
@@ -123,12 +143,9 @@ async function reactApp(
   }
   writeFileSync(manifestFile, JSON.stringify(manifest, null, 2));
 
-  await install(examples);
-  await Promise.all([
-    run("pnpm", ["run", "check"], examples),
-    run("pnpm", ["run", "build"], examples),
-  ]);
-  cpSync(join(examples, "dist/react"), to, { recursive: true });
+  await install(app);
+  await Promise.all([run("pnpm", ["run", "check"], app), run("pnpm", ["run", "build"], app)]);
+  cpSync(join(app, built), to, { recursive: true });
 }
 
 /**

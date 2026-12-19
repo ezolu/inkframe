@@ -33,10 +33,10 @@
   },
   "state-open-dark.png": {
     "design": "awaiting design approval",
-    "sha256": "3185e4e3412e11f4d1f575bd6e813501223ff5e100669a5a6ae4da1ab740557a"
+    "sha256": "617fc24b0b8f4bf2748c4f4a3c99dd886162b3521dd7f7ef94e72733e153cd09"
   },
   "state-open-light.png": {
     "design": "awaiting design approval",
-    "sha256": "e352588113608ff7c6bb892050969356c7fa44c45d5af7809d043e7e82223094"
+    "sha256": "f75e637f7592e3a02a41339270aa2da35c5e530f19f23ef7d3a035d2b38cf09f"
   }
 }

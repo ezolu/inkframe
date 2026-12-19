@@ -35,9 +35,9 @@ fix: generate ## Format, and fix what the linter can
 generate: $(VP) ## Run every package's generate script
 	@pnpm --silent --recursive --if-present run generate
 
-# The React example is built in a clean copy alone, by test-packed.
+# The React example and the React starter are built in clean copies alone, by test-packed.
 build: generate ## Run every package's build script
-	@pnpm --silent --recursive --if-present --filter '!inkframe-examples' run build
+	@pnpm --silent --recursive --if-present --filter '!inkframe-examples' --filter '!inkframe-starter-react' run build
 
 test: generate ## Run every unit test
 	@$(VP) test run
@@ -53,7 +53,7 @@ test-packed: build ## Install the packed packages into clean apps, and build tho
 clean-app-lock: build ## Write the lockfile of the clean React app again, after a dependency or the version changed
 	@CLEAN_APP_LOCK=update $(TESTS) packed
 
-examples: $(SITE) ## Serve the example apps on this computer: make examples PORT=4173
+examples: $(SITE) ## Serve the example apps and the starters on this computer: make examples PORT=4173
 	@$(TESTS) serve
 
 catalogue: generate ## Build the component catalogue and serve it on this computer alone: make catalogue PORT=4174

@@ -63,6 +63,20 @@ for (const version of versions) {
     await expect(page.getByRole("button", { name: "Status: All" })).toBeFocused();
   });
 
+  test(`${version}: a tap before the sheet is drawn closes it too`, async ({ page }) => {
+    await openExample(page, "filter-pill", version, { size: "phone" });
+    const open = await page.evaluate(() => {
+      const panel = document.querySelector("dialog")!;
+      const tap = { bubbles: true, cancelable: true, detail: 1, clientX: 195, clientY: 40 };
+      document.querySelector<HTMLElement>(".ink-filter-pill")!.click();
+      const opened = panel.open;
+      // Until then a browser may have the page itself under the pointer, and not the scrim.
+      document.documentElement.dispatchEvent(new MouseEvent("click", tap));
+      return [opened, panel.open];
+    });
+    expect(open).toEqual([true, false]);
+  });
+
   test(`${version}: from 768px its choices are a popover beside it`, async ({ page }) => {
     await openExample(page, "filter-pill", version, { width: 768 });
     await page.getByRole("button", { name: "Status: All" }).click();

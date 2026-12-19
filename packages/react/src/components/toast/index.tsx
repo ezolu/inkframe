@@ -21,12 +21,15 @@ export interface ToastOptions {
   /** What happened. It sets the colour, the icon and how soon a screen reader says it. */
   status: Status;
   /** What happened, in a few words. */
-  title: string;
+  title: ReactNode;
   /** A sentence more, if it is needed. */
-  text?: string;
+  text?: ReactNode;
   /** What undoes it or puts it right. A toast with one stays until it is dismissed. */
   action?: { label: string; onClick: () => void };
-  /** The name of the button that dismisses it, in the page's language. */
+  /**
+   * The name of the button that dismisses it, in the page's language. Left out, the one
+   * of the Toaster.
+   */
   dismissLabel?: string;
 }
 
@@ -91,11 +94,16 @@ export function useToast(): (toast: ToastOptions) => void {
 export interface ToasterProps {
   /** What a screen reader calls the toasts, such as Notifications, in the page's language. */
   label: string;
+  /**
+   * The name of the button that dismisses a toast, in the page's language. Given here, it
+   * changes with the language in a toast that already shows.
+   */
+  dismissLabel?: string;
   children?: ReactNode;
 }
 
 /** Holds the toasts of the app inside it. Put it round the app once. */
-export function Toaster({ label, children }: ToasterProps): ReactElement {
+export function Toaster({ label, dismissLabel, children }: ToasterProps): ReactElement {
   const [toasts, setToasts] = useState<(ToastOptions & { id: number })[]>([]);
   const next = useRef(0);
   const show = useCallback(
@@ -116,6 +124,7 @@ export function Toaster({ label, children }: ToasterProps): ReactElement {
             <Toast
               key={id}
               {...toast}
+              dismissLabel={toast.dismissLabel ?? dismissLabel}
               onDismiss={() => setToasts((all) => all.filter((each) => each.id !== id))}
             />
           )),

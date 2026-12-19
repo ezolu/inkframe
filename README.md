@@ -18,19 +18,21 @@ pnpm install
 make check
 ```
 
-`make check` is what CI runs. `make check-fast` takes about a second and covers formatting, lint, types and the repo's own rules. `make e2e` runs the browser checks in Chromium, Firefox and WebKit, and `make screenshots` compares what each component looks like. `make examples` serves the example apps, a made-up product whose journeys every version has to pass: sign in at http://127.0.0.1:4173/html/sign-in.html or http://127.0.0.1:4173/react/sign-in.html. `make catalogue` serves the component catalogue at http://127.0.0.1:4174/, on your computer alone: every component with its examples to try and to copy, the design tokens, and a theme builder that tries an app's name, logo, accent and fonts and downloads its `theme.json` and `theme.css`. `make` lists every command.
+`make check` is what CI runs. `make check-fast` takes about a second and covers formatting, lint, types and the repo's own rules. `make e2e` runs the browser checks in Chromium, Firefox and WebKit, and `make screenshots` compares what each component looks like. `make examples` serves the example apps, a made-up product whose journeys every version has to pass: sign in at http://127.0.0.1:4173/html/sign-in.html or http://127.0.0.1:4173/react/sign-in.html. It serves the starters too, as someone who copies one has them, at http://127.0.0.1:4173/starter-html/sign-in.html and http://127.0.0.1:4173/starter-react/sign-in.html. `make catalogue` serves the component catalogue at http://127.0.0.1:4174/, on your computer alone: every component with its examples to try and to copy, the design tokens, and a theme builder that tries an app's name, logo, accent and fonts and downloads its `theme.json` and `theme.css`. `make` lists every command.
 
 ## Try a private version
 
 A private version is a folder that someone hands you. It holds:
 
-| File                                  | For                                                                   |
-| ------------------------------------- | --------------------------------------------------------------------- |
-| `ezolu-inkframe-<version>.tgz`        | Apps that install packages: styles, tokens, scripts                   |
-| `ezolu-inkframe-react-<version>.tgz`  | React apps, beside the first                                          |
-| `inkframe-html-<version>.tar.gz`      | Apps without Node.js: the same styles and scripts, ready to be served |
-| `inkframe-catalogue-<version>.tar.gz` | The catalogue of this version, to serve on your computer              |
-| `RELEASE-NOTES.md`                    | What changed                                                          |
+| File                                      | For                                                                     |
+| ----------------------------------------- | ----------------------------------------------------------------------- |
+| `ezolu-inkframe-<version>.tgz`            | Apps that install packages: styles, tokens, scripts                     |
+| `ezolu-inkframe-react-<version>.tgz`      | React apps, beside the first                                            |
+| `inkframe-html-<version>.tar.gz`          | Apps without Node.js: the same styles and scripts, ready to be served   |
+| `inkframe-catalogue-<version>.tar.gz`     | The catalogue of this version, to serve on your computer                |
+| `inkframe-starter-html-<version>.tar.gz`  | An app in plain HTML to copy and make your own, with this version in it |
+| `inkframe-starter-react-<version>.tar.gz` | The same app in React, which names this version                         |
+| `RELEASE-NOTES.md`                        | What changed                                                            |
 
 Nobody else can install an app that depends on a file on your computer. So keep the version out of your app's repo: its files, its path, and what a package manager writes about it in `package.json` and the lockfile.
 
@@ -67,9 +69,22 @@ Before you commit in either case, this should print nothing:
 git diff --cached | grep -nE '^\+.*(file:|link:|ezolu-inkframe.*\.tgz)'
 ```
 
-Each part holds `catalogue.json`, which describes every component and design token of that version, for a tool or a coding agent to read from what your app installed: `node_modules/@ezolu/inkframe/catalogue.json`, or `public/inkframe/catalogue.json`. `docs/catalogue-metadata.md` describes it.
+Both packages, the archive for apps without Node.js and the catalogue hold `catalogue.json`, which describes every component and design token of that version, for a tool or a coding agent to read from what your app installed: `node_modules/@ezolu/inkframe/catalogue.json`, or `public/inkframe/catalogue.json`. The HTML starter has it in its folder `inkframe/`, and the React starter gets it with the packages. `docs/catalogue-metadata.md` describes it.
 
-`packages/core/README.md` and `packages/react/README.md` say how to use each one.
+`packages/core/README.md` and `packages/react/README.md` say how to use each package.
+
+## Start an app
+
+A starter is a small app to copy and make your own: signing in, a way back in, a first question, an empty first screen, a table of members and settings, in the Ink Frame, in Light and Dark, and in English, Arabic and Urdu. Everything in it is made up, and once you have copied it, it is yours: no later version of InkFrame changes it. Its `README.md` says what to replace first, and how to update InkFrame in it.
+
+In HTML, unpack it and serve the folder. It has InkFrame in it, and needs neither a build nor Node.js:
+
+```bash
+tar -xzf ~/Downloads/inkframe-starter-html-<version>.tar.gz
+python3 -m http.server 8000 --directory inkframe-starter-html
+```
+
+Then open http://localhost:8000/sign-in.html. In React, unpack `inkframe-starter-react-<version>.tar.gz`. Its `package.json` names the exact version of both packages, which are not on npm yet: add them from their files as above, in a copy that you throw away.
 
 ## What is where
 
@@ -80,7 +95,7 @@ Each part holds `catalogue.json`, which describes every component and design tok
 | `packages/react`  | `@ezolu/inkframe-react`: typed React components                       | Started |
 | `packages/icons`  | The icons, for React and as SVG                                       | Working |
 | `examples`        | Each component, and a whole made-up product, in HTML and in React     | Working |
-| `starters`        | Two apps to copy                                                      | Empty   |
+| `starters`        | Two apps to copy, in HTML and in React                                | Started |
 | `apps/docs`       | The component catalogue, a private preview that runs on your computer | Started |
 | `tests`           | Browser checks of the whole library                                   | Started |
 | `scripts`         | The repo's own checks, and what packages a version                    | Working |

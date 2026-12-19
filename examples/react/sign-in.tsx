@@ -12,15 +12,18 @@ import {
   Stack,
   Text,
 } from "@ezolu/inkframe-react";
-import { type ReactElement, useState } from "react";
+import { type ReactElement, useMemo, useState } from "react";
 import account from "../app/account.json" with { type: "json" };
-import { useTitle, useWords } from "./language.ts";
+import { useTitle, useWords, type Words } from "./language.ts";
 import { answer, Email, Entry, Preferences, show } from "./parts.tsx";
 
 function SignIn(): ReactElement {
   const t = useWords();
   useTitle("Sign in");
-  const [errors, setErrors] = useState<{ password?: string }>({});
+  /** What is wrong, kept in English, so that it follows when the person changes the language. */
+  const [errors, setErrors] = useState<{ password?: Words }>({});
+  // The form takes the focus to a field when it is given other errors, so only then.
+  const said = useMemo(() => errors.password && { password: t(errors.password) }, [errors, t]);
   const [loading, setLoading] = useState(false);
 
   async function signIn({ email, password }: Record<string, unknown>): Promise<void> {
@@ -28,7 +31,7 @@ function SignIn(): ReactElement {
     await answer();
     setLoading(false);
     if (email === account.email && password === account.password) location.assign("welcome.html");
-    else setErrors({ password: t("This email address and password do not go together") });
+    else setErrors({ password: "This email address and password do not go together" });
   }
 
   return (
@@ -38,7 +41,7 @@ function SignIn(): ReactElement {
           render={
             <Form
               method="post"
-              errors={errors}
+              errors={said}
               onFormSubmit={(values) => void signIn(values)}
               // Either of them may be what was wrong.
               onChange={() => errors.password && setErrors({})}

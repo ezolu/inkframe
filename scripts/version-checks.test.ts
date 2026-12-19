@@ -5,6 +5,8 @@ const core = "ezolu-inkframe-0.1.0.tgz";
 const react = "ezolu-inkframe-react-0.1.0.tgz";
 const html = "inkframe-html-0.1.0.tar.gz";
 const catalogue = "inkframe-catalogue-0.1.0.tar.gz";
+const starter = "inkframe-starter-html-0.1.0.tar.gz";
+const starterReact = "inkframe-starter-react-0.1.0.tar.gz";
 const manifest = { version: "0.1.0", license: "MIT", private: true };
 
 /** The catalogue's metadata, the same in every part of a version. */
@@ -41,14 +43,34 @@ const complete: Record<string, string> = {
   [`${catalogue}/LICENSE.md`]: "MIT License",
   [`${catalogue}/index.html`]: "<!doctype html>",
   [metadataIn[catalogue]]: metadata(),
+  [`${starter}/LICENSE.md`]: "MIT License",
+  [`${starter}/index.html`]: "<!doctype html>",
+  [`${starter}/theme/logo.svg`]: "<svg/>",
+  [`${starter}/theme/logo-dark.svg`]: "<svg/>",
+  [`${starterReact}/LICENSE.md`]: "MIT License",
+  [`${starterReact}/package.json`]: starterManifest(),
+  [`${starterReact}/theme/logo.svg`]: "<svg/>",
   "RELEASE-NOTES.md": "# InkFrame 0.1.0\n\nThe first button.\n",
 };
 
+/** The package.json of the React starter, with the two packages that it names. */
+function starterManifest(dependencies: Record<string, string> = {}): string {
+  const named = { "@ezolu/inkframe": "0.1.0", "@ezolu/inkframe-react": "0.1.0", ...dependencies };
+  return JSON.stringify({ ...manifest, dependencies: named });
+}
+
 /** What is wrong with a complete version 0.1.0 after these files change; undefined takes one out. */
 function problemsWith(changes: Record<string, string | undefined>, computer: string[] = []) {
-  const files: VersionFile[] = Object.entries({ ...complete, ...changes }).flatMap(([path, text]) =>
-    text === undefined ? [] : [{ path, text }],
-  );
+  const changed = { ...complete, ...changes };
+  // The starter for HTML holds that archive, as packaging puts it there.
+  const held = Object.entries(changed)
+    .filter(([path]) => path.startsWith(`${html}/`) && changed[`${starter}/index.html`])
+    .map(([path, text]) => [path.replace(html, `${starter}/inkframe`), text] as const);
+  const files: VersionFile[] = Object.entries({
+    ...changed,
+    ...Object.fromEntries(held),
+    ...changes,
+  }).flatMap(([path, text]) => (text === undefined ? [] : [{ path, text }]));
   return checkVersion("0.1.0", files, computer).map(({ path, message }) => `${path}: ${message}`);
 }
 
@@ -78,7 +100,7 @@ test.each([
   expect(problemsWith(changes)).toEqual([problem]);
 });
 
-test.each([core, react, html, catalogue, "RELEASE-NOTES.md"])(
+test.each([core, react, html, catalogue, starter, starterReact, "RELEASE-NOTES.md"])(
   "a version without %s is incomplete",
   (name) => {
     const gone = Object.keys(complete).filter((path) => path.split("/")[0] === name);
@@ -212,5 +234,47 @@ test.each(Object.values(metadataIn))(
 test("the catalogue and the packages describe the same components", () => {
   expect(problemsWith({ [metadataIn[catalogue]]: metadata("0.1.0", ["button", "tabs"]) })).toEqual([
     `${metadataIn[catalogue]}: Describes other components than ${metadataIn[core]}`,
+  ]);
+});
+
+test("a starter's own logo needs no other licence, and any other picture in it does", () => {
+  const picture = `${starter}/theme/leaf.svg`;
+
+  expect(problemsWith({ [picture]: "<svg/>" })).toEqual([
+    `${picture}: No licence of its maker in its folder`,
+  ]);
+  expect(problemsWith({ [`${html}/theme/logo.svg`]: "<svg/>" })).toContain(
+    `${html}/theme/logo.svg: No licence of its maker in its folder`,
+  );
+});
+
+test("an update of the HTML starter replaces its folder inkframe/ alone", () => {
+  const inside = `${starter}/inkframe/inkframe.css`;
+
+  expect(problemsWith({ [inside]: ".ink-button { color: red }" })).toEqual([
+    `${inside}: Not the same as in ${html}`,
+  ]);
+  expect(problemsWith({ [inside]: undefined })).toEqual([`${inside}: Missing`]);
+  expect(problemsWith({ [`${starter}/inkframe/more.css`]: "" })).toEqual([
+    `${starter}/inkframe/more.css: Not the same as in ${html}`,
+  ]);
+  expect(problemsWith({ [`${starter}/index.html`]: "<!-- InkFrame 0.1.0 -->" })).toEqual([
+    `${starter}/index.html: Names version 0.1.0, which an update would leave behind`,
+  ]);
+  expect(problemsWith({ [`${starter}/index.html`]: "10.1.0 and 0.1.01" })).toEqual([]);
+});
+
+test("an update of the React starter changes the two versions in its package.json alone", () => {
+  const manifestFile = `${starterReact}/package.json`;
+
+  expect(
+    problemsWith({ [manifestFile]: starterManifest({ "@ezolu/inkframe-react": "^0.1.0" }) }),
+  ).toEqual([`${manifestFile}: Asks for @ezolu/inkframe-react ^0.1.0, not 0.1.0`]);
+  expect(problemsWith({ [manifestFile]: JSON.stringify(manifest) })).toEqual([
+    `${manifestFile}: Names no @ezolu/inkframe`,
+    `${manifestFile}: Names no @ezolu/inkframe-react`,
+  ]);
+  expect(problemsWith({ [`${starterReact}/src/app.css`]: "/* InkFrame 0.1.0 */" })).toEqual([
+    `${starterReact}/src/app.css: Names version 0.1.0, which an update would leave behind`,
   ]);
 });

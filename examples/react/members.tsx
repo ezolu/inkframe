@@ -26,7 +26,7 @@ import {
 } from "@ezolu/inkframe-react";
 import { type ReactElement, useCallback, useEffect, useRef, useState } from "react";
 import members from "../app/members.json" with { type: "json" };
-import { useTitle, useWords } from "./language.ts";
+import { Said, useTitle, useWords, type Words } from "./language.ts";
 import { show, Signed } from "./parts.tsx";
 
 const asked = new URLSearchParams(location.search);
@@ -71,24 +71,24 @@ function Members(): ReactElement {
       (status === "" || member.status === status),
   );
 
-  /** Says how many there are once the list has changed, and leaves the focus where it is. */
-  /** The count waits until typing pauses, so that it is said once and not at each letter. */
-  const telling = useRef<ReturnType<typeof setTimeout>>(undefined);
-  useEffect(() => () => clearTimeout(telling.current), []);
-
-  function tell(nextWords: string, nextStatus: string, pause = 0): void {
-    const count = members.filter(
-      (member) =>
-        member.name.toLocaleLowerCase().includes(nextWords.trim().toLocaleLowerCase()) &&
-        (nextStatus === "" || member.status === nextStatus),
-    ).length;
-    const message =
-      count === 0
-        ? t("No members match")
-        : t(count === 1 ? "1 member" : "{count} members").replace("{count}", `${count}`);
-    clearTimeout(telling.current);
-    telling.current = setTimeout(() => announce(message, form.current!), pause);
-  }
+  /** What to say of the list as it is now, and nothing until there is one. */
+  const count = shown.length;
+  const message = !Array.isArray(list)
+    ? undefined
+    : count === 0
+      ? t("No members match")
+      : t(count === 1 ? "1 member" : "{count} members").replace("{count}", `${count}`);
+  /** Asks for that to be said, once the list has changed, and leaves the focus where it is. */
+  const [telling, tell] = useState<{ pause: number }>();
+  useEffect(() => {
+    if (!telling) return undefined;
+    // It waits until typing pauses, so that it is said once and not at each letter.
+    const timer = setTimeout(() => {
+      if (message) announce(message, form.current!);
+      tell(undefined);
+    }, telling.pause);
+    return () => clearTimeout(timer);
+  }, [telling, message]);
 
   function clear(): void {
     const address = new URL(location.href);
@@ -96,14 +96,14 @@ function Members(): ReactElement {
     history.replaceState(null, "", address);
     setWords("");
     setStatus("");
-    tell("", "");
+    tell({ pause: 0 });
     form.current!.querySelector("input")!.focus();
   }
 
   async function retry(): Promise<void> {
     // The button goes with the error, so the focus waits in the search.
     form.current!.querySelector("input")!.focus();
-    if (await load()) tell(words, status);
+    if (await load()) tell({ pause: 0 });
   }
 
   return (
@@ -121,7 +121,7 @@ function Members(): ReactElement {
           event.preventDefault();
           form.current!.querySelector<HTMLElement>(":popover-open")?.hidePopover();
           form.current!.querySelector<HTMLDialogElement>("dialog[open]")?.close();
-          tell(words, status);
+          tell({ pause: 0 });
         }}
       >
         <Stack direction="row" gap={3} align="center">
@@ -131,7 +131,7 @@ function Members(): ReactElement {
             value={words}
             onChange={(event) => {
               setWords(event.target.value);
-              tell(event.target.value, status, 500);
+              tell({ pause: 500 });
             }}
           />
           <FilterPill
@@ -140,7 +140,7 @@ function Members(): ReactElement {
             value={status}
             onValueChange={(value) => {
               setStatus(value);
-              tell(words, value);
+              tell({ pause: 0 });
             }}
             options={[
               { value: "", label: t("All") },
@@ -236,7 +236,7 @@ function Invite(): ReactElement {
    * What is wrong with the address. The dialog's form is the browser's, which stops a
    * wrong one and says so to the field, but not to a Field of React: that is the app's.
    */
-  const [error, setError] = useState<string>();
+  const [error, setError] = useState<Words>();
   return (
     <>
       <Button aria-haspopup="dialog" onClick={() => setOpen(true)}>
@@ -250,9 +250,8 @@ function Invite(): ReactElement {
           if (returnValue === "send") {
             showToast({
               status: "success",
-              title: t("Invitation sent"),
+              title: <Said text="Invitation sent" />,
               text: email.current!.value,
-              dismissLabel: t("Dismiss"),
             });
           }
           setTimes(times + 1);
@@ -274,7 +273,7 @@ function Invite(): ReactElement {
         <Field
           key={times}
           label={t("Email address")}
-          error={error}
+          error={error && t(error)}
           help={t("We send them a link to join the garden.")}
           messages={{
             valueMissing: t("Enter an email address to invite"),
@@ -291,8 +290,8 @@ function Invite(): ReactElement {
               event.preventDefault();
               setError(
                 event.currentTarget.validity.valueMissing
-                  ? t("Enter an email address to invite")
-                  : t("Enter a full email address, with an @ and what comes after it"),
+                  ? "Enter an email address to invite"
+                  : "Enter a full email address, with an @ and what comes after it",
               );
               event.currentTarget.focus();
             }}

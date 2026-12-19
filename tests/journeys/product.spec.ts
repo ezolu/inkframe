@@ -1,31 +1,34 @@
-// The whole of the made-up product, from signing in to changing a setting. Each step is
-// taken in HTML and then in React, and a person must notice the same in both: where
-// they are, what a screen reader can tell them, and where the focus is. These are the
-// journeys that every version of the library has to pass.
+// The whole of the made-up product, from signing in to changing a setting, in the example
+// app and in the starter. Each step is taken in HTML and then in React, and a person must
+// notice the same in both: where they are, what a screen reader can tell them, and where
+// the focus is. These are the journeys that every version of the library has to pass.
 import type { Page } from "@playwright/test";
 import type { Language } from "../../examples/component-record.ts";
 import { signedInPages } from "../../examples/pages.ts";
 import {
+  type App,
   type Appearance,
   appearances,
+  apps,
   expect,
   languages,
+  navigationIsLast,
+  pagesOf,
+  pairs,
   setAppearance,
   sizes,
   test,
-  type Version,
-  versions,
 } from "../support/example.ts";
 import { button, inLanguage, noticed, open, tabTo, textbox, type } from "../support/journey.ts";
 
 const rows = (page: Page, t: (text: string) => string) =>
   page.getByRole("region", { name: t("Members") }).locator("tbody tr:visible");
 
-/** From the door to a changed setting, by way of the plan, with the keyboard alone. */
-async function journey(page: Page, version: Version, language: Language) {
+/** From the door to a changed setting, by way of the plan where there is one, with the keyboard alone. */
+async function journey(page: Page, app: App, language: Language) {
   const t = inLanguage(language);
   const seen = [];
-  await open(page, version, "sign-in", language);
+  await open(page, app, "sign-in", language);
 
   // Signs in, with a field that is not right at first.
   await tabTo(page, "textbox", t("Email address"));
@@ -84,16 +87,18 @@ async function journey(page: Page, version: Version, language: Language) {
   seen.push(await noticed(page));
 
   // Looks at the plan, and goes through its invoices.
-  await tabTo(page, "link", t("Plan and billing"), true);
-  await page.keyboard.press("Enter");
-  await page.waitForURL("**/plan.html");
-  const invoices = page.getByRole("region", { name: t("Invoices") });
-  await expect(invoices.locator("tbody tr")).toHaveCount(3);
-  await tabTo(page, "region", t("Invoices"));
-  seen.push(await noticed(page));
+  if (pagesOf(app).includes("plan")) {
+    await tabTo(page, "link", t("Plan and billing"), true);
+    await page.keyboard.press("Enter");
+    await page.waitForURL("**/plan.html");
+    const invoices = page.getByRole("region", { name: t("Invoices") });
+    await expect(invoices.locator("tbody tr")).toHaveCount(3);
+    await tabTo(page, "region", t("Invoices"));
+    seen.push(await noticed(page));
+  }
 
   // Changes a setting, and is told that it is saved.
-  await tabTo(page, "link", t("Settings"), true);
+  await tabTo(page, "link", t("Settings"), !navigationIsLast(app, page));
   await page.keyboard.press("Enter");
   await page.waitForURL("**/index.html");
   const summary = page.getByRole("switch", { name: t("Weekly summary"), exact: true });
@@ -110,40 +115,42 @@ async function journey(page: Page, version: Version, language: Language) {
   return seen;
 }
 
-for (const language of languages) {
-  for (const appearance of appearances) {
-    for (const size of ["phone", "desktop"] as const) {
-      test(`${language}, ${appearance}, ${size}: a person signs in, finds a member, leaves a dialog, sees the plan and changes a setting, and both versions tell them the same`, async ({
-        page,
-      }) => {
-        await setAppearance(page, appearance satisfies Appearance);
-        await page.setViewportSize(sizes[size]);
-        const [html, react] = [
-          await journey(page, "html", language),
-          await journey(page, "react", language),
-        ];
-        expect(react).toEqual(html);
-        const t = inLanguage(language);
-        expect(html.map(({ title }) => title)).toEqual(
-          [
-            ...["Sign in", "Beds", "Members", "Members", "Members", "Members"],
-            ...["Plan and billing", "Your settings"],
-          ].map(t),
-        );
-        const direction = language === "en" ? "ltr" : "rtl";
-        expect(new Set(html.map((each) => each.language))).toEqual(
-          new Set([`${language} ${direction}`]),
-        );
-      });
+for (const pair of pairs) {
+  for (const language of languages) {
+    for (const appearance of appearances) {
+      for (const size of ["phone", "desktop"] as const) {
+        test(`${pair.join(" and ")}, ${language}, ${appearance}, ${size}: a person signs in, finds a member, leaves a dialog and changes a setting, and each version tells them the same`, async ({
+          page,
+        }) => {
+          await setAppearance(page, appearance satisfies Appearance);
+          await page.setViewportSize(sizes[size]);
+          const seen = [];
+          for (const app of pair) seen.push(await journey(page, app, language));
+          const [html, ...others] = seen;
+          for (const other of others) expect(other).toEqual(html);
+          const t = inLanguage(language);
+          expect(html!.map(({ title }) => title)).toEqual(
+            [
+              ...["Sign in", "Beds", "Members", "Members", "Members", "Members"],
+              ...(pagesOf(pair[0]!).includes("plan") ? ["Plan and billing"] : []),
+              "Your settings",
+            ].map(t),
+          );
+          const direction = language === "en" ? "ltr" : "rtl";
+          expect(new Set(html!.map((each) => each.language))).toEqual(
+            new Set([`${language} ${direction}`]),
+          );
+        });
+      }
     }
   }
 }
 
-for (const version of versions) {
-  test(`${version}: an invitation is not sent without an address, and is said to be sent with one`, async ({
+for (const app of apps) {
+  test(`${app}: an invitation is not sent without an address, and is said to be sent with one`, async ({
     page,
   }) => {
-    await page.goto(`/${version}/members.html`);
+    await page.goto(`/${app}/members.html`);
     await expect(rows(page, (text) => text)).toHaveCount(5);
     await button(page, "Invite a member").click();
     const dialog = page.getByRole("dialog", { name: "Invite a member" });
@@ -159,10 +166,8 @@ for (const version of versions) {
     await expect(button(page, "Invite a member")).toBeFocused();
   });
 
-  test(`${version}: the dialog's own buttons close it, and the focus goes back`, async ({
-    page,
-  }) => {
-    await page.goto(`/${version}/members.html`);
+  test(`${app}: the dialog's own buttons close it, and the focus goes back`, async ({ page }) => {
+    await page.goto(`/${app}/members.html`);
     await expect(rows(page, (text) => text)).toHaveCount(5);
     for (const name of ["Cancel", "Close"]) {
       await button(page, "Invite a member").click();
@@ -173,25 +178,28 @@ for (const version of versions) {
     }
   });
 
-  test(`${version}: the plan and its invoices are made up, and nothing is charged`, async ({
-    page,
-  }) => {
-    await page.goto(`/${version}/plan.html`);
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Plan and billing");
-    await expect(page.getByRole("link", { name: "Plan and billing" })).toHaveAttribute(
-      "aria-current",
-      "page",
-    );
-    const invoices = page.getByRole("region", { name: "Invoices" });
-    await expect(invoices.locator("tbody tr")).toHaveCount(3);
-    await expect(page.getByRole("main")).toContainText(
-      "This is an example: no card is asked for and nothing is charged.",
-    );
-  });
+  const pages = pagesOf(app);
+  if (pages.includes("plan")) {
+    test(`${app}: the plan and its invoices are made up, and nothing is charged`, async ({
+      page,
+    }) => {
+      await page.goto(`/${app}/plan.html`);
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText("Plan and billing");
+      await expect(page.getByRole("link", { name: "Plan and billing" })).toHaveAttribute(
+        "aria-current",
+        "page",
+      );
+      const invoices = page.getByRole("region", { name: "Invoices" });
+      await expect(invoices.locator("tbody tr")).toHaveCount(3);
+      await expect(page.getByRole("main")).toContainText(
+        "This is an example: no card is asked for and nothing is charged.",
+      );
+    });
+  }
 
-  test(`${version}: every page after signing in shows where the person is`, async ({ page }) => {
-    for (const [file, name] of signedInPages) {
-      await page.goto(`/${version}/${file}.html`);
+  test(`${app}: every page after signing in shows where the person is`, async ({ page }) => {
+    for (const [file, name] of signedInPages.filter(([file]) => pages.includes(file))) {
+      await page.goto(`/${app}/${file}.html`);
       const navigation = page.getByRole("navigation", { name: "Main" });
       await expect(navigation.locator("[aria-current=page]")).toHaveText(name);
     }

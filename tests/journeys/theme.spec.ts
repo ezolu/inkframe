@@ -1,20 +1,22 @@
-import { appPages } from "../../examples/pages.ts";
 import { readFileSync } from "node:fs";
 import type { Locator, Page } from "@playwright/test";
 import {
   type Appearance,
   appearances,
+  apps,
   expect,
+  languagePlace,
   languages,
+  pagesOf,
+  pairs,
   setAppearance,
   settled,
   test,
-  versions,
 } from "../support/example.ts";
 import { Picture, renderedColours } from "../support/pixels.ts";
 import { accents, themeStyles } from "../support/theme.ts";
 
-/** The one file that the HTML and the React app both take their name from. */
+/** The one file that every app takes its name from. A starter has its own copy. */
 const theme = JSON.parse(
   readFileSync(new URL("../../examples/theme/theme.json", import.meta.url), "utf8"),
 ) as { name: string };
@@ -24,9 +26,9 @@ const button = (page: Page) => page.getByRole("button", { name: "Save changes" }
 const appName = (page: Page) => page.getByRole("banner").locator(".ink-app-name");
 const logo = (page: Page) => appName(page).locator("span");
 
-async function open(page: Page, version: string, appearance: Appearance): Promise<void> {
+async function open(page: Page, app: string, appearance: Appearance): Promise<void> {
   await setAppearance(page, appearance);
-  await page.goto(`/${version}/`);
+  await page.goto(`/${app}/`);
   await settled(page);
 }
 
@@ -50,18 +52,21 @@ async function pixel(page: Page, part: Locator): Promise<number> {
 
 test.use({ deviceScaleFactor: 4 });
 
-const pages = appPages;
 const nameIn = (page: Page, name: string) =>
   page.getByRole("banner").getByText(name, { exact: true });
 
-for (const version of versions) {
-  test(`${version}: every page has the name that the theme gives, in every language`, async ({
+for (const app of apps) {
+  const pages = pagesOf(app);
+  test(`${app}: every page has the name that the theme gives, in every language`, async ({
     page,
   }) => {
     for (const file of pages) {
       for (const language of languages) {
-        await page.goto(`/${version}/${file}.html`);
-        await page.evaluate((to) => localStorage.setItem("tansy-lane-language", to), language);
+        await page.goto(`/${app}/${file}.html`);
+        await page.evaluate(
+          ([place, to]) => localStorage.setItem(place!, to!),
+          [languagePlace(app), language],
+        );
         await page.reload();
         await expect(page.locator("html")).toHaveAttribute("lang", language);
         await expect(nameIn(page, theme.name), `${file}, ${language}`).toBeVisible();
@@ -69,7 +74,7 @@ for (const version of versions) {
     }
   });
 
-  test(`${version}: another name in the theme is on every page`, async ({ page }) => {
+  test(`${app}: another name in the theme is on every page`, async ({ page }) => {
     const other = "Quince Row";
     // The HTML app reads the theme itself, and the React app's is in its built script.
     await page.route(/\/theme\/theme\.json$|\/assets\/.*\.js$/, async (route) => {
@@ -80,20 +85,20 @@ for (const version of versions) {
       });
     });
     for (const file of pages) {
-      await page.goto(`/${version}/${file}.html`);
+      await page.goto(`/${app}/${file}.html`);
       await expect(nameIn(page, other), file).toBeVisible();
       await expect(page.getByText(theme.name, { exact: true })).toHaveCount(0);
     }
   });
 
-  test(`${version}: the app has its name, its logo and its accent in Light and in Dark`, async ({
+  test(`${app}: the app has its name, its logo and its accent in Light and in Dark`, async ({
     page,
   }) => {
     for (const [appearance, accent] of [
       ["light", "#0f766e"],
       ["dark", "#62b9b0"],
     ] as const) {
-      await open(page, version, appearance);
+      await open(page, app, appearance);
 
       await expect(appName(page)).toHaveText(theme.name);
       expect((await renderedColours(button(page))).fill).toBe(accent);
@@ -103,12 +108,25 @@ for (const version of versions) {
     }
   });
 
+  test(`${app}: the theme gives the fonts of headings and of controls`, async ({ page }) => {
+    await open(page, app, "light");
+    const fonts = { heading: "Quince Serif", body: "Quince Sans" };
+    const content = await themeStyles(page, { name: theme.name, fonts });
+    await page.addStyleTag({ content });
+    // Chromium alone says the name of a family in quotes.
+    await expect(page.getByRole("heading", { level: 1 })).toHaveCSS(
+      "font-family",
+      /^"?Quince Serif"?,/,
+    );
+    await expect(button(page)).toHaveCSS("font-family", /^"?Quince Sans"?,/);
+  });
+
   for (const [name, accent] of Object.entries({ coral: "#c4402f", ...accents })) {
-    test(`${version}: ${name} is clear on the screen, and leaves the status colours`, async ({
+    test(`${app}: ${name} is clear on the screen, and leaves the status colours`, async ({
       page,
     }) => {
       for (const appearance of appearances) {
-        await open(page, version, appearance);
+        await open(page, app, appearance);
         const before = await statusColours(page);
         const content = await themeStyles(page, { name: theme.name, accent });
         await page.addStyleTag({ content });
@@ -126,26 +144,33 @@ for (const version of versions) {
   }
 }
 
-test("the HTML and the React app have the same colours and the same name on the screen", async ({
-  page,
-}) => {
-  for (const appearance of appearances) {
-    const seen = [];
-    for (const version of versions) {
-      await open(page, version, appearance);
-      const colours = await page.evaluate(() => {
-        const style = getComputedStyle(document.documentElement);
-        return ["primary", "primary-hover", "primary-soft", "link", "ring", "sidebar-primary"].map(
-          (name) => style.getPropertyValue(`--ink-color-${name}`),
-        );
-      });
-      seen.push({
-        colours,
-        fill: (await renderedColours(button(page))).fill,
-        logo: await pixel(page, logo(page)),
-        name: await appName(page).innerText(),
-      });
+for (const pair of pairs.filter(({ length }) => length > 1)) {
+  test(`${pair.join(" and ")}: the colours and the name on the screen are the same`, async ({
+    page,
+  }) => {
+    for (const appearance of appearances) {
+      const seen = [];
+      for (const app of pair) {
+        await open(page, app, appearance);
+        const colours = await page.evaluate(() => {
+          const style = getComputedStyle(document.documentElement);
+          return [
+            "primary",
+            "primary-hover",
+            "primary-soft",
+            "link",
+            "ring",
+            "sidebar-primary",
+          ].map((name) => style.getPropertyValue(`--ink-color-${name}`));
+        });
+        seen.push({
+          colours,
+          fill: (await renderedColours(button(page))).fill,
+          logo: await pixel(page, logo(page)),
+          name: await appName(page).innerText(),
+        });
+      }
+      for (const other of seen) expect(other).toEqual(seen[0]);
     }
-    expect(seen[0]).toEqual(seen[1]);
-  }
-});
+  });
+}

@@ -38,6 +38,24 @@ for (const version of versions) {
       .toBe(0);
   });
 
+  test(`${version}: it takes no pointer until it is beside its button`, async ({ page }) => {
+    await openExample(page, "menu", version);
+    const pointed = await page.evaluate(async () => {
+      const trigger = document.querySelector<HTMLElement>("[popovertarget]")!;
+      const menu = document.querySelector(".ink-menu")!;
+      const at = (element: Element) => {
+        const { x, y, width, height } = element.getBoundingClientRect();
+        return document.elementFromPoint(x + width / 2, y + height / 2);
+      };
+      trigger.click();
+      // Open, and not yet placed: that takes until the next frame.
+      const first = menu.matches(":popover-open") && trigger.contains(at(trigger));
+      await new Promise((drawn) => requestAnimationFrame(() => requestAnimationFrame(drawn)));
+      return { first, then: menu.contains(at(menu)) };
+    });
+    expect(pointed).toEqual({ first: true, then: true });
+  });
+
   test(`${version}: near the corner of the page it stays inside it`, async ({ page }) => {
     await openExample(page, "menu", version);
     await page.evaluate(() => {
