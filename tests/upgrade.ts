@@ -10,7 +10,7 @@ import {
   mkdirSync,
 } from "node:fs";
 import { join } from "node:path";
-import { sampleNotice } from "./sample-releases.ts";
+import { sampleDeprecations, sampleNotice } from "./sample-releases.ts";
 import { deprecationNotes } from "../scripts/release-notes.ts";
 import { archives } from "../scripts/version-checks.ts";
 
@@ -72,8 +72,9 @@ export async function rehearseUpgrade(work: string, version: string, run: Run, u
         .map((path) => read(join(dist, path)))
         .join("\n"),
     );
-    if (release === before) assert.match(notes, /Action \(since 1\.1\.0\). Use Button\./);
-    else assert.equal(notes, "");
+    if (release === before)
+      assert.match(notes, /^- button: Action \(since 1\.1\.0\)\. Use Button\.$/m);
+    else assert.doesNotMatch(notes, /^- button: Action /m);
     const inherited = await run("node", ["--input-type=module", "-e", 'import "reports"'], react);
     assert.equal(inherited.trim(), release + " " + release);
   };
@@ -121,8 +122,10 @@ async function sampleRelease(
       read(catalogue),
     ) as import("../scripts/catalogue-metadata.ts").CatalogueMetadata;
     data.inkframe = release;
-    if (release === before)
-      data.components.find(({ name }) => name === "button")!.deprecations = [sampleNotice];
+    if (release === before) {
+      const button = data.components.find(({ name }) => name === "button")!;
+      button.deprecations = sampleDeprecations(button);
+    }
     writeFileSync(catalogue, JSON.stringify(data));
     if (part === "html") {
       writeFileSync(join(root, "VERSION"), release + "\n");
@@ -168,5 +171,22 @@ async function install(app: string, release: string, run: Run) {
   '@ezolu/inkframe-react@${release}': file:../${release}/react.tar.gz
 `,
   );
-  await run("pnpm", ["install", "--offline", "--no-frozen-lockfile"], app);
+  // pnpm's supply-chain checks can need registry metadata even for locked
+  // packages. Resolve the local overrides first, then freeze the install.
+  const lock = join(app, "pnpm-lock.yaml");
+  const expected = registryPackages(read(lock));
+  await run(
+    "pnpm",
+    ["install", "--lockfile-only", "--prefer-offline", "--no-frozen-lockfile"],
+    app,
+  );
+  assert.deepEqual(registryPackages(read(lock)), expected, "Only local packages may change");
+  await run("pnpm", ["install", "--prefer-offline", "--frozen-lockfile"], app);
+}
+
+/** Compare the clean app's package versions and integrity hashes, excluding local files. */
+function registryPackages(lock: string) {
+  const entries = lock.match(/^  .+:\n    resolution: .+$/gm);
+  assert.ok(entries?.length, "Missing package resolutions in the clean app lockfile");
+  return entries.filter((entry) => !entry.includes("@file:"));
 }
