@@ -25,6 +25,7 @@ test("choosing a release changes the previews, examples and metadata together", 
   const example = tab.getByRole("region", { name: "The main action of a form", exact: true });
   const shown = example.frameLocator('iframe[title="Preview of the HTML"]');
   await expect(shown.getByRole("button", { name: "Save changes" })).toBeVisible();
+  await expect(tab.getByText("Deprecated since 1.1.0: Action. Use Button.")).toBeVisible();
 
   await tab.getByRole("button", { name: `Release ${latest}` }).click();
   await expect(tab.getByRole("menuitem", { name: `${latest} (latest)` })).toBeVisible();
@@ -35,6 +36,7 @@ test("choosing a release changes the previews, examples and metadata together", 
   await expect(tab.getByRole("heading", { level: 1 })).toHaveText("button");
   // The previews and the examples to copy are this release's.
   await expect(shown.getByRole("button", { name: earlierButton })).toBeVisible();
+  await expect(tab.getByText("Deprecated since 1.1.0: Action. Use Button.")).toHaveCount(0);
   await expect(example.getByRole("code").first()).toContainText(earlierButton);
   await example.getByRole("tab", { name: "React" }).click();
   await expect(

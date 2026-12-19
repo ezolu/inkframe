@@ -22,6 +22,11 @@ export function ComponentPage({ name }: { name: string }): ReactElement {
       <Stack gap={2}>
         <Heading level={1}>{record.name}</Heading>
         <Text size="large">{record.use}</Text>
+        {record.deprecations?.map(({ api, replacement, since }) => (
+          <Text key={api}>
+            Deprecated since {since}: {api}. Use {replacement}.
+          </Text>
+        ))}
       </Stack>
       <PreviewSettings conditions={conditions} onChange={setConditions} />
       <Part title="Examples">

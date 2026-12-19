@@ -1,0 +1,35 @@
+name: Propose a shared component
+description: Show a task that needs a new component or a change to one.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use made-up data. A design maintainer must approve new components and changes to shared rules, appearance or behaviour. Keep business rules in the app.
+  - type: textarea
+    id: use
+    attributes:
+      label: Where did you need it?
+      description: Show a real task on a screen with a small example, sketch or steps. What must the person be able to do?
+    validations:
+      required: true
+  - type: textarea
+    id: gap
+    attributes:
+      label: What did you try?
+      description: Which existing parts did you put together and what still failed?
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: What would other apps share?
+      description: Describe what belongs in HTML and React and what the app would keep.
+    validations:
+      required: true
+  - type: textarea
+    id: behaviour
+    attributes:
+      label: What would change?
+      description: Include states, keyboard and touch use, reading direction and any change to shared design rules.
+    validations:
+      required: true

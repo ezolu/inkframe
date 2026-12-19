@@ -14,6 +14,8 @@ import { basename, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 import { gunzipSync, gzipSync } from "node:zlib";
+import type { CatalogueMetadata } from "./catalogue-metadata.ts";
+import { deprecationNotes } from "./release-notes.ts";
 import { packTar, unpackTar } from "modern-tar";
 import {
   archives,
@@ -47,9 +49,21 @@ export async function packageVersion(notes: string, to: string): Promise<void> {
   writeFileSync(join(to, names.catalogue), await catalogue(join(repo, "apps", "docs", "dist")));
   writeFileSync(join(to, names.starterHtml), await starterHtml(join(to, names.html)));
   writeFileSync(join(to, names.starterReact), await starterReact());
-  writeFileSync(join(to, notesFile), notes);
+  const files = await filesOf(to);
+  function reactFile(file: string): string {
+    const path = `${names.react}/dist/${file}`;
+    const found = files.find((entry) => entry.path === path);
+    if (!found) throw new Error(`Missing ${path}`);
+    return found.text;
+  }
+  const metadata = JSON.parse(reactFile("catalogue.json")) as CatalogueMetadata;
+  const deprecated = deprecationNotes(metadata.components, (name) =>
+    reactFile(`components/${name}/index.d.ts`),
+  );
+  writeFileSync(join(to, notesFile), notes + deprecated);
+  files.push({ path: notesFile, text: notes + deprecated });
 
-  const problems = checkVersion(version, await filesOf(to), [repo, homedir()]);
+  const problems = checkVersion(version, files, [repo, homedir()]);
   if (problems.length > 0) {
     const list = problems.map(({ path, line, message }) => `${path}:${line}: ${message}`);
     throw new Error(`Version ${version} cannot be given to anyone:\n${list.join("\n")}`);

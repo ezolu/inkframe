@@ -86,6 +86,10 @@ python3 -m http.server 8000 --directory inkframe-starter-html
 
 Then open http://localhost:8000/sign-in.html. In React, unpack `inkframe-starter-react-<version>.tar.gz`. Its `package.json` names the exact version of both packages, which are not on npm yet: add them from their files as above, in a copy that you throw away.
 
+## Upgrade an app
+
+Follow the [upgrade guide](docs/upgrading.md) to keep your screens and words when you take a new version. See [how versions change](CONTRIBUTING.md#compatibility-after-the-first-stable-release).
+
 ## What is where
 
 | Folder            | Holds                                                                 | Today   |
