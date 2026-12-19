@@ -21,6 +21,13 @@ export default {
       html: "aria-label, on a section element with the class ink-toaster at the end of the body. The script components/toast makes one named Notifications if there is none, and moves it into a dialog while one is open",
     },
     {
+      name: "Toaster: dismissLabel",
+      type: "string",
+      default: '"Dismiss"',
+      use: "The name of the button that dismisses each toast, in the page's language. It changes with the language in a toast that already shows",
+      html: "aria-label, on the dismiss button of each toast",
+    },
+    {
       name: "useToast()",
       type: "(toast: ToastOptions) => void",
       use: "Shows a toast, from inside the Toaster",
@@ -34,13 +41,13 @@ export default {
     },
     {
       name: "ToastOptions: title",
-      type: "string",
-      use: "What happened, in a few words",
+      type: "ReactNode",
+      use: "What happened, in a few words. A component that translates them follows a change of language",
       html: "a p element with the class ink-toast-title, in a div with the class ink-toast-body",
     },
     {
       name: "ToastOptions: text",
-      type: "string",
+      type: "ReactNode",
       use: "A sentence more, if it is needed",
       html: "a p element with the class ink-toast-text, after the title",
     },
@@ -53,7 +60,7 @@ export default {
     {
       name: "ToastOptions: dismissLabel",
       type: "string",
-      default: '"Dismiss"',
+      default: "the Toaster's",
       use: "The name of the button that dismisses it, in the page's language",
       html: "aria-label, on a compact icon button with the class ink-toast-dismiss, last",
     },
