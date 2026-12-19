@@ -1,6 +1,14 @@
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { symlinkSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import {
+  existsSync,
+  symlinkSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { gzipSync } from "node:zlib";
@@ -75,48 +83,6 @@ test("failed checks and mismatched tags stop before an artifact is assembled", (
   expect(readFileSync(join(root, "attempts"), "utf8")).toBe("release-candidate\n");
 });
 
-test("npm, GitHub and Workers receive only the tested files", async () => {
-  const { root, run } = rehearsal();
-  const release = join(root, "release");
-  mkdirSync(release);
-  for (const name of [...Object.values(archives("1.1.0")), "RELEASE-NOTES.md"])
-    writeFileSync(join(release, name), name);
-  const versions = folder();
-  await catalogue(versions, "1.1.0");
-  await archiveSite(versions, join(root, "site"));
-  for (const tool of ["gh", "npm", "npx"]) {
-    mkdirSync(join(root, tool + "-out"));
-    writeFileSync(
-      join(root, tool),
-      `#!/bin/bash
-set -eu
-case ${tool} in
-npm) [[ $1 == publish ]] && /bin/cp "$2" npm-out/ ;;
-gh) [[ $1 == release && $2 == create && $3 == v1.1.0 ]] || exit 1
-for arg in "$@"; do if [[ -f $arg ]]; then /bin/cp "$arg" gh-out/; fi; done ;;
-npx) [[ "$*" == *"deploy"* ]] && /bin/cp -R site npx-out/ ;;
-esac
-`,
-      { mode: 0o755 },
-    );
-  }
-  for (const step of ["npm", "github", "catalogue"])
-    expect(
-      run(step, {
-        GH_REPO: "example/example",
-        GH_TOKEN: "fake",
-        CLOUDFLARE_API_TOKEN: "fake",
-        CLOUDFLARE_ACCOUNT_ID: "fake",
-      }).status,
-      step,
-    ).toBe(0);
-  for (const name of [...Object.values(archives("1.1.0")), "RELEASE-NOTES.md"]) {
-    expect(readFileSync(join(root, "gh-out", name), "utf8")).toBe(name);
-    if (name.endsWith(".tgz")) expect(readFileSync(join(root, "npm-out", name), "utf8")).toBe(name);
-  }
-  expect(readFileSync(join(root, "npx-out/site/1.1.0/index.html"), "utf8")).toBe("1.1.0");
-});
-
 test("tampering with an approved bundle fails verification", () => {
   const { root, run } = rehearsal();
   symlinkSync(process.execPath, join(root, "node"));
@@ -137,9 +103,157 @@ test("the release gate refuses unapproved screenshots", () => {
   expect(run("build", { VERSION: "1.1.0" }).status).not.toBe(0);
 });
 
-test("a partial npm failure stops delivery immediately", () => {
+test.each([
+  ["v1.1.0-rc.1", "false"],
+  ["v0.2.0", "false"],
+  ["v1.1.0", "true"],
+])("public tag %s selects exactly one full suite", (tag, stable) => {
+  const { run } = rehearsal();
+  expect(run("classify", { GITHUB_REF_NAME: tag }).stdout.trim()).toBe("stable=" + stable);
+});
+
+test("a protected retry completes only missing deliveries of the same tested candidate", async () => {
   const { root, run } = rehearsal();
-  writeFileSync(join(root, "npm"), '#!/bin/bash\necho "$2" >> attempts\nexit 1\n', { mode: 0o755 });
+  const path = (name: string) => join(root, name);
+  const read = (name: string) => readFileSync(path(name));
+  const tool = (name: string, script: string) =>
+    writeFileSync(path(name), "#!/bin/bash\nset -eu\n" + script, { mode: 0o755 });
+  symlinkSync(process.execPath, path("node"));
+  for (const cmd of ["tar", "cp", "mkdir", "cmp"])
+    symlinkSync(existsSync("/bin/" + cmd) ? "/bin/" + cmd : "/usr/bin/" + cmd, path(cmd));
+  symlinkSync(fileURLToPath(new URL(".", import.meta.url)), path("scripts"));
+  await catalogue(path("tested"), "1.1.0");
+  const files = archives("1.1.0");
+  const all = [...Object.values(files), "RELEASE-NOTES.md"];
+  for (const file of all)
+    if (file !== files.catalogue) writeFileSync(path("tested/1.1.0/" + file), file);
+  tool(
+    "make",
+    `[[ $* == release-candidate && $REQUIRE_DESIGN_APPROVAL == yes ]]
+ mkdir dist
+ cp -R tested dist/releases`,
+  );
+  mkdirSync(path("registry"));
+  tool(
+    "curl",
+    `url=\${!#}; file=registry/ezolu-\${url##*/}
+ if [[ -f "$file" ]]; then cp "$file" "$3"; echo 200; else echo 404; fi`,
+  );
+  tool(
+    "npm",
+    `[[ $1 == publish ]]
+ echo "$2" >> attempts
+ [[ $2 != *react* || -z \${FAIL:-} ]]
+ cp "$2" registry/`,
+  );
+  tool(
+    "gh",
+    `case "$1 $2" in
+ "api --paginate")
+   if [[ -f draft.json ]]; then /bin/cat draft.json; fi ;;
+ "release create")
+   mkdir github
+   echo '{"draft":true,"body":"RELEASE-NOTES.md","assets":[]}' > draft.json ;;
+ "release upload")
+   for file in "\${@:4}"; do
+     [[ ! -e github/\${file##*/} ]]
+     cp "$file" github/
+     node -e '
+       const fs = require("node:fs");
+       const draft = require("./draft.json");
+       const name = process.argv[1];
+       const hash = require("node:crypto").createHash("sha256").update(fs.readFileSync("github/"+name));
+       draft.assets.push({name,digest:"sha256:"+hash.digest("hex")});
+       fs.writeFileSync("draft.json", JSON.stringify(draft));
+     ' "\${file##*/}"
+     if [[ -n \${FAIL:-} ]]; then exit 1; fi
+   done ;;
+ "release edit")
+   [[ ! -e published ]]
+   node -e 'const d=require("./draft.json"); d.draft=false; require("node:fs").writeFileSync("draft.json",JSON.stringify(d))'
+   echo published > published ;;
+ *) exit 1 ;;
+ esac`,
+  );
+  tool(
+    "npx",
+    `[[ $* == *deploy* && -z \${FAIL:-} ]]
+ cp -R site deployed`,
+  );
+  const pass = (step: string, env: Record<string, string> = {}) => {
+    const result = run(step, env);
+    expect(result.status, step + result.stderr).toBe(0);
+  };
+  pass("build", { VERSION: "1.1.0" });
+  pass("assemble", { GITHUB_OUTPUT: "outputs" });
+  const DIGEST = read("outputs").toString().trim().slice("digest=".length);
+  for (const GATE of ["repository", "npm", "catalogue"])
+    pass("approve", { GATE, APPROVED_TAG: "v1.1.0" });
+  pass("verify", { DIGEST });
+  expect(spawnSync("tar", ["-xf", "candidate.tar"], { cwd: root }).status).toBe(0);
+  expect(run("npm", { FAIL: "yes" }).status).not.toBe(0);
+  expect(read("registry/" + files.core)).toEqual(read("tested/1.1.0/" + files.core));
+  expect(existsSync(path("registry/" + files.react))).toBe(false);
+  writeFileSync(path("registry/" + files.core), "foreign");
   expect(run("npm").status).not.toBe(0);
-  expect(readFileSync(join(root, "attempts"), "utf8")).toBe("release/ezolu-inkframe-1.1.0.tgz\n");
+  writeFileSync(path("registry/" + files.core), read("release/" + files.core));
+  pass("npm");
+  expect(read("attempts").toString().trim().split("\n")).toEqual(
+    [files.core, files.react, files.react].map((file) => "release/" + file),
+  );
+  expect(read("registry/" + files.react)).toEqual(read("tested/1.1.0/" + files.react));
+  expect(run("github", { FAIL: "yes" }).status).not.toBe(0);
+  expect(existsSync(path("published"))).toBe(false);
+  const saved = read("draft.json");
+  writeFileSync(path("draft.json"), saved.toString().replace("sha256:", "wrong:"));
+  expect(run("github").status).not.toBe(0);
+  writeFileSync(path("draft.json"), saved);
+  pass("github");
+  expect(existsSync(path("published"))).toBe(true);
+  pass("github");
+  for (const file of all) expect(read("github/" + file)).toEqual(read("tested/1.1.0/" + file));
+  const env = { CLOUDFLARE_ACCOUNT_ID: "fake", CLOUDFLARE_API_TOKEN: "fake" };
+  expect(run("catalogue", { ...env, FAIL: "yes" }).status).not.toBe(0);
+  expect(existsSync(path("deployed"))).toBe(false);
+  pass("catalogue", env);
+  expect(read("deployed/1.1.0/index.html").toString()).toBe("1.1.0");
+});
+
+test("only protected jobs downstream of all approvals can deliver", () => {
+  const workflow = (name: string) =>
+    readFileSync(new URL("../.github/workflows/" + name + ".yml", import.meta.url), "utf8");
+  for (const name of ["ci", "gitleaks", "release"]) {
+    const source = workflow(name);
+    expect(source).toContain("permissions:\n  contents: read");
+    if (name !== "release") expect(source).not.toMatch(/: write|secrets\.|write-all/);
+  }
+  const release = workflow("release");
+  const jobs = new Map(
+    Array.from(release.matchAll(/^  (\w+):\n((?:    .*\n|\n)*)/gm), ([, name, body]) => [
+      name!,
+      body!,
+    ]),
+  );
+  expect(jobs.get("development")).toContain("needs.classify.outputs.stable == 'false'");
+  expect(jobs.get("development")).toContain("make check");
+  expect(jobs.get("development")).toContain("make e2e screenshots BUILT=1");
+  expect(jobs.get("candidate")).toContain("needs.classify.outputs.stable == 'true'");
+  expect(jobs.get("candidate")).toContain("github.ref_protected && github.event.created");
+  expect(jobs.get("approval")).toContain("needs: candidate");
+  expect(jobs.get("approval")).toContain("gate: [repository, npm, catalogue]");
+  expect(jobs.get("approval")).toContain("environment: ${{ matrix.gate }}");
+  expect(release.match(/: write/g)).toHaveLength(2);
+  expect(jobs.get("npm")).toContain("id-token: write");
+  expect(jobs.get("github")).toContain("contents: write");
+  for (const [job, gate, previous] of [
+    ["npm", "npm", "approval"],
+    ["github", "repository", "npm"],
+    ["catalogue", "catalogue", "github"],
+  ] as const) {
+    const body = jobs.get(job)!;
+    expect(body).toContain(`needs: [candidate, ${previous}]`);
+    expect(body).toContain("environment: " + gate);
+    expect(body).not.toContain("always()");
+    expect(body).toMatch(/- [*&]verify[\s\S]+release\.sh" /);
+  }
 });
