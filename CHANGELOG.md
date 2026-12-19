@@ -2,9 +2,15 @@
 
 What each version of InkFrame changes for an app, newest first. `make release-private` takes a version's release notes from here.
 
+## 1.0.0
+
+The first stable version brings together 64 components for HTML and React, local fonts and icons, light and dark themes, right-to-left layouts, a versioned catalogue and two working starters. The 0.3 through 0.5 entries below describe the development milestones included here.
+
+If you tried 0.2.0, keep your screens and translations. Replace the HTML assets together and rebuild your theme, or pin both React packages to 1.0.0 and refresh the lockfile. Give React `Tabs` a `value` or `defaultValue`. Check validation in hidden tab panels and which files your forms submit. See the [migration guide](docs/migrations/1.0.0.md).
+
 ## 0.5.0
 
-Not released yet.
+Development milestone included in 1.0.0.
 
 What is new:
 
@@ -16,7 +22,7 @@ What is new:
 
 ## 0.4.0
 
-Not released yet.
+Development milestone included in 1.0.0.
 
 What is new:
 
@@ -35,7 +41,7 @@ What is new:
 
 ## 0.3.0
 
-Not released yet.
+Development milestone included in 1.0.0.
 
 What is new, in HTML and in React alike:
 
