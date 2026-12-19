@@ -1,3 +1,4 @@
+import { privatePreview } from "./publication.ts";
 // The catalogue: every component that has a record, and every design token.
 import {
   AppName,
@@ -52,10 +53,12 @@ function Catalogue({ route }: { route: Route }): ReactElement {
       }
     >
       <Stack gap={8}>
-        <Banner status="information" title="Private preview">
-          This catalogue runs on your own computer. It is not published, and what it shows may
-          change before a version is released.
-        </Banner>
+        {privatePreview(location.origin) && (
+          <Banner status="information" title="Private preview">
+            This catalogue runs on your own computer. It is not published, and what it shows may
+            change before a version is released.
+          </Banner>
+        )}
         <Page route={route} />
       </Stack>
     </SimpleLayout>

@@ -1,3 +1,4 @@
+import { catalogueTitle } from "./publication.ts";
 import { Card, Grid, Heading, Link, Stack, Text } from "@ezolu/inkframe-react";
 import { type ReactElement, useEffect } from "react";
 import { records } from "./catalogue.ts";
@@ -6,7 +7,7 @@ import { addressOf } from "./route.ts";
 /** Every component, with what it is for. */
 export function HomePage(): ReactElement {
   useEffect(() => {
-    document.title = "InkFrame catalogue (private preview)";
+    document.title = catalogueTitle(location.origin);
   }, []);
   return (
     <Stack gap={6}>

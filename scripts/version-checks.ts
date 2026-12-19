@@ -44,6 +44,7 @@ export function checkVersion(
   version: string,
   files: VersionFile[],
   computer: string[] = [],
+  publish = false,
 ): Problem[] {
   // The rules of the repo hold here too. They compare every package with this one.
   const expected = { path: "package.json", text: JSON.stringify({ version, license: "MIT" }) };
@@ -58,7 +59,7 @@ export function checkVersion(
     ...starterUpdate(version, files),
     ...each.flatMap((file) => [
       ...statedVersion(version, file),
-      ...manifest(version, file),
+      ...manifest(version, file, publish),
       ...secrets(file),
       ...computerPaths(file, computer),
       ...makersLicence(file, files),
@@ -72,7 +73,12 @@ function parts(version: string, files: VersionFile[]): Problem[] {
   const expected = new Set([...packed, notesFile]);
   const found = new Set(files.map(({ path }) => path.split("/")[0]!));
   const paths = new Set(files.map(({ path }) => path));
+  const { catalogue } = archives(version);
   return [
+    ...(found.has(catalogue) &&
+    !files.some((file) => file.path === `${catalogue}/assets/licences.md` && file.text.trim())
+      ? [problem(catalogue, "No bundled JavaScript licences")]
+      : []),
     ...[...expected].filter((path) => !found.has(path)).map((path) => problem(path, "Missing")),
     ...[...found]
       .filter((path) => !expected.has(path))
@@ -183,11 +189,21 @@ function statedVersion(version: string, { path, text }: VersionFile): Problem[] 
 /** The packages that an app installs. */
 const shippedPackages = ["@ezolu/inkframe", "@ezolu/inkframe-react"];
 
-function manifest(version: string, { path, text }: VersionFile): Problem[] {
+function manifest(version: string, { path, text }: VersionFile, publish: boolean): Problem[] {
   if (posix.basename(path) !== "package.json") return [];
   const read = JSON.parse(text) as Manifest;
   const problems: Problem[] = [];
-  if (read.private !== true) {
+  const { core, react } = archives(version);
+  const expected =
+    path === `${core}/package.json`
+      ? "@ezolu/inkframe"
+      : path === `${react}/package.json`
+        ? "@ezolu/inkframe-react"
+        : undefined;
+  if (publish && expected) {
+    if (read.name !== expected || read.private !== false)
+      problems.push(problem(path, `Expected a publishable ${expected}`));
+  } else if (read.private !== true) {
     problems.push(problem(path, "Not marked private, so npm would publish it"));
   }
   const asked = [read.dependencies, read.peerDependencies, read.optionalDependencies];

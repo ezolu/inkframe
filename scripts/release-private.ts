@@ -34,9 +34,11 @@ try {
     );
   }
 
-  await packageVersion(notes, work);
+  const candidate = process.argv[2] === "--candidate";
+  await packageVersion(notes, work, candidate);
   tests("packed", work);
   tests("e2e");
+  if (candidate) tests("screenshots");
 
   // In place only once everything passed, and in one step.
   const next = join(releases, `.${version}`);

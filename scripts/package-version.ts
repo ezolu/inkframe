@@ -37,11 +37,13 @@ export function repoVersion(): string {
  * every problem, if any of it may not be given to anyone. The packages and the
  * catalogue must be built.
  */
-export async function packageVersion(notes: string, to: string): Promise<void> {
+export async function packageVersion(notes: string, to: string, publish = false): Promise<void> {
   const version = repoVersion();
   const names = archives(version);
   mkdirSync(to, { recursive: true });
-  await Promise.all(["core", "react"].map((name) => pnpmPack(join(repo, "packages", name), to)));
+  await Promise.all(
+    ["core", "react"].map((name) => pnpmPack(join(repo, "packages", name), to, publish)),
+  );
   if (!existsSync(join(to, names.core))) throw new Error(`pnpm did not make ${names.core}`);
   writeFileSync(join(to, names.html), await withoutNode(join(to, names.core), version));
   writeFileSync(join(to, names.catalogue), await catalogue(join(repo, "apps", "docs", "dist")));
@@ -49,7 +51,7 @@ export async function packageVersion(notes: string, to: string): Promise<void> {
   writeFileSync(join(to, names.starterReact), await starterReact());
   writeFileSync(join(to, notesFile), notes);
 
-  const problems = checkVersion(version, await filesOf(to), [repo, homedir()]);
+  const problems = checkVersion(version, await filesOf(to), [repo, homedir()], publish);
   if (problems.length > 0) {
     const list = problems.map(({ path, line, message }) => `${path}:${line}: ${message}`);
     throw new Error(`Version ${version} cannot be given to anyone:\n${list.join("\n")}`);
@@ -57,9 +59,12 @@ export async function packageVersion(notes: string, to: string): Promise<void> {
 }
 
 /** Packs one folder as npm would get it, and returns the archive's path. */
-export async function pnpmPack(folder: string, to: string): Promise<string> {
+export async function pnpmPack(folder: string, to: string, publish = false): Promise<string> {
   const args = ["pack", "--json", "--pack-destination", to];
-  const { stdout } = await promisify(execFile)("pnpm", args, { cwd: folder });
+  const { stdout } = await promisify(execFile)("pnpm", args, {
+    cwd: folder,
+    env: { ...process.env, INKFRAME_NPM: publish ? "yes" : "" },
+  });
   return join(to, basename((JSON.parse(stdout) as { filename: string }).filename));
 }
 

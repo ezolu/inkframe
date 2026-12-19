@@ -1,3 +1,4 @@
+import { catalogueTitle } from "./publication.ts";
 // One component's page, made from its record alone: a new component has one as
 // soon as it has a record.
 import { Code, Heading, Link, Stack, Table, Text } from "@ezolu/inkframe-react";
@@ -14,7 +15,7 @@ export function ComponentPage({ name }: { name: string }): ReactElement {
   const record = recordOf(name);
   const [conditions, setConditions] = useConditions();
   useEffect(() => {
-    document.title = `${record ? name : "No such component"}: InkFrame catalogue (private preview)`;
+    document.title = `${record ? name : "No such component"}: ${catalogueTitle(location.origin)}`;
   }, [name, record]);
   if (!record) return <Missing name={name} />;
   return (

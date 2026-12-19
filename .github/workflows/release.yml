@@ -1,0 +1,117 @@
+name: Stable release
+
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: read
+
+# A subsequent tag must include the preceding release's catalogue.
+concurrency:
+  group: stable-release
+  cancel-in-progress: false
+
+jobs:
+  candidate:
+    runs-on: ${{ vars.RUNNER_LONG || 'ubuntu-24.04' }} # Optional. Defaults to GitHub's runner.
+    outputs:
+      digest: ${{ steps.bundle.outputs.digest }}
+      artifact: ${{ steps.upload.outputs.artifact-id }}
+    steps:
+      - name: Require a protected tag created on the public repository
+        run: test "${{ github.ref_protected && github.event.created && !github.event.repository.private }}" = true
+      - &checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
+        with:
+          node-version-file: .node-version
+          require-lockfile: true
+          cache: true
+      - name: Build once and test the archives in clean apps and all browsers
+        run: VERSION=$(node -p 'require("./package.json").version') bash scripts/release.sh build
+      - id: bundle
+        run: bash scripts/release.sh assemble
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - id: upload
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: candidate-${{ github.run_attempt }}
+          path: candidate.tar
+          if-no-files-found: error
+
+  approval:
+    needs: candidate
+    strategy:
+      matrix:
+        gate: [repository, npm, catalogue]
+    runs-on: ubuntu-24.04
+    environment: ${{ matrix.gate }}
+    steps:
+      - *checkout
+      - run: bash scripts/release.sh approve
+        env:
+          GATE: ${{ matrix.gate }}
+          APPROVED_TAG: ${{ vars[format('{0}_APPROVED_TAG', matrix.gate)] }}
+
+  npm:
+    needs: [candidate, approval]
+    environment: npm
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - *checkout
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
+      - &download
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.candidate.outputs.artifact }}
+          path: ${{ runner.temp }}/delivery
+          merge-multiple: true
+      - &verify
+        working-directory: ${{ runner.temp }}/delivery
+        env:
+          DIGEST: ${{ needs.candidate.outputs.digest }}
+        run: |
+          bash "$GITHUB_WORKSPACE/scripts/release.sh" verify
+          tar -xf candidate.tar
+      - working-directory: ${{ runner.temp }}/delivery
+        run: bash "$GITHUB_WORKSPACE/scripts/release.sh" npm
+
+  github:
+    needs: [candidate, npm]
+    environment: repository
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - *checkout
+      - *download
+      - *verify
+      - working-directory: ${{ runner.temp }}/delivery
+        run: bash "$GITHUB_WORKSPACE/scripts/release.sh" github
+        env:
+          GH_REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+
+  catalogue:
+    needs: [candidate, github]
+    environment: catalogue
+    runs-on: ubuntu-24.04
+    steps:
+      - *checkout
+      - *download
+      - *verify
+      - working-directory: ${{ runner.temp }}/delivery
+        run: bash "$GITHUB_WORKSPACE/scripts/release.sh" catalogue
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

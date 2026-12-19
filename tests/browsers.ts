@@ -59,6 +59,7 @@ if (SCREENSHOTS && process.exitCode === 0) {
     if (SCREENSHOTS === "update") markNew(record.name, pictures);
     const waiting = awaiting(record.name).length;
     if (waiting) console.log(`${record.name}: ${waiting} screenshots awaiting design approval`);
+    if (waiting && process.env.REQUIRE_DESIGN_APPROVAL === "yes") process.exitCode = 1;
   }
 }
 

@@ -1,3 +1,4 @@
+import { catalogueTitle } from "./publication.ts";
 // The theme builder: a designer tries an app's name, logo, accent and fonts on
 // screens of a made-up app, in Light and in Dark, sees which colours are too close,
 // and takes away the theme.json and theme.css that the app loads. All of it stays
@@ -81,7 +82,7 @@ export function ThemePage(): ReactElement {
     setDraft((was) => ({ ...was, ...(typeof part === "function" ? part(was) : part) }));
 
   useEffect(() => {
-    document.title = "Build a theme: InkFrame catalogue (private preview)";
+    document.title = `Build a theme: ${catalogueTitle(location.origin)}`;
   }, []);
   useEffect(() => {
     sessionStorage.setItem(draftKey, JSON.stringify(draft));

@@ -63,6 +63,7 @@ export default defineConfig({
   server: { port: 4174, strictPort: true },
   preview: { port: 4174 },
   build: {
+    license: { fileName: "assets/licences.md" },
     target: "es2023",
     // Every record and every icon, for a site that is read on this computer.
     chunkSizeWarningLimit: 1024,

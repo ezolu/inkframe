@@ -1,3 +1,4 @@
+import { catalogueTitle } from "./publication.ts";
 // The design tokens of one group, with the values that the build generated.
 import { Code, Heading, Link, Stack, Table, Text } from "@ezolu/inkframe-react";
 import { type ReactElement, useEffect } from "react";
@@ -7,7 +8,7 @@ import { addressOf } from "./route.ts";
 export function TokensPage({ group }: { group: string }): ReactElement {
   const tokens = tokenGroups.get(group);
   useEffect(() => {
-    document.title = `The ${group} tokens: InkFrame catalogue (private preview)`;
+    document.title = `The ${group} tokens: ${catalogueTitle(location.origin)}`;
   }, [group]);
   return (
     <Stack gap={6}>
