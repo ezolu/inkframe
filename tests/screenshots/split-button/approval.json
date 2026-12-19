@@ -1,50 +1,50 @@
 {
   "example-desktop-dark.png": {
-    "design": "awaiting design approval",
+    "design": "approved",
     "sha256": "7c00b776e7edd2ea7282599f81a53dbbda1f1799e6612fb84b06e8bcc6627305"
   },
   "example-desktop-light.png": {
-    "design": "awaiting design approval",
+    "design": "approved",
     "sha256": "4539e10cbf9a655c7e15951a8aca3ea9dac1f9557e9b42c883c668c4ab65af14"
   },
   "example-phone-dark.png": {
-    "design": "awaiting design approval",
+    "design": "approved",
     "sha256": "c153cf8c8525ba7c2565ae3dda7399b6264fcc07571d9275d4fc0d43d83c6d40"
   },
   "example-phone-light.png": {
-    "design": "awaiting design approval",
+    "design": "approved",
     "sha256": "d759f2c2b941b4aef67e8403dd6a577bc69f4c34134e5616ba3dff0c982074a5"
   },
   "state-active-dark.png": {
-    "design": "awaiting design approval",
+    "design": "approved",
     "sha256": "e53bed888e4fbd53a2970354102f7226ac9ede95f95c65375dc4002fe5fcd5ff"
   },
   "state-active-light.png": {
-    "design": "awaiting design approval",
+    "design": "approved",
     "sha256": "3aad59b8f54cbef7443976391f667d8026d24f4ec545f8ca53fa59dd2dbeb741"
   },
   "state-focus-dark.png": {
-    "design": "awaiting design approval",
+    "design": "approved",
     "sha256": "9fdd123f4b42d606ce5d01545d61797db90a0d8976e70bdf9cf68c4a19fa80d5"
   },
   "state-focus-light.png": {
-    "design": "awaiting design approval",
+    "design": "approved",
     "sha256": "9454174b2eeb93857702b22b1e9054a73921ddc5fd99bdec6204b57bc47cebc3"
   },
   "state-hover-dark.png": {
-    "design": "awaiting design approval",
+    "design": "approved",
     "sha256": "e474d797e1b9f95bed014a313e7a0c004136b6a50fb1cc690e0ebafb98bd0b18"
   },
   "state-hover-light.png": {
-    "design": "awaiting design approval",
+    "design": "approved",
     "sha256": "0b44b6f0d88469833b982d845af6d58031264113fc16a6fad8d8a4080d9601a0"
   },
   "state-open-dark.png": {
-    "design": "awaiting design approval",
+    "design": "approved",
     "sha256": "4f5b866e49771b072eea04305c8555413ef6b1391d0b8521f006d722b59b1a31"
   },
   "state-open-light.png": {
-    "design": "awaiting design approval",
+    "design": "approved",
     "sha256": "e16567f23afccb36c04b4ba42da2abd97e4d4a256622643c667d4fb16492725f"
   }
 }
