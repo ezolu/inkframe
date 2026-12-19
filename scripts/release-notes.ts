@@ -16,25 +16,34 @@ export function deprecationNotes(
 ): string {
   const lines: string[] = [];
   for (const { name, deprecations } of records) {
-    if (!deprecations?.length) continue;
     const source = declarations(name);
-    for (const { api, replacement, since } of deprecations) {
+    const notices = new Map<string, string>();
+    for (const match of source.matchAll(/\/\*\*[\s\S]*?\*\//g)) {
+      const comment = match[0];
+      if (!comment.includes("@deprecated")) continue;
+      const following = source.slice(match.index + comment.length);
+      const api = /^\s*(?:(?:export|declare|const|function|interface|type|readonly)\s+)*(\w+)/.exec(
+        following,
+      )?.[1];
+      const message = /@deprecated\s+(Use [^\n]+?\.)\s*(?:\*\s*)?\*\/$/.exec(comment)?.[1];
+      if (!api || !message || notices.has(api))
+        throw new Error(name + ": invalid @deprecated declaration for " + api);
+      notices.set(api, message);
+    }
+    for (const { api, replacement, since } of deprecations ?? []) {
       const message = `Use ${replacement}.`;
-      // The tag belongs immediately above the property or export it describes.
-      const tagged = source
-        .split(`@deprecated ${message}`)
-        .slice(1)
-        .some(
-          (after) =>
-            /^\s*\*\/\s*(?:(?:export|declare|const|function|interface|type|readonly)\s+)*(\w+)/.exec(
-              after,
-            )?.[1] === api,
-        );
-      if (!replacement.trim() || !since.trim() || !tagged) {
+      if (
+        !replacement.trim() ||
+        !/^(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)$/.test(since) ||
+        notices.get(api) !== message
+      ) {
         throw new Error(`${name}: ${api} needs @deprecated ${message} and a version`);
       }
+      notices.delete(api);
       lines.push(`- ${name}: ${api} (since ${since}). ${message}`);
     }
+    if (notices.size)
+      throw new Error(`${name}: missing record for ${[...notices.keys()].join(", ")}`);
   }
   return lines.length ? "\n## Deprecated\n\n" + lines.join("\n") + "\n" : "";
 }

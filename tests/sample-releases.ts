@@ -11,6 +11,7 @@ import { releasesSite } from "../scripts/releases-site.ts";
 
 /** The versions of the samples, the earlier first. Neither is a real version. */
 export const samples = { earlier: "1.0.0", latest: "1.1.0" } as const;
+export const sampleNotice = { api: "Action", replacement: "Button", since: samples.latest };
 /** What the earlier sample has not got yet. */
 export const newInLatest = "date-picker";
 /** What the earlier sample's button says, in its examples, where the latest's says Save changes. */
@@ -33,7 +34,7 @@ export function sampleReleases(built: string, to: string): void {
             : version === samples.latest
               ? {
                   ...record,
-                  deprecations: [{ api: "Action", replacement: "Button", since: "1.1.0" }],
+                  deprecations: [sampleNotice],
                 }
               : {
                   ...record,

@@ -60,7 +60,13 @@ export async function packageVersion(notes: string, to: string, publish = false)
   }
   const metadata = JSON.parse(reactFile("catalogue.json")) as CatalogueMetadata;
   const deprecated = deprecationNotes(metadata.components, (name) =>
-    reactFile(`components/${name}/index.d.ts`),
+    files
+      .filter(
+        ({ path }) =>
+          path.startsWith(`${names.react}/dist/components/${name}/`) && path.endsWith(".d.ts"),
+      )
+      .map(({ text }) => text)
+      .join("\n"),
   );
   writeFileSync(join(to, notesFile), notes + deprecated);
   files.push({ path: notesFile, text: notes + deprecated });

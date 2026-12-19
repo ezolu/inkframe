@@ -47,3 +47,15 @@ test("a deprecation names its replacement in the release notes and published typ
     deprecationNotes([component], () => types.replace("Use Button", "Use Link")),
   ).toThrow("Action");
 });
+
+test("every emitted deprecation requires a matching, versioned record and JSDoc", () => {
+  const types = "/** @deprecated Use Button. */\nexport declare const Action: typeof Button;";
+  const record = {
+    name: "button",
+    deprecations: [{ api: "Action", replacement: "Button", since: "1.1.0" }],
+  };
+  expect(() => deprecationNotes([{ name: "button" }], () => types)).toThrow("Action");
+  expect(() => deprecationNotes([record], () => types.replace("/**", "/*"))).toThrow("Action");
+  record.deprecations[0]!.since = "yesterday";
+  expect(() => deprecationNotes([record], () => types)).toThrow("Action");
+});

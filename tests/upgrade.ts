@@ -10,11 +10,13 @@ import {
   mkdirSync,
 } from "node:fs";
 import { join } from "node:path";
+import { sampleNotice } from "./sample-releases.ts";
+import { deprecationNotes } from "../scripts/release-notes.ts";
 import { archives } from "../scripts/version-checks.ts";
 
 type Run = (command: string, args: string[], cwd: string) => Promise<string>;
 type Unpack = (archive: string, to: string) => Promise<void>;
-const before = "1.1.0";
+const before = sampleNotice.since;
 const after = "2.0.0";
 const packages = ["@ezolu/inkframe", "@ezolu/inkframe-react"];
 const read = (path: string) => readFileSync(path, "utf8");
@@ -50,11 +52,28 @@ export async function rehearseUpgrade(work: string, version: string, run: Run, u
   const consumer = join(react, "src", "migration.ts");
   writeFileSync(consumer, 'export { Action } from "@ezolu/inkframe-react";\n');
   const check = () => run("pnpm", ["run", "check"], react);
+  const other = join(work, "non-adopter");
+  mkdirSync(other);
+  const untouched = '{"name":"other","dependencies":{}}';
+  writeFileSync(join(other, "package.json"), untouched);
   const take = async (release: string) => {
     rmSync(join(html, "inkframe"), { recursive: true });
     await unpack(join(work, release, "html.tar.gz"), join(html, "inkframe"));
     assert.equal(read(join(html, "inkframe/VERSION")).trim(), release);
-    await install(react, release, run);
+    for (const app of [react, other]) await install(app, release, run);
+    assert.deepEqual(globSync("**/*", { cwd: other }), ["package.json"]);
+    assert.equal(read(join(other, "package.json")), untouched);
+    const dist = join(react, "node_modules/@ezolu/inkframe-react/dist");
+    const data = JSON.parse(
+      read(join(dist, "catalogue.json")),
+    ) as import("../scripts/catalogue-metadata.ts").CatalogueMetadata;
+    const notes = deprecationNotes(data.components, (name) =>
+      globSync(`components/${name}/**/*.d.ts`, { cwd: dist })
+        .map((path) => read(join(dist, path)))
+        .join("\n"),
+    );
+    if (release === before) assert.match(notes, /Action \(since 1\.1\.0\). Use Button\./);
+    else assert.equal(notes, "");
     const inherited = await run("node", ["--input-type=module", "-e", 'import "reports"'], react);
     assert.equal(inherited.trim(), release + " " + release);
   };
@@ -103,9 +122,7 @@ async function sampleRelease(
     ) as import("../scripts/catalogue-metadata.ts").CatalogueMetadata;
     data.inkframe = release;
     if (release === before)
-      data.components.find(({ name }) => name === "button")!.deprecations = [
-        { api: "Action", since: before, replacement: "Button" },
-      ];
+      data.components.find(({ name }) => name === "button")!.deprecations = [sampleNotice];
     writeFileSync(catalogue, JSON.stringify(data));
     if (part === "html") {
       writeFileSync(join(root, "VERSION"), release + "\n");
@@ -139,6 +156,7 @@ async function sampleRelease(
 async function install(app: string, release: string, run: Run) {
   const file = join(app, "package.json");
   const pkg = JSON.parse(read(file)) as { dependencies: Record<string, string> };
+  if (!packages.every((name) => Object.hasOwn(pkg.dependencies, name))) return;
   pkg.dependencies.reports = "file:../reports";
   for (const name of packages) pkg.dependencies[name] = release;
   writeFileSync(file, JSON.stringify(pkg));
