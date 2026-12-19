@@ -82,6 +82,42 @@ for (const app of apps) {
     await expect(page.getByRole("alert")).toBeHidden();
   });
 
+  test(`${app}: no number is said until the list is there, and then that of what is typed by now`, async ({
+    page,
+  }) => {
+    await page.goto(`/${app}/members.html?offline`);
+    const error = page.getByRole("alert");
+    await expect(error).toBeVisible();
+    await page.evaluate(() => {
+      const kept = window as unknown as { said: string[] };
+      kept.said = [];
+      new MutationObserver(() => {
+        for (const region of document.querySelectorAll('[role="status"]')) {
+          const text = region.textContent!;
+          if (/member/.test(text) && !/Loading/.test(text) && !kept.said.includes(text)) {
+            kept.said.push(text);
+          }
+        }
+      }).observe(document.body, { subtree: true, childList: true, characterData: true });
+    });
+    const said = () => page.evaluate(() => (window as unknown as { said: string[] }).said);
+
+    // The list failed to load, so there is no number to say.
+    await pill(page).click();
+    await page.getByRole("radio", { name: "Owing" }).check();
+    await page.keyboard.press("Escape");
+    await page.waitForTimeout(500);
+    expect(await said()).toEqual([]);
+
+    // The words are typed while it loads again.
+    await error.getByRole("button", { name: "Try again" }).click();
+    await search(page).fill("Chen");
+    await expect(page.getByRole("heading", { name: "No members match" })).toBeVisible();
+    await expect(page.getByRole("status").last()).toHaveText("No members match");
+    await page.waitForTimeout(1000);
+    expect(await said()).toEqual(["No members match"]);
+  });
+
   test(`${app}: clearing the filters clears them from the address too`, async ({ page }) => {
     await page.goto(`/${app}/members.html?q=Zed&status=paid`);
     await settled(page);
