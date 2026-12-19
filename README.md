@@ -73,6 +73,10 @@ Both packages, the archive for apps without Node.js and the catalogue hold `cata
 
 `packages/core/README.md` and `packages/react/README.md` say how to use each package.
 
+## Stable releases
+
+Run `make rehearse` to try the release checks against isolated destinations. The [release guide](docs/releasing.md) covers private previews, local candidates, approvals and recovery. No local make target publishes anything.
+
 ## Start an app
 
 A starter is a small app to copy and make your own: signing in, a way back in, a first question, an empty first screen, a table of members and settings, in the Ink Frame, in Light and Dark, and in English, Arabic and Urdu. Everything in it is made up, and once you have copied it, it is yours: no later version of InkFrame changes it. Its `README.md` says what to replace first, and how to update InkFrame in it.

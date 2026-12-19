@@ -136,3 +136,10 @@ test("the release gate refuses unapproved screenshots", () => {
   );
   expect(run("build", { VERSION: "1.1.0" }).status).not.toBe(0);
 });
+
+test("a partial npm failure stops delivery immediately", () => {
+  const { root, run } = rehearsal();
+  writeFileSync(join(root, "npm"), '#!/bin/bash\necho "$2" >> attempts\nexit 1\n', { mode: 0o755 });
+  expect(run("npm").status).not.toBe(0);
+  expect(readFileSync(join(root, "attempts"), "utf8")).toBe("release/ezolu-inkframe-1.1.0.tgz\n");
+});
