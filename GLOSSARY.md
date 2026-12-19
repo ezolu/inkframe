@@ -171,5 +171,5 @@ The catalogue's page where a designer tries a theme on an app's screens and down
 _Avoid_: theme editor, theme generator
 
 **Starter**
-A small app to copy and own. Later versions of InkFrame never change the copy.
+A small app to copy and own, in HTML or in React, which is a part of each release. Later versions of InkFrame never change the copy.
 _Avoid_: template, boilerplate
