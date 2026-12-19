@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Get back in</title>
+    <!-- InkFrame, which an update replaces as a whole. Everything else here is yours. -->
+    <script src="inkframe/appearance-head.js"></script>
+    <link rel="stylesheet" href="inkframe/inkframe.css" />
+    <link rel="stylesheet" href="inkframe/base.css" />
+    <!-- Made from theme/theme.json: README.md says how. -->
+    <link rel="stylesheet" href="theme/theme.css" />
+    <link rel="stylesheet" href="app.css" />
+    <script type="module" blocking="render" src="language.js"></script>
+    <script type="module" src="inkframe/components/button/script.js"></script>
+    <script type="module" src="inkframe/components/field/script.js"></script>
+    <script type="module" src="recover.js"></script>
+  </head>
+  <body>
+    <div class="ink-auth-layout">
+      <header class="ink-top-bar">
+        <span class="ink-app-name"><span class="ink-app-name-logo"></span></span>
+      </header>
+      <main class="ink-auth-layout-sheet">
+        <section id="ask">
+          <form method="post" class="ink-stack">
+            <h1 class="ink-heading">Get back in</h1>
+            <p class="ink-text" data-tone="muted">
+              We send you a link, and with it you choose a new password.
+            </p>
+            <div class="ink-field">
+              <label class="ink-field-label" for="email">Email address</label>
+              <input
+                class="ink-input"
+                id="email"
+                name="email"
+                type="email"
+                autocomplete="email"
+                required
+                data-size="comfortable"
+                data-value-missing="Enter your email address"
+                data-type-mismatch="Enter a full email address, with an @ and what comes after it"
+                aria-describedby="email-help"
+              />
+              <p class="ink-field-help" id="email-help">
+                In this example: <bdi dir="ltr">ines@example.com</bdi>
+              </p>
+            </div>
+            <button
+              type="submit"
+              class="ink-button"
+              data-size="comfortable"
+              data-loading-label="Sending the link"
+            >
+              Send me a link
+            </button>
+            <p class="ink-text">
+              <a class="ink-link" data-standalone href="sign-in.html">Back to signing in</a>
+            </p>
+          </form>
+        </section>
+        <section id="sent" hidden>
+          <div class="ink-stack">
+            <h1 class="ink-heading" tabindex="-1">Check your email</h1>
+            <p class="ink-text">
+              If this address has an account, a link is on its way to it: <bdi dir="ltr"></bdi>
+            </p>
+            <p class="ink-text">
+              The link works for an hour. If it does not arrive, look among your junk mail, or ask
+              again.
+            </p>
+            <p class="ink-text" data-tone="muted">This is an example, so nothing is really sent.</p>
+            <button type="button" class="ink-button" data-variant="quiet" data-size="comfortable">
+              Ask again
+            </button>
+            <p class="ink-text">
+              <a class="ink-link" data-standalone href="sign-in.html">Back to signing in</a>
+            </p>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

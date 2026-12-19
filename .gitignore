@@ -12,6 +12,7 @@ node_modules/
 dist/
 generated/
 examples/theme/theme.css
+starters/*/theme/theme.css
 *.tgz
 *.tsbuildinfo
 coverage/
