@@ -113,11 +113,12 @@ for (const app of apps) {
     const fonts = { heading: "Quince Serif", body: "Quince Sans" };
     const content = await themeStyles(page, { name: theme.name, fonts });
     await page.addStyleTag({ content });
+    // Chromium alone says the name of a family in quotes.
     await expect(page.getByRole("heading", { level: 1 })).toHaveCSS(
       "font-family",
-      /^"Quince Serif"/,
+      /^"?Quince Serif"?,/,
     );
-    await expect(button(page)).toHaveCSS("font-family", /^"Quince Sans"/);
+    await expect(button(page)).toHaveCSS("font-family", /^"?Quince Sans"?,/);
   });
 
   for (const [name, accent] of Object.entries({ coral: "#c4402f", ...accents })) {
