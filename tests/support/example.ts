@@ -1,5 +1,6 @@
 import { test as base, expect, type Frame, type Page } from "@playwright/test";
 import type { Language, Size } from "../../examples/component-record.ts";
+import { appPages } from "../../examples/pages.ts";
 import { recordOf } from "./records.ts";
 import { translate } from "../../examples/translate.ts";
 
@@ -8,6 +9,27 @@ export { expect };
 /** Every component is made twice. What a person notices must be the same in both. */
 export const versions = ["html", "react"] as const;
 export type Version = (typeof versions)[number];
+
+/** A whole app of the checks' site: an example app, or a starter as its archive has it. */
+export type App = Version | "starter-html" | "starter-react";
+export const apps: readonly App[] = [...versions, "starter-html"];
+
+/** The same app made twice, where a person must notice the same in both. */
+export const pairs: readonly (readonly App[])[] = [
+  ["html", "react"],
+  ["starter-html", "starter-react"],
+]
+  .map((pair) => apps.filter((app) => pair.includes(app)))
+  .filter((pair) => pair.length > 0);
+
+const isStarter = (app: App) => app.startsWith("starter-");
+/** The pages that an app has. A starter has none for a plan, which is the example's alone. */
+export const pagesOf = (app: App) => appPages.filter((page) => !isStarter(app) || page !== "plan");
+/** Where an app keeps the language that a person picked. */
+export const languagePlace = (app: App) => (isStarter(app) ? "language" : "tansy-lane-language");
+/** Whether the sections come after the content, as in the dock of the Ink Frame on a phone. */
+export const navigationIsLast = (app: App, page: Page) =>
+  isStarter(app) && page.viewportSize()!.width < 768;
 
 export const appearances = ["light", "dark"] as const;
 export type Appearance = (typeof appearances)[number];

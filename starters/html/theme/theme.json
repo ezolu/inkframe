@@ -1,0 +1,5 @@
+{
+  "name": "Tansy Lane",
+  "logo": { "light": "logo.svg", "dark": "logo-dark.svg" },
+  "accent": "#0f766e"
+}

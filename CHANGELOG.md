@@ -2,6 +2,15 @@
 
 What each version of InkFrame changes for an app, newest first. `make release-private` takes a version's release notes from here.
 
+## 0.5.0
+
+Not released yet.
+
+What is new:
+
+- Two starters, to copy and make your own: `inkframe-starter-html-<version>.tar.gz` and `inkframe-starter-react-<version>.tar.gz`. Each is a small working app with signing in, a way back in, a first question, a first screen with nothing in it yet, a table of members that can be searched and filtered, a dialog to invite one, and settings. It wears the Ink Frame, so it has a sidebar at a desk and a dock on a phone, and works in Light and Dark, and in English, Arabic and Urdu. Its name, logo, accent and fonts come from one `theme.json`. Everything in it is made up, and nothing is sent.
+- The HTML starter runs from any file server as it is unpacked, without a build or Node.js: InkFrame is in its folder `inkframe/`. To update InkFrame later, replace that folder alone. The React starter names the exact version of both packages, and an update changes those two numbers alone. The screens, words, data and theme are yours, and no update changes them.
+
 ## 0.4.0
 
 Not released yet.

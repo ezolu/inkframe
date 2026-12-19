@@ -1,16 +1,16 @@
 import type { Page } from "@playwright/test";
-import { expect, settled, test, versions } from "../support/example.ts";
+import { apps, expect, settled, test } from "../support/example.ts";
 
 const rows = (page: Page) =>
   page.getByRole("region", { name: "Members" }).locator("tbody tr:visible");
 const search = (page: Page) => page.getByRole("searchbox", { name: "Search members" });
 const pill = (page: Page) => page.getByRole("button", { name: /^Status:/ });
 
-for (const version of versions) {
-  test(`${version}: a customer searches the members, filters to none, clears the filters and sees them again`, async ({
+for (const app of apps) {
+  test(`${app}: a customer searches the members, filters to none, clears the filters and sees them again`, async ({
     page,
   }) => {
-    await page.goto(`/${version}/members.html`);
+    await page.goto(`/${app}/members.html`);
     await settled(page);
     await expect(rows(page)).toHaveCount(5);
 
@@ -38,10 +38,10 @@ for (const version of versions) {
     await expect(search(page)).toBeFocused();
   });
 
-  test(`${version}: the number of members is said once typing pauses, and not at each letter`, async ({
+  test(`${app}: the number of members is said once typing pauses, and not at each letter`, async ({
     page,
   }) => {
-    await page.goto(`/${version}/members.html`);
+    await page.goto(`/${app}/members.html`);
     await settled(page);
     await expect(rows(page)).toHaveCount(5);
     await page.evaluate(() => {
@@ -62,10 +62,10 @@ for (const version of versions) {
     expect(said).toHaveLength(1);
   });
 
-  test(`${version}: the list shows that it is loading, and an error offers to try again`, async ({
+  test(`${app}: the list shows that it is loading, and an error offers to try again`, async ({
     page,
   }) => {
-    await page.goto(`/${version}/members.html?offline&q=Chen`);
+    await page.goto(`/${app}/members.html?offline&q=Chen`);
     const busy = page.getByRole("group", { name: "Members" });
     await expect(busy).toHaveAttribute("aria-busy", "true");
     await expect(busy.getByRole("status")).toHaveText("Loading members");
@@ -82,8 +82,8 @@ for (const version of versions) {
     await expect(page.getByRole("alert")).toBeHidden();
   });
 
-  test(`${version}: clearing the filters clears them from the address too`, async ({ page }) => {
-    await page.goto(`/${version}/members.html?q=Zed&status=paid`);
+  test(`${app}: clearing the filters clears them from the address too`, async ({ page }) => {
+    await page.goto(`/${app}/members.html?q=Zed&status=paid`);
     await settled(page);
     await expect(page.getByRole("heading", { name: "No members match" })).toBeVisible();
     await page.getByRole("link", { name: "Clear filters" }).click();
@@ -93,9 +93,9 @@ for (const version of versions) {
     await expect(rows(page)).toHaveCount(5);
   });
 
-  test(`${version}: on a phone, the filter's choices come up from the bottom`, async ({ page }) => {
+  test(`${app}: on a phone, the filter's choices come up from the bottom`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto(`/${version}/members.html`);
+    await page.goto(`/${app}/members.html`);
     await settled(page);
     await pill(page).click();
     const panel = page.getByRole("dialog", { name: "Status: All" });
@@ -107,27 +107,29 @@ for (const version of versions) {
   });
 }
 
-test("html: without a script, the search and the filter are a form that sends both", async ({
-  browser,
-}) => {
-  const context = await browser.newContext({ javaScriptEnabled: false });
-  const page = await context.newPage();
-  await page.goto("/html/members.html");
-  await search(page).fill("Amina");
-  await pill(page).click();
-  await page.getByRole("radio", { name: "Paid" }).check();
-  await page.getByRole("button", { name: "Apply" }).click();
-  await page.waitForURL(/members\.html\?q=Amina&status=paid$/);
-  await context.close();
-});
+for (const app of apps.filter((each) => each.endsWith("html"))) {
+  test(`${app}: without a script, the search and the filter are a form that sends both`, async ({
+    browser,
+  }) => {
+    const context = await browser.newContext({ javaScriptEnabled: false });
+    const page = await context.newPage();
+    await page.goto(`/${app}/members.html`);
+    await search(page).fill("Amina");
+    await pill(page).click();
+    await page.getByRole("radio", { name: "Paid" }).check();
+    await page.getByRole("button", { name: "Apply" }).click();
+    await page.waitForURL(/members\.html\?q=Amina&status=paid$/);
+    await context.close();
+  });
 
-test("html: without a script, clearing the filters goes to the page without them", async ({
-  browser,
-}) => {
-  const context = await browser.newContext({ javaScriptEnabled: false });
-  const page = await context.newPage();
-  await page.goto("/html/members.html?q=Amina&status=paid");
-  // A server would show the empty state; this page has none to, so the link is read.
-  await expect(page.locator("#no-results a")).toHaveAttribute("href", "members.html");
-  await context.close();
-});
+  test(`${app}: without a script, clearing the filters goes to the page without them`, async ({
+    browser,
+  }) => {
+    const context = await browser.newContext({ javaScriptEnabled: false });
+    const page = await context.newPage();
+    await page.goto(`/${app}/members.html?q=Amina&status=paid`);
+    // A server would show the empty state; this page has none to, so the link is read.
+    await expect(page.locator("#no-results a")).toHaveAttribute("href", "members.html");
+    await context.close();
+  });
+}

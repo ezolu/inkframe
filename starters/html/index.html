@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Your settings</title>
+    <!-- InkFrame, which an update replaces as a whole. Everything else here is yours. -->
+    <script src="inkframe/appearance-head.js"></script>
+    <link rel="stylesheet" href="inkframe/inkframe.css" />
+    <link rel="stylesheet" href="inkframe/base.css" />
+    <!-- Made from theme/theme.json: README.md says how. -->
+    <link rel="stylesheet" href="theme/theme.css" />
+    <link rel="stylesheet" href="app.css" />
+    <script type="module" blocking="render" src="language.js"></script>
+    <script type="module" src="inkframe/components/appearance-switch/script.js"></script>
+    <script type="module" src="inkframe/components/button/script.js"></script>
+    <script type="module" src="inkframe/components/field/script.js"></script>
+    <script type="module" src="settings.js"></script>
+  </head>
+  <body>
+    <!-- The Ink Frame, the same on every page after signing in: the sidebar from 768px,
+         and below that the top bar and the dock. Keep their sections the same. -->
+    <div class="ink-app-frame">
+      <a class="ink-app-frame-skip" href="#content">Skip to content</a>
+      <header class="ink-sidebar">
+        <a class="ink-app-name" href="beds.html"><span class="ink-app-name-logo"></span></a>
+        <nav class="ink-sidebar-nav" aria-label="Main">
+          <ul role="list">
+            <li>
+              <a class="ink-sidebar-item" href="beds.html"
+                ><svg
+                  class="ink-icon"
+                  aria-hidden="true"
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  width="16"
+                  height="16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3"
+                  />
+                  <path d="M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4" />
+                  <path d="M5 21h14" /></svg
+                >Beds</a
+              >
+            </li>
+            <li>
+              <a class="ink-sidebar-item" href="members.html"
+                ><svg
+                  class="ink-icon"
+                  aria-hidden="true"
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  width="16"
+                  height="16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                  <path d="M16 3.128a4 4 0 0 1 0 7.744" />
+                  <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                  <circle cx="9" cy="7" r="4" /></svg
+                >Members</a
+              >
+            </li>
+            <li>
+              <a class="ink-sidebar-item" href="index.html" aria-current="page"
+                ><svg
+                  class="ink-icon"
+                  aria-hidden="true"
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  width="16"
+                  height="16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"
+                  />
+                  <circle cx="12" cy="12" r="3" /></svg
+                >Settings</a
+              >
+            </li>
+          </ul>
+        </nav>
+      </header>
+      <header class="ink-top-bar">
+        <a class="ink-app-name" href="beds.html"><span class="ink-app-name-logo"></span></a>
+      </header>
+      <main class="ink-app-frame-sheet" id="content" tabindex="-1">
+        <div class="ink-container" data-size="wide">
+          <div class="ink-stack app-narrow" data-gap="6">
+            <form action="index.html" class="ink-stack">
+              <h1 class="ink-heading">Your settings</h1>
+              <div class="ink-field">
+                <label class="ink-field-label" for="full-name">Full name</label>
+                <input
+                  class="ink-input"
+                  id="full-name"
+                  name="full-name"
+                  autocomplete="name"
+                  value="Ines Okafor"
+                  required
+                  data-size="comfortable"
+                  data-value-missing="Enter your full name"
+                />
+              </div>
+              <div class="ink-field">
+                <label class="ink-field-label" for="summary">Weekly summary</label>
+                <input
+                  class="ink-switch"
+                  type="checkbox"
+                  role="switch"
+                  id="summary"
+                  name="summary"
+                  aria-describedby="summary-help"
+                />
+                <p class="ink-field-help" id="summary-help">
+                  An email on Mondays with what needs doing in your beds
+                </p>
+              </div>
+              <button type="submit" class="ink-button" data-size="comfortable">Save changes</button>
+            </form>
+            <hr class="ink-divider" />
+            <div class="ink-stack" data-direction="row" data-justify="between" data-align="end">
+              <div class="ink-field">
+                <label class="ink-field-label" for="language">Language</label>
+                <select class="ink-select" id="language" autocomplete="off">
+                  <option value="en" lang="en">English</option>
+                  <option value="ar" lang="ar">العربية</option>
+                  <option value="ur" lang="ur">اردو</option>
+                </select>
+              </div>
+              <div role="radiogroup" aria-label="Appearance" class="ink-appearance-switch" hidden>
+                <label><input type="radio" name="appearance" value="light" />Light</label>
+                <label><input type="radio" name="appearance" value="dark" />Dark</label>
+                <label><input type="radio" name="appearance" value="system" />System</label>
+              </div>
+            </div>
+            <p class="ink-text">
+              <a class="ink-link" data-standalone href="sign-in.html">Sign out</a>
+            </p>
+          </div>
+        </div>
+      </main>
+      <nav class="ink-dock" aria-label="Main">
+        <ul role="list">
+          <li>
+            <a class="ink-dock-item" href="beds.html"
+              ><svg
+                class="ink-icon"
+                aria-hidden="true"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                width="16"
+                height="16"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3"
+                />
+                <path d="M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4" />
+                <path d="M5 21h14" /></svg
+              >Beds</a
+            >
+          </li>
+          <li>
+            <a class="ink-dock-item" href="members.html"
+              ><svg
+                class="ink-icon"
+                aria-hidden="true"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                width="16"
+                height="16"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                <path d="M16 3.128a4 4 0 0 1 0 7.744" />
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                <circle cx="9" cy="7" r="4" /></svg
+              >Members</a
+            >
+          </li>
+          <li>
+            <a class="ink-dock-item" href="index.html" aria-current="page"
+              ><svg
+                class="ink-icon"
+                aria-hidden="true"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                width="16"
+                height="16"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"
+                />
+                <circle cx="12" cy="12" r="3" /></svg
+              >Settings</a
+            >
+          </li>
+        </ul>
+      </nav>
+    </div>
+    <!-- What toast.js fills in, in the language of the page. -->
+    <template id="toast">
+      <div class="ink-toast" data-status="success">
+        <svg
+          class="ink-icon"
+          aria-hidden="true"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          width="16"
+          height="16"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <circle cx="12" cy="12" r="10" />
+          <path d="m16 9-5.5 5.5L8 12" />
+        </svg>
+        <div class="ink-toast-body">
+          <p class="ink-toast-title"></p>
+          <p class="ink-toast-text"></p>
+        </div>
+        <button
+          type="button"
+          class="ink-button ink-icon-button ink-toast-dismiss"
+          data-variant="quiet"
+          data-size="compact"
+        >
+          <svg
+            class="ink-icon"
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            width="16"
+            height="16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+      </div>
+    </template>
+    <section class="ink-toaster" aria-label="Notifications"></section>
+  </body>
+</html>
