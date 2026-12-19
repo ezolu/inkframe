@@ -18,20 +18,20 @@ Everything, except the folder `inkframe/`. That is InkFrame itself, of the versi
 
 **To update InkFrame**, replace the folder `inkframe/` as a whole with the one in `inkframe-html-<version>.tar.gz`, and change nothing in it yourself. No update changes your screens, your words, your data or your theme. Read the release notes for what a new version asks of you, and make your theme's styles again with it (below).
 
-| File                                           | Holds                                                                                                 |
-| ---------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| `sign-in.html`, `recover.html`, `welcome.html` | The pages before someone is in                                                                        |
-| `beds.html`, `members.html`, `index.html`      | The pages after that, in the Ink Frame: the empty state, the table and the settings                   |
-| `theme/`                                       | Your name, logo, accent and fonts in `theme.json`, and `theme.css`, which is made from it             |
-| `app/words.json`                               | Every text in Arabic and Urdu, under its English                                                      |
-| `app/account.json`, `app/members.json`         | The made-up person and members. `members.html` writes the members out, as your server would           |
-| `language.js`                                  | Puts the name of your theme in each page, and the page in the chosen language, until your server does |
-| `toast.js` and the script named after a page   | What that page does                                                                                   |
-| `app.css`                                      | Your own styles                                                                                       |
+| File                                           | Holds                                                                                                       |
+| ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `sign-in.html`, `recover.html`, `welcome.html` | The pages before someone is in                                                                              |
+| `beds.html`, `members.html`, `index.html`      | The pages after that, in the Ink Frame: the empty state, the table and the settings                         |
+| `theme/`                                       | Your name, logo, accent and fonts in `theme.json`, and `theme.css`, which is made from it                   |
+| `app/words.json`                               | Every text in Arabic and Urdu, under its English                                                            |
+| `app/account.json`, `app/members.json`         | The made-up person and members. `members.html` writes the members out, as your server would                 |
+| `language.js`                                  | Keeps the name in each page that of your theme, and the page in the chosen language, until your server does |
+| `toast.js` and the script named after a page   | What that page does                                                                                         |
+| `app.css`                                      | Your own styles                                                                                             |
 
 ## Replace these first
 
-1. **The theme.** Put your name, logo, accent and fonts in `theme/theme.json`, and your logo's files beside it. `accent` is one colour as `#rrggbb`, and `fonts` may name a family for `heading`, `body` and `code`, or `"system"`. Then make `theme/theme.css` again, on any computer that has Node.js 24, and commit it:
+1. **The theme.** Put your name, logo, accent and fonts in `theme/theme.json`, and your logo's files beside it. The name is written beside each logo in the pages too, for someone without scripts: change it there as well. `accent` is one colour as `#rrggbb`, and `fonts` may name a family for `heading`, `body` and `code`, or `"system"`. Then make `theme/theme.css` again, on any computer that has Node.js 24, and commit it:
 
    ```bash
    node inkframe/theme-cli.js theme/theme.json
@@ -40,7 +40,7 @@ Everything, except the folder `inkframe/`. That is InkFrame itself, of the versi
    Without Node.js, the theme builder of InkFrame's catalogue makes the same file to download. A font family that you name is yours to serve, with its `@font-face` in `app.css`.
 
 2. **Signing in.** `sign-in.js` and `recover.js` pretend. Send their forms to your server, take out the account that the pages show, and delete `app/account.json`. Have the server check who is asking before it sends any page after that.
-3. **The words.** Change them in the pages, and their translations in `app/words.json`, which needs each text of a page exactly as the page has it. Have someone who reads Arabic or Urdu look at them. Once your server sends a page in the person's language, with `lang` and `dir` on its `html` element, write your name out beside each logo and take `language.js` out of the pages. `toast.js`, `members.js` and `recover.js` still ask it for the few texts that they write, so give them those another way before you delete it.
+3. **The words.** Change them in the pages, and their translations in `app/words.json`, which needs each text of a page exactly as the page has it. Have someone who reads Arabic or Urdu look at them. Once your server sends a page in the person's language, with `lang` and `dir` on its `html` element, take `language.js` out of the pages. `toast.js`, `members.js` and `recover.js` still ask it for the few texts that they write, so give them those another way before you delete it.
 4. **The data.** Have your templates write the rows of `members.html`, and let `members.js` load them from your server, where it now waits for nothing.
 
 ## Into your own templates
