@@ -13,8 +13,8 @@ export type Weights = Record<Kind, number>;
 //   html   css 20,792   js 15,723   fonts 237,310
 //   react  css 14,087   js 93,963   fonts 237,310
 // And the starters, for version 0.5.0:
-//   html   css 20,817   js 15,779   fonts 237,310
-//   react  css 13,276   js 78,513   fonts 237,310
+//   html   css 20,817   js 15,895   fonts 237,310
+//   react  css 13,276   js 78,518   fonts 237,310
 // The HTML app takes the whole of inkframe.css and a script for each component it uses;
 // the React app takes the CSS its build keeps, and React with it. The fonts are those of
 // a page in Arabic or Urdu, which also needs Noto Sans Arabic.
