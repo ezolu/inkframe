@@ -1,5 +1,5 @@
-// What each page of the example apps and the starters brings of CSS, JavaScript and fonts, on a first
-// visit in each language, kept within the budgets of budgets.ts.
+// What each page of the example apps and the starters brings of CSS, JavaScript and
+// fonts, on a first visit in each language, kept within the budgets of budgets.ts.
 import type { Browser } from "@playwright/test";
 import type { Language } from "../../examples/component-record.ts";
 import { budgets, overBudget, type Weights, weigh } from "../budgets.ts";

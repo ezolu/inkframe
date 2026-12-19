@@ -108,6 +108,18 @@ for (const app of apps) {
     }
   });
 
+  test(`${app}: the theme gives the fonts of headings and of controls`, async ({ page }) => {
+    await open(page, app, "light");
+    const fonts = { heading: "Quince Serif", body: "Quince Sans" };
+    const content = await themeStyles(page, { name: theme.name, fonts });
+    await page.addStyleTag({ content });
+    await expect(page.getByRole("heading", { level: 1 })).toHaveCSS(
+      "font-family",
+      /^"Quince Serif"/,
+    );
+    await expect(button(page)).toHaveCSS("font-family", /^"Quince Sans"/);
+  });
+
   for (const [name, accent] of Object.entries({ coral: "#c4402f", ...accents })) {
     test(`${app}: ${name} is clear on the screen, and leaves the status colours`, async ({
       page,

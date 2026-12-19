@@ -40,7 +40,7 @@ Everything, except the folder `inkframe/`. That is InkFrame itself, of the versi
    Without Node.js, the theme builder of InkFrame's catalogue makes the same file to download. A font family that you name is yours to serve, with its `@font-face` in `app.css`.
 
 2. **Signing in.** `sign-in.js` and `recover.js` pretend. Send their forms to your server, take out the account that the pages show, and delete `app/account.json`. Have the server check who is asking before it sends any page after that.
-3. **The words.** Change them in the pages, and their translations in `app/words.json`, which needs each text of a page exactly as the page has it. Have someone who reads Arabic or Urdu look at them. Once your server sends a page in the person's language, with `lang` and `dir` on its `html` element, delete `language.js` and write your name out beside each logo.
+3. **The words.** Change them in the pages, and their translations in `app/words.json`, which needs each text of a page exactly as the page has it. Have someone who reads Arabic or Urdu look at them. Once your server sends a page in the person's language, with `lang` and `dir` on its `html` element, write your name out beside each logo and take `language.js` out of the pages. `toast.js`, `members.js` and `recover.js` still ask it for the few texts that they write, so give them those another way before you delete it.
 4. **The data.** Have your templates write the rows of `members.html`, and let `members.js` load them from your server, where it now waits for nothing.
 
 ## Into your own templates
