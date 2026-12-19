@@ -57,7 +57,7 @@ const pages = signedInPages.map(([page, name]): [file: string, name: Words] => [
 export function Signed({ page, children }: { page: string; children: ReactNode }): ReactElement {
   const t = useWords();
   return (
-    <Toaster label={t("Notifications")}>
+    <Toaster label={t("Notifications")} dismissLabel={t("Dismiss")}>
       <SimpleLayout
         skipLabel={t("Skip to content")}
         navigation={

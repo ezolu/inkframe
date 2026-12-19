@@ -5,44 +5,70 @@ import words from "./app/words.json" with { type: "json" };
 import theme from "./theme/theme.json" with { type: "json" };
 
 const place = "tansy-lane-language";
+const languages = ["en", "ar", "ur"];
 const attributes = [
-  ...["aria-label", "data-loading-label", "data-value-missing"],
+  ...["aria-label", "aria-description", "data-loading-label", "data-value-missing"],
   ...["data-type-mismatch", "data-custom-error"],
 ];
-/** The English of each text and attribute, to go back to. */
-const english = new Map();
 
-function translate(key, text, language, write) {
-  if (!english.has(key)) english.set(key, text.trim().replace(/\s+/g, " "));
-  const original = english.get(key);
-  if (!original) return;
-  const result = language === "en" ? original : words[original]?.[language];
-  if (!result) throw new Error(`No ${language} for "${original}"`);
-  write(text.replace(text.trim(), () => result));
+/** The English of each translation, for a text that a script wrote in the page's language. */
+const englishOf = new Map(
+  Object.entries(words).flatMap(([text, each]) => [
+    [each.ar, text],
+    [each.ur, text],
+  ]),
+);
+/** What each text and attribute is in English, and what it was last written as. */
+const written = new WeakMap();
+
+/** A text that a script writes, in the language of the page. */
+export function say(text) {
+  return words[text]?.[document.documentElement.lang] ?? text;
+}
+
+function translateOne(where, text, write) {
+  const now = text.trim().replace(/\s+/g, " ");
+  if (!now) return;
+  const last = written.get(where);
+  const english = last?.now === now ? last.english : (englishOf.get(now) ?? now);
+  const next = say(english);
+  written.set(where, { english, now: next });
+  if (next !== now) write(text.replace(text.trim(), () => next));
+}
+
+/**
+ * Puts a part of the page in its language, such as one that a script has just made in
+ * English. What words.json does not have, such as what a person typed, stays as it is.
+ */
+export function translate(part) {
+  const texts = document.createTreeWalker(part, NodeFilter.SHOW_TEXT);
+  for (let node = texts.nextNode(); node; node = texts.nextNode()) {
+    // What a person typed, the app's name, and that of a language in itself stay as they are.
+    if (node.parentElement.closest("script, bdi, .ink-app-name, [lang]:not(html)")) continue;
+    translateOne(node, node.nodeValue, (text) => (node.nodeValue = text));
+  }
+  for (const name of attributes) {
+    for (const element of part.querySelectorAll(`[${name}]`)) {
+      const attribute = element.getAttributeNode(name);
+      translateOne(attribute, attribute.value, (text) => (attribute.value = text));
+    }
+  }
 }
 
 function show(language) {
   document.documentElement.lang = language;
   document.documentElement.dir = language === "en" ? "ltr" : "rtl";
-  translate(document, document.title, language, (text) => (document.title = text));
-
-  const texts = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-  for (let node = texts.nextNode(); node; node = texts.nextNode()) {
-    // What a person typed, the app's name, and that of a language in itself stay as they are.
-    if (node.parentElement.closest("script, bdi, .ink-app-name, [lang]:not(html)")) continue;
-    translate(node, node.nodeValue, language, (text) => (node.nodeValue = text));
-  }
-  for (const name of attributes) {
-    for (const element of document.querySelectorAll(`[${name}]`)) {
-      const attribute = element.getAttributeNode(name);
-      translate(attribute, attribute.value, language, (text) => (attribute.value = text));
-    }
-  }
+  translateOne(document, document.title, (text) => (document.title = text));
+  translate(document.body);
 }
 
-for (const name of document.querySelectorAll(".ink-app-name")) name.append(theme.name);
+// The pages have the name written out too, for who has no scripts.
+for (const name of document.querySelectorAll(".ink-app-name")) {
+  name.replaceChildren(name.querySelector(".ink-app-name-logo"), theme.name);
+}
 
-const picked = localStorage.getItem(place) ?? "en";
+const kept = localStorage.getItem(place);
+const picked = languages.includes(kept) ? kept : "en";
 show(picked);
 
 const picker = document.querySelector("#language");
@@ -56,12 +82,5 @@ if (picker) {
 
 /** Has the title say which step this is, when one takes the place of another. */
 export function retitle(heading) {
-  english.set(document, english.get(heading.firstChild));
   document.title = heading.textContent;
-}
-
-/** A text that a script writes, in the language of the page. */
-export function say(text) {
-  const language = document.documentElement.lang;
-  return language === "en" ? text : words[text][language];
 }

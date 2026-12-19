@@ -1,5 +1,5 @@
 // The language that the person picked, kept for every page of the app.
-import { useEffect, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useSyncExternalStore } from "react";
 import words from "../app/words.json" with { type: "json" };
 
 const languages = ["en", "ar", "ur"] as const;
@@ -36,10 +36,15 @@ export function useLanguage(): Language {
   return useSyncExternalStore(listen, picked);
 }
 
-/** Gives a text in the person's language. */
+/** Gives a text in the person's language. It is another function only once that changes. */
 export function useWords(): (text: Words) => string {
   const language = useLanguage();
-  return (text) => (language === "en" ? text : words[text][language]);
+  return useCallback((text) => (language === "en" ? text : words[text][language]), [language]);
+}
+
+/** A text for what is kept while the language may change, such as a toast. */
+export function Said({ text }: { text: Words }): string {
+  return useWords()(text);
 }
 
 /** The name of the page, which is that of the step it shows. */

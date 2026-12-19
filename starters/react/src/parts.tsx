@@ -69,7 +69,7 @@ export function Signed({ page, children }: SignedProps): ReactElement {
   const t = useWords();
   const name = <AppName href="beds.html">{theme.name}</AppName>;
   return (
-    <Toaster label={t("Notifications")}>
+    <Toaster label={t("Notifications")} dismissLabel={t("Dismiss")}>
       <AppFrame
         skipLabel={t("Skip to content")}
         sidebar={
