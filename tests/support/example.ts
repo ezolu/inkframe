@@ -18,9 +18,7 @@ export const apps: readonly App[] = [...versions, "starter-html", "starter-react
 export const pairs: readonly (readonly App[])[] = [
   ["html", "react"],
   ["starter-html", "starter-react"],
-]
-  .map((pair) => apps.filter((app) => pair.includes(app)))
-  .filter((pair) => pair.length > 0);
+];
 
 const isStarter = (app: App) => app.startsWith("starter-");
 /** The pages that an app has. A starter has none for a plan, which is the example's alone. */
