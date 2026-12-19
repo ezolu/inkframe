@@ -2,13 +2,14 @@
 #
 # While only its makers can read this repository, a pull request and a push to
 # main run this and the secret scan alone, and whoever merges runs the fuller
-# checks named in AGENTS.md first. Those run in release.yml for a tag, here when
-# started by hand, and once anyone can read the repository.
+# checks named in AGENTS.md first. Run those here for private tags, manual
+# runs and public changes. Public tags run the full suite in release.yml.
 name: ci
 
 on:
   push:
     branches: [main]
+    tags: ["v*.*.*"]
   pull_request:
   workflow_dispatch:
 
@@ -21,6 +22,7 @@ concurrency:
 
 jobs:
   check:
+    if: github.ref_type != 'tag' || github.event.repository.private || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -44,7 +46,7 @@ jobs:
           if-no-files-found: error
 
   browsers:
-    if: github.event_name == 'workflow_dispatch' || github.event.repository.private == false
+    if: github.event_name == 'workflow_dispatch' || (github.ref_type == 'tag' && github.event.repository.private) || (github.ref_type != 'tag' && !github.event.repository.private)
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
