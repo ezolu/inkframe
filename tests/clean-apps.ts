@@ -1,7 +1,8 @@
 // Installs a version into copies of the example apps outside this repo, builds
 // those and leaves the result in dist/site for the browser checks. Nothing of
 // this repo is in reach of a copy, so a dependency that was not declared fails
-// here. The version is in the folder it is given, as make release-private gives
+// here. A starter is taken from the version itself, as someone who copies it has it.
+// The version is in the folder it is given, as make release-private gives
 // it, or is packaged from the packages as they are now.
 import { execFile } from "node:child_process";
 import {
@@ -35,7 +36,7 @@ try {
     given ? cpSync(given, version, { recursive: true }) : packageVersion(notes, version),
   ]);
   await unpack(examples, join(work, "examples"));
-  const { core, react, html } = archives(repoVersion());
+  const { core, react, html, starterHtml } = archives(repoVersion());
   const site = join(work, "site");
   await Promise.all([
     htmlApp(join(work, "examples"), join(version, html), join(site, "html")),
@@ -44,6 +45,7 @@ try {
       { "@ezolu/inkframe": core, "@ezolu/inkframe-react": react },
       join(site, "react"),
     ),
+    starterHtmlApp(join(version, starterHtml), join(site, "starter-html")),
   ]);
   refuseThirdParties(site);
   replaceSite(site);
@@ -85,6 +87,11 @@ async function htmlApp(examples: string, archive: string, to: string): Promise<v
     mkdirSync(dirname(join(to, file)), { recursive: true });
     writeFileSync(join(to, file), htmlPage(file, example, scripts));
   }
+}
+
+/** The starter as its archive has it. Nothing is run, since it needs neither a build nor Node.js. */
+async function starterHtmlApp(archive: string, to: string): Promise<void> {
+  await unpack(archive, to);
 }
 
 /** An example may hold other components too, so its page has every component's script. */

@@ -1,9 +1,10 @@
-// How much CSS, JavaScript and font a page of the example app may bring, at most, in
+// How much CSS, JavaScript and font a page of an app may bring, at most, in
 // bytes as a server sends them with Brotli. Set from what the pages of each version
 // weighed when they were measured, with room for a little more, so that a change that
 // makes a page much heavier fails `journeys/budgets.spec.ts` and has to say why.
 // The numbers are for the heaviest page, in the heaviest language, at the first visit.
 import { brotliCompressSync } from "node:zlib";
+import type { App } from "./support/example.ts";
 
 export type Kind = "css" | "js" | "fonts";
 export type Weights = Record<Kind, number>;
@@ -14,9 +15,14 @@ export type Weights = Record<Kind, number>;
 // The HTML app takes the whole of inkframe.css and a script for each component it uses;
 // the React app takes the CSS its build keeps, and React with it. The fonts are those of
 // a page in Arabic or Urdu, which also needs Noto Sans Arabic.
-export const budgets: Record<"html" | "react", Weights> = {
-  html: { css: 23_000, js: 18_000, fonts: 260_000 },
-  react: { css: 16_000, js: 104_000, fonts: 260_000 },
+const html = { css: 23_000, js: 18_000, fonts: 260_000 };
+const react = { css: 16_000, js: 104_000, fonts: 260_000 };
+/** A starter has the same screens as the example app, so it has the same budgets. */
+export const budgets: Record<App, Weights> = {
+  html,
+  react,
+  "starter-html": html,
+  "starter-react": react,
 };
 
 /** What a file is, from its address. JSON that a script imports is part of the script. */

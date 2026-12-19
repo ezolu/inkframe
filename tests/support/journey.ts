@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import type { Page } from "@playwright/test";
 import type { Language } from "../../examples/component-record.ts";
-import { settled, type Version } from "./example.ts";
+import { settled, type App } from "./example.ts";
 import { press } from "./steps.ts";
 
 const words = JSON.parse(
@@ -13,10 +13,10 @@ const names = { en: "English", ar: "العربية", ur: "اردو" };
 export const inLanguage = (language: Language) => (text: string) =>
   language === "en" ? text : words[text]![language];
 
-/** Opens a page of the example app, in a language. */
-export async function open(page: Page, version: Version, file: string, language: Language = "en") {
-  await page.goto(`/${version}/${file}.html`);
-  // Both versions keep the choice in the same place, so the second one opens in it.
+/** Opens a page of an app, in a language. */
+export async function open(page: Page, app: App, file: string, language: Language = "en") {
+  await page.goto(`/${app}/${file}.html`);
+  // Both versions of an app keep the choice in the same place, so the second one opens in it.
   if ((await page.locator("html").getAttribute("lang")) !== language) {
     await page.getByRole("combobox").selectOption(names[language]);
   }

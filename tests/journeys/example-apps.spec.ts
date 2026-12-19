@@ -1,10 +1,8 @@
-import { expect, test, versions } from "../support/example.ts";
+import { apps, expect, test } from "../support/example.ts";
 
-for (const version of versions) {
-  test(`the ${version} app runs from the packed packages, on its own files alone`, async ({
-    page,
-  }) => {
-    await page.goto(`/${version}/`);
+for (const app of apps) {
+  test(`${app} runs from the packed version, on its own files alone`, async ({ page }) => {
+    await page.goto(`/${app}/`);
 
     await expect(page.getByRole("button", { name: "Save changes" })).toHaveCSS(
       "background-color",
