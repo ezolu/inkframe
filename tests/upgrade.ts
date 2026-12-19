@@ -10,7 +10,7 @@ import {
   mkdirSync,
 } from "node:fs";
 import { join } from "node:path";
-import { sampleNotice } from "./sample-releases.ts";
+import { sampleDeprecations, sampleNotice } from "./sample-releases.ts";
 import { deprecationNotes } from "../scripts/release-notes.ts";
 import { archives } from "../scripts/version-checks.ts";
 
@@ -72,8 +72,9 @@ export async function rehearseUpgrade(work: string, version: string, run: Run, u
         .map((path) => read(join(dist, path)))
         .join("\n"),
     );
-    if (release === before) assert.match(notes, /Action \(since 1\.1\.0\). Use Button\./);
-    else assert.equal(notes, "");
+    if (release === before)
+      assert.match(notes, /^- button: Action \(since 1\.1\.0\)\. Use Button\.$/m);
+    else assert.doesNotMatch(notes, /^- button: Action /m);
     const inherited = await run("node", ["--input-type=module", "-e", 'import "reports"'], react);
     assert.equal(inherited.trim(), release + " " + release);
   };
@@ -121,8 +122,10 @@ async function sampleRelease(
       read(catalogue),
     ) as import("../scripts/catalogue-metadata.ts").CatalogueMetadata;
     data.inkframe = release;
-    if (release === before)
-      data.components.find(({ name }) => name === "button")!.deprecations = [sampleNotice];
+    if (release === before) {
+      const button = data.components.find(({ name }) => name === "button")!;
+      button.deprecations = sampleDeprecations(button);
+    }
     writeFileSync(catalogue, JSON.stringify(data));
     if (part === "html") {
       writeFileSync(join(root, "VERSION"), release + "\n");
