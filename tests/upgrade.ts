@@ -168,5 +168,22 @@ async function install(app: string, release: string, run: Run) {
   '@ezolu/inkframe-react@${release}': file:../${release}/react.tar.gz
 `,
   );
-  await run("pnpm", ["install", "--offline", "--no-frozen-lockfile"], app);
+  // pnpm's supply-chain checks can need registry metadata even for locked
+  // packages. Resolve the local overrides first, then freeze the install.
+  const lock = join(app, "pnpm-lock.yaml");
+  const expected = registryPackages(read(lock));
+  await run(
+    "pnpm",
+    ["install", "--lockfile-only", "--prefer-offline", "--no-frozen-lockfile"],
+    app,
+  );
+  assert.deepEqual(registryPackages(read(lock)), expected, "Only local packages may change");
+  await run("pnpm", ["install", "--prefer-offline", "--frozen-lockfile"], app);
+}
+
+/** Compare the clean app's package versions and integrity hashes, excluding local files. */
+function registryPackages(lock: string) {
+  const entries = lock.match(/^  .+:\n    resolution: .+$/gm);
+  assert.ok(entries?.length, "Missing package resolutions in the clean app lockfile");
+  return entries.filter((entry) => !entry.includes("@file:"));
 }
