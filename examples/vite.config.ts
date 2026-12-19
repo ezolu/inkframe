@@ -2,9 +2,13 @@ import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig, type Plugin } from "vite";
+import { appPages } from "./pages.ts";
 
-/** Puts InkFrame's small script in each page, so that a saved Light or Dark is there at once. */
-function appearanceHead(): Plugin {
+/**
+ * Puts InkFrame's small script in each page, so that a saved Light or Dark is there
+ * at once. The catalogue's pages take it from here too.
+ */
+export function appearanceHead(): Plugin {
   const file = createRequire(import.meta.url).resolve("@ezolu/inkframe/appearance-head.js");
   return {
     name: "appearance-head",
@@ -24,9 +28,7 @@ export default defineConfig({
     outDir: "../dist/react",
     emptyOutDir: true,
     rolldownOptions: {
-      input: ["index", "sign-in", "recover", "welcome", "members", "component"].map(
-        (page) => `./${page}.html`,
-      ),
+      input: [...appPages, "component"].map((page) => `./${page}.html`),
     },
   },
 });

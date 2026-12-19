@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { appPages } from "../../examples/pages.ts";
 import type { Page } from "@playwright/test";
 import type { Language } from "../../examples/component-record.ts";
 import { violations } from "../checks/wcag.ts";
@@ -14,61 +14,8 @@ import {
   type Version,
   versions,
 } from "../support/example.ts";
+import { button, inLanguage, noticed, open, tabTo, textbox, type } from "../support/journey.ts";
 import { pixelsThatDiffer } from "../support/pixels.ts";
-import { press } from "../support/steps.ts";
-
-const words = JSON.parse(
-  readFileSync(new URL("../../examples/app/words.json", import.meta.url), "utf8"),
-) as Record<string, Record<"ar" | "ur", string>>;
-const names = { en: "English", ar: "العربية", ur: "اردو" };
-
-/** One of the app's texts, as it is in a language. */
-const inLanguage = (language: Language) => (text: string) =>
-  language === "en" ? text : words[text]![language];
-
-async function open(page: Page, version: Version, file: string, language: Language = "en") {
-  await page.goto(`/${version}/${file}.html`);
-  // Both versions keep the choice in the same place, so the second one opens in it.
-  if ((await page.locator("html").getAttribute("lang")) !== language) {
-    await page.getByRole("combobox").selectOption(names[language]);
-  }
-  await settled(page);
-}
-
-const textbox = (page: Page, name: string) => page.getByRole("textbox", { name, exact: true });
-const button = (page: Page, name: string) => page.getByRole("button", { name, exact: true });
-
-/** Presses Tab until the keyboard is on something, as a person without a mouse does. */
-async function tabTo(page: Page, role: "button" | "checkbox" | "link" | "textbox", name: string) {
-  const wanted = page.getByRole(role, { name, exact: true });
-  for (let stop = 0; stop < 12; stop++) {
-    await press(page, "Tab");
-    if (await wanted.evaluate((element) => element === document.activeElement)) return;
-  }
-  throw new Error(`Tab does not come to the ${role} ${name}`);
-}
-
-/** Replaces what is in the field that has the focus. */
-async function type(page: Page, text: string) {
-  await page.keyboard.press("ControlOrMeta+a");
-  await page.keyboard.type(text);
-}
-
-/** What a person knows at one moment: where they are, what a screen reader can tell, and the focus. */
-async function noticed(page: Page) {
-  await settled(page);
-  const focused = page.locator(":focus");
-  return {
-    page: new URL(page.url()).pathname.split("/").at(-1),
-    title: await page.title(),
-    language: await page.evaluate(() => {
-      const { lang, dir } = document.documentElement;
-      return `${lang} ${dir}`;
-    }),
-    tree: await page.locator("body").ariaSnapshot(),
-    focus: (await focused.count()) > 0 ? await focused.ariaSnapshot() : "nothing",
-  };
-}
 
 /** Signs in with the keyboard alone, by way of each mistake, and says what there was to notice. */
 async function signIn(page: Page, version: Version, language: Language) {
@@ -114,9 +61,9 @@ async function signIn(page: Page, version: Version, language: Language) {
   await page.keyboard.press("Space");
   await tabTo(page, "button", t("Continue"));
   await page.keyboard.press("Enter");
-  await page.waitForURL(/index\.html\?remind=watering&remind=sowing$/);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText(t("Your settings"));
-  await expect(textbox(page, t("Full name"))).toHaveValue("Ines Okafor");
+  await page.waitForURL(/beds\.html\?remind=watering&remind=sowing$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(t("Beds"));
+  await expect(page.getByRole("heading", { level: 2 })).toHaveText(t("No beds yet"));
   seen.push(await noticed(page));
   return seen;
 }
@@ -170,7 +117,7 @@ for (const language of languages) {
     expect(html.map((each) => each.language)).toEqual(Array(5).fill(`${language} ${direction}`));
     const t = inLanguage(language);
     expect(html.map(({ title }) => title)).toEqual(
-      ["Sign in", "Sign in", "Sign in", "Welcome to the garden", "Your settings"].map(t),
+      ["Sign in", "Sign in", "Sign in", "Welcome to the garden", "Beds"].map(t),
     );
   });
 
@@ -220,7 +167,8 @@ for (const version of versions) {
     await expect(language).toHaveValue("ar");
     await page.getByRole("radio", { name: "داكن", exact: true }).check();
 
-    for (const file of ["recover", "welcome", "index", "sign-in"]) {
+    // Each page in turn, and back to the first.
+    for (const file of [...appPages.filter((page) => page !== "sign-in"), "sign-in"]) {
       await page.goto(`/${version}/${file}.html`);
       await settled(page);
       await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
@@ -232,7 +180,7 @@ for (const version of versions) {
   });
 }
 
-/** Each screen of the two journeys, and how to come to it. */
+/** Each screen of the app, and how to come to it. */
 const screens: [
   name: string,
   file: string,
@@ -258,6 +206,24 @@ const screens: [
     },
   ],
   ["welcome", "welcome"],
+  ["beds, none yet", "beds"],
+  [
+    "members",
+    "members",
+    async (page) => {
+      await expect(page.locator("tbody tr:visible")).toHaveCount(5);
+    },
+  ],
+  [
+    "members, inviting",
+    "members",
+    async (page, t) => {
+      await expect(page.locator("tbody tr:visible")).toHaveCount(5);
+      await button(page, t("Invite a member")).click();
+      await expect(page.getByRole("dialog", { name: t("Invite a member") })).toBeVisible();
+    },
+  ],
+  ["plan and billing", "plan"],
   ["settings", "index"],
 ];
 

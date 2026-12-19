@@ -1,0 +1,145 @@
+@import "@ezolu/inkframe/inkframe.css";
+@import "@ezolu/inkframe/base.css";
+
+/* What only a screen reader needs, such as a table's caption beside its heading. */
+.catalogue-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.catalogue-example {
+  padding-block-start: var(--ink-space-4);
+  border-block-start: var(--ink-border-fine) solid var(--ink-color-border);
+}
+
+/* The example in its own window, which stays as wide as the page has room for. */
+.catalogue-preview {
+  display: block;
+  inline-size: 100%;
+  border: var(--ink-border-fine) solid var(--ink-color-border);
+  border-radius: var(--ink-radius-card);
+  background: var(--ink-color-background);
+}
+
+.catalogue-edit > summary {
+  cursor: pointer;
+  min-block-size: 44px;
+  display: flex;
+  align-items: center;
+  color: var(--ink-color-link);
+}
+
+.catalogue-editor {
+  font-family: var(--ink-font-code);
+  white-space: pre;
+}
+
+.catalogue-lines {
+  display: grid;
+  gap: var(--ink-space-2);
+  margin: 0;
+  padding-inline-start: var(--ink-space-6);
+}
+
+.catalogue-groups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ink-space-2) var(--ink-space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.catalogue-groups a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+}
+
+.catalogue-swatch {
+  display: inline-block;
+  inline-size: 1em;
+  block-size: 1em;
+  margin-inline-end: var(--ink-space-2);
+  vertical-align: middle;
+  border: var(--ink-border-fine) solid var(--ink-color-border);
+  border-radius: var(--ink-radius-input);
+}
+
+.catalogue-groups a[aria-current="page"] {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* A long example scrolls in its own place, which the keyboard reaches too. */
+.catalogue-example .ink-code-block pre {
+  max-block-size: 24rem;
+  overflow: auto;
+}
+
+/* The settings of a page's previews, side by side where there is room. */
+.catalogue-settings {
+  padding: var(--ink-space-4);
+  border: var(--ink-border-fine) solid var(--ink-color-border);
+  border-radius: var(--ink-radius-card);
+}
+
+.catalogue-setting-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ink-space-4) var(--ink-space-6);
+}
+
+/* A preview wider than the page, which scrolls sideways in its place. */
+.catalogue-frame {
+  max-inline-size: 100%;
+  overflow-x: auto;
+}
+
+.catalogue-frame > .catalogue-preview {
+  max-inline-size: none;
+}
+
+/* The theme builder: its choices beside the screens that wear them, side by side when there is room. */
+.catalogue-theme {
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+}
+
+@media (min-width: 1100px) {
+  .catalogue-theme {
+    grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
+  }
+}
+
+.catalogue-grow {
+  flex: 1;
+}
+
+/* As tall as a control of a field, and hit within 44px. */
+.catalogue-colour {
+  inline-size: 44px;
+  block-size: 44px;
+  padding: 0;
+  border: var(--ink-border-fine) solid var(--ink-color-border);
+  border-radius: var(--ink-radius-input);
+  background: var(--ink-color-background);
+}
+
+.catalogue-theme-frames {
+  display: grid;
+  gap: var(--ink-space-4);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+}
+
+.catalogue-theme-frames iframe {
+  block-size: 1000px;
+}
+
+.catalogue-theme-frames iframe[data-screen="entry"] {
+  block-size: 460px;
+}

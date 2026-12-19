@@ -18,18 +18,19 @@ pnpm install
 make check
 ```
 
-`make check` is what CI runs. `make check-fast` takes about a second and covers formatting, lint, types and the repo's own rules. `make e2e` runs the browser checks in Chromium, Firefox and WebKit, and `make screenshots` compares what each component looks like. `make examples` serves the example apps: sign in at http://127.0.0.1:4173/html/sign-in.html or http://127.0.0.1:4173/react/sign-in.html. `make` lists every command.
+`make check` is what CI runs. `make check-fast` takes about a second and covers formatting, lint, types and the repo's own rules. `make e2e` runs the browser checks in Chromium, Firefox and WebKit, and `make screenshots` compares what each component looks like. `make examples` serves the example apps, a made-up product whose journeys every version has to pass: sign in at http://127.0.0.1:4173/html/sign-in.html or http://127.0.0.1:4173/react/sign-in.html. `make catalogue` serves the component catalogue at http://127.0.0.1:4174/, on your computer alone: every component with its examples to try and to copy, the design tokens, and a theme builder that tries an app's name, logo, accent and fonts and downloads its `theme.json` and `theme.css`. `make` lists every command.
 
 ## Try a private version
 
 A private version is a folder that someone hands you. It holds:
 
-| File                                 | For                                                                   |
-| ------------------------------------ | --------------------------------------------------------------------- |
-| `ezolu-inkframe-<version>.tgz`       | Apps that install packages: styles, tokens, scripts                   |
-| `ezolu-inkframe-react-<version>.tgz` | React apps, beside the first                                          |
-| `inkframe-html-<version>.tar.gz`     | Apps without Node.js: the same styles and scripts, ready to be served |
-| `RELEASE-NOTES.md`                   | What changed                                                          |
+| File                                  | For                                                                   |
+| ------------------------------------- | --------------------------------------------------------------------- |
+| `ezolu-inkframe-<version>.tgz`        | Apps that install packages: styles, tokens, scripts                   |
+| `ezolu-inkframe-react-<version>.tgz`  | React apps, beside the first                                          |
+| `inkframe-html-<version>.tar.gz`      | Apps without Node.js: the same styles and scripts, ready to be served |
+| `inkframe-catalogue-<version>.tar.gz` | The catalogue of this version, to serve on your computer              |
+| `RELEASE-NOTES.md`                    | What changed                                                          |
 
 Nobody else can install an app that depends on a file on your computer. So keep the version out of your app's repo: its files, its path, and what a package manager writes about it in `package.json` and the lockfile.
 
@@ -66,6 +67,8 @@ Before you commit in either case, this should print nothing:
 git diff --cached | grep -nE '^\+.*(file:|link:|ezolu-inkframe.*\.tgz)'
 ```
 
+Each part holds `catalogue.json`, which describes every component and design token of that version, for a tool or a coding agent to read from what your app installed: `node_modules/@ezolu/inkframe/catalogue.json`, or `public/inkframe/catalogue.json`. `docs/catalogue-metadata.md` describes it.
+
 `packages/core/README.md` and `packages/react/README.md` say how to use each one.
 
 ## What is where
@@ -76,9 +79,9 @@ git diff --cached | grep -nE '^\+.*(file:|link:|ezolu-inkframe.*\.tgz)'
 | `packages/core`   | `@ezolu/inkframe`: styles, fonts, icons and optional scripts for HTML | Started |
 | `packages/react`  | `@ezolu/inkframe-react`: typed React components                       | Started |
 | `packages/icons`  | The icons, for React and as SVG                                       | Working |
-| `examples`        | Each component, and an app to sign in to, in HTML and in React        | Started |
+| `examples`        | Each component, and a whole made-up product, in HTML and in React     | Working |
 | `starters`        | Two apps to copy                                                      | Empty   |
-| `apps/docs`       | The component catalogue                                               | Empty   |
+| `apps/docs`       | The component catalogue, a private preview that runs on your computer | Started |
 | `tests`           | Browser checks of the whole library                                   | Started |
 | `scripts`         | The repo's own checks, and what packages a version                    | Working |
 | `docs/adr`        | The decisions, and why                                                | Started |

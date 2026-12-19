@@ -114,6 +114,16 @@ export default {
       means: "A choice has to be made before something is deleted",
       do: [{ click: remove }],
     },
+    {
+      name: "focus",
+      means: "The keyboard is on the button that opens it",
+      do: [{ press: "Tab" }],
+    },
+    {
+      name: "hover",
+      means: "The pointer is over the button that opens it",
+      do: [{ hover: { role: "button", name: "Rename bed" } }],
+    },
   ],
   keyboard: [
     {

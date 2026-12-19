@@ -1,0 +1,20 @@
+@import "@ezolu/inkframe/inkframe.css";
+@import "@ezolu/inkframe/base.css";
+
+/* In the layer of base.css, as the example apps have it. */
+@layer base {
+  body {
+    margin: 0;
+    padding: 24px;
+  }
+}
+
+.catalogue-preview-problem {
+  font-family: var(--ink-font-code);
+  white-space: pre-wrap;
+}
+
+/* A screen of the theme builder: a whole page, or one card on the page's own ground. */
+.catalogue-entry {
+  max-inline-size: 26rem;
+}

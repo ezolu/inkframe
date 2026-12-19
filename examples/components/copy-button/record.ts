@@ -36,7 +36,12 @@ export default {
   states: [
     { name: "rest", means: "A key, and the button that copies it" },
     { name: "focus", means: "The keyboard is on the button", do: [{ focus: copy }] },
-    { name: "copied", means: "It has just copied, and shows a tick", do: [{ click: copy }] },
+    {
+      name: "copied",
+      kind: "success",
+      means: "It has just copied, and shows a tick",
+      do: [{ click: copy }],
+    },
   ],
   keyboard: [
     {

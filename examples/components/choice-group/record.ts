@@ -106,10 +106,12 @@ export default {
     },
     {
       name: "sent-too-early",
+      kind: "error",
       example: "form",
       means: "The group says that one has to be picked, and the first has the focus",
       do: [{ focus: submit }, { press: "Enter" }],
     },
+    { name: "focus", means: "The keyboard is on the chosen one", do: [{ press: "Tab" }] },
   ],
   keyboard: [
     { keys: "Tab", does: "Moves to the radio that is picked", then: { focus: door } },

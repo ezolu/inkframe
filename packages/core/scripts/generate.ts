@@ -4,7 +4,9 @@
 import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { iconSvg, licence, readIcons } from "@ezolu/inkframe-icons";
 import { rule } from "../../tokens/src/appearance-css.ts";
+import { catalogueMetadata, metadataFile } from "../../../scripts/catalogue-metadata.ts";
 import { componentsWith } from "../../../scripts/component-folders.ts";
+import { readRecords } from "../../../scripts/component-records.ts";
 import { copyFonts, fontsCss } from "./fonts.ts";
 import { inkSurfaces, onInk } from "../src/on-ink.ts";
 import { inLayer } from "./layers.ts";
@@ -49,3 +51,16 @@ rmSync(icons, { recursive: true, force: true });
 mkdirSync(icons);
 for (const icon of readIcons()) writeFileSync(new URL(`${icon.name}.svg`, icons), iconSvg(icon));
 writeFileSync(new URL("LICENSE", icons), licence);
+
+// The catalogue's metadata, which a tool can read from the release an app installed.
+const { tokens: values } = (await import(new URL("tokens.ts", out).href)) as {
+  tokens: Parameters<typeof catalogueMetadata>[2];
+};
+const { version } = JSON.parse(read(new URL("../package.json", import.meta.url))) as {
+  version: string;
+};
+const records = await readRecords(new URL("../../../", import.meta.url));
+writeFileSync(
+  new URL(metadataFile, out),
+  `${JSON.stringify(catalogueMetadata(version, records, values), null, 2)}\n`,
+);

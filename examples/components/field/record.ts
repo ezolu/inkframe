@@ -73,6 +73,7 @@ export default {
     },
     {
       name: "sent-too-early",
+      kind: "error",
       example: "form",
       means: "Each field says what is wrong, and the first of them has the focus",
       do: [{ focus: textbox("Full name") }, { press: "Enter" }],
@@ -82,6 +83,7 @@ export default {
       example: "left-to-right",
       means: "The value runs from left to right, whichever way the page reads",
     },
+    { name: "focus", means: "The keyboard is in the field", do: [{ press: "Tab" }] },
   ],
   keyboard: [
     { keys: "Tab", does: "Moves to the control", then: { focus: shop } },

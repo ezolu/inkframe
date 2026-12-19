@@ -34,6 +34,10 @@ _Avoid_: mixed, tri-state
 The machine-readable description of one component: its properties, states, keyboard behaviour, guidance and both examples.
 _Avoid_: manifest, metadata file
 
+**Kind of state**
+One of the states a reader looks for in every component: default, hover, active, focus, disabled, loading, selected, empty, error or success. A record's state has one when its name, or its name's last word, says it, or its `kind` does (`docs/adr/0012-a-states-kind-is-read-from-its-name.md`).
+_Avoid_: state type, state category
+
 **Component standard**
 What every component must have and pass before it can merge, in `CONTRIBUTING.md`.
 _Avoid_: definition of done, checklist
@@ -151,8 +155,20 @@ A version packaged to be handed to people who try it, and published nowhere.
 _Avoid_: snapshot, beta, pre-release
 
 **Catalogue**
-The site that shows every component with its examples.
+The site that shows every component with its examples, as one release has them. A site of several releases has the catalogue of each.
 _Avoid_: storybook, docs site
+
+**Catalogue metadata**
+The file `catalogue.json` that every part of a release carries: the component records and design tokens of that release, for tools to read offline.
+_Avoid_: manifest, schema
+
+**Stable release**
+A version with three numbers and nothing after them, such as 0.4.0. The catalogue offers only these, and opens the latest.
+_Avoid_: final, GA
+
+**Theme builder**
+The catalogue's page where a designer tries a theme on an app's screens and downloads its `theme.json` and `theme.css`.
+_Avoid_: theme editor, theme generator
 
 **Starter**
 A small app to copy and own. Later versions of InkFrame never change the copy.

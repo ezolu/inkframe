@@ -51,6 +51,7 @@ export default {
     { name: "focus", means: "The keyboard is on the code, to scroll it", do: [{ focus: block }] },
     {
       name: "copied",
+      kind: "success",
       means: "It has just copied, and shows a tick",
       do: [{ click: copy }],
     },

@@ -11,3 +11,8 @@
     padding: 24px;
   }
 }
+
+/* A form is easiest to fill in when it is not much wider than its longest answer. */
+.app-narrow {
+  max-width: 480px;
+}

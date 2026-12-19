@@ -1,8 +1,10 @@
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { spawn } from "node:child_process";
+import { mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { get } from "node:http";
 import type { AddressInfo } from "node:net";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { expect, onTestFinished, test } from "vite-plus/test";
 import { siteServer } from "./serve.ts";
 
@@ -49,4 +51,39 @@ test("a folder is never sent on to another site", async () => {
   );
 
   expect(location).toBe("/html/");
+});
+
+test("another folder is served under its own name, beside the site", async () => {
+  const site = mkdtempSync(join(tmpdir(), "site-"));
+  const catalogue = mkdtempSync(join(tmpdir(), "catalogue-"));
+  writeFileSync(join(catalogue, "index.html"), "<h1>Catalogue</h1>");
+  const server = siteServer(site, { catalogue });
+  onTestFinished(() => {
+    server.close();
+    rmSync(site, { recursive: true });
+    rmSync(catalogue, { recursive: true });
+  });
+  await new Promise<void>((listening) => server.listen(0, "127.0.0.1", listening));
+  const at = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
+
+  expect(await (await fetch(`${at}/catalogue/?component=button`)).text()).toBe(
+    "<h1>Catalogue</h1>",
+  );
+  expect((await fetch(`${at}/catalogue/../catalogue/index.html`)).status).toBe(200);
+  expect((await fetch(`${at}/catalogue/none.html`)).status).toBe(404);
+});
+
+test("the sample releases that make examples serves are taken away when it stops", async () => {
+  // Its own folder for what it puts aside, which is empty again once it has gone.
+  const aside = mkdtempSync(join(tmpdir(), "serve-"));
+  onTestFinished(() => rmSync(aside, { recursive: true, force: true }));
+  const serving = spawn(process.execPath, [fileURLToPath(new URL("serve.ts", import.meta.url))], {
+    env: { ...process.env, PORT: "0", TMPDIR: aside },
+    stdio: ["ignore", "pipe", "inherit"],
+  });
+  await new Promise<void>((listening) => serving.stdout.once("data", () => listening()));
+  const stopped = new Promise((done) => serving.once("exit", done));
+  serving.kill("SIGTERM");
+  await stopped;
+  expect(readdirSync(aside)).toEqual([]);
 });

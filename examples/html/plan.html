@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Plan and billing</title>
+    <!-- From inkframe-html-<version>.tar.gz, unpacked beside this file. -->
+    <script src="inkframe/appearance-head.js"></script>
+    <link rel="stylesheet" href="inkframe/inkframe.css" />
+    <link rel="stylesheet" href="inkframe/base.css" />
+    <!-- Made once from theme/theme.json, with inkframe/theme-cli.js, or without Node.js
+         by downloading it from the theme builder of the catalogue. -->
+    <link rel="stylesheet" href="theme/theme.css" />
+    <link rel="stylesheet" href="app.css" />
+    <script type="module" blocking="render" src="language.js"></script>
+  </head>
+  <body>
+    <!-- The same on every page after signing in. -->
+    <div class="ink-simple-layout">
+      <a class="ink-simple-layout-skip" href="#content">Skip to content</a>
+      <header class="ink-top-navigation">
+        <a class="ink-app-name" href="beds.html"><span class="ink-app-name-logo"></span></a>
+        <nav aria-label="Main">
+          <ul role="list">
+            <li><a class="ink-top-navigation-link" href="beds.html">Beds</a></li>
+            <li><a class="ink-top-navigation-link" href="members.html">Members</a></li>
+            <li>
+              <a class="ink-top-navigation-link" href="plan.html" aria-current="page"
+                >Plan and billing</a
+              >
+            </li>
+            <li><a class="ink-top-navigation-link" href="index.html">Settings</a></li>
+          </ul>
+        </nav>
+      </header>
+      <main id="content" tabindex="-1" class="ink-simple-layout-content">
+        <div class="ink-stack" data-gap="6">
+          <h1 class="ink-heading">Plan and billing</h1>
+          <div class="ink-grid">
+            <div class="ink-card ink-stat-card">
+              <p class="ink-stat-card-label">Plan</p>
+              <p class="ink-stat-card-value"><bdi>Allotment</bdi></p>
+              <p class="ink-stat-card-detail">Up to 40 members</p>
+            </div>
+            <div class="ink-card ink-stat-card">
+              <p class="ink-stat-card-label">Next payment</p>
+              <p class="ink-stat-card-value"><bdi dir="ltr">£6.40</bdi></p>
+              <p class="ink-stat-card-detail"><bdi dir="ltr">2027-01-14</bdi></p>
+            </div>
+          </div>
+          <p class="ink-text" data-tone="muted">
+            This is an example: no card is asked for and nothing is charged.
+          </p>
+          <h2 class="ink-heading" data-size="section">Invoices</h2>
+          <div class="ink-table-scroll" role="region" tabindex="0" aria-label="Invoices">
+            <table class="ink-table">
+              <thead>
+                <tr>
+                  <th scope="col">Date</th>
+                  <th scope="col" data-numeric>Amount</th>
+                  <th scope="col">Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><bdi dir="ltr">2026-12-14</bdi></td>
+                  <td data-numeric><bdi dir="ltr">£6.40</bdi></td>
+                  <td><span class="ink-badge" data-status="success">Paid</span></td>
+                </tr>
+                <tr>
+                  <td><bdi dir="ltr">2026-11-14</bdi></td>
+                  <td data-numeric><bdi dir="ltr">£6.40</bdi></td>
+                  <td><span class="ink-badge" data-status="success">Paid</span></td>
+                </tr>
+                <tr>
+                  <td><bdi dir="ltr">2026-10-14</bdi></td>
+                  <td data-numeric><bdi dir="ltr">£6.40</bdi></td>
+                  <td><span class="ink-badge" data-status="success">Paid</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+    <section class="ink-toaster" aria-label="Notifications"></section>
+  </body>
+</html>

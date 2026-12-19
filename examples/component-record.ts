@@ -72,8 +72,48 @@ export interface State extends Where {
   /** In kebab-case. It names the screenshots. */
   name: string;
   means: string;
+  /**
+   * Which of the kinds that every component is looked at in it is. Left out, its
+   * name says it, or its name's last word: "rest" is default, "invalid" is error,
+   * "no-results" is empty. Give it when the name says another kind or none.
+   */
+  kind?: StateKind;
   /** How to bring it about. Left out when the example shows it from the start. */
   do?: Step[];
+}
+
+/** The kinds of state a reader looks for, in the order the catalogue shows them. */
+export const stateKinds = [
+  "default",
+  "hover",
+  "active",
+  "focus",
+  "disabled",
+  "loading",
+  "selected",
+  "empty",
+  "error",
+  "success",
+] as const;
+export type StateKind = (typeof stateKinds)[number];
+
+/** What the records call some kinds, in the words of their components. */
+const otherWords: Record<string, StateKind> = {
+  rest: "default",
+  invalid: "error",
+  "no-results": "empty",
+};
+
+function kindNamed(word: string): StateKind | undefined {
+  return otherWords[word] ?? stateKinds.find((kind) => kind === word);
+}
+
+/**
+ * A state's kind: the one it gives, or the one its name or its name's last word
+ * says (docs/adr/0012-a-states-kind-is-read-from-its-name.md). None for the rest.
+ */
+export function kindOf(state: State): StateKind | undefined {
+  return state.kind ?? kindNamed(state.name) ?? kindNamed(state.name.split("-").at(-1)!);
 }
 
 interface Behaviour extends Where {

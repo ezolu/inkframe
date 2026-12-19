@@ -70,6 +70,17 @@ export default {
   states: [
     { name: "rest", means: "Both halves ready" },
     { name: "open", means: "The menu open under it", do: [{ click: more }] },
+    { name: "focus", means: "The keyboard is on its usual action", do: [{ press: "Tab" }] },
+    {
+      name: "hover",
+      means: "The pointer is over the half that opens the menu",
+      do: [{ hover: { role: "button", name: "More ways to save" } }],
+    },
+    {
+      name: "active",
+      means: "The half that opens the menu is being pressed",
+      do: [{ hold: { role: "button", name: "More ways to save" } }],
+    },
   ],
   keyboard: [
     { keys: "Tab", does: "Moves to the main half", then: { focus: save, tree: closed } },

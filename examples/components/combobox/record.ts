@@ -125,6 +125,12 @@ export default {
       means: "The options could not be had",
       do: [{ fill: { role: "combobox", name: "Supplier" }, with: "a" }],
     },
+    { name: "focus", means: "The keyboard is in the input", do: [{ press: "Tab" }] },
+    {
+      name: "hover",
+      means: "The pointer is over the input",
+      do: [{ hover: { role: "combobox", name: "Herb" } }],
+    },
   ],
   keyboard: [
     {

@@ -2,6 +2,25 @@
 
 What each version of InkFrame changes for an app, newest first. `make release-private` takes a version's release notes from here.
 
+## 0.4.0
+
+Not released yet.
+
+What is new:
+
+- A catalogue of every component, to run on your own computer with `make catalogue`. Each component has a page made from its record: its examples in HTML and in React, in a preview to edit, with the text to copy, exactly as the checks run it; its properties, events, CSS variables, states and keyboard; and how to use it well. The design tokens have pages with their values in Light and in Dark. It says that it is a private preview, and nothing publishes it.
+- The catalogue's previews can be looked at on a screen 320px, 390px, 768px or 1280px wide, in English, Arabic or Urdu, left to right or right to left, in Light or Dark, with usual or long text, and in HTML or React. A preview is a window of that width, so it has the layout of a phone or a desk as wide. The settings change the previews alone, and are kept in the page's address, so that a link shows the same.
+- A component's page shows each of its states in a preview, brought about by the record's steps, under the kinds of state that it has: default, hover, active, focus, disabled, loading, selected, empty, error and success. A state in a record may say its `kind` when its name does not.
+- Every part of a version carries `catalogue.json`, which describes each of its components (properties, events, states, keyboard, guidance and the tested examples) and each design token, with the kind of each state written in, in a format that `docs/catalogue-metadata.md` describes: `@ezolu/inkframe/catalogue.json`, `@ezolu/inkframe-react/catalogue.json` and `inkframe/catalogue.json` of the archive for apps without Node.js. A tool or a coding agent can read the version that an app installed, offline.
+- A version has a fourth part, `inkframe-catalogue-<version>.tar.gz`: the catalogue of that version. A site of several has a menu to choose the release that an app uses, opens the latest stable one, and says when a component is not in the release chosen. Packaging a version fails if its catalogue, its metadata and its packages differ in version.
+- The example apps are a whole made-up product: signing in, getting a way back in, a first question, a first screen with nothing in it yet, a table of members that can be searched, filtered to none and cleared, a dialog to invite a member, a plan and billing page and settings that save. A navigation at the top leads to each page after signing in. All of it is made up: no card is asked for, and nothing is charged or sent.
+- One journey goes through all of it, from signing in to changing a setting, in HTML and in React, in Chromium, Firefox and WebKit, in Light and Dark, in English, Arabic and Urdu, on a phone and at a desk. Both versions must tell a person the same at each step. These journeys are what every version of the library has to pass.
+- Budgets for what a page of the example apps brings of CSS, JavaScript and fonts, measured with Brotli and checked by the journeys (`tests/budgets.ts`).
+- A theme builder in the catalogue (`?theme`). Try an app's name, logos, accent and fonts on screens of a made-up app, in Light and Dark side by side. A pair of colours without enough contrast is named, with its ratio and the ratio it needs, and the nearest clear accent is offered. Download `theme.json` and `theme.css`, the same files `inkframe-theme` reads and makes, or load a `theme.json` to change it. A logo is read into the page: nothing chosen there leaves the browser.
+- The app's name in a top navigation with nothing at its end is now hit within 44px on a phone, above the sections as well.
+- Records of the controls that had none have states for the focus, and for the pointer over their button: combobox, command palette, date picker, dialog, field, choice group, filter pill, menu, popover, split button, tooltip and the sign-in layout. A record of a control that answers more keys than Tab, or a click, needs a state of the focus kind, or `make check` says so. The filter pill's `active` state, which filters, is of the selected kind. Their new screenshots await design approval.
+- The command palette's shortcut, beside the name of the button that opens it, is clear in Dark under the pointer too: it takes the button's colour there.
+
 ## 0.3.0
 
 Not released yet.

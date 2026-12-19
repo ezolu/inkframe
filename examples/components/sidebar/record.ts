@@ -72,6 +72,7 @@ export default {
     },
     {
       name: "focus-action",
+      kind: "focus",
       means: "The keyboard is on a button",
       do: [{ focus: settings }, { press: "Tab" }],
     },

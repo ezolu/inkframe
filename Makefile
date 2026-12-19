@@ -15,7 +15,7 @@ export ENGINE SHARD WORKERS CONTAINER PORT
 SITE := $(if $(BUILT),,test-packed)
 
 .DEFAULT_GOAL := help
-.PHONY: help check-fast check fix generate build test test-pkg test-packed clean-app-lock examples e2e e2e-spec screenshots screenshots-update release-private
+.PHONY: help check-fast check fix generate build test test-pkg test-packed clean-app-lock examples catalogue e2e e2e-spec screenshots screenshots-update release-private
 
 help: ## List the commands
 	@sed -n 's/^\([a-z0-9-]*\):.*## \(.*\)/\1|\2/p' $(MAKEFILE_LIST) | awk -F'|' '{ printf "make %-20s %s\n", $$1, $$2 }'
@@ -42,9 +42,10 @@ build: generate ## Run every package's build script
 test: generate ## Run every unit test
 	@$(VP) test run
 
-test-pkg: generate ## Run one package's unit tests: make test-pkg PKG=react
+test-pkg: generate ## Run one package's unit tests: make test-pkg PKG=react, or PKG=docs for apps/docs
 	@test -n "$(PKG)" || { echo "Name a package: make test-pkg PKG=react"; exit 1; }
-	@$(VP) test run packages/$(PKG)/
+	@test -n "$(wildcard packages/$(PKG)/ apps/$(PKG)/)" || { echo "No package $(PKG)"; exit 1; }
+	@$(VP) test run $(wildcard packages/$(PKG)/ apps/$(PKG)/)
 
 test-packed: build ## Install the packed packages into clean apps, and build those
 	@$(TESTS) packed
@@ -54,6 +55,10 @@ clean-app-lock: build ## Write the lockfile of the clean React app again, after 
 
 examples: $(SITE) ## Serve the example apps on this computer: make examples PORT=4173
 	@$(TESTS) serve
+
+catalogue: generate ## Build the component catalogue and serve it on this computer alone: make catalogue PORT=4174
+	@pnpm --silent --dir apps/docs run build --logLevel warn
+	@pnpm --silent --dir apps/docs run serve --port $(or $(PORT),4174)
 
 e2e: $(SITE) ## Every browser check, in Docker: make e2e ENGINE=webkit SHARD=1/3
 	@$(TESTS) e2e

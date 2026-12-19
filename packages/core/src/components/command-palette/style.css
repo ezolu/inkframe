@@ -20,6 +20,12 @@
   font-size: 0.75em;
 }
 
+/* Under the pointer the button's ground is darker in Dark, and muted text no longer clear on it. */
+.ink-button:hover > .ink-command-palette-shortcut,
+.ink-button:active > .ink-command-palette-shortcut {
+  color: inherit;
+}
+
 /* Its search field, as high as a finger needs on any screen. */
 .ink-command-palette .ink-input {
   block-size: var(--ink-size-touch);

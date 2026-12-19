@@ -23,7 +23,7 @@ Code, fonts or icons made by someone else keep their own licence and notice. Nam
 
 A component can merge when all of this is true. Copy the button's folders to start.
 
-**It is described.** `examples/components/<name>/record.ts` holds its properties, events, states, keyboard behaviour, accessibility guidance, recommended uses and common mistakes. `examples/component-record.ts` says what each field is for. The record has an HTML and a React example, `example.html` and `example.tsx`, and one more pair for each state that needs other markup, such as `disabled.html` and `disabled.tsx`. Each text of the examples is there in Arabic and Urdu, and at least one has a long form.
+**It is described.** `examples/components/<name>/record.ts` holds its properties, events, states, keyboard behaviour, accessibility guidance, recommended uses and common mistakes. `examples/component-record.ts` says what each field is for. The record has an HTML and a React example, `example.html` and `example.tsx`, and one more pair for each state that needs other markup, such as `disabled.html` and `disabled.tsx`. A component that answers more keys than Tab, or a click, has a state of the focus kind among them, and one for the pointer over it where its own styles change there. Each text of the examples is there in Arabic and Urdu, and at least one has a long form.
 
 **It passes every check, in HTML and in React, in Chromium, Firefox and WebKit.** Nothing has to be added for the checks to find it. Forced colours are tried in Chromium and Firefox alone, since Safari has none. Whether it is clear and shows its focus is also tried in the accents of two apps:
 
@@ -64,7 +64,7 @@ Whoever merges the last change of a version cuts it. From an up-to-date `main`, 
 4. Run `make check`, commit all of it and merge it.
 5. On `main`, run `make release-private`. It needs Docker.
 
-The command makes the packages, the archive for apps without Node.js and the release notes. It fails if their versions differ, or if any of them holds a path from your computer, a credential or a dependency that others cannot install. It then installs them in clean HTML and React apps and runs every browser check on those. What passed is in `dist/releases/<version>/`, which git ignores.
+The command makes the packages, the archive for apps without Node.js, the catalogue and the release notes. It fails if their versions differ, if the catalogue's metadata in them differs, or if any of them holds a path from your computer, a credential or a dependency that others cannot install. It then installs them in clean HTML and React apps and runs every browser check on those. What passed is in `dist/releases/<version>/`, which git ignores.
 
 The command cannot know the private terms of the organisation you work for, such as the names of its customers or of work it has not announced. Before anyone gets the version, unpack its archives somewhere outside the repo and search everything in them for those terms, with a list that you keep outside the repo too. If one is found, take it out of the source and make the version again.
 

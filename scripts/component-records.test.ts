@@ -122,6 +122,26 @@ test.each<[string, Record<string, string>, string]>([
     { "examples/components/button/record.ts": source({ ...record, mistakes: [] }) },
     "button: mistakes is empty",
   ],
+  [
+    "a control used by more than Tab without a state of focus",
+    {
+      "examples/components/button/record.ts": source({
+        ...record,
+        keyboard: [...record.keyboard, { keys: "Enter", from: save, does: "Presses it" }],
+      }),
+    },
+    "button: it answers keys or a pointer, and no state of the focus kind shows it",
+  ],
+  [
+    "a control with a pointer's click without a state of focus",
+    {
+      "examples/components/button/record.ts": source({
+        ...record,
+        pointer: [{ click: save, does: "Presses it" }],
+      }),
+    },
+    "button: it answers keys or a pointer, and no state of the focus kind shows it",
+  ],
 ])("%s is a problem", async (_, files, problem) => {
   expect(await componentProblems(repoWith({ ...button, ...files }))).toContain(problem);
 });

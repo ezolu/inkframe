@@ -5,27 +5,29 @@
 //
 // The loading is simulated, as a real app's request for the list would be. With
 // ?offline in the address the first try fails, to show the error and its retry.
+// Inviting someone opens a dialog, whose sending is simulated too.
 import { announce } from "@ezolu/inkframe/announce";
 import {
-  AppName,
   Badge,
   Button,
-  Container,
+  Dialog,
   EmptyState,
   ErrorState,
+  Field,
   FilterPill,
   Heading,
+  Input,
   SearchBox,
   Skeleton,
   Spinner,
   Stack,
   Table,
+  useToast,
 } from "@ezolu/inkframe-react";
 import { type ReactElement, useCallback, useEffect, useRef, useState } from "react";
 import members from "../app/members.json" with { type: "json" };
-import theme from "../theme/theme.json" with { type: "json" };
 import { useTitle, useWords } from "./language.ts";
-import { show } from "./parts.tsx";
+import { show, Signed } from "./parts.tsx";
 
 const asked = new URLSearchParams(location.search);
 let offline = asked.has("offline");
@@ -45,7 +47,6 @@ const first = fetchMembers();
 
 function Members(): ReactElement {
   const t = useWords();
-  useTitle("Members");
   const form = useRef<HTMLFormElement>(null);
   const [words, setWords] = useState(asked.get("q") ?? "");
   const [status, setStatus] = useState(asked.get("status") ?? "");
@@ -106,127 +107,210 @@ function Members(): ReactElement {
   }
 
   return (
-    <Container>
-      <Stack gap={8}>
-        <header>
-          <AppName>{theme.name}</AppName>
-        </header>
-        <main>
-          <Stack gap={6}>
-            <Heading level={1}>{t("Members")}</Heading>
-            <form
-              ref={form}
-              role="search"
-              aria-label={t("Members")}
-              action="members.html"
-              onSubmit={(event) => {
+    <Stack gap={6}>
+      <Stack direction="row" justify="between" align="center">
+        <Heading level={1}>{t("Members")}</Heading>
+        <Invite />
+      </Stack>
+      <form
+        ref={form}
+        role="search"
+        aria-label={t("Members")}
+        action="members.html"
+        onSubmit={(event) => {
+          event.preventDefault();
+          form.current!.querySelector<HTMLElement>(":popover-open")?.hidePopover();
+          form.current!.querySelector<HTMLDialogElement>("dialog[open]")?.close();
+          tell(words, status);
+        }}
+      >
+        <Stack direction="row" gap={3} align="center">
+          <SearchBox
+            name="q"
+            aria-label={t("Search members")}
+            value={words}
+            onChange={(event) => {
+              setWords(event.target.value);
+              tell(event.target.value, status, 500);
+            }}
+          />
+          <FilterPill
+            label={t("Status")}
+            name="status"
+            value={status}
+            onValueChange={(value) => {
+              setStatus(value);
+              tell(words, value);
+            }}
+            options={[
+              { value: "", label: t("All") },
+              { value: "paid", label: t("Paid") },
+              { value: "owing", label: t("Owing") },
+            ]}
+          >
+            <Button type="submit">{t("Apply")}</Button>
+          </FilterPill>
+          <Button type="submit" variant="quiet">
+            {t("Search")}
+          </Button>
+        </Stack>
+      </form>
+      {list === "loading" ? (
+        <Stack gap={3} role="group" aria-busy="true" aria-label={t("Members")}>
+          <Spinner label={t("Loading members")} />
+          <Skeleton shape="text" />
+          <Skeleton shape="text" />
+          <Skeleton shape="text" />
+        </Stack>
+      ) : list === "failed" ? (
+        <ErrorState
+          title={t("Members could not be loaded")}
+          action={<Button onClick={() => void retry()}>{t("Try again")}</Button>}
+        >
+          {t("The server did not answer. Nothing was changed.")}
+        </ErrorState>
+      ) : shown.length > 0 ? (
+        <Table aria-label={t("Members")}>
+          <thead>
+            <tr>
+              <th scope="col">{t("Name")}</th>
+              <th scope="col">{t("Status")}</th>
+              <th scope="col" data-numeric>
+                {t("Paid this year")}
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {shown.map((member) => (
+              <tr key={member.name}>
+                <th scope="row">
+                  <bdi>{member.name}</bdi>
+                </th>
+                <td>
+                  <Badge status={member.status === "paid" ? "success" : "warning"}>
+                    {t(member.status === "paid" ? "Paid" : "Owing")}
+                  </Badge>
+                </td>
+                <td data-numeric>
+                  <bdi dir="ltr">{member.paid}</bdi>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </Table>
+      ) : (
+        <EmptyState
+          kind="no-results"
+          title={t("No members match")}
+          action={
+            // A link, so that it clears the address too, before React has run.
+            <a
+              className="ink-button"
+              data-variant="quiet"
+              href="members.html"
+              onClick={(event) => {
                 event.preventDefault();
-                form.current!.querySelector<HTMLElement>(":popover-open")?.hidePopover();
-                form.current!.querySelector<HTMLDialogElement>("dialog[open]")?.close();
-                tell(words, status);
+                clear();
               }}
             >
-              <Stack direction="row" gap={3} align="center">
-                <SearchBox
-                  name="q"
-                  aria-label={t("Search members")}
-                  value={words}
-                  onChange={(event) => {
-                    setWords(event.target.value);
-                    tell(event.target.value, status, 500);
-                  }}
-                />
-                <FilterPill
-                  label={t("Status")}
-                  name="status"
-                  value={status}
-                  onValueChange={(value) => {
-                    setStatus(value);
-                    tell(words, value);
-                  }}
-                  options={[
-                    { value: "", label: t("All") },
-                    { value: "paid", label: t("Paid") },
-                    { value: "owing", label: t("Owing") },
-                  ]}
-                >
-                  <Button type="submit">{t("Apply")}</Button>
-                </FilterPill>
-                <Button type="submit" variant="quiet">
-                  {t("Search")}
-                </Button>
-              </Stack>
-            </form>
-            {list === "loading" ? (
-              <Stack gap={3} role="group" aria-busy="true" aria-label={t("Members")}>
-                <Spinner label={t("Loading members")} />
-                <Skeleton shape="text" />
-                <Skeleton shape="text" />
-                <Skeleton shape="text" />
-              </Stack>
-            ) : list === "failed" ? (
-              <ErrorState
-                title={t("Members could not be loaded")}
-                action={<Button onClick={() => void retry()}>{t("Try again")}</Button>}
-              >
-                {t("The server did not answer. Nothing was changed.")}
-              </ErrorState>
-            ) : shown.length > 0 ? (
-              <Table aria-label={t("Members")}>
-                <thead>
-                  <tr>
-                    <th scope="col">{t("Name")}</th>
-                    <th scope="col">{t("Status")}</th>
-                    <th scope="col" data-numeric>
-                      {t("Paid this year")}
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {shown.map((member) => (
-                    <tr key={member.name}>
-                      <th scope="row">
-                        <bdi>{member.name}</bdi>
-                      </th>
-                      <td>
-                        <Badge status={member.status === "paid" ? "success" : "warning"}>
-                          {t(member.status === "paid" ? "Paid" : "Owing")}
-                        </Badge>
-                      </td>
-                      <td data-numeric>
-                        <bdi dir="ltr">{member.paid}</bdi>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </Table>
-            ) : (
-              <EmptyState
-                kind="no-results"
-                title={t("No members match")}
-                action={
-                  // A link, so that it clears the address too, before React has run.
-                  <a
-                    className="ink-button"
-                    data-variant="quiet"
-                    href="members.html"
-                    onClick={(event) => {
-                      event.preventDefault();
-                      clear();
-                    }}
-                  >
-                    {t("Clear filters")}
-                  </a>
-                }
-              >
-                {t("Try another name, or clear the filters.")}
-              </EmptyState>
-            )}
-          </Stack>
-        </main>
-      </Stack>
-    </Container>
+              {t("Clear filters")}
+            </a>
+          }
+        >
+          {t("Try another name, or clear the filters.")}
+        </EmptyState>
+      )}
+    </Stack>
   );
 }
 
-show(<Members />);
+/** Asks for someone's address, to invite them. In this example nothing is sent. */
+function Invite(): ReactElement {
+  const t = useWords();
+  const showToast = useToast();
+  const [open, setOpen] = useState(false);
+  /** A new form each time, as the page's own form is emptied once it has been sent. */
+  const [times, setTimes] = useState(0);
+  const email = useRef<HTMLInputElement>(null);
+  /**
+   * What is wrong with the address. The dialog's form is the browser's, which stops a
+   * wrong one and says so to the field, but not to a Field of React: that is the app's.
+   */
+  const [error, setError] = useState<string>();
+  return (
+    <>
+      <Button aria-haspopup="dialog" onClick={() => setOpen(true)}>
+        {t("Invite a member")}
+      </Button>
+      <Dialog
+        open={open}
+        onOpenChange={(next, returnValue) => {
+          setOpen(next);
+          if (next) return;
+          if (returnValue === "send") {
+            showToast({
+              status: "success",
+              title: t("Invitation sent"),
+              text: email.current!.value,
+              dismissLabel: t("Dismiss"),
+            });
+          }
+          setTimes(times + 1);
+          setError(undefined);
+        }}
+        title={t("Invite a member")}
+        closeLabel={t("Close")}
+        actions={
+          <>
+            <Button type="submit" value="" formNoValidate variant="quiet">
+              {t("Cancel")}
+            </Button>
+            <Button type="submit" value="send">
+              {t("Send invitation")}
+            </Button>
+          </>
+        }
+      >
+        <Field
+          key={times}
+          label={t("Email address")}
+          error={error}
+          help={t("We send them a link to join the garden.")}
+          messages={{
+            valueMissing: t("Enter an email address to invite"),
+            typeMismatch: t("Enter a full email address, with an @ and what comes after it"),
+          }}
+        >
+          <Input
+            ref={email}
+            name="email"
+            type="email"
+            autoComplete="off"
+            required
+            onInvalid={(event) => {
+              event.preventDefault();
+              setError(
+                event.currentTarget.validity.valueMissing
+                  ? t("Enter an email address to invite")
+                  : t("Enter a full email address, with an @ and what comes after it"),
+              );
+              event.currentTarget.focus();
+            }}
+            onChange={() => setError(undefined)}
+          />
+        </Field>
+      </Dialog>
+    </>
+  );
+}
+
+function Page(): ReactElement {
+  useTitle("Members");
+  return (
+    <Signed page="members.html">
+      <Members />
+    </Signed>
+  );
+}
+
+show(<Page />);
