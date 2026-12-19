@@ -159,7 +159,7 @@ The site that shows every component with its examples, as one release has them. 
 _Avoid_: storybook, docs site
 
 **Catalogue metadata**
-The file `catalogue.json` that every part of a release carries: the component records and design tokens of that release, for tools to read offline.
+The file `catalogue.json` that both packages, the HTML archive and the catalogue of a release carry: the component records and design tokens of that release, for tools to read offline.
 _Avoid_: manifest, schema
 
 **Stable release**

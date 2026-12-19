@@ -18,7 +18,7 @@ pnpm install
 make check
 ```
 
-`make check` is what CI runs. `make check-fast` takes about a second and covers formatting, lint, types and the repo's own rules. `make e2e` runs the browser checks in Chromium, Firefox and WebKit, and `make screenshots` compares what each component looks like. `make examples` serves the example apps, a made-up product whose journeys every version has to pass: sign in at http://127.0.0.1:4173/html/sign-in.html or http://127.0.0.1:4173/react/sign-in.html. `make catalogue` serves the component catalogue at http://127.0.0.1:4174/, on your computer alone: every component with its examples to try and to copy, the design tokens, and a theme builder that tries an app's name, logo, accent and fonts and downloads its `theme.json` and `theme.css`. `make` lists every command.
+`make check` is what CI runs. `make check-fast` takes about a second and covers formatting, lint, types and the repo's own rules. `make e2e` runs the browser checks in Chromium, Firefox and WebKit, and `make screenshots` compares what each component looks like. `make examples` serves the example apps, a made-up product whose journeys every version has to pass: sign in at http://127.0.0.1:4173/html/sign-in.html or http://127.0.0.1:4173/react/sign-in.html. It serves the starters too, as someone who copies one has them, at http://127.0.0.1:4173/starter-html/sign-in.html and http://127.0.0.1:4173/starter-react/sign-in.html. `make catalogue` serves the component catalogue at http://127.0.0.1:4174/, on your computer alone: every component with its examples to try and to copy, the design tokens, and a theme builder that tries an app's name, logo, accent and fonts and downloads its `theme.json` and `theme.css`. `make` lists every command.
 
 ## Try a private version
 
@@ -69,7 +69,9 @@ Before you commit in either case, this should print nothing:
 git diff --cached | grep -nE '^\+.*(file:|link:|ezolu-inkframe.*\.tgz)'
 ```
 
-Each part holds `catalogue.json`, which describes every component and design token of that version, for a tool or a coding agent to read from what your app installed: `node_modules/@ezolu/inkframe/catalogue.json`, or `public/inkframe/catalogue.json`. `docs/catalogue-metadata.md` describes it.
+Both packages, the archive for apps without Node.js and the catalogue hold `catalogue.json`, which describes every component and design token of that version, for a tool or a coding agent to read from what your app installed: `node_modules/@ezolu/inkframe/catalogue.json`, or `public/inkframe/catalogue.json`. The HTML starter has it in its folder `inkframe/`, and the React starter gets it with the packages. `docs/catalogue-metadata.md` describes it.
+
+`packages/core/README.md` and `packages/react/README.md` say how to use each package.
 
 ## Start an app
 
@@ -83,8 +85,6 @@ python3 -m http.server 8000 --directory inkframe-starter-html
 ```
 
 Then open http://localhost:8000/sign-in.html. In React, unpack `inkframe-starter-react-<version>.tar.gz`. Its `package.json` names the exact version of both packages, which are not on npm yet: add them from their files as above, in a copy that you throw away.
-
-`packages/core/README.md` and `packages/react/README.md` say how to use each one.
 
 ## What is where
 

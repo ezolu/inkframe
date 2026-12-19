@@ -53,7 +53,7 @@ test-packed: build ## Install the packed packages into clean apps, and build tho
 clean-app-lock: build ## Write the lockfile of the clean React app again, after a dependency or the version changed
 	@CLEAN_APP_LOCK=update $(TESTS) packed
 
-examples: $(SITE) ## Serve the example apps on this computer: make examples PORT=4173
+examples: $(SITE) ## Serve the example apps and the starters on this computer: make examples PORT=4173
 	@$(TESTS) serve
 
 catalogue: generate ## Build the component catalogue and serve it on this computer alone: make catalogue PORT=4174
