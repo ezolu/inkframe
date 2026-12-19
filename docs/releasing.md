@@ -1,0 +1,35 @@
+# Release InkFrame
+
+## Rehearse without publishing
+
+Run `make rehearse`. The tests use temporary folders, invented versions and local substitutes for the destination commands. Their command search path has no real npm, GitHub or Cloudflare client, and they inherit no credentials. They exercise failed checks, separate missing or stale approvals, mismatched versions, changed bytes, earlier catalogues and delivery. They cannot verify service configuration or human decisions.
+
+Run `make release-candidate` in a clean checkout with Docker after updating the version and changelog as described in [Contributing](../CONTRIBUTING.md). It checks the publishable tarballs, including the clean installs, journeys and screenshots. Inspect `dist/releases/<version>/`. Only the two npm archives have publishable manifests. Keep them local. Use a separate clean checkout for `make release-private`, which marks every package private. Neither command uploads anything.
+
+For a shared preview while the repository is private, run **ci** manually and share the Actions run link with authorised readers. They must sign in to download the one-day `private-preview` artifact. Extract it and run `python3 -m http.server 8000 --bind 127.0.0.1` there. Check the Private preview label at http://127.0.0.1:8000/. Never put this copy on a public host. Remove any remaining previews before changing repository visibility.
+
+## Before a tag
+
+1. Review the [manual results](manual-review.md), screenshot approvals, licences and rights, npm names and ownership, history and archive scans, and a second person's review of the repository. Record the commit and each decision. Obtain explicit permission to open the repository separately. Only a repository administrator changes visibility by hand.
+2. Protect `main` and `v*`. Restrict tag creation to release maintainers, prevent changes and deletion, and tag only reviewed commits on main. Configure GitHub environments `repository`, `npm` and `catalogue` with required reviewers, no self-approval or bypass and protected version tags only. Use the environment variables below only in their respective environments. Leave them unset until that destination is approved for this exact tag.
+
+   | Environment | Variable set to the approved tag, e.g. v1.0.0 | Decision                                                             |
+   | ----------- | --------------------------------------------- | -------------------------------------------------------------------- |
+   | repository  | REPOSITORY_APPROVED_TAG                       | Repository already public with permission, GitHub release authorised |
+   | npm         | NPM_APPROVED_TAG                              | Publish both packages on npm                                         |
+   | catalogue   | CATALOGUE_APPROVED_TAG                        | Open or update the public site                                       |
+
+3. Configure npm trusted publishing for both packages from `ezolu/inkframe`, `release.yml`, environment `npm`, on GitHub-hosted runners. Confirm trusted publishing is available for the first version before proceeding. Give only the catalogue environment the account variable `CLOUDFLARE_ACCOUNT_ID` and secret `CLOUDFLARE_API_TOKEN` scoped to this Workers Static Assets deployment and its custom domain. Check the domain in `scripts/wrangler.json`. Keep preview URLs and workers.dev disabled.
+4. After approval, push one new protected tag matching the packages, from `v1.0.0` onward. Wait for completion before another tag. The build refuses a private repo, runs the local candidate checks once and fails on pending screenshot decisions. It downloads every earlier stable GitHub release's catalogue and builds the version selector from the archives. Inspect the run's candidate artifact and digest. The three environment reviews must all pass before publishing starts. Approve each protected delivery job again if prompted.
+5. Each delivery verifies the same artifact's SHA-256 before extraction. npm receives the tested tarballs, GitHub receives all six archives and notes, then Workers receives the assembled site. Check package integrity, release downloads and the latest and previous versions at the custom domain. Clear the three tag variables.
+
+## If something fails
+
+Stop subsequent tags. Record the run, tag, commit, digest and which destinations succeeded. Keep the original artifact. Never move the tag or substitute a rebuild.
+
+- Before publication, correct configuration and rerun only failed jobs against the same artifact. A source change requires a fresh version and new approvals.
+- After a partial delivery, use **Re-run failed jobs** on the original run while the artifact is available. Review the same approvals again. The protected jobs download the original artifact by ID and verify its digest. Never rerun the candidate job after delivery starts.
+- The npm job downloads both versioned tarballs from the registry before publishing. It skips byte-identical files, publishes only missing packages and stops on a mismatch or lookup failure. Allow time for registry propagation before retrying.
+- The GitHub job resumes a draft for this tag after checking the release notes and SHA-256 of every existing asset. It uploads only missing files and publishes the draft. It skips an already published, complete match. Unexpected assets, missing digests or different bytes stop delivery.
+- On mismatch or artifact expiry, stop. Investigate before considering a new version with fresh approvals. Obtain separate approval to deprecate a broken version.
+- For a failed site deployment, rerun only the failed catalogue job. If necessary roll back to the previous Workers deployment, verify the older versions and retry the approved artifact before any later tag. Never redeploy an old bundle over a newer site.

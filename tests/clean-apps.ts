@@ -23,6 +23,7 @@ import { promisify } from "node:util";
 import { packageVersion, pnpmPack, repoVersion } from "../scripts/package-version.ts";
 import { archives } from "../scripts/version-checks.ts";
 import { checkAddOnStyles } from "./add-on-styles.ts";
+import { rehearseUpgrade } from "./upgrade.ts";
 
 const repo = fileURLToPath(new URL("../", import.meta.url));
 const work = mkdtempSync(join(tmpdir(), "inkframe-clean-"));
@@ -46,6 +47,7 @@ try {
     starterHtmlApp(join(version, starterHtml), join(site, "starter-html")),
     starterReactApp(join(version, starterReact), packages, join(site, "starter-react")),
   ]);
+  await rehearseUpgrade(work, repoVersion(), run, unpack);
   refuseThirdParties(site);
   replaceSite(site);
   console.log("The packed packages work in clean HTML and React apps: tests/dist/site");

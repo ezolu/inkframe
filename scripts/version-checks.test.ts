@@ -41,6 +41,7 @@ const complete: Record<string, string> = {
   [`${html}/inkframe.css`]: ".ink-button {}",
   [metadataIn[html]]: metadata(),
   [`${catalogue}/LICENSE.md`]: "MIT License",
+  [`${catalogue}/assets/licences.md`]: "React MIT License",
   [`${catalogue}/index.html`]: "<!doctype html>",
   [metadataIn[catalogue]]: metadata(),
   [`${starter}/LICENSE.md`]: "MIT License",
@@ -60,7 +61,11 @@ function starterManifest(dependencies: Record<string, string> = {}): string {
 }
 
 /** What is wrong with a complete version 0.1.0 after these files change; undefined takes one out. */
-function problemsWith(changes: Record<string, string | undefined>, computer: string[] = []) {
+function problemsWith(
+  changes: Record<string, string | undefined>,
+  computer: string[] = [],
+  publish = false,
+) {
   const changed = { ...complete, ...changes };
   // The starter for HTML holds that archive, as packaging puts it there.
   const held = Object.entries(changed)
@@ -71,7 +76,9 @@ function problemsWith(changes: Record<string, string | undefined>, computer: str
     ...Object.fromEntries(held),
     ...changes,
   }).flatMap(([path, text]) => (text === undefined ? [] : [{ path, text }]));
-  return checkVersion("0.1.0", files, computer).map(({ path, message }) => `${path}: ${message}`);
+  return checkVersion("0.1.0", files, computer, publish).map(
+    ({ path, message }) => `${path}: ${message}`,
+  );
 }
 
 function reactWith(fields: object): Record<string, string> {
@@ -277,4 +284,27 @@ test("an update of the React starter changes the two versions in its package.jso
   expect(problemsWith({ [`${starterReact}/src/app.css`]: "/* InkFrame 0.1.0 */" })).toEqual([
     `${starterReact}/src/app.css: Names version 0.1.0, which an update would leave behind`,
   ]);
+});
+
+test("the catalogue carries bundled JavaScript licences", () => {
+  const path = `${catalogue}/assets/licences.md`;
+  expect(problemsWith({ [path]: undefined })).toContain(
+    `${catalogue}: No bundled JavaScript licences`,
+  );
+});
+
+test("only both npm archives can be published in a stable release", () => {
+  const packed = {
+    [`${core}/package.json`]: JSON.stringify({
+      ...manifest,
+      name: "@ezolu/inkframe",
+      private: false,
+    }),
+    ...reactWith({ private: false }),
+  };
+  expect(problemsWith(packed, [], true)).toEqual([]);
+  expect(problemsWith({}, [], true)).toHaveLength(2);
+  expect(
+    problemsWith({ ...packed, ...reactWith({ private: false, name: "other" }) }, [], true),
+  ).toHaveLength(1);
 });

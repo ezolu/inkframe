@@ -4,6 +4,11 @@
   "private": true,
   "description": "InkFrame for React: typed components over the shared styles",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ezolu/inkframe.git",
+    "directory": "packages/react"
+  },
   "files": [
     "dist"
   ],

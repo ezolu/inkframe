@@ -8,6 +8,7 @@
  * examples/generated/records.json.
  */
 export interface ComponentRecord {
+  deprecations?: { api: string; replacement: string; since: string }[];
   /** What it is for, in a sentence. */
   use: string;
   properties: Property[];

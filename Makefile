@@ -75,3 +75,10 @@ screenshots-update: $(SITE) ## Take the screenshots again: make screenshots-upda
 
 release-private: check-fast test build ## Package the version to try in an app, in dist/releases. Publishes nothing
 	@node scripts/release-private.ts
+
+.PHONY: release-candidate rehearse
+release-candidate: check-fast test build ## Test npm-ready archives and screenshots locally. No upload
+	@node scripts/release-private.ts --candidate
+
+rehearse: generate ## Exercise release checks and isolated destinations
+	@$(VP) test run scripts/release.test.ts scripts/version-checks.test.ts

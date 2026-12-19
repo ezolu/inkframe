@@ -2,8 +2,8 @@
 #
 # While only its makers can read this repository, a pull request and a push to
 # main run this and the secret scan alone, and whoever merges runs the fuller
-# checks named in AGENTS.md first. Those run here for a version's tag, when
-# started by hand, and once anyone can read the repository.
+# checks named in AGENTS.md first. Run those here for private tags, manual
+# runs and public changes. Public tags run the full suite in release.yml.
 name: ci
 
 on:
@@ -22,6 +22,7 @@ concurrency:
 
 jobs:
   check:
+    if: github.ref_type != 'tag' || github.event.repository.private || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -35,9 +36,17 @@ jobs:
           require-lockfile: true
           cache: true
       - run: make check
+      - name: Share the preview only with signed-in readers of the private repository
+        if: github.event_name == 'workflow_dispatch' && github.event.repository.private
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: private-preview
+          path: apps/docs/dist/
+          retention-days: 1
+          if-no-files-found: error
 
   browsers:
-    if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/') || github.event.repository.private == false
+    if: github.event_name == 'workflow_dispatch' || (github.ref_type == 'tag' && github.event.repository.private) || (github.ref_type != 'tag' && !github.event.repository.private)
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: false

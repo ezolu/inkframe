@@ -50,7 +50,7 @@ function opening(latest: string): string {
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>InkFrame catalogue (private preview)</title>
+    <title>InkFrame catalogue</title>
     <script>location.replace(${address} + location.search);</script>
   </head>
   <body>

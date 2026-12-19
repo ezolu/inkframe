@@ -3,6 +3,11 @@
 function beforePacking(manifest) {
   if (!manifest.name.startsWith("@ezolu/")) return manifest;
   const { devDependencies: _tools, scripts: _scripts, ...shipped } = manifest;
+  if (
+    process.env.INKFRAME_NPM === "yes" &&
+    ["@ezolu/inkframe", "@ezolu/inkframe-react"].includes(manifest.name)
+  )
+    shipped.private = false;
   return shipped;
 }
 

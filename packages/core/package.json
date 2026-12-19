@@ -4,6 +4,11 @@
   "private": true,
   "description": "InkFrame for HTML: tokens, styles, fonts, icons and optional scripts",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ezolu/inkframe.git",
+    "directory": "packages/core"
+  },
   "files": [
     "dist"
   ],

@@ -73,6 +73,10 @@ Both packages, the archive for apps without Node.js and the catalogue hold `cata
 
 `packages/core/README.md` and `packages/react/README.md` say how to use each package.
 
+## Stable releases
+
+Run `make rehearse` to try the release checks against isolated destinations. The [release guide](docs/releasing.md) covers private previews, local candidates, approvals and recovery. No local make target publishes anything.
+
 ## Start an app
 
 A starter is a small app to copy and make your own: signing in, a way back in, a first question, an empty first screen, a table of members and settings, in the Ink Frame, in Light and Dark, and in English, Arabic and Urdu. Everything in it is made up, and once you have copied it, it is yours: no later version of InkFrame changes it. Its `README.md` says what to replace first, and how to update InkFrame in it.
@@ -85,6 +89,10 @@ python3 -m http.server 8000 --directory inkframe-starter-html
 ```
 
 Then open http://localhost:8000/sign-in.html. In React, unpack `inkframe-starter-react-<version>.tar.gz`. Its `package.json` names the exact version of both packages, which are not on npm yet: add them from their files as above, in a copy that you throw away.
+
+## Upgrade an app
+
+Follow the [upgrade guide](docs/upgrading.md) to keep your screens and words when you take a new version. See [how versions change](CONTRIBUTING.md#compatibility-after-the-first-stable-release).
 
 ## What is where
 
