@@ -3,6 +3,7 @@
 Checks that use InkFrame from the outside, as an app would:
 
 - `clean-apps.ts`: packages a version, or takes the one it is given, installs it into copies of the example apps outside this repo, makes their theme and builds those (`make test-packed`). It takes the starters from the version itself, as someone who copies one has it, and runs nothing of the HTML one. The browser checks run on the result, never on the source.
+- `add-on-styles.ts`: part of `make test-packed`. It puts two add-ons in the React starter, a folder beside it and a package, and fails if their styles are not in the build once `src/app.css` names them.
 - `records.spec.ts`: puts every component that has a record through every check of `checks/`, in HTML and in React. A new component is found by its record, with nothing to add here.
 - `themes.spec.ts`: puts the same components in the accents of two apps, through the checks that read colours off the screen. In Chromium alone, since the colours are the same in every browser.
 - `broken.spec.ts`: the button broken on purpose, in a way for each check, which must notice. A new check needs one.

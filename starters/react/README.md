@@ -22,7 +22,9 @@ pnpm run check  # the types
 pnpm run build  # the pages to serve, in dist/
 ```
 
-The first install writes `pnpm-lock.yaml`. Commit it. The built pages ask no other server for anything: the fonts are among their files.
+Both InkFrame packages have to be where pnpm can find them. Until they are on npm, they are two files of the release that this folder came from, and InkFrame's own `README.md` says how to try those.
+
+The first install writes `pnpm-lock.yaml`. Commit it, but not one that names a file on your computer. The built pages ask no other server for anything: the fonts are among their files.
 
 ## What to replace first
 
