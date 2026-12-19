@@ -53,13 +53,14 @@ show(
     );
   }
 
-  // The lines that src/app.css has ready in a comment.
+  // The lines that src/app.css has ready in a comment, put just below it, as README.md says.
   const file = join(app, "src/app.css");
   const styles = readFileSync(file, "utf8");
-  const lines = styles.match(/@source "[^"]+";/g) ?? [];
+  const [comment] = styles.match(/\/\*(?:(?!\*\/).)*@source.*?\*\//s) ?? [""];
+  const lines = comment.match(/@source "[^"]+";/g) ?? [];
   if (lines.length !== addOns.length)
     throw new Error("src/app.css shows no @source for each add-on");
-  writeFileSync(file, styles.replace('@import "tailwindcss";', `$&\n${lines.join("\n")}`));
+  writeFileSync(file, styles.replace(comment, `$&\n${lines.join("\n")}`));
 
   await run("pnpm", ["run", "check"], app);
   const named = await builtStyles(app, run);

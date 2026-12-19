@@ -28,9 +28,9 @@ The first install writes `pnpm-lock.yaml`. Commit it, but not one that names a f
 
 ## What to replace first
 
-1. **The theme.** `theme/theme.json` holds your app's name, its logo, its accent and, if you give them, its fonts. Put your own logo files beside it. `pnpm run theme` makes `theme/theme.css` from it, and `dev` and `build` do so too. It refuses colours without enough contrast.
+1. **The theme.** `theme/theme.json` holds your app's name, its logo, its accent and, if you give them, its fonts. A font family that you name is yours to serve, with its `@font-face` in `src/app.css`. Put your own logo files beside it. `pnpm run theme` makes `theme/theme.css` from it, and `dev` and `build` do so too. It refuses colours without enough contrast.
 2. **The name in `package.json`**, and its version and licence.
-3. **Signing in.** `src/sign-in.tsx`, `src/recover.tsx` and `src/welcome.tsx` ask no server, and every page opens without signing in. Send their forms to yours, and take out `app/account.json` with its example password.
+3. **Signing in.** `src/sign-in.tsx`, `src/recover.tsx` and `src/welcome.tsx` ask no server, and every page opens without signing in. Send their forms to yours, and take out `app/account.json` with its example password. `src/parts.tsx` and `src/settings.tsx` import it too, for the example address and the person's name.
 4. **The words.** A text is in English in the page and in the other languages in `app/words.json`. `src/language.ts` has the list of languages.
 5. **The data.** `app/members.json` stands in for what your server answers. `fetchMembers` in `src/members.tsx` is where you ask for it.
 
@@ -42,7 +42,7 @@ Every file here is yours: the screens, the words, the data and the theme. InkFra
 
 ## Screens of an add-on
 
-Tailwind CSS makes only the classes that it finds in the files it reads: this folder, without `node_modules`. So the classes that only an add-on uses are missing from the build until `src/app.css` names the add-on, from that file:
+Tailwind CSS makes only the classes that it finds in the files it reads: this folder, without `node_modules`. So the classes that only an add-on uses are missing from the build until `src/app.css` names the add-on, from that file. Put the line below its `@import` lines, under the comment that shows it:
 
 ```css
 /* A package that is installed. */
