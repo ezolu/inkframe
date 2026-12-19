@@ -48,11 +48,11 @@
     "sha256": "52dac4ee761cebe8ff5883299f95b0769a867e7d9fe396d8459364d3dc9588af"
   },
   "state-focus-dark.png": {
-    "design": "awaiting design approval",
+    "design": "approved",
     "sha256": "b24987b6234ec59e2e9e0f9a08f1157512c0381b024955f39060a619a922e906"
   },
   "state-focus-light.png": {
-    "design": "awaiting design approval",
+    "design": "approved",
     "sha256": "47d508bc2963c43df8a72c67b825bfe5bc2715673c75792a27944b942c0f56e1"
   },
   "state-invalid-dark.png": {

@@ -1,18 +1,18 @@
 {
   "example-desktop-dark.png": {
-    "design": "awaiting design approval",
+    "design": "approved",
     "sha256": "3cb41e3c8c75f165ceb5236eb74aa7a48299af9c0b5d5f6b18ed52506ce9a909"
   },
   "example-desktop-light.png": {
-    "design": "awaiting design approval",
+    "design": "approved",
     "sha256": "d80156befe4e824aba2c8a9769aa33106d0f344f985e49c2d931cd74e7f486af"
   },
   "example-phone-dark.png": {
-    "design": "awaiting design approval",
+    "design": "approved",
     "sha256": "7e09fb065f618a8a443007167e61346d40a1f34b933bcc5b412579627e48719f"
   },
   "example-phone-light.png": {
-    "design": "awaiting design approval",
+    "design": "approved",
     "sha256": "06b77f2fde0c997ff934f576f36e2380e13280b74be088ff3aecc299824cb8a5"
   }
 }
