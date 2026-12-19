@@ -33,7 +33,7 @@ export function repoVersion(): string {
 
 /**
  * Writes the version the packages have now into a folder: both packages, the
- * archive for apps without Node.js, the catalogue, the starter, and the notes. Throws, naming
+ * archive for apps without Node.js, the catalogue, both starters, and the notes. Throws, naming
  * every problem, if any of it may not be given to anyone. The packages and the
  * catalogue must be built.
  */
@@ -46,6 +46,7 @@ export async function packageVersion(notes: string, to: string): Promise<void> {
   writeFileSync(join(to, names.html), await withoutNode(join(to, names.core), version));
   writeFileSync(join(to, names.catalogue), await catalogue(join(repo, "apps", "docs", "dist")));
   writeFileSync(join(to, names.starterHtml), await starterHtml(join(to, names.html)));
+  writeFileSync(join(to, names.starterReact), await starterReact());
   writeFileSync(join(to, notesFile), notes);
 
   const problems = checkVersion(version, await filesOf(to), [repo, homedir()]);
@@ -116,6 +117,29 @@ async function starterHtml(html: string): Promise<Uint8Array> {
       ...entriesOf(source).filter(({ path }) => path !== theme && !path.startsWith("inkframe/")),
       { path: theme, body: readFileSync(styles) },
       ...library,
+    ]);
+  } finally {
+    rmSync(work, { recursive: true, force: true });
+  }
+}
+
+/**
+ * The React starter, whose package.json names the exact versions that pnpm writes in it.
+ * pnpm leaves out what the starter's .gitignore names, and that file too, which its
+ * maker needs.
+ */
+async function starterReact(): Promise<Uint8Array> {
+  const source = join(repo, "starters", "react");
+  const work = mkdtempSync(join(tmpdir(), "inkframe-starter-"));
+  try {
+    const packed = await unpackTar(gunzipSync(readFileSync(await pnpmPack(source, work))));
+    return await starterArchive("inkframe-starter-react", [
+      ...packed
+        .filter(({ header }) => header.type !== "directory")
+        .map(({ header, data }) => ({ path: header.name.replace("package/", ""), body: data! }))
+        // pnpm adds the repo's, as every starter gets it.
+        .filter(({ path }) => path !== "LICENSE.md"),
+      { path: ".gitignore", body: readFileSync(join(source, ".gitignore")) },
     ]);
   } finally {
     rmSync(work, { recursive: true, force: true });

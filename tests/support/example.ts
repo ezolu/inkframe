@@ -12,7 +12,7 @@ export type Version = (typeof versions)[number];
 
 /** A whole app of the checks' site: an example app, or a starter as its archive has it. */
 export type App = Version | "starter-html" | "starter-react";
-export const apps: readonly App[] = [...versions, "starter-html"];
+export const apps: readonly App[] = [...versions, "starter-html", "starter-react"];
 
 /** The same app made twice, where a person must notice the same in both. */
 export const pairs: readonly (readonly App[])[] = [

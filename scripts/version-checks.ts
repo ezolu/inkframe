@@ -20,6 +20,7 @@ export function archives(version: string) {
     html: `inkframe-html-${version}.tar.gz`,
     catalogue: `inkframe-catalogue-${version}.tar.gz`,
     starterHtml: `inkframe-starter-html-${version}.tar.gz`,
+    starterReact: `inkframe-starter-react-${version}.tar.gz`,
   };
 }
 
@@ -116,17 +117,45 @@ function metadata(version: string, files: VersionFile[]): Problem[] {
 const starterLibrary = (version: string) => `${archives(version).starterHtml}/inkframe/`;
 
 /**
- * An update of the HTML starter replaces its folder inkframe/, and nothing else. So that
- * folder is the archive for apps without Node.js, and no other file says a version.
+ * An update of the HTML starter replaces its folder inkframe/, and one of the React starter
+ * changes the two versions in its package.json. So that folder is the archive for apps
+ * without Node.js, that package.json names both packages, and no other file says a version.
  */
 function starterUpdate(version: string, files: VersionFile[]): Problem[] {
+  const { starterHtml, starterReact } = archives(version);
+  const library = starterLibrary(version);
+  const manifestFile = `${starterReact}/package.json`;
+  const named = new RegExp(`(?<![\\d.])${version.replaceAll(".", "\\.")}(?!\\d)`);
+  return [
+    ...heldLibrary(version, files),
+    ...files
+      .filter(({ path }) => path === manifestFile)
+      .flatMap(({ text }) => {
+        const { dependencies = {} } = JSON.parse(text) as Manifest;
+        return shippedPackages.filter((name) => !(name in dependencies));
+      })
+      .map((name) => problem(manifestFile, `Names no ${name}`)),
+    ...files
+      .filter(
+        ({ path }) =>
+          (path.startsWith(`${starterHtml}/`) && !path.startsWith(library)) ||
+          (path.startsWith(`${starterReact}/`) && path !== manifestFile),
+      )
+      .filter(({ text }) => named.test(text))
+      .map(({ path }) =>
+        problem(path, `Names version ${version}, which an update would leave behind`),
+      ),
+  ];
+}
+
+/** Where the folder inkframe/ of the HTML starter is not the archive that it came from. */
+function heldLibrary(version: string, files: VersionFile[]): Problem[] {
   const { html, starterHtml } = archives(version);
   const library = starterLibrary(version);
   const shipped = new Map(files.map(({ path, text }) => [path, text]));
   // A part that is not there at all is reported as that.
   const there = (part: string) => files.some(({ path }) => path.startsWith(`${part}/`));
   if (!there(html) || !there(starterHtml)) return [];
-  const named = new RegExp(`(?<![\\d.])${version.replaceAll(".", "\\.")}(?!\\d)`);
   return [
     ...files
       .filter(({ path }) => path.startsWith(`${html}/`))
@@ -137,12 +166,6 @@ function starterUpdate(version: string, files: VersionFile[]): Problem[] {
       .filter(({ path }) => path.startsWith(library))
       .filter(({ path, text }) => shipped.get(path.replace(library, `${html}/`)) !== text)
       .map(({ path }) => problem(path, `Not the same as in ${html}`)),
-    ...files
-      .filter(({ path }) => path.startsWith(`${starterHtml}/`) && !path.startsWith(library))
-      .filter(({ text }) => named.test(text))
-      .map(({ path }) =>
-        problem(path, `Names version ${version}, which an update would leave behind`),
-      ),
   ];
 }
 
@@ -157,6 +180,9 @@ function statedVersion(version: string, { path, text }: VersionFile): Problem[] 
   return [];
 }
 
+/** The packages that an app installs. */
+const shippedPackages = ["@ezolu/inkframe", "@ezolu/inkframe-react"];
+
 function manifest(version: string, { path, text }: VersionFile): Problem[] {
   if (posix.basename(path) !== "package.json") return [];
   const read = JSON.parse(text) as Manifest;
@@ -168,8 +194,10 @@ function manifest(version: string, { path, text }: VersionFile): Problem[] {
   for (const [name, specifier] of asked.flatMap((field) => Object.entries(field ?? {}))) {
     if (/^(?:workspace|catalog):/.test(specifier)) {
       problems.push(problem(path, `Only this repo can install ${name} ${specifier}`));
-    } else if (name === "@ezolu/inkframe" && specifier !== version) {
-      problems.push(problem(path, `Asks for ${name} ${specifier}, not ${version}`));
+    } else if (shippedPackages.includes(name)) {
+      if (specifier !== version) {
+        problems.push(problem(path, `Asks for ${name} ${specifier}, not ${version}`));
+      }
     } else if (name.startsWith("@ezolu/inkframe-")) {
       problems.push(problem(path, `${name} does not ship`));
     }

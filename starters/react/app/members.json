@@ -1,0 +1,7 @@
+[
+  { "name": "Amina Yusuf", "status": "paid", "paid": "£120.00" },
+  { "name": "Bilal Haddad", "status": "owing", "paid": "£40.00" },
+  { "name": "Chen Wei", "status": "paid", "paid": "£120.00" },
+  { "name": "Dara Novak", "status": "owing", "paid": "£0.00" },
+  { "name": "Ines Okafor", "status": "paid", "paid": "£120.00" }
+]

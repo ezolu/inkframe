@@ -35,9 +35,9 @@ fix: generate ## Format, and fix what the linter can
 generate: $(VP) ## Run every package's generate script
 	@pnpm --silent --recursive --if-present run generate
 
-# The React example is built in a clean copy alone, by test-packed.
+# The React example and the React starter are built in clean copies alone, by test-packed.
 build: generate ## Run every package's build script
-	@pnpm --silent --recursive --if-present --filter '!inkframe-examples' run build
+	@pnpm --silent --recursive --if-present --filter '!inkframe-examples' --filter '!inkframe-starter-react' run build
 
 test: generate ## Run every unit test
 	@$(VP) test run
