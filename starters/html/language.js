@@ -18,7 +18,10 @@ const englishOf = new Map(
     [each.ur, text],
   ]),
 );
-/** What each text and attribute is in English, and what it was last written as. */
+/**
+ * What each text and attribute is in English, and what it was last written as. An
+ * attribute is kept with its element, since a browser may forget the attribute's own node.
+ */
 const written = new WeakMap();
 
 /** A text that a script writes, in the language of the page. */
@@ -26,13 +29,14 @@ export function say(text) {
   return words[text]?.[document.documentElement.lang] ?? text;
 }
 
-function translateOne(where, text, write) {
+function translateOne(node, name, text, write) {
   const now = text.trim().replace(/\s+/g, " ");
   if (!now) return;
-  const last = written.get(where);
+  if (!written.has(node)) written.set(node, {});
+  const last = written.get(node)[name];
   const english = last?.now === now ? last.english : (englishOf.get(now) ?? now);
   const next = say(english);
-  written.set(where, { english, now: next });
+  written.get(node)[name] = { english, now: next };
   if (next !== now) write(text.replace(text.trim(), () => next));
 }
 
@@ -45,12 +49,13 @@ export function translate(part) {
   for (let node = texts.nextNode(); node; node = texts.nextNode()) {
     // What a person typed, the app's name, and that of a language in itself stay as they are.
     if (node.parentElement.closest("script, bdi, .ink-app-name, [lang]:not(html)")) continue;
-    translateOne(node, node.nodeValue, (text) => (node.nodeValue = text));
+    translateOne(node, "text", node.nodeValue, (text) => (node.nodeValue = text));
   }
   for (const name of attributes) {
     for (const element of part.querySelectorAll(`[${name}]`)) {
-      const attribute = element.getAttributeNode(name);
-      translateOne(attribute, attribute.value, (text) => (attribute.value = text));
+      translateOne(element, name, element.getAttribute(name), (text) =>
+        element.setAttribute(name, text),
+      );
     }
   }
 }
@@ -58,7 +63,7 @@ export function translate(part) {
 function show(language) {
   document.documentElement.lang = language;
   document.documentElement.dir = language === "en" ? "ltr" : "rtl";
-  translateOne(document, document.title, (text) => (document.title = text));
+  translateOne(document, "title", document.title, (text) => (document.title = text));
   translate(document.body);
 }
 
