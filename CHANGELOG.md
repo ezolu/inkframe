@@ -12,6 +12,7 @@ What is new:
 - The HTML starter runs from any file server as it is unpacked, without a build or Node.js: InkFrame is in its folder `inkframe/`. To update InkFrame later, replace that folder alone. The React starter names the exact version of both packages, and an update changes those two numbers alone. The screens, words, data and theme are yours, and no update changes them.
 - A menu or a popover takes the pointer only once it is beside its button. For a moment as it opened it was at the corner of the page, and a button near there could lose its hover, or a quick second press, to the menu's first item.
 - A toast in React can follow a change of language while it shows: its `title` and `text` may be a component that translates them, and the `Toaster` takes the `dismissLabel` of every toast. One given to a toast itself is still used.
+- On a phone, a quick tap on the page around a filter pill's sheet closes it, also in the moment before the sheet is drawn.
 
 ## 0.4.0
 

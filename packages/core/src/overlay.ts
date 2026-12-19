@@ -162,7 +162,8 @@ export function openSheet(dialog: HTMLDialogElement, trigger: HTMLElement): void
   if (dialog.open) return;
   if (dialog.matches(":popover-open")) dialog.hidePopover();
   const outside = (event: MouseEvent) => {
-    if (event.target !== dialog) return;
+    // Until the sheet is drawn, a browser may say that a tap on its scrim is on the page.
+    if (event.target !== dialog && event.target !== document.documentElement) return;
     const box = dialog.getBoundingClientRect();
     const inside =
       event.clientX >= box.left &&
@@ -173,10 +174,10 @@ export function openSheet(dialog: HTMLDialogElement, trigger: HTMLElement): void
     if (!inside && event.detail > 0) dialog.close();
   };
   const closed = () => {
-    dialog.removeEventListener("click", outside);
+    document.removeEventListener("click", outside);
     if (trigger.hasAttribute("aria-expanded")) trigger.setAttribute("aria-expanded", "false");
   };
-  dialog.addEventListener("click", outside);
+  document.addEventListener("click", outside);
   dialog.addEventListener("close", closed, { once: true });
   if (trigger.hasAttribute("aria-expanded")) trigger.setAttribute("aria-expanded", "true");
   openModal(dialog, trigger);
