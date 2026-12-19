@@ -4,9 +4,9 @@ What each version of InkFrame changes for an app, newest first. `make release-pr
 
 ## 1.0.0
 
-The first stable version brings together 64 components for HTML and React, local fonts and icons, light and dark themes, right-to-left layouts, a versioned catalogue and two working starters. The 0.3 through 0.5 entries below describe the development milestones included here.
+The first stable version brings together 64 components for HTML and React, local fonts and icons, light and dark themes, right-to-left layouts, a versioned catalogue and two working starters. The [0.3 through 0.5 changelog entries](https://github.com/ezolu/inkframe/blob/v1.0.0/CHANGELOG.md) describe the development milestones included here.
 
-If you tried 0.2.0, keep your screens and translations. Replace the HTML assets together and rebuild your theme, or pin both React packages to 1.0.0 and refresh the lockfile. Give React `Tabs` a `value` or `defaultValue`. Check validation in hidden tab panels and which files your forms submit. See the [migration guide](docs/migrations/1.0.0.md).
+If you tried 0.2.0, keep your screens and translations. Replace the HTML assets together and rebuild your theme, or pin both React packages to 1.0.0 and refresh the lockfile. Give React `Tabs` a `value` or `defaultValue`. Check validation in hidden tab panels and which files your forms submit. See the [migration guide](https://github.com/ezolu/inkframe/blob/v1.0.0/docs/migrations/1.0.0.md).
 
 ## 0.5.0
 

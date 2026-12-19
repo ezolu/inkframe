@@ -10,8 +10,8 @@ For a shared preview while the repository is private, run **ci** manually and sh
 
 ## Before a tag
 
-1. Review the [manual results](manual-review.md), screenshot approvals, licences and rights, npm names and ownership, history and archive scans, and a second person's review of the repository. Record the commit and each decision. Obtain explicit permission to open the repository separately. Only a repository administrator changes visibility by hand.
-2. Protect `main` and `v*`. Restrict tag creation to release maintainers, prevent changes and deletion, and tag only reviewed commits on main. Configure GitHub environments `repository`, `npm` and `catalogue` with required reviewers, no self-approval or bypass and protected version tags only. Use the environment variables below only in their respective environments. Leave them unset until that destination is approved for this exact tag.
+1. Review the [manual results](manual-review.md), screenshot approvals, licences and rights, npm names and ownership, and history and archive scans. For the 1.0.0 launch the sole maintainer can review the repository and approve each destination. Later launches require a second reviewer. Record the commit and each decision. Obtain explicit permission to open the repository separately. Only a repository administrator changes visibility by hand.
+2. Protect `main` and `v*`. Restrict tag creation to release maintainers, prevent changes and deletion, and tag only reviewed commits on main. Configure GitHub environments `repository`, `npm` and `catalogue` with required reviewers, no bypass and protected version tags only. For 1.0.0 allow the sole maintainer to approve their own run. Disable self-approval afterwards. Use the environment variables below only in their respective environments. Leave them unset until that destination is approved for this exact tag.
 
    | Environment | Variable set to the approved tag, e.g. v1.0.0 | Decision                                                             |
    | ----------- | --------------------------------------------- | -------------------------------------------------------------------- |
