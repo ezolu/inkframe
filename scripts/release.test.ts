@@ -141,7 +141,8 @@ test("a protected retry completes only missing deliveries of the same tested can
   );
   tool(
     "npm",
-    `[[ $1 == publish ]]
+    // The real npm takes release/x.tgz for the GitHub repository x.tgz of the user release.
+    `[[ $1 == publish && $2 == ./* ]]
  echo "$2" >> attempts
  [[ $2 != *react* || -z \${FAIL:-} ]]
  cp "$2" registry/`,
@@ -199,7 +200,7 @@ test("a protected retry completes only missing deliveries of the same tested can
   writeFileSync(path("registry/" + files.core), read("release/" + files.core));
   pass("npm");
   expect(read("attempts").toString().trim().split("\n")).toEqual(
-    [files.core, files.react, files.react].map((file) => "release/" + file),
+    [files.core, files.react, files.react].map((file) => "./release/" + file),
   );
   expect(read("registry/" + files.react)).toEqual(read("tested/1.1.0/" + files.react));
   expect(run("github", { FAIL: "yes" }).status).not.toBe(0);
