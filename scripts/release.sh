@@ -52,8 +52,9 @@ case "${1:?}" in
         *) echo "Registry lookup failed: $status" >&2; exit 1 ;;
       esac
     done
+    # npm reads a bare folder/file.tgz as a GitHub repository. The leading ./ makes it a file.
     for package in "${missing[@]}"; do
-      npm publish "$package" --access public --ignore-scripts --registry https://registry.npmjs.org
+      npm publish "./$package" --access public --ignore-scripts --registry https://registry.npmjs.org
     done
     ;;
   github)
