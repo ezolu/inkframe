@@ -14,4 +14,4 @@ On `ezolu/inkframe`, open the **Security** tab and choose **Report a vulnerabili
 
 ## Supported versions
 
-There is no release yet. Once there is, only the latest gets security fixes, and apps that use InkFrame should upgrade to it.
+Only the latest stable version gets security fixes. Apps that use InkFrame should upgrade to it.
