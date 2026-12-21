@@ -1,6 +1,35 @@
 # InkFrame
 
-InkFrame is an MIT-licensed design system for web apps. Its 64 components share one design across plain HTML and React. The catalogue includes tested examples, keyboard behavior, accessibility guidance and a theme builder. The two starters demonstrate a complete sign-in and onboarding flow in English, Arabic and Urdu. Version 1.0.0 is a local release candidate. Nothing has been published yet. A maintainer can package a [private version](#try-a-private-version) for evaluation.
+InkFrame is an MIT-licensed design system for web apps. Its 64 components share one design across plain HTML and React. The [catalogue](https://inkframe.ezolu.com) shows each one with tested examples, keyboard behavior, accessibility guidance and a theme builder. The two starters demonstrate a complete sign-in and onboarding flow in English, Arabic and Urdu.
+
+## Install
+
+Every stable version has the same parts, all at one version number:
+
+| Part                                      | For                                                                   | Where                                                                                  |
+| ----------------------------------------- | --------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| `@ezolu/inkframe`                         | Apps that install packages: styles, tokens, scripts                   | npm                                                                                    |
+| `@ezolu/inkframe-react`                   | React apps, beside the first                                          | npm                                                                                    |
+| `inkframe-html-<version>.tar.gz`          | Apps without Node.js: the same styles and scripts, ready to be served | [GitHub Releases](https://github.com/ezolu/inkframe/releases)                          |
+| `inkframe-starter-html-<version>.tar.gz`  | An app in plain HTML to copy and make your own                        | GitHub Releases                                                                        |
+| `inkframe-starter-react-<version>.tar.gz` | The same app in React                                                 | GitHub Releases                                                                        |
+| The catalogue                             | Every component and design token of each stable version               | [inkframe.ezolu.com](https://inkframe.ezolu.com), and as an archive in GitHub Releases |
+
+**With a package manager**, install both packages at one exact version. An app in HTML takes the first alone:
+
+```bash
+npm install --save-exact @ezolu/inkframe @ezolu/inkframe-react
+```
+
+**Without Node.js**, download `inkframe-html-<version>.tar.gz` from the release and unpack it where your app serves its files:
+
+```bash
+tar -xzf ~/Downloads/inkframe-html-<version>.tar.gz -C public
+```
+
+`public/inkframe/inkframe.css` is then the stylesheet to link, and `public/inkframe/VERSION` says which version it is. Your app serves every file itself, the fonts and icons too, and asks no other server for anything.
+
+`packages/core/README.md` and `packages/react/README.md` say how to use each package, and [Start an app](#start-an-app) how to begin from a starter.
 
 ## Work on it
 
@@ -22,7 +51,7 @@ make check
 
 ## Try a private version
 
-A private version is a folder that someone hands you. It holds:
+A private version is a folder that someone hands you, of a version that is not released. It holds the parts of a release:
 
 | File                                      | For                                                                     |
 | ----------------------------------------- | ----------------------------------------------------------------------- |
@@ -71,9 +100,9 @@ git diff --cached | grep -nE '^\+.*(file:|link:|ezolu-inkframe.*\.tgz)'
 
 Both packages, the archive for apps without Node.js and the catalogue hold `catalogue.json`, which describes every component and design token of that version, for a tool or a coding agent to read from what your app installed: `node_modules/@ezolu/inkframe/catalogue.json`, or `public/inkframe/catalogue.json`. The HTML starter has it in its folder `inkframe/`, and the React starter gets it with the packages. `docs/catalogue-metadata.md` describes it.
 
-`packages/core/README.md` and `packages/react/README.md` say how to use each package.
-
 ## Stable releases
+
+A protected version tag runs `.github/workflows/release.yml`, which tests one set of archives and, once each destination is approved, publishes those same files: the packages to npm, the archives and notes to GitHub Releases, and the catalogue to inkframe.ezolu.com.
 
 Run `make rehearse` to try the release checks against isolated destinations. The [release guide](docs/releasing.md) covers private previews, local candidates, approvals and recovery. No local make target publishes anything.
 
@@ -81,14 +110,14 @@ Run `make rehearse` to try the release checks against isolated destinations. The
 
 A starter is a small app to copy and make your own: signing in, a way back in, a first question, an empty first screen, a table of members and settings, in the Ink Frame, in Light and Dark, and in English, Arabic and Urdu. Everything in it is made up, and once you have copied it, it is yours: no later version of InkFrame changes it. Its `README.md` says what to replace first, and how to update InkFrame in it.
 
-In HTML, unpack it and serve the folder. It has InkFrame in it, and needs neither a build nor Node.js:
+Download a starter from the [release](https://github.com/ezolu/inkframe/releases). In HTML, unpack it and serve the folder. It has InkFrame in it, and needs neither a build nor Node.js:
 
 ```bash
 tar -xzf ~/Downloads/inkframe-starter-html-<version>.tar.gz
 python3 -m http.server 8000 --directory inkframe-starter-html
 ```
 
-Then open http://localhost:8000/sign-in.html. In React, unpack `inkframe-starter-react-<version>.tar.gz`. Its `package.json` names the exact version of both packages, which are not on npm yet: add them from their files as above, in a copy that you throw away.
+Then open http://localhost:8000/sign-in.html. In React, unpack `inkframe-starter-react-<version>.tar.gz`. Its `package.json` names the exact version of both packages, so `pnpm install` is all that it needs. Its `README.md` says the rest.
 
 ## Upgrade an app
 
@@ -96,20 +125,20 @@ Follow the [upgrade guide](docs/upgrading.md) to keep your screens and words whe
 
 ## What is where
 
-| Folder            | Holds                                                                 | Today   |
-| ----------------- | --------------------------------------------------------------------- | ------- |
-| `packages/tokens` | The design tokens everything else is generated from                   | Working |
-| `packages/core`   | `@ezolu/inkframe`: styles, fonts, icons and optional scripts for HTML | Started |
-| `packages/react`  | `@ezolu/inkframe-react`: typed React components                       | Started |
-| `packages/icons`  | The icons, for React and as SVG                                       | Working |
-| `examples`        | Each component, and a whole made-up product, in HTML and in React     | Working |
-| `starters`        | Two apps to copy, in HTML and in React                                | Started |
-| `apps/docs`       | The component catalogue, a private preview that runs on your computer | Started |
-| `tests`           | Browser checks of the whole library                                   | Started |
-| `scripts`         | The repo's own checks, and what packages a version                    | Working |
-| `docs/adr`        | The decisions, and why                                                | Started |
+| Folder            | Holds                                                                 |
+| ----------------- | --------------------------------------------------------------------- |
+| `packages/tokens` | The design tokens everything else is generated from                   |
+| `packages/core`   | `@ezolu/inkframe`: styles, fonts, icons and optional scripts for HTML |
+| `packages/react`  | `@ezolu/inkframe-react`: typed React components                       |
+| `packages/icons`  | The icons, for React and as SVG                                       |
+| `examples`        | Each component, and a whole made-up product, in HTML and in React     |
+| `starters`        | Two apps to copy, in HTML and in React                                |
+| `apps/docs`       | The component catalogue, which each stable version publishes          |
+| `tests`           | Browser checks of the whole library                                   |
+| `scripts`         | The repo's own checks, and what packages and releases a version       |
+| `docs/adr`        | The decisions, and why                                                |
 
-Every package has the same version. None is published, and each is marked private so that it cannot be by accident.
+Every package has the same version. Each is marked private in this repo, so that none is published by accident: only the release workflow publishes, from the archives that it tested.
 
 ## Contributing
 

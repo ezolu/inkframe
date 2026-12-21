@@ -1,6 +1,12 @@
 # @ezolu/inkframe-react
 
-InkFrame for React: typed components over the styles of `@ezolu/inkframe`. It holds the icons, headings, text, links, code in a sentence, buttons, form fields, choices, layout parts, the Ink Frame, a simple layout with its top navigation, the authentication layout, tabs, breadcrumbs, pagination, an app's name and the appearance switch so far. Install both packages, at the same version.
+InkFrame for React: typed components over the styles of `@ezolu/inkframe`, for all 64 components, under the MIT licence. Install both packages, at the same exact version:
+
+```bash
+npm install --save-exact @ezolu/inkframe @ezolu/inkframe-react
+```
+
+The [catalogue](https://inkframe.ezolu.com) has every component of each stable version, with examples to try and to copy, its properties, its states, its keyboard and how to use it well. `catalogue.json` in this package holds the same for a tool or a coding agent, offline. This page covers the foundations and the first controls: the theme, the fonts, languages, the layouts and the appearance.
 
 ```css
 @import "tailwindcss";
