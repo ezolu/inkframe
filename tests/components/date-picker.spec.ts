@@ -37,8 +37,11 @@ for (const version of versions) {
       await expect(page.getByRole("alert")).toHaveText(error!);
     }
     await page.getByRole("button", { name: "Choose a date" }).click();
-    // It can have the focus, and says that it cannot be chosen.
-    await page.getByRole("button", { name: "Friday, April 18, 2031" }).click({ force: true });
+    // It can have the focus, and says that it cannot be chosen. A forced click does not
+    // wait for the calendar to be beside its button, and the pointer over the day does.
+    const refused = page.getByRole("button", { name: "Friday, April 18, 2031" });
+    await refused.hover();
+    await refused.click({ force: true });
     await expect(page.getByRole("dialog")).toBeVisible();
     await expect(sent(page)).toHaveValue("");
   });
