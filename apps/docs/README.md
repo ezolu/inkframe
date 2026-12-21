@@ -1,6 +1,6 @@
 # Catalogue
 
-The site that shows every component with its examples, and the design tokens. It is a private preview: `make catalogue` builds it and serves it at http://127.0.0.1:4174/, on this computer alone, and nothing deploys it.
+The site that shows every component with its examples, and the design tokens. `make catalogue` builds it and serves it at http://127.0.0.1:4174/, on this computer alone, where every page says that it is a private preview. A stable release publishes the catalogue of every stable version at https://inkframe.ezolu.com (`docs/releasing.md`), and no make target deploys anything.
 
 It is a static site, made with Vite and React from InkFrame itself. Every page is `index.html` with a query: `?component=button`, `?tokens=color`, `?theme`.
 

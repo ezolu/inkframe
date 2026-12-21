@@ -22,7 +22,7 @@ pnpm run check  # the types
 pnpm run build  # the pages to serve, in dist/
 ```
 
-Both InkFrame packages have to be where pnpm can find them. Until they are on npm, they are two files of the release that this folder came from, and InkFrame's own `README.md` says how to try those.
+Both InkFrame packages come from npm, at the exact version that `package.json` names. To try a version that is not released, InkFrame's own `README.md` says how to use its two files in their place.
 
 The first install writes `pnpm-lock.yaml`. Commit it, but not one that names a file on your computer. The built pages ask no other server for anything: the fonts are among their files.
 

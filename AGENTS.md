@@ -1,6 +1,6 @@
 # InkFrame
 
-InkFrame is a design system for web apps, one design for plain HTML and for React, under the MIT licence (`LICENSE.md`). This file is for anyone, person or agent, who changes this repo. `README.md` says how to set it up and what exists so far.
+InkFrame is a design system for web apps, one design for plain HTML and for React, under the MIT licence (`LICENSE.md`). This file is for anyone, person or agent, who changes this repo. `README.md` says how to install it, how to set up this repo and what is where.
 
 ## Build and test
 
@@ -19,7 +19,7 @@ InkFrame is a design system for web apps, one design for plain HTML and for Reac
 | `make screenshots`          | Compares every screenshot, or one component's with `SPEC=button`. `SHARD=1/3` runs a part                                                     |
 | `make screenshots-update`   | Takes them again, all or with `SPEC=button`. New ones are marked as awaiting design approval                                                  |
 | `make examples`             | Serves the example apps and the starters, at `PORT=4173`, and the catalogue that `make build` left at `/catalogue/`                           |
-| `make catalogue`            | Builds the component catalogue and serves it on this computer alone, at `PORT=4174`. Nothing deploys it                                       |
+| `make catalogue`            | Builds the component catalogue and serves it on this computer alone, at `PORT=4174`. It deploys nothing                                       |
 | `make release-private`      | Packages the version in `package.json` to try in an app, and checks it in clean apps and every browser. Publishes nothing (`CONTRIBUTING.md`) |
 | `make release-candidate`    | Checks publishable archives locally, including screenshot comparisons. Publishes nothing                                                      |
 | `make rehearse`             | Exercises the release gates and destinations with temporary files (`docs/releasing.md`)                                                       |

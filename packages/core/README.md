@@ -1,6 +1,12 @@
 # @ezolu/inkframe
 
-InkFrame for HTML: the tokens, the prebuilt styles, the fonts, the icons and the optional scripts. It holds the tokens, themes, the fonts, the icons, headings, text, links, code in a sentence, buttons, form fields, choices, layout parts, the Ink Frame, a simple layout with its top navigation, the authentication layout, tabs, breadcrumbs, pagination, an app's name and the appearance switch so far.
+InkFrame for HTML: the tokens, the prebuilt styles, the fonts, the icons and the optional scripts of all 64 components, under the MIT licence. An app serves every file itself, and nothing comes from a third party.
+
+```bash
+npm install --save-exact @ezolu/inkframe
+```
+
+The [catalogue](https://inkframe.ezolu.com) has every component of each stable version, with examples to try and to copy, its states, its keyboard and how to use it well. `catalogue.json` in this package holds the same for a tool or a coding agent, offline. This page covers the foundations and the first controls: the theme, the fonts, languages, the layouts and the appearance.
 
 | File                    | Holds                                                               |
 | ----------------------- | ------------------------------------------------------------------- |
