@@ -36,3 +36,7 @@ Stop subsequent tags. Record the run, tag, commit, digest and which destinations
 - The GitHub job resumes a draft for this tag after checking the release notes and SHA-256 of every existing asset. It uploads only missing files and publishes the draft. It skips an already published, complete match. Unexpected assets, missing digests or different bytes stop delivery.
 - On mismatch or artifact expiry, stop. Investigate before considering a new version with fresh approvals. Obtain separate approval to deprecate a broken version.
 - For a failed site deployment, rerun only the failed catalogue job. If necessary roll back to the previous Workers deployment, verify the older versions and retry the approved artifact before any later tag. Never redeploy an old bundle over a newer site.
+
+## How 1.0.0 was published
+
+The npm job for `v1.0.0` failed before it reached npm: the script named each tarball in a form that npm reads as a GitHub repository. A script cannot change under a tag, so an owner of the npm organisation published the two tarballs of the run's candidate by hand, after checking each SHA-256 against it. **Re-run failed jobs** then let the npm job compare the registry's copies with the candidate byte for byte, publish nothing, and hand over to the GitHub release and the catalogue. The two 1.0.0 packages therefore carry no provenance from the workflow. The script has since been corrected, and the rehearsal refuses the old form.
