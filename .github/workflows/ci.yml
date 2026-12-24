@@ -33,21 +33,30 @@ jobs:
           sha256sum --check --ignore-missing "gitleaks_${GITLEAKS_VERSION}_checksums.txt"
           tar -xzf "$tarball" gitleaks
           ./gitleaks git --no-banner --redact --exit-code 1 "$GITHUB_WORKSPACE"
-      - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
+      - name: Find changes outside documentation
+        if: github.event_name == 'pull_request'
+        id: changes
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git diff --name-only --no-renames -z "$BASE" HEAD -- . ':!*.md' ':!docs/' > "$RUNNER_TEMP/paths"
+          if [[ ! -s "$RUNNER_TEMP/paths" ]]; then
+            echo "docs=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.changes.outputs.docs != 'true'
+        uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
         with:
           node-version-file: .node-version
           require-lockfile: true
           cache: true
-      - run: make check
+      - if: steps.changes.outputs.docs != 'true'
+        run: make check
       - name: Changed components and one journey in Chromium
-        if: github.event_name == 'pull_request'
+        if: github.event_name == 'pull_request' && steps.changes.outputs.docs != 'true'
         env:
-          BASE: ${{ github.event.pull_request.base.sha }}
           ENGINE: chromium
           CONTAINER: pull-request-browsers
-        run: |
-          git diff --name-only --no-renames -z "$BASE" HEAD > "$RUNNER_TEMP/paths"
-          node tests/pull-request.ts < "$RUNNER_TEMP/paths"
+        run: node tests/pull-request.ts < "$RUNNER_TEMP/paths"
       - name: Rehearse the full browser checks before tagging
         if: github.event_name == 'workflow_dispatch'
         run: make e2e screenshots BUILT=1

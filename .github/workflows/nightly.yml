@@ -20,8 +20,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           last=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/nightly.yml/runs?branch=main&status=completed&per_page=1" \
-            --jq '.workflow_runs[0].head_sha')
-          if [[ "$last" != "$GITHUB_SHA" ]]; then
+            --jq '.workflow_runs[0] | [.head_sha, .conclusion] | @tsv')
+          if [[ "${last%%$'\t'*}" == "$GITHUB_SHA" ]]; then
+            # An unchanged night must not turn a failed run green.
+            [[ "${last#*$'\t'}" == success ]]
+          else
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
 
