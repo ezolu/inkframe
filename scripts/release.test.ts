@@ -144,7 +144,7 @@ test("a protected retry completes only missing deliveries of the same tested can
     // The real npm takes release/x.tgz for the GitHub repository x.tgz of the user release.
     `[[ $1 == publish && $2 == ./* ]]
  echo "$2" >> attempts
- [[ $2 != *react* || -z \${FAIL:-} ]]
+ [[ $2 != *react* || -z \${FAIL:-} ]] || exit 1
  cp "$2" registry/`,
   );
   tool(
@@ -178,7 +178,7 @@ test("a protected retry completes only missing deliveries of the same tested can
   );
   tool(
     "npx",
-    `[[ $* == *deploy* && -z \${FAIL:-} ]]
+    `[[ $* == *deploy* && -z \${FAIL:-} ]] || exit 1
  cp -R site deployed`,
   );
   const pass = (step: string, env: Record<string, string> = {}) => {
@@ -223,7 +223,7 @@ test("a protected retry completes only missing deliveries of the same tested can
 test("only protected jobs downstream of all approvals can deliver", () => {
   const workflow = (name: string) =>
     readFileSync(new URL("../.github/workflows/" + name + ".yml", import.meta.url), "utf8");
-  for (const name of ["ci", "gitleaks", "release"]) {
+  for (const name of ["ci", "nightly", "release"]) {
     const source = workflow(name);
     expect(source).toContain("permissions:\n  contents: read");
     if (name !== "release") expect(source).not.toMatch(/: write|secrets\.|write-all/);
