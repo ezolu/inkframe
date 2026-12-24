@@ -24,7 +24,7 @@ InkFrame is a design system for web apps, one design for plain HTML and for Reac
 | `make release-candidate`    | Checks publishable archives locally, including screenshot comparisons. Publishes nothing                                                      |
 | `make rehearse`             | Exercises the release gates and destinations with temporary files (`docs/releasing.md`)                                                       |
 
-Before a pull request merges, run `make check` in full, then the fuller checks for what changed, and say in the pull request which you ran. CI does not run the fuller checks on a pull request while the repo is private.
+Before a pull request merges, run `make check` in full, then the fuller checks for what changed, and say in the pull request which you ran. Once a pull request is ready, `check` scans for secrets and runs `make check`. For changes beyond documentation it also runs the language journey and the changed components in Chromium. The nightly on changed `main` and releases run all three engines and screenshots.
 
 The repo's own rules are in `scripts/repo-checks.ts`:
 

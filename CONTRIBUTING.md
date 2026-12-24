@@ -23,7 +23,7 @@ Get the design maintainer's approval before adding a component or changing a sha
 2. Keep each pull request to one change, with tests. Test what a person or a developer can observe, not class names or internal markup.
 3. Run `make check`, and the fuller checks that `AGENTS.md` names for what you changed.
 4. Sign off every commit with the [Developer Certificate of Origin](https://developercertificate.org), by committing with `git commit -s`. The sign-off says you wrote the change, or otherwise have the right to submit it under this licence.
-5. Open a pull request. Say what it changes, and which checks you ran.
+5. Open a pull request. Say what it changes and which checks you ran. Before merging, wait for `check` to pass on the latest commit, however long it takes.
 
 Code, fonts or icons made by someone else keep their own licence and notice. Name them in the pull request.
 
@@ -33,7 +33,9 @@ A component can merge when all of this is true. Copy the button's folders to sta
 
 **It is described.** `examples/components/<name>/record.ts` holds its properties, events, states, keyboard behaviour, accessibility guidance, recommended uses and common mistakes. `examples/component-record.ts` says what each field is for. The record has an HTML and a React example, `example.html` and `example.tsx`, and one more pair for each state that needs other markup, such as `disabled.html` and `disabled.tsx`. A component that answers more keys than Tab, or a click, has a state of the focus kind among them, and one for the pointer over it where its own styles change there. Each text of the examples is there in Arabic and Urdu, and at least one has a long form.
 
-**It passes every check, in HTML and in React, in Chromium, Firefox and WebKit.** Nothing has to be added for the checks to find it. Forced colours are tried in Chromium and Firefox alone, since Safari has none. Whether it is clear and shows its focus is also tried in the accents of two apps:
+**It passes every check in HTML and React.** On a pull request, Chromium checks each changed component and runs the language journey. Changes to shared code alone run the journey. Documentation alone skips the browser. When `main` has changed, the nightly checks every component in Chromium, Firefox and WebKit, runs every journey and compares screenshots. A release does the same.
+
+Nothing has to be added for the checks to find it. Forced colours are tried in Chromium and Firefox alone, since Safari has none. Whether it is clear and shows its focus is also tried in the accents of two apps:
 
 | It must                               | Which means                                                                                                 |
 | ------------------------------------- | ----------------------------------------------------------------------------------------------------------- |

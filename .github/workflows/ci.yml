@@ -1,16 +1,8 @@
-# Runs make check, which anyone can run on their own computer.
-#
-# While only its makers can read this repository, a pull request and a push to
-# main run this and the secret scan alone, and whoever merges runs the fuller
-# checks named in AGENTS.md first. Run those here for private tags, manual
-# runs and public changes. Public tags run the full suite in release.yml.
 name: ci
 
 on:
-  push:
-    branches: [main]
-    tags: ["v*.*.*"]
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
   workflow_dispatch:
 
 permissions:
@@ -22,20 +14,43 @@ concurrency:
 
 jobs:
   check:
-    if: github.ref_type != 'tag' || github.event.repository.private || github.event_name == 'workflow_dispatch'
-    runs-on: ubuntu-24.04
+    if: github.event_name == 'workflow_dispatch' || !github.event.pull_request.draft
+    runs-on: ${{ vars.RUNNER_SHORT || 'ubuntu-24.04' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          fetch-depth: 0
           persist-credentials: false
-      # Installs the pnpm that package.json pins, the Node.js of .node-version
-      # and the packages of pnpm-lock.yaml.
+      - name: Scan for secrets
+        env:
+          GITLEAKS_VERSION: 8.30.1
+        working-directory: ${{ runner.temp }}
+        run: |
+          base="https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}"
+          tarball="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          curl -fsSLO "$base/$tarball"
+          curl -fsSLO "$base/gitleaks_${GITLEAKS_VERSION}_checksums.txt"
+          sha256sum --check --ignore-missing "gitleaks_${GITLEAKS_VERSION}_checksums.txt"
+          tar -xzf "$tarball" gitleaks
+          ./gitleaks git --no-banner --redact --exit-code 1 "$GITHUB_WORKSPACE"
       - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
         with:
           node-version-file: .node-version
           require-lockfile: true
           cache: true
       - run: make check
+      - name: Changed components and one journey in Chromium
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          ENGINE: chromium
+          CONTAINER: pull-request-browsers
+        run: |
+          git diff --name-only --no-renames -z "$BASE" HEAD > "$RUNNER_TEMP/paths"
+          node tests/pull-request.ts < "$RUNNER_TEMP/paths"
+      - name: Rehearse the full browser checks before tagging
+        if: github.event_name == 'workflow_dispatch'
+        run: make e2e screenshots BUILT=1
       - name: Share the preview only with signed-in readers of the private repository
         if: github.event_name == 'workflow_dispatch' && github.event.repository.private
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -44,25 +59,3 @@ jobs:
           path: apps/docs/dist/
           retention-days: 1
           if-no-files-found: error
-
-  browsers:
-    if: github.event_name == 'workflow_dispatch' || (github.ref_type == 'tag' && github.event.repository.private) || (github.ref_type != 'tag' && !github.event.repository.private)
-    runs-on: ubuntu-24.04
-    strategy:
-      fail-fast: false
-      matrix:
-        checks:
-          - e2e ENGINE=chromium
-          - e2e ENGINE=firefox
-          - e2e ENGINE=webkit
-          - screenshots
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
-        with:
-          node-version-file: .node-version
-          require-lockfile: true
-          cache: true
-      - run: make ${{ matrix.checks }}

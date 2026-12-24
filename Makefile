@@ -27,7 +27,7 @@ check-fast: generate ## Format, lint, types and the repo's own rules, in seconds
 	@$(VP) check --deny-warnings
 	@node scripts/check-repo.ts
 
-check: check-fast test test-packed ## Everything CI runs: check-fast, every unit test, every build, the packed packages
+check: check-fast test test-packed ## Run check-fast, every unit test, every build, the packed packages
 
 fix: generate ## Format, and fix what the linter can
 	@$(VP) check --fix
