@@ -24,7 +24,7 @@ InkFrame is a design system for web apps, one design for plain HTML and for Reac
 | `make release-candidate`    | Checks publishable archives locally, including screenshot comparisons. Publishes nothing                                                      |
 | `make rehearse`             | Exercises the release gates and destinations with temporary files (`docs/releasing.md`)                                                       |
 
-Before a pull request merges, run `make check` in full, then the fuller checks for what changed, and say in the pull request which you ran. Once a pull request is ready, `check` scans for secrets and runs `make check`. For changes beyond documentation it also runs the language journey and the changed components in Chromium. The nightly on changed `main` and releases run all three engines and screenshots.
+Before a pull request merges, run `make check` in full, then the fuller checks for what changed, and say in the pull request which you ran. Once a pull request is ready, `check` scans for secrets. For changes beyond documentation it runs `make check` and the language journey and the changed components in Chromium. The nightly on changed `main` and releases run all three engines and screenshots.
 
 The repo's own rules are in `scripts/repo-checks.ts`:
 
@@ -59,7 +59,7 @@ The repo's own rules are in `scripts/repo-checks.ts`:
 
 ## Rules for every change
 
-- Never commit secrets or the files that usually hold them: `.env` (except `.env.example`), `*.pem`, `*.key`. CI scans every pull request with gitleaks.
+- Never commit secrets or the files that usually hold them: `.env` (except `.env.example`), `*.pem`, `*.key`. CI scans pull requests with gitleaks once they are ready for review.
 - Never commit customer data or screenshots of real accounts. Sample people and businesses are made up.
 - Sign off every commit (`git commit -s`, `CONTRIBUTING.md`).
 - A security issue is reported privately (`SECURITY.md`), never in an issue or pull request.

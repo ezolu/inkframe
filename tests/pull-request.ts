@@ -4,10 +4,6 @@ import { readFileSync } from "node:fs";
 import { allRecords } from "./support/records.ts";
 
 const paths = readFileSync(0, "utf8").split("\0").filter(Boolean);
-if (paths.every((path) => path.endsWith(".md") || path.startsWith("docs/"))) {
-  console.log("Only documentation changed. Skipping Chromium.");
-  process.exit(0);
-}
 
 // Use the records still present after a deletion or rename. A component can
 // change in several folders, but needs only one pass through the checks.
