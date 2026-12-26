@@ -66,7 +66,21 @@ export async function verifyDelivery() {
   compare(site + "releases.json", "site/releases.json");
   compare(site + "catalogue.json", "site/catalogue.json");
   for (const folder of new Set([landing, ...releases.slice(0, 2)])) {
-    compare(site + folder + "/", "site/" + folder + "/index.html");
+    if (presentation && folder === version) {
+      checks.push(
+        eventually(async () => {
+          const query = "?component=progress";
+          const url = site + version + "/" + query;
+          const response = await fetch(url, {
+            redirect: "manual",
+            signal: AbortSignal.timeout(30000),
+          });
+          const location = response.headers.get("location");
+          if (response.status !== 302 || new URL(location, url).href !== site + "current/" + query)
+            throw new Error(url + " did not redirect to the current catalogue with its query");
+        }),
+      );
+    } else compare(site + folder + "/", "site/" + folder + "/index.html");
     compare(site + folder + "/catalogue.json", "site/" + folder + "/catalogue.json");
   }
   await Promise.all(checks);

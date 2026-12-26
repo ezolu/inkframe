@@ -63,3 +63,27 @@ test("what was in the folder before is gone", () => {
   expect(() => readFileSync(join(to, "0.9.0/index.html"))).toThrow();
   expect(JSON.parse(readFileSync(join(to, "releases.json"), "utf8")).releases).toEqual(["1.0.0"]);
 });
+
+test("only the latest stable catalogue pages redirect to the current presentation", () => {
+  const to = folder();
+  const current = built("1.1.0");
+  mkdirSync(join(current, "components/progress"), { recursive: true });
+  writeFileSync(join(current, "components/progress/index.html"), "Progress");
+  writeFileSync(join(current, "preview.html"), "Preview");
+  const releases = [
+    { version: "1.0.0", folder: built("1.0.0") },
+    { version: "1.1.0", folder: built("1.1.0") },
+  ];
+  releasesSite(releases, to, current);
+  const rules = readFileSync(join(to, "_redirects"), "utf8").trim().split("\n");
+  expect(rules.sort()).toEqual([
+    "/1.1.0 /current/ 302",
+    "/1.1.0/ /current/ 302",
+    "/1.1.0/components/progress /current/components/progress/ 302",
+    "/1.1.0/components/progress/ /current/components/progress/ 302",
+    "/1.1.0/components/progress/index.html /current/components/progress/ 302",
+    "/1.1.0/index.html /current/ 302",
+  ]);
+  releasesSite([...releases, { version: "1.2.0", folder: built("1.2.0") }], to);
+  expect(() => readFileSync(join(to, "_redirects"))).toThrow();
+});
