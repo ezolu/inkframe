@@ -63,15 +63,23 @@ function rehearsal() {
   return { root, run };
 }
 
-test.each(["repository", "npm", "catalogue"])(
-  "only the approved tag passes the %s gate",
-  (gate) => {
-    const { run } = rehearsal();
-    expect(run("approve", { GATE: gate, APPROVED_TAG: "v1.1.0" }).status).toBe(0);
-    expect(run("approve", { GATE: gate, APPROVED_TAG: "v1.0.0" }).status).not.toBe(0);
-    expect(run("approve", { GATE: gate }).status).not.toBe(0);
-  },
-);
+test("presentation updates keep archived pages intact and refuse changed metadata", async () => {
+  const root = folder(),
+    site = folder(),
+    presentation = folder();
+  await catalogue(root, "1.0.0");
+  await catalogue(root, "1.1.0");
+  writeFileSync(join(presentation, "index.html"), "updated");
+  const metadata = join(presentation, "catalogue.json");
+  writeFileSync(metadata, JSON.stringify({ format: 1, inkframe: "1.1.0" }));
+  await archiveSite(root, site, presentation);
+  expect(readFileSync(join(site, "index.html"), "utf8")).toContain("./current/");
+  expect(readFileSync(join(site, "current/index.html"), "utf8")).toBe("updated");
+  for (const v of ["1.0.0", "1.1.0"])
+    expect(readFileSync(join(site, v, "index.html"), "utf8")).toBe(v);
+  writeFileSync(metadata, JSON.stringify({ format: 1, inkframe: "1.1.0", components: [] }));
+  await expect(archiveSite(root, site, presentation)).rejects.toThrow("metadata changed");
+});
 
 test("failed checks and mismatched tags stop before an artifact is assembled", () => {
   const { run, root } = rehearsal();
@@ -80,7 +88,7 @@ test("failed checks and mismatched tags stop before an artifact is assembled", (
   });
   expect(run("build", { VERSION: "1.0.0" }).status).not.toBe(0);
   expect(run("build", { VERSION: "1.1.0" }).status).not.toBe(0);
-  expect(readFileSync(join(root, "attempts"), "utf8")).toBe("release-candidate\n");
+  expect(readFileSync(join(root, "attempts"), "utf8")).toBe("release-check\n");
 });
 
 test("tampering with an approved bundle fails verification", () => {
@@ -93,23 +101,15 @@ test("tampering with an approved bundle fails verification", () => {
   expect(run("verify", env).status).not.toBe(0);
 });
 
-test("the release gate refuses unapproved screenshots", () => {
-  const { run, root } = rehearsal();
-  writeFileSync(
-    join(root, "make"),
-    "#!/bin/bash\n[[ $REQUIRE_DESIGN_APPROVAL == yes ]] || exit 0\nexit 1\n",
-    { mode: 0o755 },
-  );
-  expect(run("build", { VERSION: "1.1.0" }).status).not.toBe(0);
-});
-
 test.each([
-  ["v1.1.0-rc.1", "false"],
-  ["v0.2.0", "false"],
-  ["v1.1.0", "true"],
-])("public tag %s selects exactly one full suite", (tag, stable) => {
+  ["v1.1.0-rc.1", "development"],
+  ["v0.2.0", "development"],
+  ["v1.1.0", "stable"],
+  ["v1.1.0-catalogue.bad", "development"],
+  ["v1.1.0-catalogue." + "a".repeat(40), "catalogue"],
+])("protected tag %s selects its delivery path", (tag, kind) => {
   const { run } = rehearsal();
-  expect(run("classify", { GITHUB_REF_NAME: tag }).stdout.trim()).toBe("stable=" + stable);
+  expect(run("classify", { GITHUB_REF_NAME: tag }).stdout.trim()).toBe("kind=" + kind);
 });
 
 test("a protected retry completes only missing deliveries of the same tested candidate", async () => {
@@ -129,7 +129,7 @@ test("a protected retry completes only missing deliveries of the same tested can
     if (file !== files.catalogue) writeFileSync(path("tested/1.1.0/" + file), file);
   tool(
     "make",
-    `[[ $* == release-candidate && $REQUIRE_DESIGN_APPROVAL == yes ]]
+    `[[ $* == release-check ]]
  mkdir dist
  cp -R tested dist/releases`,
   );
@@ -188,8 +188,11 @@ test("a protected retry completes only missing deliveries of the same tested can
   pass("build", { VERSION: "1.1.0" });
   pass("assemble", { GITHUB_OUTPUT: "outputs" });
   const DIGEST = read("outputs").toString().trim().slice("digest=".length);
-  for (const GATE of ["repository", "npm", "catalogue"])
-    pass("approve", { GATE, APPROVED_TAG: "v1.1.0" });
+  for (const job of ["npm", "github"]) {
+    expect(run(job, { GITHUB_REF_NAME: "v1.1.0-catalogue." + "a".repeat(40) }).stderr).toContain(
+      "cannot publish",
+    );
+  }
   pass("verify", { DIGEST });
   expect(spawnSync("tar", ["-xf", "candidate.tar"], { cwd: root }).status).toBe(0);
   expect(run("npm", { FAIL: "yes" }).status).not.toBe(0);
@@ -220,7 +223,7 @@ test("a protected retry completes only missing deliveries of the same tested can
   expect(read("deployed/1.1.0/index.html").toString()).toBe("1.1.0");
 });
 
-test("only protected jobs downstream of all approvals can deliver", () => {
+test("only verified candidates reach their protected destinations", () => {
   const workflow = (name: string) =>
     readFileSync(new URL("../.github/workflows/" + name + ".yml", import.meta.url), "utf8");
   for (const name of ["ci", "nightly", "release"]) {
@@ -235,26 +238,93 @@ test("only protected jobs downstream of all approvals can deliver", () => {
       body!,
     ]),
   );
-  expect(jobs.get("development")).toContain("needs.classify.outputs.stable == 'false'");
-  expect(jobs.get("development")).toContain("make check");
-  expect(jobs.get("development")).toContain("make e2e screenshots BUILT=1");
-  expect(jobs.get("candidate")).toContain("needs.classify.outputs.stable == 'true'");
-  expect(jobs.get("candidate")).toContain("github.ref_protected && github.event.created");
-  expect(jobs.get("approval")).toContain("needs: candidate");
-  expect(jobs.get("approval")).toContain("gate: [repository, npm, catalogue]");
-  expect(jobs.get("approval")).toContain("environment: ${{ matrix.gate }}");
-  expect(release.match(/: write/g)).toHaveLength(2);
+  expect(release).not.toMatch(/APPROVED_TAG|matrix.gate|release.sh approve/);
+  expect(jobs.get("classify")).toContain("github.ref_protected && github.event.created");
+  expect(jobs.get("classify")).toContain("release-source.sh");
+  expect(jobs.get("candidate")).toContain("needs.readiness.result == 'success'");
+  expect(jobs.get("candidate")).toContain("needs.classify.outputs.kind == 'catalogue'");
+  expect(release.match(/: write/g)).toHaveLength(3);
+  expect(jobs.get("readiness")).toContain("id-token: write");
   expect(jobs.get("npm")).toContain("id-token: write");
+  expect(jobs.get("npm")).toContain("needs.classify.outputs.kind == 'stable'");
   expect(jobs.get("github")).toContain("contents: write");
-  for (const [job, gate, previous] of [
-    ["npm", "npm", "approval"],
-    ["github", "repository", "npm"],
-    ["catalogue", "catalogue", "github"],
+  expect(jobs.get("github")).toContain("needs: [candidate, npm]");
+  expect(jobs.get("catalogue")).toContain("needs.github.result == 'success'");
+  expect(jobs.get("catalogue")).toContain("needs.github.result == 'skipped'");
+  for (const [job, gate] of [
+    ["npm", "npm"],
+    ["github", "repository"],
+    ["catalogue", "catalogue"],
   ] as const) {
     const body = jobs.get(job)!;
-    expect(body).toContain(`needs: [candidate, ${previous}]`);
     expect(body).toContain("environment: " + gate);
-    expect(body).not.toContain("always()");
     expect(body).toMatch(/- [*&]verify[\s\S]+release\.sh" /);
   }
+  expect(jobs.get("verify")).toContain("verify-delivery.mjs");
+  expect(workflow("ci")).not.toContain("make e2e screenshots");
+  expect(workflow("nightly")).toContain("e2e ENGINE=webkit");
+});
+
+test.each([
+  ["stable", true],
+  ["catalogue", true],
+  ["wrong commit", false],
+  ["changed tree", false],
+  ["missing pull request", false],
+  ["failed check", false],
+  ["red nightly", false],
+  ["old version", false],
+  ["package change", false],
+  ["forged presentation tag", false],
+])("release source eligibility: %s", (scenario, allowed) => {
+  const root = folder();
+  const sha = "a".repeat(40);
+  const presentation = ["catalogue", "package change", "forged presentation tag"].includes(
+    scenario,
+  );
+  const version = presentation ? "1.1.0" : "1.2.0";
+  writeFileSync(join(root, "package.json"), JSON.stringify({ version }));
+  const fake = (name: string, source: string) =>
+    writeFileSync(join(root, name), "#!/bin/bash\nset -eu\n" + source, { mode: 0o755 });
+  fake(
+    "gh",
+    `case "$2" in
+    */commits/main) echo "$GITHUB_SHA" ;;
+    */pulls) [[ $CASE != "missing pull request" ]] && echo "$GITHUB_SHA" || echo "" ;;
+    */git/commits/*) echo tree ;;
+    */ci.yml/*) [[ $CASE == "failed check" ]] && echo failure || echo success ;;
+    */nightly.yml/*) [[ $CASE == "red nightly" ]] && echo failure || echo success ;;
+    */releases/latest) [[ $CASE == "old version" ]] && echo v1.2.0 || echo v1.1.0 ;;
+    *) exit 1 ;;
+  esac`,
+  );
+  fake(
+    "git",
+    `case "$1 $2" in
+  "rev-parse HEAD") [[ $CASE == "wrong commit" ]] && echo other || echo "$GITHUB_SHA" ;;
+  "rev-parse HEAD^{tree}") [[ $CASE == "changed tree" ]] && echo other || echo tree ;;
+  "merge-base --is-ancestor") exit 0 ;;
+  "diff --quiet") [[ $CASE != "package change" ]] ;;
+  *) exit 1 ;;
+  esac`,
+  );
+  fake("jq", 'echo "$VERSION"');
+  const suffix = scenario === "forged presentation tag" ? "b".repeat(40) : sha;
+  const outcome = spawnSync(
+    "/bin/bash",
+    [fileURLToPath(new URL("release-source.sh", import.meta.url))],
+    {
+      cwd: root,
+      encoding: "utf8",
+      env: {
+        PATH: root + ":/bin:/usr/bin",
+        GITHUB_SHA: sha,
+        GITHUB_REF_NAME: "v" + version + (presentation ? "-catalogue." + suffix : ""),
+        GITHUB_REPOSITORY: "example/library",
+        CASE: scenario,
+        VERSION: version,
+      },
+    },
+  );
+  expect(outcome.status === 0, outcome.stderr).toBe(allowed);
 });

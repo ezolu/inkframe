@@ -40,6 +40,7 @@ build: generate ## Run every package's build script
 	@pnpm --silent --recursive --if-present --filter '!inkframe-examples' --filter '!inkframe-starter-react' run build
 
 test: generate ## Run every unit test
+	@node --test scripts/delivery.test.mjs
 	@$(VP) test run
 
 test-pkg: generate ## Run one package's unit tests: make test-pkg PKG=react, or PKG=docs for apps/docs
@@ -76,9 +77,16 @@ screenshots-update: $(SITE) ## Take the screenshots again: make screenshots-upda
 release-private: check-fast test build ## Package the version to try in an app, in dist/releases. Publishes nothing
 	@node scripts/release-private.ts
 
-.PHONY: release-candidate rehearse
-release-candidate: check-fast test build ## Test npm-ready archives and screenshots locally. No upload
+.PHONY: release-candidate rehearse release-check catalogue-check
+release-candidate: release-check ## Check a local candidate without publishing
+
+release-check: build ## Verify packed apps, design marks, budgets and Chromium journeys
+	@node tests/check-design.ts
 	@node scripts/release-private.ts --candidate
 
+catalogue-check: test-packed ## Exercise the presentation with the current metadata
+	@ENGINE=chromium $(TESTS) e2e catalogue releases
+
 rehearse: generate ## Exercise release checks and isolated destinations
+	@node --test scripts/delivery.test.mjs
 	@$(VP) test run scripts/release.test.ts scripts/version-checks.test.ts

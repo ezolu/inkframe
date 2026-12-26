@@ -76,13 +76,11 @@ Keep an old API working alongside its replacement, marked deprecated for at leas
 
 ## Cutting a version
 
-Whoever merges the last change of a version cuts it. From an up-to-date `main`, on a branch:
+For stable releases and catalogue-only updates, follow the [release guide](docs/releasing.md).
 
-1. Set the version everywhere at once: `pnpm version 0.1.0 --recursive`. It makes no commit and no tag.
-2. Run `make clean-app-lock`, since the clean app's lockfile names the version.
-3. Add the version to the top of `CHANGELOG.md`, under `## 0.1.0`: what is new, what changed for an app that has an earlier version, and what it has to do about it.
-4. Run `make check`, commit all of it and merge it.
-5. On `main`, run `make release-private`. It needs Docker.
+### Trying a private version
+
+Prepare the version and notes as in the release guide. Run `make release-private` in a clean checkout with Docker.
 
 The command makes the packages, the archive for apps without Node.js, the catalogue, the starters and the release notes. It fails if their versions differ, if the catalogue's metadata in them differs, or if any of them holds a path from your computer, a credential or a dependency that others cannot install. It also fails if the HTML starter holds another InkFrame than that archive, if the React starter's `package.json` does not name both packages at that version, or if any other file of a starter names the version, since those belong to whoever copies it. It then installs them in clean HTML and React apps, unpacks the starters, builds the React one and runs every browser check on those. What passed is in `dist/releases/<version>/`, which git ignores.
 
