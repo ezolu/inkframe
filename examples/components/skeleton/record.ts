@@ -1,6 +1,7 @@
 import type { ComponentRecord } from "../../component-record.ts";
 
 export default {
+  category: "Feedback",
   use: "Holds the place of what is loading, in its shape, so that the page does not jump when it comes.",
   properties: [
     {

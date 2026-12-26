@@ -6,6 +6,7 @@ const day = (name: string): Part => ({ role: "button", name });
 const chosen = day("Monday, April 14, 2031");
 
 export default {
+  category: "Forms",
   use: "Takes one date, which a person types in their own language or picks from a calendar.",
   properties: [
     {

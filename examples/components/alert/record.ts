@@ -3,6 +3,7 @@ import type { ComponentRecord, Part } from "../../component-record.ts";
 const update: Part = { role: "link", name: "Update card" };
 
 export default {
+  category: "Feedback",
   use: "Says what happened in one part of a page, beside what it is about, and what to do next.",
   properties: [
     {

@@ -1,6 +1,7 @@
 import type { ComponentRecord } from "../../component-record.ts";
 
 export default {
+  category: "Content",
   use: "Sets a paragraph, or any other words that are no heading, label or control.",
   properties: [
     {

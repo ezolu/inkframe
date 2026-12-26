@@ -1,6 +1,8 @@
 import type { ComponentRecord } from "../../component-record.ts";
 
 export default {
+  category: "Data",
+  featured: 5,
   use: "A word or two on the state of a record, such as whether it is paid, in one of the shared status meanings.",
   properties: [
     {

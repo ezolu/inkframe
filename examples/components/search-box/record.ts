@@ -3,6 +3,7 @@ import type { ComponentRecord, Part } from "../../component-record.ts";
 const box: Part = { role: "searchbox", name: "Search members" };
 
 export default {
+  category: "Utilities",
   use: "Lets a person narrow a list by what they type, as a field of a form that also works without a script.",
   properties: [
     {

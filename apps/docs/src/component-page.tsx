@@ -1,7 +1,13 @@
+import { releaseUrl } from "./route.ts";
 import { catalogueTitle } from "./publication.ts";
 // One component's page, made from its record alone: a new component has one as
 // soon as it has a record.
-import { Code, Heading, Link, Stack, Table, Text } from "@ezolu/inkframe-react";
+import { componentLink, groups, label } from "./home-page.tsx";
+import { track } from "./metrics.tsx";
+import { markdown } from "./reference.ts";
+import { Mark } from "./alpine.tsx";
+import { Swatches } from "./palette.tsx";
+import { CopyButton, Code, Heading, Link, Stack, Table, Text } from "@ezolu/inkframe-react";
 import { type ReactElement, type ReactNode, useEffect, useId, useState } from "react";
 import { type GeneratedRecord, recordOf, release, releases } from "./catalogue.ts";
 import { ExamplePart, Preview } from "./example-part.tsx";
@@ -11,83 +17,143 @@ import { PreviewSettings, surroundingsOf, useConditions } from "./preview-settin
 import { addressOf } from "./route.ts";
 import { statesByKind, type StateKind } from "./state-kinds.ts";
 
+const parts = [
+  "Examples",
+  "Properties",
+  "Events",
+  "CSS variables",
+  "States",
+  "Keyboard",
+  "Accessibility",
+  "Recommended uses",
+  "Common mistakes",
+];
+const anchor = (part: string) => part.toLowerCase().replaceAll(" ", "-");
+function Index({ name }: { name: string }) {
+  return (
+    <nav className="component-index" aria-label="Component index">
+      {[...groups].map(([category, list]) => (
+        <div key={category}>
+          <strong>{category}</strong>
+          {list.map((r) => (
+            <a
+              key={r.name}
+              href={componentLink(r.name)}
+              aria-current={r.name === name ? "page" : undefined}
+            >
+              {label(r.name)}
+            </a>
+          ))}
+        </div>
+      ))}
+    </nav>
+  );
+}
 export function ComponentPage({ name }: { name: string }): ReactElement {
   const record = recordOf(name);
   const [conditions, setConditions] = useConditions();
   useEffect(() => {
+    if (record) track("component", record.name);
     document.title = `${record ? name : "No such component"}: ${catalogueTitle(location.origin)}`;
   }, [name, record]);
   if (!record) return <Missing name={name} />;
   return (
-    <Stack gap={8}>
-      <Stack gap={2}>
-        <Heading level={1}>{record.name}</Heading>
-        <Text size="large">{record.use}</Text>
-        {record.deprecations?.map(({ api, replacement, since }) => (
-          <Text key={api}>
-            Deprecated since {since}: {api}. Use {replacement}.
-          </Text>
+    <div className="docs">
+      <article>
+        <Stack gap={6}>
+          <div className="crumb">
+            <a href="./">Components</a> / {record.category}
+            <span>
+              Markdown{" "}
+              <CopyButton aria-label="Copy page as Markdown" value={markdown(record, release)} />
+            </span>
+          </div>
+          <Stack gap={2}>
+            <div className="doc-title">
+              <Heading level={1}>{record.name}</Heading>
+              <Mark />
+            </div>
+            <Text size="large">{record.use}</Text>
+            {record.deprecations?.map(({ api, replacement, since }) => (
+              <Text key={api}>
+                Deprecated since {since}: {api}. Use {replacement}.
+              </Text>
+            ))}
+          </Stack>
+          <div className="controls">
+            <details>
+              <summary>Preview settings</summary>
+              <PreviewSettings conditions={conditions} onChange={setConditions} />
+            </details>
+            <div className="play-accent">
+              <Swatches />
+            </div>
+          </div>
+          <Part title="Examples">
+            {record.examples.map((example) => (
+              <ExamplePart
+                key={example.id}
+                name={record.name}
+                example={example}
+                conditions={conditions}
+                onChange={setConditions}
+              />
+            ))}
+          </Part>
+          <Part title="Properties">
+            <Rows
+              title="Properties"
+              columns={["Name", "Type", "Default", "What it is for", "In HTML"]}
+              rows={record.properties.map(({ name, type, default: start, use, html }) => [
+                <Code key="name">{name}</Code>,
+                <Code key="type">{type}</Code>,
+                start && <Code key="default">{start}</Code>,
+                use,
+                html,
+              ])}
+            />
+          </Part>
+          <Part title="Events">
+            <Rows
+              title="Events"
+              columns={["When", "In HTML", "In React"]}
+              rows={record.events.map(({ when, html, react }) => [
+                when,
+                html && <Code key="html">{html}</Code>,
+                react && <Code key="react">{react}</Code>,
+              ])}
+            />
+          </Part>
+          <Part title="CSS variables">
+            <Rows
+              title="CSS variables"
+              columns={["Name", "What it is for"]}
+              rows={record.variables.map(({ name, use }) => [<Code key="name">{name}</Code>, use])}
+            />
+          </Part>
+          <States record={record} conditions={conditions} />
+          <Part title="Keyboard">
+            <Rows
+              title="Keyboard"
+              columns={["Keys", "What they do"]}
+              rows={record.keyboard.map(({ keys, does }) => [<Code key="keys">{keys}</Code>, does])}
+            />
+          </Part>
+          <Guidance title="Accessibility" lines={record.accessibility} />
+          <Guidance title="Recommended uses" lines={record.recommended} />
+          <Guidance title="Common mistakes" lines={record.mistakes} />
+        </Stack>
+      </article>
+      <Index name={name} />
+      <nav className="contents" aria-label="On this page">
+        <strong>On this page</strong>
+        {parts.map((part) => (
+          <a key={part} href={location.pathname + location.search + "#" + anchor(part)}>
+            {part}
+          </a>
         ))}
-      </Stack>
-      <PreviewSettings conditions={conditions} onChange={setConditions} />
-      <Part title="Examples">
-        <Text tone="muted">
-          Edit an example to change its properties: the preview follows. The copy buttons copy the
-          example as the checks run it.
-        </Text>
-        {record.examples.map((example) => (
-          <ExamplePart
-            key={example.id}
-            name={record.name}
-            example={example}
-            conditions={conditions}
-            onChange={setConditions}
-          />
-        ))}
-      </Part>
-      <Part title="Properties">
-        <Rows
-          title="Properties"
-          columns={["Name", "Type", "Default", "What it is for", "In HTML"]}
-          rows={record.properties.map(({ name, type, default: start, use, html }) => [
-            <Code key="name">{name}</Code>,
-            <Code key="type">{type}</Code>,
-            start && <Code key="default">{start}</Code>,
-            use,
-            html,
-          ])}
-        />
-      </Part>
-      <Part title="Events">
-        <Rows
-          title="Events"
-          columns={["When", "In HTML", "In React"]}
-          rows={record.events.map(({ when, html, react }) => [
-            when,
-            html && <Code key="html">{html}</Code>,
-            react && <Code key="react">{react}</Code>,
-          ])}
-        />
-      </Part>
-      <Part title="CSS variables">
-        <Rows
-          title="CSS variables"
-          columns={["Name", "What it is for"]}
-          rows={record.variables.map(({ name, use }) => [<Code key="name">{name}</Code>, use])}
-        />
-      </Part>
-      <States record={record} conditions={conditions} />
-      <Part title="Keyboard">
-        <Rows
-          title="Keyboard"
-          columns={["Keys", "What they do"]}
-          rows={record.keyboard.map(({ keys, does }) => [<Code key="keys">{keys}</Code>, does])}
-        />
-      </Part>
-      <Guidance title="Accessibility" lines={record.accessibility} />
-      <Guidance title="Recommended uses" lines={record.recommended} />
-      <Guidance title="Common mistakes" lines={record.mistakes} />
-    </Stack>
+      </nav>
+    </div>
   );
 }
 
@@ -176,7 +242,7 @@ function Missing({ name }: { name: string }): ReactElement {
   const [elsewhere, setElsewhere] = useState<string[]>([]);
   useEffect(() => {
     const others = releases.filter((version) => version !== release);
-    void releasesWith(name, others, new URL(location.href)).then(setElsewhere);
+    void releasesWith(name, others, releaseUrl()).then(setElsewhere);
   }, [name]);
   return (
     <Stack gap={4}>
@@ -190,9 +256,7 @@ function Missing({ name }: { name: string }): ReactElement {
           <ul className="catalogue-lines" aria-label={`Releases with ${name}`}>
             {elsewhere.map((version) => (
               <li key={version}>
-                <Link href={releaseAddress(version, new URL(location.href))}>
-                  InkFrame {version}
-                </Link>
+                <Link href={releaseAddress(version, releaseUrl())}>InkFrame {version}</Link>
               </li>
             ))}
           </ul>
@@ -208,7 +272,7 @@ function Missing({ name }: { name: string }): ReactElement {
 }
 
 function Part({ title, children }: { title: string; children: ReactNode }): ReactElement {
-  const heading = useId();
+  const heading = anchor(title);
   return (
     <Stack gap={4} render={<section aria-labelledby={heading} />}>
       <Heading level={2} id={heading}>

@@ -83,7 +83,7 @@ test("a component that a release has not got is said to be missing there", async
 
 test("a catalogue of one release offers no other", async ({ page: tab }) => {
   await tab.goto("/catalogue/");
-  await expect(tab.getByRole("heading", { level: 1 })).toHaveText("Components");
+  await expect(tab.getByRole("heading", { level: 1 })).toHaveText(/Component\s*catalogue/);
   await expect(tab.getByRole("button", { name: /^Release / })).toHaveCount(0);
 });
 
@@ -98,3 +98,16 @@ for (const appearance of appearances) {
     expect(await violations(tab), "menu").toEqual([]);
   });
 }
+
+test("a shared component link keeps the release and the preview conditions", async ({
+  page: tab,
+}) => {
+  await tab.goto(`${site}components/button/?version=react`);
+  await expect(tab.getByRole("heading", { level: 1 })).toHaveText("button");
+  const example = tab.getByRole("region", { name: "The main action of a form", exact: true });
+  const frame = example.frameLocator('iframe[title="Preview of the React"]');
+  await expect(frame.getByRole("button", { name: "Save changes" })).toBeVisible();
+  await tab.getByRole("button", { name: `Release ${latest}` }).click();
+  await tab.getByRole("menuitem", { name: earlier, exact: true }).click();
+  await expect(frame.getByRole("button", { name: earlierButton })).toBeVisible();
+});

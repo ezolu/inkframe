@@ -11,6 +11,7 @@ const filtered = `
   - option "Thyme"`;
 
 export default {
+  category: "Forms",
   use: "Takes one of many options, which a person finds by typing a few of its letters.",
   properties: [
     {

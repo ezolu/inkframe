@@ -6,6 +6,7 @@ const more: Part = { role: "button", name: "More" };
 const seeds: Part = { role: "menuitem", name: "Seeds" };
 
 export default {
+  category: "Navigation",
   use: "Leads to the main sections of an app from a bar that floats at the bottom of a phone.",
   properties: [
     {

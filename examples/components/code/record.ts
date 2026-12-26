@@ -1,6 +1,7 @@
 import type { ComponentRecord } from "../../component-record.ts";
 
 export default {
+  category: "Content",
   use: "Sets a name, a value or a command apart in a sentence, as it has to be typed.",
   properties: [
     {

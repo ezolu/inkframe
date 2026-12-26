@@ -3,6 +3,7 @@ import type { ComponentRecord, Part } from "../../component-record.ts";
 const note: Part = { role: "textbox", name: "Delivery note" };
 
 export default {
+  category: "Forms",
   use: "Takes text of more than one line, such as a message or a description.",
   properties: [
     {

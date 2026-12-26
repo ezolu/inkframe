@@ -4,6 +4,7 @@ const first: Part = { role: "textbox", name: "First name" };
 const last: Part = { role: "textbox", name: "Last name" };
 
 export default {
+  category: "Layout",
   use: "Lines up parts of one kind in as many columns as its place has room for.",
   properties: [
     {

@@ -15,6 +15,7 @@ const open = `
     - option "Open settings"`;
 
 export default {
+  category: "Overlays",
   use: "Finds an action of the product by its name and does it, from anywhere, without the mouse.",
   properties: [
     {

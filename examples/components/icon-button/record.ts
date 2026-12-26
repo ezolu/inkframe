@@ -3,6 +3,7 @@ import type { ComponentRecord, Part } from "../../component-record.ts";
 const edit: Part = { role: "button", name: "Edit page" };
 
 export default {
+  category: "Actions",
   use: "Does something that its icon alone says, where a label has no room.",
   properties: [
     {

@@ -1,3 +1,4 @@
+import { staticPages } from "./static-pages.ts";
 import { globSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { basename, dirname, join } from "node:path";
@@ -28,6 +29,9 @@ function releaseFiles(): Plugin {
   const notice = "/*! Fonts and icons by others. Their licences are in assets/LICENSE. */\n";
   return {
     name: "release-files",
+    writeBundle(options) {
+      staticPages(options.dir!);
+    },
     configureServer(server) {
       server.middlewares.use("/catalogue.json", (_, response) => {
         response.setHeader("content-type", "application/json");

@@ -1,6 +1,8 @@
 import type { ComponentRecord } from "../../component-record.ts";
 
 export default {
+  category: "Data",
+  featured: 8,
   use: "Shows how far a task has got, such as an import, with or without a known total.",
   properties: [
     {

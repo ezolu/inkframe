@@ -1,6 +1,7 @@
 import type { ComponentRecord } from "../../component-record.ts";
 
 export default {
+  category: "Feedback",
   use: "Takes the place of a list with nothing in it, says why, and offers what to do next.",
   properties: [
     {

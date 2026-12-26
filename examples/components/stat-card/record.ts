@@ -1,6 +1,8 @@
 import type { ComponentRecord } from "../../component-record.ts";
 
 export default {
+  showcase: "Dashboard metrics",
+  category: "Data",
   use: "One number that matters, with what it is and how it has changed, at the top of a page of records.",
   properties: [
     { name: "label", type: "ReactNode", use: "What the number is", html: "ink-stat-card-label" },

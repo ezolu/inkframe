@@ -1,6 +1,7 @@
 import type { ComponentRecord } from "../../component-record.ts";
 
 export default {
+  category: "Feedback",
   use: "Takes the place of a list that could not be loaded, says what happened, and offers to try again.",
   properties: [
     {

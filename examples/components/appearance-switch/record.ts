@@ -4,6 +4,7 @@ const option = (name: string): Part => ({ role: "radio", name });
 const system = option("System");
 
 export default {
+  category: "Utilities",
   use: "Lets a person see the whole app in Light, in Dark, or as their system has it.",
   properties: [
     {

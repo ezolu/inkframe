@@ -1,3 +1,5 @@
+import { track } from "./metrics.tsx";
+import { accents, savedAccent } from "./palette.tsx";
 import { catalogueTitle } from "./publication.ts";
 // The theme builder: a designer tries an app's name, logo, accent and fonts on
 // screens of a made-up app, in Light and in Dark, sees which colours are too close,
@@ -64,7 +66,10 @@ const notes = {
 
 function keptDraft(): Draft {
   const kept = sessionStorage.getItem(draftKey);
-  return kept ? { ...empty, ...(JSON.parse(kept) as Draft) } : empty;
+  const preset = savedAccent();
+  return kept
+    ? { ...empty, ...(JSON.parse(kept) as Draft) }
+    : { ...empty, accent: preset === "coral" ? "" : accents[preset] };
 }
 
 export function ThemePage(): ReactElement {
@@ -283,6 +288,7 @@ function download(name: string, text: string, type: string): void {
   const link = document.createElement("a");
   link.href = address;
   link.download = name;
+  track("theme");
   link.click();
   setTimeout(() => URL.revokeObjectURL(address), 1000);
 }

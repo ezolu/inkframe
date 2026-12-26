@@ -4,6 +4,8 @@ const phone: Part = { role: "textbox", name: "Phone number" };
 const interest: Part = { role: "textbox", name: "What you would like to see" };
 
 export default {
+  showcase: "Account settings",
+  category: "Layout",
   use: "Shows two panes side by side, and one under the other where there is no room for that.",
   properties: [
     {

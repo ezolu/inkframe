@@ -3,6 +3,7 @@ import type { ComponentRecord, Part } from "../../component-record.ts";
 const choose: Part = { role: "link", name: "Choose a plan" };
 
 export default {
+  category: "Feedback",
   use: "Says what concerns the whole app, such as a trial that ends, across the top of the page.",
   properties: [
     {

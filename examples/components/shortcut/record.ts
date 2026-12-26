@@ -1,6 +1,7 @@
 import type { ComponentRecord } from "../../component-record.ts";
 
 export default {
+  category: "Utilities",
   use: "Names keys to press together, as the person's own keyboard names them.",
   properties: [
     {

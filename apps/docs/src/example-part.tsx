@@ -2,7 +2,6 @@
 // preview follow, and the tested text to copy, in HTML and in React.
 import {
   Button,
-  CodeBlock,
   Field,
   Heading,
   Stack,
@@ -12,6 +11,8 @@ import {
   Tabs,
   Textarea,
 } from "@ezolu/inkframe-react";
+import { Source } from "./source.tsx";
+import { paletteCss, usePalette } from "./palette.tsx";
 import { type ReactElement, useEffect, useId, useRef, useState } from "react";
 import { type GeneratedRecord, release } from "./catalogue.ts";
 import {
@@ -42,7 +43,11 @@ export function ExamplePart({
 }: ExamplePartProps): ReactElement {
   const heading = useId();
   return (
-    <section aria-labelledby={heading} className="catalogue-example">
+    <section
+      id={`example-${name}-${example.id}`}
+      aria-labelledby={heading}
+      className="catalogue-example"
+    >
       <Stack gap={3}>
         <Heading level={3} size="part" id={heading}>
           {example.shows}
@@ -112,7 +117,10 @@ function Version({ shown, tested, width, fillsScreen }: VersionProps): ReactElem
       <details className="catalogue-edit">
         <summary>Edit this example</summary>
         <Stack gap={2}>
-          <Field label={`The ${name}`} help="The preview shows what it says now.">
+          <Field
+            label={`The ${name}`}
+            help="Your edits update the preview. Copy always returns the tested example."
+          >
             <Textarea
               className="catalogue-editor"
               value={source}
@@ -131,13 +139,7 @@ function Version({ shown, tested, width, fillsScreen }: VersionProps): ReactElem
           </div>
         </Stack>
       </details>
-      <CodeBlock
-        label={`The ${name} of this example`}
-        copyLabel={`Copy the ${name}`}
-        copiedLabel={`The ${name} is copied`}
-      >
-        {tested}
-      </CodeBlock>
+      <Source code={tested} name={name} />
     </Stack>
   );
 }
@@ -166,16 +168,43 @@ export function Preview({
   fillsScreen,
   lazy,
 }: PreviewProps): ReactElement {
+  const { accent } = usePalette();
   const frame = useRef<HTMLIFrameElement>(null);
   const [height, setHeight] = useState(fillsScreen ? 560 : 96);
 
+  function applyAccent() {
+    const doc = frame.current?.contentDocument;
+    if (!doc?.head) return;
+    const style = doc.getElementById("catalogue-preset") ?? doc.createElement("style");
+    style.id = "catalogue-preset";
+    style.textContent = paletteCss(accent);
+    if (!style.isConnected) doc.head.append(style);
+  }
+  useEffect(applyAccent, [accent]);
   function measure(): void {
+    applyAccent();
     if (fillsScreen) return;
     const page = frame.current?.contentDocument?.documentElement;
     if (!page) return;
-    const follow = new ResizeObserver(() => setHeight(Math.max(96, page.scrollHeight)));
+    // Changing the frame height can resize its own document. Defer the write
+    // until the next paint so WebKit can finish delivering this observation.
+    let pending = 0;
+    const follow = new ResizeObserver(() => {
+      cancelAnimationFrame(pending);
+      pending = requestAnimationFrame(() => {
+        if (frame.current?.contentDocument?.documentElement === page)
+          setHeight(Math.max(96, page.scrollHeight));
+      });
+    });
     follow.observe(page);
-    frame.current!.contentWindow!.addEventListener("pagehide", () => follow.disconnect());
+    frame.current!.contentWindow!.addEventListener(
+      "pagehide",
+      () => {
+        cancelAnimationFrame(pending);
+        follow.disconnect();
+      },
+      { once: true },
+    );
   }
 
   const address = previewAddress(shown);

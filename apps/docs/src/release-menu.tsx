@@ -1,3 +1,4 @@
+import { releaseUrl } from "./route.ts";
 // Where a reader chooses the release that their app has installed. The same page
 // of that release opens, with its own previews, examples and metadata.
 import { Button, Menu, MenuItem } from "@ezolu/inkframe-react";
@@ -17,7 +18,7 @@ export function ReleaseMenu(): ReactElement | null {
         <MenuItem
           key={version}
           aria-current={version === release ? "page" : undefined}
-          onClick={() => location.assign(releaseAddress(version, new URL(location.href)))}
+          onClick={() => location.assign(releaseAddress(version, releaseUrl()))}
         >
           {version === stable[0] ? `${version} (latest)` : version}
         </MenuItem>

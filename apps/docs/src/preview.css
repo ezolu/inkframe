@@ -18,3 +18,21 @@
 .catalogue-entry {
   max-inline-size: 26rem;
 }
+
+/* Centre a control in the playground. Page layouts keep their own canvas. */
+html[data-example] body {
+  background: transparent;
+  display: grid;
+  place-items: center;
+  min-block-size: 165px;
+}
+html[data-example] body > * {
+  max-inline-size: 100%;
+  min-inline-size: 0;
+}
+html[data-example] {
+  background: transparent;
+}
+html[data-example][data-explicit-appearance] {
+  background: var(--ink-color-background);
+}

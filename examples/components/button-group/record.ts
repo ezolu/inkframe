@@ -4,6 +4,7 @@ const copy: Part = { role: "button", name: "Copy" };
 const move: Part = { role: "button", name: "Move" };
 
 export default {
+  category: "Actions",
   use: "Joins a few buttons that do something to the same thing.",
   properties: [
     {

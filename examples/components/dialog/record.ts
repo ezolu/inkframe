@@ -26,6 +26,9 @@ const deleteOpen = `
   - button "Delete"`;
 
 export default {
+  showcase: "Rename an item",
+  category: "Overlays",
+  featured: 7,
   use: "Asks for one task over the page, such as a choice, a confirmation or a short form, and brings the person back to where they were. A drawer and a bottom sheet are dialogs at a side or at the bottom.",
   properties: [
     {

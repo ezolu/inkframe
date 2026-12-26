@@ -9,6 +9,8 @@ const search: Part = { role: "button", name: "Search" };
 const add: Part = { role: "button", name: "Add a bed" };
 
 export default {
+  showcase: "Application navigation",
+  category: "Layout",
   use: "Puts an app's navigation on ink around a sheet that holds the page: a column on a wide screen, a top bar and a dock on a phone.",
   properties: [
     {

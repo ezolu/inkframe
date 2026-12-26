@@ -63,3 +63,9 @@ The catalogue of a release is a static site with `catalogue.json` and `releases.
 ```
 
 The catalogue offers the stable releases of that list, and the first page of the site opens the latest of them. A stable release has three numbers and nothing after them: `0.5.0`, not `0.5.0-rc.1`.
+
+### Browsing the catalogue
+
+Two optional fields help a reader browse. `category` is a component’s group in the index. A positive `featured` number puts a component first in the gallery, in ascending order. Components without a number follow in name order. Older format 1 records can omit both fields.
+
+An optional `showcase` string gives the name of a task that the first example demonstrates in the showcase.

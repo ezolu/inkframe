@@ -8,6 +8,7 @@ const open = `
   - paragraph: Every bed is watered at six, for ten minutes.`;
 
 export default {
+  category: "Overlays",
   use: "Shows a little more about something beside the button that opens it, while the page goes on being used.",
   properties: [
     {

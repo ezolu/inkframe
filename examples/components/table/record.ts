@@ -5,6 +5,8 @@ const amina = { role: "checkbox", name: "Select Amina Yusuf" };
 const tomas = { role: "checkbox", name: "Select Tomás Reyes" };
 
 export default {
+  showcase: "Managing members",
+  category: "Data",
   use: "Records in rows, with what each holds in columns, to compare and to pick some out.",
   properties: [
     {

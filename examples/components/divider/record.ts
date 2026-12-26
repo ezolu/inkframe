@@ -1,6 +1,7 @@
 import type { ComponentRecord } from "../../component-record.ts";
 
 export default {
+  category: "Layout",
   use: "A fine line between two parts that space alone does not tell apart.",
   properties: [
     {

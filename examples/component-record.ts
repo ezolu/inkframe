@@ -8,6 +8,20 @@
  * examples/generated/records.json.
  */
 export interface ComponentRecord {
+  /** Browsing group and optional place at the front of the visual catalogue. */
+  category?:
+    | "Actions"
+    | "Forms"
+    | "Navigation"
+    | "Layout"
+    | "Data"
+    | "Feedback"
+    | "Overlays"
+    | "Utilities"
+    | "Content";
+  featured?: number;
+  /** The journey this example demonstrates in the showcase. */
+  showcase?: string;
   deprecations?: { api: string; replacement: string; since: string }[];
   /** What it is for, in a sentence. */
   use: string;

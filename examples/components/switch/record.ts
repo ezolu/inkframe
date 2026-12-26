@@ -4,6 +4,8 @@ const orders: Part = { role: "switch", name: "Take new orders" };
 const twoStep: Part = { role: "switch", name: "Sign in with two steps" };
 
 export default {
+  category: "Forms",
+  featured: 2,
   use: "Turns something on or off. It takes effect at once, with nothing to send.",
   properties: [
     {

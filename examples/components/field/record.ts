@@ -5,6 +5,7 @@ const shop = textbox("Shop name");
 const email = textbox("Email address");
 
 export default {
+  category: "Forms",
   use: "Gives a control its label, its help, and what is wrong with it.",
   properties: [
     {
