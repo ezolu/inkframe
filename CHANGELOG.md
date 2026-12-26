@@ -2,9 +2,15 @@
 
 What each version of InkFrame changes for an app, newest first. `make release-private` takes a version's release notes from here.
 
-## Unreleased
+## 1.1.0
 
-The catalogue opens with an illustrated gallery. Browse by category, search with Control+K or Command+K, and switch between HTML and React in the live playground. Copy a tested example or the full component reference as Markdown. Existing query links still work.
+The catalogue opens with an illustrated gallery of all 64 components. Filter by category, switch between grid and list views, or press Control+K or Command+K to find a component, example, guide or token.
+
+- Try four accent colours and switch between light and dark. Switch between HTML and React in the live playground to see each example with its source. Copy always gives you the tested example, even after you edit the preview.
+- Explore the showcase, installation guides and starter downloads. Each component also has a Markdown reference. The catalogue archive includes `llms.txt` and `llms-full.txt`.
+- Share a link to a component with its preview settings. Existing query links still work.
+
+Apps on 1.0.0 need no code or theme changes. To upgrade, update both npm packages together to 1.1.0 or replace the HTML archive as a unit. Tools reading `catalogue.json` can use the optional `category`, `featured` and `showcase` fields. The metadata format stays at 1.
 
 ## 1.0.0
 
