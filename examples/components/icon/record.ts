@@ -3,6 +3,7 @@ import type { ComponentRecord, Part } from "../../component-record.ts";
 const next: Part = { role: "button", name: "Next step" };
 
 export default {
+  category: "Content",
   use: "Says at a glance what a control does or what state something is in.",
   properties: [
     {

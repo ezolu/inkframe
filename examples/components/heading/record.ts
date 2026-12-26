@@ -1,6 +1,7 @@
 import type { ComponentRecord } from "../../component-record.ts";
 
 export default {
+  category: "Content",
   use: "Names a page, or a part of one, so that people find their way by eye and by screen reader.",
   properties: [
     {

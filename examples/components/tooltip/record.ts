@@ -7,6 +7,7 @@ const shown = `
 - tooltip "Waters every bed for ten minutes"`;
 
 export default {
+  category: "Overlays",
   use: "Says a little more about a control, over it, while the pointer or the keyboard is on it.",
   properties: [
     {

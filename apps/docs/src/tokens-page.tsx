@@ -1,6 +1,6 @@
 import { catalogueTitle } from "./publication.ts";
 // The design tokens of one group, with the values that the build generated.
-import { Code, Heading, Link, Stack, Table, Text } from "@ezolu/inkframe-react";
+import { CopyButton, Code, Heading, Link, Stack, Table, Text } from "@ezolu/inkframe-react";
 import { type ReactElement, useEffect } from "react";
 import { tokenGroups } from "./catalogue.ts";
 import { addressOf } from "./route.ts";
@@ -44,10 +44,11 @@ export function TokensPage({ group }: { group: string }): ReactElement {
             </tr>
           </thead>
           <tbody>
-            {tokens.map(({ property, light, dark }) => (
-              <tr key={property}>
+            {tokens.map(({ name, property, light, dark }) => (
+              <tr key={property} id={name}>
                 <th scope="row">
-                  <Code>{property}</Code>
+                  <Code>{property}</Code>{" "}
+                  <CopyButton value={`var(${property})`} aria-label={`Copy ${property}`} />
                 </th>
                 {[light, dark].map((value, at) => (
                   <td key={at}>

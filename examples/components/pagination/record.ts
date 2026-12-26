@@ -6,6 +6,7 @@ const first: Part = { role: "link", name: "Page 1" };
 const open: Part = { role: "link", name: "Page 6 of 12" };
 
 export default {
+  category: "Navigation",
   use: "Moves through a list that is too long for one page.",
   properties: [
     {

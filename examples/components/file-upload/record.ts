@@ -4,6 +4,7 @@ const chooser: Part = { role: "button", name: "Receipts" };
 const retry: Part = { role: "button", name: "Retry invoice-march.pdf" };
 
 export default {
+  category: "Forms",
   use: "Lets a person choose files to send, and shows how each one's upload goes, with a way to remove a file or try a failed one again.",
   properties: [
     {

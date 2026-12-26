@@ -11,6 +11,8 @@ const shows = (name: string, text: string) => `
   - paragraph: ${text}`;
 
 export default {
+  category: "Navigation",
+  featured: 6,
   use: "Shows the parts of one thing one at a time, and lets a person move between them without leaving the page.",
   properties: [
     {

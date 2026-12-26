@@ -1,8 +1,8 @@
 // Puts the catalogues of several releases into one site: a folder for each,
 // named by its version, the list of them, and a first page that opens the
 // latest stable one. Nothing here publishes it.
-import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { globSync, cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
 import { metadataFile, metadataProblems } from "./catalogue-metadata.ts";
 import {
   latestStable,
@@ -40,6 +40,24 @@ export function releasesSite(releases: BuiltRelease[], to: string): void {
     cpSync(folder, join(to, version), { recursive: true });
     writeFileSync(join(to, version, releasesFile), listed);
   }
+  // Only the latest stable release owns the unversioned reference. Its assets,
+  // frames and release menu still resolve in its own folder. Older archives
+  // may have only the query-based catalogue.
+  const current = join(to, latest);
+  for (const file of globSync(
+    ["*/**/index.html", "**/index.md", "llms*.txt", "sitemap.xml", metadataFile],
+    { cwd: current },
+  )) {
+    const target = join(to, file);
+    mkdirSync(dirname(target), { recursive: true });
+    if (file.endsWith(".html")) {
+      const page = readFileSync(join(current, file), "utf8");
+      writeFileSync(
+        target,
+        page.replace(/<base href="((?:\.\.\/)+)">/, `<base href="$1${latest}/">`),
+      );
+    } else cpSync(join(current, file), target);
+  }
   writeFileSync(join(to, "index.html"), opening(latest));
 }
 
@@ -51,7 +69,10 @@ function opening(latest: string): string {
   <head>
     <meta charset="utf-8" />
     <title>InkFrame catalogue</title>
-    <script>location.replace(${address} + location.search);</script>
+    <link rel="canonical" href="https://inkframe.ezolu.com/">
+    <meta property="og:title" content="InkFrame component catalogue">
+    <meta name="description" content="Browse live HTML and React components, design tokens and starter apps for InkFrame.">
+    <script>location.replace(${address} + location.search + location.hash);</script>
   </head>
   <body>
     <p><a href=${address}>InkFrame ${latest}</a></p>

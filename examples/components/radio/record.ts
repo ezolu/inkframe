@@ -4,6 +4,7 @@ const matte: Part = { role: "radio", name: "Matte" };
 const glossy: Part = { role: "radio", name: "Glossy" };
 
 export default {
+  category: "Forms",
   use: "Stands for one of several choices, of which a person picks one.",
   properties: [
     {

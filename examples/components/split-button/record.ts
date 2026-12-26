@@ -19,6 +19,7 @@ const open = `
   - menuitem "Save as a template"`;
 
 export default {
+  category: "Actions",
   use: "Does the usual thing with one half, and opens a menu of other ways to do it with the other.",
   properties: [
     {

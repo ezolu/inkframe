@@ -1,6 +1,7 @@
 import type { ComponentRecord } from "../../component-record.ts";
 
 export default {
+  category: "Layout",
   use: "A surface that holds what belongs together, such as one thing out of several.",
   properties: [
     {

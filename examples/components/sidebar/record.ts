@@ -7,6 +7,7 @@ const settings: Part = { role: "link", name: "Settings" };
 const signOut: Part = { role: "button", name: "Sign out" };
 
 export default {
+  category: "Navigation",
   use: "Leads to the sections of an app from a column of ink, on a wide screen.",
   properties: [
     {

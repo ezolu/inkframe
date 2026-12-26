@@ -3,6 +3,7 @@ import type { ComponentRecord, Part } from "../../component-record.ts";
 const copy: Part = { role: "button", name: "Copy key" };
 
 export default {
+  category: "Actions",
   use: "Copies a value, such as a key or a command, so that nobody has to select it by hand.",
   properties: [
     {

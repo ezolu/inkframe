@@ -2,6 +2,10 @@
 
 What each version of InkFrame changes for an app, newest first. `make release-private` takes a version's release notes from here.
 
+## Unreleased
+
+The catalogue opens with an illustrated gallery. Browse by category, search with Control+K or Command+K, and switch between HTML and React in the live playground. Copy a tested example or the full component reference as Markdown. Existing query links still work.
+
 ## 1.0.0
 
 The first stable version brings together 64 components for HTML and React, local fonts and icons, light and dark themes, right-to-left layouts, a versioned catalogue and two working starters. The [0.3 through 0.5 changelog entries](https://github.com/ezolu/inkframe/blob/v1.0.0/CHANGELOG.md) describe the development milestones included here.

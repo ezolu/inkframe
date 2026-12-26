@@ -309,6 +309,7 @@ const choose = (tab: Page, setting: string, option: string) =>
 
 test("the settings change the previews alone, and a link keeps them", async ({ page: tab }) => {
   await tab.goto(page("?component=button"));
+  await tab.getByText("Preview settings", { exact: true }).click();
   await choose(tab, "Screen", "390px");
   await choose(tab, "Language", "العربية");
   await choose(tab, "Appearance", "Dark");
@@ -342,6 +343,7 @@ test("a narrow preview has the layout of a phone that wide", async ({ page: tab 
   expect(
     await phone.evaluate(() => [innerWidth, matchMedia("(min-width: 768px)").matches]),
   ).toEqual([390, false]);
+  await tab.getByText("Preview settings", { exact: true }).click();
   await choose(tab, "Screen", "1280px");
   const desk = previewOf(tab, recordOf("app-frame").examples[0]!.shows).locator("html");
   await expect
@@ -375,6 +377,7 @@ test("HTML and React are previewed under the same conditions", async ({ page: ta
     react.getByRole("button", { name: recordOf("button").text["Save changes"]!.ur }),
   ).toBeVisible();
   await expect(react.locator("html")).toHaveAttribute("dir", "rtl");
+  await tab.getByText("Preview settings", { exact: true }).click();
   // Every example and every state of the page follows.
   await expect(
     tab.getByRole("radiogroup", { name: "Made with" }).getByRole("radio", { name: "React" }),
@@ -438,6 +441,7 @@ test("a state of no kind is shown after the kinds, and empty and error by their 
 
 test("every setting is changed by keyboard", async ({ page: tab }) => {
   await tab.goto(page("?component=button"));
+  await tab.getByText("Preview settings", { exact: true }).click();
   const screen = settings(tab).getByRole("radiogroup", { name: "Screen" });
   await screen.getByRole("radio", { name: "Page" }).focus();
   await tab.keyboard.press("ArrowRight");
@@ -450,4 +454,22 @@ test("every setting is changed by keyboard", async ({ page: tab }) => {
   ).toBeFocused();
   await tab.keyboard.press("ArrowRight");
   await expect(tab).toHaveURL(/width=320&language=ar/);
+});
+
+test("a shared preset follows a keyboard search and the Markdown matches the release", async ({
+  page: tab,
+}) => {
+  await tab.goto(page("?accent=violet&mode=dark"));
+  await expect(tab.getByRole("heading", { level: 1 })).toBeVisible();
+  await expect(tab).toHaveURL(page());
+  await tab.keyboard.press("Control+k");
+  const search = tab.getByRole("dialog").getByLabel("Search catalogue");
+  await expect(search).toBeFocused();
+  await search.fill("button");
+  await search.press("Enter");
+  await expect(tab.getByRole("heading", { level: 1 })).toHaveText("button");
+  await expect(tab.locator("html")).toHaveAttribute("data-ink-appearance", "dark");
+  await expect(tab.getByRole("radio", { name: "violet" })).toBeChecked();
+  const reference = await tab.request.get(page("components/button/index.md"));
+  expect(await reference.text()).toContain(testedFile("button", "example.tsx"));
 });

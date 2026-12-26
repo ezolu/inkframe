@@ -1,6 +1,7 @@
 import type { ComponentRecord } from "../../component-record.ts";
 
 export default {
+  category: "Feedback",
   use: "Says that something is on its way when its shape is not known, as a loading button does.",
   properties: [
     {

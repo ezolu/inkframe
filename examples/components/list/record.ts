@@ -3,6 +3,7 @@ import type { ComponentRecord } from "../../component-record.ts";
 const edit = { role: "button", name: "Edit Amina Yusuf" };
 
 export default {
+  category: "Data",
   use: "Records one under another, each on a row that says what it is, with its state and its actions at the end.",
   properties: [
     {

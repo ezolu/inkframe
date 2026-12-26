@@ -4,6 +4,7 @@ const wait: Part = { role: "link", name: "How long we keep it" };
 const recover: Part = { role: "link", name: "Forgot your password?" };
 
 export default {
+  category: "Content",
   use: "Goes to another page, or to another place on this one.",
   properties: [
     {

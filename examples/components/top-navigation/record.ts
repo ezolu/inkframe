@@ -6,6 +6,7 @@ const members: Part = { role: "link", name: "Members" };
 const account: Part = { role: "button", name: "Your account" };
 
 export default {
+  category: "Navigation",
   use: "Leads to the few sections of an app, from the top of every page.",
   properties: [
     {

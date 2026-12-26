@@ -1,6 +1,7 @@
 import type { ComponentRecord } from "../../component-record.ts";
 
 export default {
+  category: "Layout",
   use: "Keeps what a page holds to a width that is easy to read, at the middle of its place.",
   properties: [
     {

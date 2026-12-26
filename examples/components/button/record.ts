@@ -5,6 +5,8 @@ const keep: Part = { role: "button", name: "Keep as draft" };
 const remove: Part = { role: "button", name: "Delete page" };
 
 export default {
+  category: "Actions",
+  featured: 1,
   use: "Does something on this page, such as saving a form.",
   properties: [
     {

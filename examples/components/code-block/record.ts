@@ -4,6 +4,7 @@ const block: Part = { role: "region", name: "Install command" };
 const copy: Part = { role: "button", name: "Copy command" };
 
 export default {
+  category: "Content",
   use: "Shows lines of code, such as a command or a file, to read and copy as they are.",
   properties: [
     {

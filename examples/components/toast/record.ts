@@ -12,6 +12,8 @@ const shown = `
   - button "Dismiss"`;
 
 export default {
+  showcase: "Action feedback",
+  category: "Feedback",
   use: "Gives brief news of what a person just did, such as a deleted page, in a corner of the screen.",
   properties: [
     {

@@ -1,6 +1,8 @@
 import type { ComponentRecord } from "../../component-record.ts";
 
 export default {
+  category: "Data",
+  featured: 3,
   use: "Who a record belongs to, at a glance: their picture, or their initials when there is none.",
   properties: [
     {

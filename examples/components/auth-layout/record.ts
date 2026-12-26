@@ -5,6 +5,8 @@ const password: Part = { role: "textbox", name: "Password" };
 const submit: Part = { role: "button", name: "Sign in" };
 
 export default {
+  showcase: "Sign in",
+  category: "Layout",
   use: "Arranges a page for coming in to an app: signing in, getting back in, or the first steps. One form on a sheet, at the middle of the ink.",
   properties: [
     {

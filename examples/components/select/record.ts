@@ -3,6 +3,7 @@ import type { ComponentRecord, Part } from "../../component-record.ts";
 const country: Part = { role: "combobox", name: "Country" };
 
 export default {
+  category: "Forms",
   use: "Lets a person choose one thing from a list that is too long to show.",
   properties: [
     {

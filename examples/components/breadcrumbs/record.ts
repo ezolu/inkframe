@@ -4,6 +4,7 @@ const garden: Part = { role: "link", name: "Garden" };
 const beds: Part = { role: "link", name: "Beds" };
 
 export default {
+  category: "Navigation",
   use: "Says where a page is in the app, and leads back to each page above it.",
   properties: [
     {

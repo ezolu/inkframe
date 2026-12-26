@@ -18,6 +18,7 @@ const open = `
 const opened = [{ click: actions }];
 
 export default {
+  category: "Navigation",
   use: "Gives a few actions on one thing, in a list that opens from a button, so that they take no room until they are needed.",
   properties: [
     {

@@ -4,6 +4,7 @@ const name: Part = { role: "textbox", name: "Full name" };
 const join: Part = { role: "button", name: "Join the rota" };
 
 export default {
+  category: "Layout",
   use: "Puts parts under each other, or in a row, with the same space between them.",
   properties: [
     {

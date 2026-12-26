@@ -3,6 +3,7 @@ import type { ComponentRecord, Part } from "../../component-record.ts";
 const option = (name: string): Part => ({ role: "radio", name });
 
 export default {
+  category: "Utilities",
   use: "Switches between a few views of the same list, side by side, one of them always chosen.",
   properties: [
     {

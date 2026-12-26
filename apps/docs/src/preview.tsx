@@ -20,6 +20,8 @@ const edited = shown.state ? null : sessionStorage.getItem(editedKey(shown, rele
 const record = recordOf(shown.name);
 const state = record?.states.find(({ name }) => name === shown.state);
 
+if (!record?.examples.find((e) => e.id === shown.example)?.fillsScreen)
+  document.documentElement.dataset.example = "";
 surround();
 keepPagePut();
 try {
@@ -86,6 +88,7 @@ function surround(): void {
   translate(record?.text ?? {}, { language, long, ...(dir && { dir }) });
   const { appearance } = shown;
   if (!appearance) return;
+  root.dataset.explicitAppearance = "";
   root.dataset.inkAppearance = appearance;
   // A Light or Dark chosen in the catalogue, in this tab or another, changes the
   // others; this frame keeps what the reader asked of it.

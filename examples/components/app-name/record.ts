@@ -3,6 +3,7 @@ import type { ComponentRecord, Part } from "../../component-record.ts";
 const start: Part = { role: "link", name: "Tansy Lane" };
 
 export default {
+  category: "Navigation",
   use: "Says which app this is: its name, beside the logo of its theme.",
   properties: [
     {

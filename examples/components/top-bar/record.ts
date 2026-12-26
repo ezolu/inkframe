@@ -4,6 +4,7 @@ const name: Part = { role: "link", name: "Tansy Lane" };
 const search: Part = { role: "button", name: "Search" };
 
 export default {
+  category: "Navigation",
   use: "Says which app or page this is at the top of a phone, with an action or two.",
   properties: [
     {

@@ -17,6 +17,8 @@ const open = `
   - button "Apply"`;
 
 export default {
+  showcase: "Filter records",
+  category: "Utilities",
   use: "Shows what a list is filtered by, and opens the choices of that filter: beside it on a wide screen, and as a sheet from the bottom on a phone.",
   properties: [
     {

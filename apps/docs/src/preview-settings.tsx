@@ -2,7 +2,7 @@
 // language, the reading direction, Light or Dark, the length of the texts, and
 // HTML or React. They change the previews and nothing else of the catalogue,
 // and are kept in the page's address, so that a link shows the same.
-import { Heading, SegmentedControl, Stack, Text } from "@ezolu/inkframe-react";
+import { SegmentedControl, Stack, Text } from "@ezolu/inkframe-react";
 import { type ReactElement, useId, useState } from "react";
 import {
   appearanceNames,
@@ -49,7 +49,6 @@ export function PreviewSettings({
   conditions: Conditions;
   onChange: (conditions: Conditions) => void;
 }): ReactElement {
-  const heading = useId();
   const settings: Setting[] = [
     {
       label: "Screen",
@@ -106,17 +105,8 @@ export function PreviewSettings({
     },
   ];
   return (
-    <div role="group" aria-labelledby={heading} className="catalogue-settings">
+    <div role="group" aria-label="Preview settings" className="catalogue-settings">
       <Stack gap={4}>
-        <Stack gap={1}>
-          <Heading level={2} size="part" id={heading}>
-            Preview settings
-          </Heading>
-          <Text tone="muted">
-            For every preview of this page: 320px is a small phone, 390px a phone, 768px a tablet
-            and 1280px a desk.
-          </Text>
-        </Stack>
         <div className="catalogue-setting-list">
           {settings.map((setting) => (
             <SettingControl

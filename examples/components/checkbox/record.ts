@@ -5,6 +5,8 @@ const second: Part = { role: "checkbox", name: "Second order" };
 const terms: Part = { role: "checkbox", name: "I accept the terms" };
 
 export default {
+  category: "Forms",
+  featured: 9,
   use: "Says that something is so, or is wanted. It takes effect when the form is sent.",
   properties: [
     {

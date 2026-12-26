@@ -4,6 +4,8 @@ const city: Part = { role: "textbox", name: "Delivery city" };
 const order: Part = { role: "textbox", name: "Order number" };
 
 export default {
+  category: "Forms",
+  featured: 4,
   use: "Takes one line of text, such as a name, an email address or a password.",
   properties: [
     {

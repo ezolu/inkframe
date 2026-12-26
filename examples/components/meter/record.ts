@@ -1,6 +1,7 @@
 import type { ComponentRecord } from "../../component-record.ts";
 
 export default {
+  category: "Data",
   use: "Shows an amount within a known range, such as the storage or the seats an account has used.",
   properties: [
     {

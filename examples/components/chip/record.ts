@@ -1,6 +1,7 @@
 import type { ComponentRecord } from "../../component-record.ts";
 
 export default {
+  category: "Data",
   use: "A label that a record carries, such as a topic or a group, which says nothing of its state.",
   properties: [
     {

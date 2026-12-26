@@ -4,6 +4,7 @@ const skip: Part = { role: "link", name: "Skip to content" };
 const ask: Part = { role: "button", name: "Ask for a bed" };
 
 export default {
+  category: "Layout",
   use: "Arranges a page of an app with few sections: the navigation at the top, and the content under it.",
   properties: [
     {

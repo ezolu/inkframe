@@ -7,6 +7,7 @@ const shop = radio("To a shop near you");
 const submit: Part = { role: "button", name: "Continue" };
 
 export default {
+  category: "Forms",
   use: "Gives several choices one label, one help and one error. In React it is RadioGroup, where a person picks one, or CheckboxGroup, where they pick as many as they like.",
   properties: [
     {
