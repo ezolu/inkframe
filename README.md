@@ -47,7 +47,7 @@ pnpm install
 make check
 ```
 
-When a pull request is ready for review, CI scans for secrets. Unless only documentation changed, it runs `make check` and the language journey and checks changed components in Chromium. The nightly and release workflows run the full browser suite and compare screenshots. `make check-fast` takes about a second and covers formatting, lint, types and the repo's own rules. `make e2e` runs the browser checks in Chromium, Firefox and WebKit, and `make screenshots` compares what each component looks like. `make examples` serves the example apps, a made-up product whose journeys every version has to pass: sign in at http://127.0.0.1:4173/html/sign-in.html or http://127.0.0.1:4173/react/sign-in.html. It serves the starters too, as someone who copies one has them, at http://127.0.0.1:4173/starter-html/sign-in.html and http://127.0.0.1:4173/starter-react/sign-in.html. `make catalogue` serves the component catalogue at http://127.0.0.1:4174/, on your computer alone: a searchable component gallery with live HTML and React examples, Markdown references, design tokens and a theme builder that tries an app's name, logo, accent and fonts and downloads its `theme.json` and `theme.css`. `make` lists every command.
+When a pull request is ready for review, CI scans for secrets. Unless only documentation changed, it runs `make check` and affected Chromium checks. The nightly runs the full browser suite and compares screenshots. `make check-fast` takes about a second and covers formatting, lint, types and the repo's own rules. `make e2e` runs the browser checks in Chromium, Firefox and WebKit, and `make screenshots` compares what each component looks like. `make examples` serves the example apps, a made-up product whose journeys every version has to pass: sign in at http://127.0.0.1:4173/html/sign-in.html or http://127.0.0.1:4173/react/sign-in.html. It serves the starters too, as someone who copies one has them, at http://127.0.0.1:4173/starter-html/sign-in.html and http://127.0.0.1:4173/starter-react/sign-in.html. `make catalogue` serves the component catalogue at http://127.0.0.1:4174/, on your computer alone: a searchable component gallery with live HTML and React examples, Markdown references, design tokens and a theme builder that tries an app's name, logo, accent and fonts and downloads its `theme.json` and `theme.css`. `make` lists every command.
 
 ## Try a private version
 
@@ -102,9 +102,9 @@ Both packages, the archive for apps without Node.js and the catalogue hold `cata
 
 ## Stable releases
 
-A protected version tag runs `.github/workflows/release.yml`, which tests one set of archives and, once each destination is approved, publishes those same files: the packages to npm, the archives and notes to GitHub Releases, and the catalogue to inkframe.ezolu.com.
+A protected version tag runs `.github/workflows/release.yml`, which checks the merged commit, tests one set of archives and publishes those same files: the packages to npm, the archives and notes to GitHub Releases, and the catalogue to inkframe.ezolu.com.
 
-Run `make rehearse` to try the release checks against isolated destinations. The [release guide](docs/releasing.md) covers private previews, local candidates, approvals and recovery. No local make target publishes anything.
+Run `make rehearse` to try the release checks against isolated destinations. The [release guide](docs/releasing.md) covers stable versions, catalogue presentation updates, local candidates and recovery. No local make target publishes anything.
 
 ## Start an app
 

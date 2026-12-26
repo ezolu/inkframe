@@ -8,7 +8,7 @@ import { releasesSite } from "./releases-site.ts";
 import { archives } from "./version-checks.ts";
 
 /** Use the archives, including the older releases' own bundles, without rebuilding. */
-export async function archiveSite(root: string, site: string) {
+export async function archiveSite(root: string, site: string, presentation?: string) {
   const work = mkdtempSync(join(tmpdir(), "catalogues-"));
   try {
     const releases = [];
@@ -31,10 +31,15 @@ export async function archiveSite(root: string, site: string) {
       readFileSync(join(folder, "index.html"));
       releases.push({ folder, version });
     }
-    releasesSite(releases, site);
+    releasesSite(releases, site, presentation);
   } finally {
     rmSync(work, { recursive: true, force: true });
   }
 }
 
-if (import.meta.main) await archiveSite("dist/releases", "dist/delivery/site");
+if (import.meta.main)
+  await archiveSite(
+    "dist/releases",
+    "dist/delivery/site",
+    process.argv[2] === "--presentation" ? "apps/docs/dist" : undefined,
+  );

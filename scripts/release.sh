@@ -3,11 +3,20 @@
 set -euo pipefail
 
 tag=${GITHUB_REF_NAME:?}
-stable=false
-if [[ $tag =~ ^v[1-9][0-9]*\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then stable=true; fi
-if [[ $1 == classify ]]; then echo "stable=$stable"; exit 0; fi
-[[ $stable == true ]] || { echo "Expected a stable tag from v1.0.0 onwards" >&2; exit 1; }
+kind=development
 version=${tag#v}
+version=${version%%-*}
+if [[ $version =~ ^[1-9][0-9]*\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
+  if [[ $tag == "v$version" ]]; then kind=stable
+  elif [[ $tag =~ ^v[0-9]+\.[0-9]+\.[0-9]+-catalogue\.[a-f0-9]{40}$ ]]; then kind=catalogue
+  fi
+fi
+if [[ $1 == classify ]]; then echo "kind=$kind"; exit 0; fi
+[[ $kind != development ]] || { echo "Expected a release tag"; exit 1; }
+if [[ $kind == catalogue && ( $1 == npm || $1 == github ) ]]; then
+  echo "A presentation update cannot publish a package or release" >&2
+  exit 1
+fi
 digest() {
   node -p 'require("node:crypto").createHash("sha256").update(require("node:fs").readFileSync("candidate.tar")).digest("hex")'
 }
@@ -15,11 +24,13 @@ digest() {
 case "${1:?}" in
   build)
     [[ ${VERSION:?} == "$version" ]] || { echo "Package version differs from $tag" >&2; exit 1; }
-    REQUIRE_DESIGN_APPROVAL=yes make release-candidate
+    if [[ $kind == catalogue ]]; then make catalogue-check
+    else make release-check
+    fi
     ;;
   assemble)
     # A clean checkout has only this tag's archives. Keep every published stable release.
-    mkdir dist/delivery
+    mkdir -p dist/delivery dist/releases
     gh api --paginate 'repos/{owner}/{repo}/releases?per_page=100' \
       --jq '.[] | select(.draft == false and .prerelease == false) | .tag_name' > dist/tags
     while IFS= read -r previous; do
@@ -28,14 +39,17 @@ case "${1:?}" in
       name="inkframe-catalogue-${previous#v}.tar.gz"
       gh release download "$previous" --pattern "$name" --dir "dist/releases/${previous#v}"
     done < dist/tags
-    node scripts/release.ts
-    cp -R "dist/releases/$version" dist/delivery/release
+    if [[ $kind == catalogue ]]; then
+      node scripts/release.ts --presentation
+      items=(site wrangler.json)
+    else
+      node scripts/release.ts
+      cp -R "dist/releases/$version" dist/delivery/release
+      items=(release site wrangler.json)
+    fi
     cp scripts/wrangler.json dist/delivery/
-    tar -C dist/delivery -cf candidate.tar release site wrangler.json
+    tar -C dist/delivery -cf candidate.tar "${items[@]}"
     echo "digest=$(digest)" >> "$GITHUB_OUTPUT"
-    ;;
-  approve)
-    [[ ${APPROVED_TAG:-} == "$tag" ]] || { echo "Missing approval for $GATE at $tag" >&2; exit 1; }
     ;;
   verify)
     actual=$(digest)

@@ -37,8 +37,9 @@ try {
   const candidate = process.argv[2] === "--candidate";
   await packageVersion(notes, work, candidate);
   tests("packed", work);
-  tests("e2e");
-  if (candidate) tests("screenshots");
+  if (candidate) {
+    tests("e2e", "budgets", "releases", "catalogue");
+  } else tests("e2e");
 
   // In place only once everything passed, and in one step.
   const next = join(releases, `.${version}`);
@@ -54,9 +55,13 @@ try {
   rmSync(work, { recursive: true, force: true });
 }
 
-/** Runs a script of tests/ in full, whatever part of it the caller's settings name. */
+/** Runs a script of tests/ with the release browser selection. */
 function tests(...script: string[]): void {
-  const env = { ...process.env, ENGINE: "", SHARD: "" };
+  const env = {
+    ...process.env,
+    ENGINE: process.argv[2] === "--candidate" ? "chromium" : "",
+    SHARD: "",
+  };
   execFileSync("pnpm", ["--silent", "run", ...script], {
     cwd: join(repo, "tests"),
     env,

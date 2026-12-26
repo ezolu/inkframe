@@ -18,7 +18,7 @@ export interface BuiltRelease {
 }
 
 /** Writes the site into `to`, in place of what was there. */
-export function releasesSite(releases: BuiltRelease[], to: string): void {
+export function releasesSite(releases: BuiltRelease[], to: string, presentation?: string): void {
   const problems = releases.flatMap(({ version, folder }) =>
     metadataProblems(readFileSync(join(folder, metadataFile), "utf8"), version).map(
       (problem) => `${version}: ${problem}`,
@@ -43,7 +43,19 @@ export function releasesSite(releases: BuiltRelease[], to: string): void {
   // Only the latest stable release owns the unversioned reference. Its assets,
   // frames and release menu still resolve in its own folder. Older archives
   // may have only the query-based catalogue.
-  const current = join(to, latest);
+  const landing = presentation ? "current" : latest;
+  const current = join(to, landing);
+  if (presentation) {
+    if (
+      !readFileSync(join(presentation, metadataFile)).equals(
+        readFileSync(join(to, latest, metadataFile)),
+      )
+    ) {
+      throw new Error("Catalogue metadata changed. Cut a version instead.");
+    }
+    cpSync(presentation, current, { recursive: true });
+    writeFileSync(join(current, releasesFile), listed);
+  }
   for (const file of globSync(
     ["*/**/index.html", "**/index.md", "llms*.txt", "sitemap.xml", metadataFile],
     { cwd: current },
@@ -54,11 +66,11 @@ export function releasesSite(releases: BuiltRelease[], to: string): void {
       const page = readFileSync(join(current, file), "utf8");
       writeFileSync(
         target,
-        page.replace(/<base href="((?:\.\.\/)+)">/, `<base href="$1${latest}/">`),
+        page.replace(/<base href="((?:\.\.\/)+)">/, `<base href="$1${landing}/">`),
       );
     } else cpSync(join(current, file), target);
   }
-  writeFileSync(join(to, "index.html"), opening(latest));
+  writeFileSync(join(to, "index.html"), opening(landing));
 }
 
 /** The first page: it sends the reader on to the latest stable release, keeping what they asked for. */
