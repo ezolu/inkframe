@@ -105,8 +105,12 @@ export function ComponentPage({ name }: { name: string }): ReactElement {
               title="Properties"
               columns={["Name", "Type", "Default", "What it is for", "In HTML"]}
               rows={record.properties.map(({ name, type, default: start, use, html }) => [
-                <Code key="name">{name}</Code>,
-                <Code key="type">{type}</Code>,
+                <Code key="name" className="property-name">
+                  {name}
+                </Code>,
+                <Code key="type" className="property-type">
+                  {type}
+                </Code>,
                 start && <Code key="default">{start}</Code>,
                 use,
                 html,
