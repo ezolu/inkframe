@@ -5,7 +5,7 @@ A maintainer creates one protected tag on the tested head of `main`. This author
 ## Choose a release
 
 - **New version.** Use `vX.Y.Z` for changes to packages, examples, metadata, starters or the public contract. This delivers both npm packages, the GitHub release and the catalogue.
-- **Presentation only.** For a site change against the current version, use `vX.Y.Z-catalogue.<full main commit SHA>`. This deploys only the catalogue. The release selector still lists only published stable versions. The current presentation lives under `/current/`. Root links open it, and numbered folders retain the archived builds. If the generated metadata differs by even one byte, cut a version.
+- **Presentation only.** For a site change against the current version, use `vX.Y.Z-catalogue.<full main commit SHA>`. This deploys only the catalogue. The release selector still lists only published stable versions. The current presentation lives under `/current/`. Root links and the latest version’s page links open it. Temporary redirects preserve the page and query until the next stable release. Numbered folders retain their archived builds, assets and metadata. If the generated metadata differs by even one byte, cut a version.
 
 ## Before tagging
 

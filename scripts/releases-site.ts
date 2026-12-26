@@ -55,6 +55,17 @@ export function releasesSite(releases: BuiltRelease[], to: string, presentation?
     }
     cpSync(presentation, current, { recursive: true });
     writeFileSync(join(current, releasesFile), listed);
+
+    // A numbered URL belongs to its archive again after the next release.
+    // Redirect only pages, leaving previews, assets and metadata versioned.
+    const redirects = globSync("**/index.html", { cwd: current }).flatMap((file) => {
+      const path = file.slice(0, -"index.html".length);
+      const from = `/${latest}/${path}`;
+      return [from.slice(0, -1), from, from + "index.html"].map(
+        (source) => `${source} /current/${path} 302`,
+      );
+    });
+    writeFileSync(join(to, "_redirects"), redirects.join("\n") + "\n");
   }
   for (const file of globSync(
     ["*/**/index.html", "**/index.md", "llms*.txt", "sitemap.xml", metadataFile],
