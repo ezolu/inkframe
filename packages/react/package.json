@@ -1,6 +1,6 @@
 {
   "name": "@ezolu/inkframe-react",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "InkFrame for React: typed components over the shared styles",
   "license": "MIT",
