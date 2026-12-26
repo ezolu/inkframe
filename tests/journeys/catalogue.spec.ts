@@ -89,14 +89,28 @@ test("a page shows everything its record says", async ({ page: tab }) => {
   }
 });
 
-test("property names and types stay whole in the catalogue", async ({ page: tab }) => {
-  await tab.goto(page("?component=progress"));
-  await fontsIn(tab);
-  const properties = tab.getByRole("table", { name: "Properties" });
-  for (const identifier of ["className", "ReactNode"]) {
-    const code = properties.getByText(identifier, { exact: true });
-    await expect(code).toBeVisible();
-    expect(await code.evaluate((element) => element.getClientRects().length)).toBe(1);
+test("each property name and its full type share one line", async ({ page: tab }) => {
+  for (const component of ["progress", "button"]) {
+    await tab.goto(page(`?component=${component}`));
+    await fontsIn(tab);
+    const properties = tab.getByRole("table", { name: "Properties" });
+    const rows = properties.locator("tbody tr");
+    await expect(rows).toHaveCount(recordOf(component).properties.length);
+    for (const width of [1280, 390]) {
+      await tab.setViewportSize({ width, height: 900 });
+      const wrapped = await rows.evaluateAll((elements) =>
+        elements.flatMap((row) => {
+          const [name, type] = row.querySelectorAll("code");
+          if (!name || !type) throw new Error("Missing property name or type");
+          const a = name.getClientRects();
+          const b = type.getClientRects();
+          return a.length === 1 && b.length === 1 && a.item(0)?.top === b.item(0)?.top
+            ? []
+            : [name.textContent];
+        }),
+      );
+      expect(wrapped, `${component} at ${width}px`).toEqual([]);
+    }
   }
 });
 

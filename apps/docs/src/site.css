@@ -709,6 +709,10 @@ em {
 .inner .ink-table .ink-code {
   overflow-wrap: inherit;
 }
+.property-name,
+.property-type {
+  white-space: nowrap;
+}
 .controls .catalogue-settings {
   border: none;
   padding-block-end: 8px;
