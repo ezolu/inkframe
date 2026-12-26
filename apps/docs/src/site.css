@@ -705,6 +705,10 @@ em {
 .catalogue-example {
   padding: 20px;
 }
+/* Let identifiers count toward the minimum width of their column. */
+.inner .ink-table .ink-code {
+  overflow-wrap: inherit;
+}
 .controls .catalogue-settings {
   border: none;
   padding-block-end: 8px;

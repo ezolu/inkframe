@@ -89,6 +89,17 @@ test("a page shows everything its record says", async ({ page: tab }) => {
   }
 });
 
+test("property names and types stay whole in the catalogue", async ({ page: tab }) => {
+  await tab.goto(page("?component=progress"));
+  await fontsIn(tab);
+  const properties = tab.getByRole("table", { name: "Properties" });
+  for (const identifier of ["className", "ReactNode"]) {
+    const code = properties.getByText(identifier, { exact: true });
+    await expect(code).toBeVisible();
+    expect(await code.evaluate((element) => element.getClientRects().length)).toBe(1);
+  }
+});
+
 // Without the page's own checks, since the browser reports what it could not fetch.
 plainTest("a catalogue whose metadata cannot be read says so", async ({ page: tab }) => {
   await tab.route(/\/catalogue\.json$/, (route) => route.fulfill({ status: 404 }));
