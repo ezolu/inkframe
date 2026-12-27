@@ -26,14 +26,50 @@ const styles = Array.from(
   document.head.querySelectorAll('link[rel="stylesheet"], style[data-vite-dev-id]'),
   (s) => s.outerHTML,
 ).join("");
+
+// The sandbox cannot run scripts. Measure its document from outside, so
+// the whole sample fits even after fonts load or the grid changes columns.
+function fitSample(frame: HTMLIFrameElement) {
+  const card = frame.parentElement!;
+  const resize = new ResizeObserver(() => {
+    const body = frame.contentDocument?.body;
+    if (!body) return;
+    const height = Math.ceil(body.getBoundingClientRect().height);
+    if (!height) return;
+    frame.style.blockSize = `${height}px`;
+    const scale = Math.min(
+      1,
+      card.getBoundingClientRect().width / frame.clientWidth,
+      card.clientHeight / height,
+    );
+    frame.style.transform = `scale(${scale})`;
+    frame.style.opacity = "1";
+  });
+  function loaded() {
+    resize.disconnect();
+    const body = frame.contentDocument?.body;
+    if (!body) return;
+    // Give tall, stacked examples a chance to lay out in columns.
+    if (!frame.dataset.page && body.offsetHeight > frame.clientWidth)
+      frame.style.inlineSize = "680px";
+    resize.observe(body);
+    resize.observe(card);
+  }
+  frame.addEventListener("load", loaded);
+  return () => {
+    frame.removeEventListener("load", loaded);
+    resize.disconnect();
+  };
+}
+
 function Sample({ record }: { record: GeneratedRecord }) {
   const { accent } = usePalette();
   const [appearance] = useAppearance();
   const sample = record.examples[0]!;
   const markup = sample.html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
-  const page = `<!doctype html><html lang="en" data-ink-appearance="${appearance}"><head>${styles}<style>${paletteCss(accent)}
+  const page = `<!doctype html><html lang="en" ${sample.fillsScreen ? "" : "data-example"} data-ink-appearance="${appearance}"><head>${styles}<style>${paletteCss(accent)}
  html,body{margin:0;overflow:hidden;background:transparent}
- body{display:grid;place-items:center;min-block-size:100dvh;padding:12px;box-sizing:border-box}
+ html[data-example] body{padding:12px}
  .ink-appearance-switch[hidden]{display:flex}
  .ink-avatar img[src="data:,"]{display:none}
  .ink-avatar{scale:1.18}
@@ -43,6 +79,7 @@ function Sample({ record }: { record: GeneratedRecord }) {
   return (
     <div className="sample" aria-hidden="true" inert>
       <iframe
+        ref={fitSample}
         loading="lazy"
         title={sample.shows}
         tabIndex={-1}
