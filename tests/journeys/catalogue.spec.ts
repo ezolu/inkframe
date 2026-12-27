@@ -377,7 +377,9 @@ function clippedSamples(frames: Element[]) {
       return [`${frame.title} is not visible`];
     // Allow a pixel for rounding a scaled frame to the screen.
     if (body.scrollWidth > frame.clientWidth + 1 || body.scrollHeight > frame.clientHeight + 1)
-      return [`${frame.title} overflows its frame`];
+      return [
+        `${frame.title} is ${body.scrollWidth}×${body.scrollHeight} in a ${frame.clientWidth}×${frame.clientHeight} frame`,
+      ];
     if (
       box.left < card.left - 1 ||
       box.right > card.right + 1 ||
@@ -390,6 +392,7 @@ function clippedSamples(frames: Element[]) {
 }
 
 test("every sample fits its card on a phone and a desktop", async ({ page: tab }) => {
+  await tab.emulateMedia({ reducedMotion: "reduce" });
   await tab.goto(page());
   const samples = tab.getByRole("list", { name: "Components" }).locator("iframe");
   await expect(samples).toHaveCount(allRecords.length);
