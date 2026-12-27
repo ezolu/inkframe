@@ -1,5 +1,6 @@
 @import "@ezolu/inkframe/inkframe.css";
 @import "@ezolu/inkframe/base.css";
+@import "./example-layout.css";
 
 /* What only a screen reader needs, such as a table's caption beside its heading. */
 .catalogue-hidden {

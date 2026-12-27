@@ -1,5 +1,6 @@
 @import "@ezolu/inkframe/inkframe.css";
 @import "@ezolu/inkframe/base.css";
+@import "./example-layout.css";
 
 /* In the layer of base.css, as the example apps have it. */
 @layer base {
@@ -22,29 +23,12 @@
 /* Centre a control in the playground. Page layouts keep their own canvas. */
 html[data-example] body {
   background: transparent;
-  display: grid;
-  place-items: center;
+  padding-inline: clamp(4px, (100% - 300px) / 2, 24px);
   min-block-size: 165px;
-}
-html[data-example] body > * {
-  max-inline-size: 100%;
-  min-inline-size: 0;
 }
 html[data-example] {
   background: transparent;
 }
 html[data-example][data-explicit-appearance] {
   background: var(--ink-color-background);
-}
-
-/* A header can size its contents by container queries, so centring it as a
-   grid item can shrink it to its padding. Give it normal block layout in
-   both plain HTML and React, and keep fixed-width headers centred. */
-html[data-example] body:has(> header, > #root > header) {
-  display: block;
-  justify-items: normal;
-  align-content: center;
-}
-html[data-example] :is(body, #root) > header {
-  margin-inline: auto;
 }

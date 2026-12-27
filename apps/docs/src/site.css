@@ -524,21 +524,18 @@ em {
   block-size: 164px;
   display: grid;
   place-items: center;
-  container-type: inline-size;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
 }
 .sample iframe {
   border: 0;
   pointer-events: none;
-  inline-size: 324px;
+  inline-size: 360px;
   block-size: 188px;
-  transform: scale(0.86);
-  margin: -12px -60px;
+  opacity: 0;
 }
 .sample iframe[data-page="true"] {
-  inline-size: 600px;
-  block-size: 420px;
-  transform: scale(0.35);
-  margin: -128px -220px;
+  inline-size: 1024px;
+  block-size: 640px;
 }
 .tiles li:nth-child(4n + 2) .sample {
   background-color: color-mix(in srgb, #8863ce 11%, var(--paper));
@@ -548,19 +545,6 @@ em {
 }
 .tiles li:nth-child(4n) .sample {
   background-color: color-mix(in srgb, #e7a23b 14%, var(--paper));
-}
-@container (inline-size < 270px) {
-  .sample iframe:not([data-page="true"]) {
-    transform: scale(0.68);
-  }
-}
-@container (inline-size < 210px) {
-  .sample iframe:not([data-page="true"]) {
-    transform: scale(0.53);
-  }
-  .sample iframe[data-page="true"] {
-    transform: scale(0.27);
-  }
 }
 @media (hover: hover) {
   .tiles li:hover {
@@ -995,12 +979,6 @@ em {
   .sample {
     block-size: 120px;
   }
-  .sample iframe {
-    margin-block: -34px;
-  }
-  .sample iframe[data-page="true"] {
-    margin-block: -150px;
-  }
   .tiles a {
     padding: 12px;
     font-size: 16px;
@@ -1047,6 +1025,28 @@ em {
     font-size: 38px;
   }
 }
+@media (max-width: 540px) {
+  .tiles.grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sample {
+    block-size: 164px;
+  }
+}
+/* A narrow phone needs the space otherwise used by the card and its
+   padding. Leave explicit preview widths inside their scroll area. */
+@media (max-width: 390px) {
+  .catalogue-example {
+    padding-inline: 0;
+    border-inline: 0;
+    background: transparent;
+    border-radius: 0;
+  }
+  .docs .ink-stack > .catalogue-preview {
+    min-inline-size: min(320px, 100vw);
+    align-self: center;
+  }
+}
 @media (max-width: 380px) {
   .introduction p br,
   .paint > svg,
@@ -1070,9 +1070,6 @@ em {
   }
   .crumb span {
     margin: 0;
-  }
-  .tiles.grid {
-    gap: 8px;
   }
   .toolbar .ink-search-box input {
     font-size: 13px;

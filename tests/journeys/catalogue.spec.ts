@@ -362,6 +362,66 @@ test("the settings change the previews alone, and a link keeps them", async ({ p
   }
 });
 
+function clippedSamples(frames: Element[]) {
+  return frames.flatMap((element) => {
+    const frame = element as HTMLIFrameElement;
+    const body = frame.contentDocument?.body;
+    const card = frame.parentElement!.getBoundingClientRect();
+    const box = frame.getBoundingClientRect();
+    if (
+      !body?.childElementCount ||
+      !box.width ||
+      !box.height ||
+      getComputedStyle(frame).opacity === "0"
+    )
+      return [`${frame.title} is not visible`];
+    // Allow a pixel for rounding a scaled frame to the screen.
+    if (body.scrollWidth > frame.clientWidth + 1 || body.scrollHeight > frame.clientHeight + 1)
+      return [`${frame.title} overflows its frame`];
+    if (
+      box.left < card.left - 1 ||
+      box.right > card.right + 1 ||
+      box.top < card.top - 1 ||
+      box.bottom > card.bottom + 1
+    )
+      return [`${frame.title} overflows its card`];
+    return [];
+  });
+}
+
+test("every sample fits its card on a phone and a desktop", async ({ page: tab }) => {
+  await tab.goto(page());
+  const samples = tab.getByRole("list", { name: "Components" }).locator("iframe");
+  await expect(samples).toHaveCount(allRecords.length);
+  // Include the cards below the fold without scrolling the whole catalogue.
+  await samples.evaluateAll((frames) => {
+    for (const frame of frames) (frame as HTMLIFrameElement).loading = "eager";
+  });
+  for (const width of [320, 390, 541, 768, 991, 1440]) {
+    await tab.setViewportSize({ width, height: 900 });
+    await expect
+      .poll(() => samples.evaluateAll(clippedSamples), { message: `Samples at ${width}px` })
+      .toEqual([]);
+  }
+});
+
+test("the index keeps the app name and navigation labels whole", async ({ page: tab }) => {
+  await tab.goto(page());
+  const frame = tab.locator(`iframe[title="${recordOf("top-navigation").examples[0]!.shows}"]`);
+  await frame.scrollIntoViewIfNeeded();
+  const links = frame.contentFrame().locator("header a");
+  await expect(links).toHaveCount(4);
+  await expect.poll(() => links.evaluateAll(wrappedLabels)).toEqual([]);
+});
+
+function wrappedLabels(links: Element[]) {
+  return links.flatMap((link) => {
+    const text = document.createRange();
+    text.selectNodeContents(link);
+    return text.getClientRects().length !== 1 ? [link.textContent] : [];
+  });
+}
+
 for (const version of ["HTML", "React"]) {
   test(`the ${version} top navigation preview keeps each label on one line`, async ({
     page: tab,
@@ -371,18 +431,48 @@ for (const version of ["HTML", "React"]) {
       const preview = previewOf(tab, shows, version);
       const header = preview.getByRole("banner");
       await expect(header).toBeVisible();
-      const wrapped = await header.getByRole("link").evaluateAll(async (links) => {
-        await document.fonts.ready;
-        return links.flatMap((link) => {
-          const text = document.createRange();
-          text.selectNodeContents(link);
-          return text.getClientRects().length !== 1 ? [link.textContent] : [];
-        });
-      });
+      await header.evaluate(() => document.fonts.ready.then(() => undefined));
+      const wrapped = await header.getByRole("link").evaluateAll(wrappedLabels);
       expect(wrapped, shows).toEqual([]);
     }
   });
 }
+
+test("width-dependent examples use the available space in HTML and React", async ({
+  page: tab,
+}) => {
+  for (const name of ["pagination", "grid", "skeleton"]) {
+    for (const version of ["html", "react"]) {
+      await tab.goto(page(`preview.html?name=${name}&example=example&version=${version}`));
+      const example = tab.locator(
+        version === "html" ? "body > :first-child" : "#root > :first-child",
+      );
+      await expect(example).toBeAttached();
+      expect(
+        await example.evaluate((el) => el.clientWidth / innerWidth),
+        `${name} in ${version}`,
+      ).toBeGreaterThan(0.9);
+    }
+  }
+});
+
+test("the smallest phone keeps pagination labels whole without widening the page", async ({
+  page: tab,
+}) => {
+  await tab.setViewportSize({ width: 320, height: 720 });
+  await tab.goto(page("?component=pagination&version=react"));
+  const preview = previewOf(tab, recordOf("pagination").examples[0]!.shows, "React");
+  const previous = preview.getByRole("link", { name: "Previous" });
+  await expect(previous).toBeVisible();
+  expect(
+    await previous.evaluate((link) => {
+      const text = document.createRange();
+      text.selectNodeContents(link.lastChild!);
+      return text.getClientRects().length;
+    }),
+  ).toBe(1);
+  expect(await tab.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+});
 
 test("a narrow preview has the layout of a phone that wide", async ({ page: tab }) => {
   await tab.goto(page("?component=app-frame&width=390"));

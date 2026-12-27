@@ -1,0 +1,31 @@
+/* Both the index and the playground show examples in normal flow. A centred
+   grid item can shrink a query container to nothing. Centre inline controls
+   and fixed-width blocks without taking width away from fluid layouts. */
+html[data-example] body {
+  text-align: center;
+  align-content: center;
+}
+html[data-example] :is(body, #root) > :not(#root, dialog, [popover]) {
+  margin-inline: auto;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+}
+@layer base {
+  html[data-example] :is(body, #root) > :not(#root) {
+    text-align: start;
+  }
+}
+
+/* Short text, choices and groups of inline controls need only their content. */
+html[data-example]
+  :is(body, #root)
+  > :is(
+    p,
+    h1,
+    form:not([class]),
+    .ink-field:has(> .ink-choice, > input[type="checkbox"]),
+    nav:has(> ol),
+    div:not([class]):has(> span)
+  ) {
+  inline-size: fit-content;
+}
