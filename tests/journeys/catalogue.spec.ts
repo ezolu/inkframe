@@ -362,6 +362,28 @@ test("the settings change the previews alone, and a link keeps them", async ({ p
   }
 });
 
+for (const version of ["HTML", "React"]) {
+  test(`the ${version} top navigation preview keeps each label on one line`, async ({
+    page: tab,
+  }) => {
+    await tab.goto(page(`?component=top-navigation&version=${version.toLowerCase()}`));
+    for (const { shows } of recordOf("top-navigation").examples) {
+      const preview = previewOf(tab, shows, version);
+      const header = preview.getByRole("banner");
+      await expect(header).toBeVisible();
+      const wrapped = await header.getByRole("link").evaluateAll(async (links) => {
+        await document.fonts.ready;
+        return links.flatMap((link) => {
+          const text = document.createRange();
+          text.selectNodeContents(link);
+          return text.getClientRects().length !== 1 ? [link.textContent] : [];
+        });
+      });
+      expect(wrapped, shows).toEqual([]);
+    }
+  });
+}
+
 test("a narrow preview has the layout of a phone that wide", async ({ page: tab }) => {
   await tab.goto(page("?component=app-frame&width=390"));
   const phone = previewOf(tab, recordOf("app-frame").examples[0]!.shows).locator("html");
