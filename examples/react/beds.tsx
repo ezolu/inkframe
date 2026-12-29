@@ -26,4 +26,13 @@ function Beds(): ReactElement {
   );
 }
 
-show(<Beds />);
+if (import.meta.env.MODE === "prototype") {
+  const { MessageBubblePrototype } = await import("./message-bubble-prototype.tsx");
+  show(
+    <Signed page="beds.html">
+      <MessageBubblePrototype />
+    </Signed>,
+  );
+} else {
+  show(<Beds />);
+}
