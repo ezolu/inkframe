@@ -1,0 +1,222 @@
+/* Throwaway drawing. The layout changes, but each destination is an ordinary link. */
+.page-navigation-prototype {
+  padding-block-end: 180px;
+  container-type: inline-size;
+}
+.page-navigation-prototype ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.page-navigation-prototype li {
+  display: flex;
+  min-width: 0;
+}
+.page-navigation-prototype a {
+  display: flex;
+  flex: auto;
+  align-items: center;
+  gap: var(--ink-space-2);
+  min-height: var(--ink-size-touch);
+  min-width: var(--ink-size-touch);
+  padding: var(--ink-space-2) var(--ink-space-3);
+  font: 600 14px/1.6 var(--ink-font-body);
+  overflow-wrap: anywhere;
+  text-decoration: none;
+  color: var(--ink-color-link);
+}
+.page-navigation-prototype a:hover {
+  background: var(--ink-color-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.page-navigation-prototype a[aria-current] {
+  font-weight: 700;
+  color: var(--ink-color-foreground);
+}
+.page-navigation-prototype a:focus-visible {
+  outline: var(--ink-border-focus) solid var(--ink-color-ring);
+  outline-offset: var(--ink-border-focus);
+}
+
+.underlined ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ink-space-1) var(--ink-space-4);
+  border-block-end: 1px solid var(--ink-color-border);
+}
+.underlined a {
+  position: relative;
+  padding-inline: var(--ink-space-1);
+  border-radius: var(--ink-space-1);
+}
+.underlined a[aria-current]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  border-block-end: 3px solid var(--ink-color-primary);
+}
+
+.tiles.ink-card {
+  padding: 0;
+}
+.tiles ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(105px, 100%), 1fr));
+  gap: var(--ink-space-2);
+  padding: var(--ink-space-2);
+  border-block-end: 1px solid var(--ink-color-border);
+}
+.tiles a {
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  gap: var(--ink-space-1);
+  border-radius: var(--ink-radius-input);
+  padding: var(--ink-space-3);
+}
+.tiles a[aria-current] {
+  background: var(--ink-color-primary-soft);
+  color: var(--ink-color-primary-soft-foreground);
+  outline: 2px solid var(--ink-color-primary);
+  outline-offset: -2px;
+}
+.tiles a[aria-current]:focus-visible {
+  outline-offset: 2px;
+  box-shadow: inset 0 0 0 2px var(--ink-color-primary);
+}
+.tiles .bed-content {
+  padding: var(--ink-space-5);
+}
+
+.side-index {
+  display: grid;
+  gap: var(--ink-space-6);
+  grid-template-columns: minmax(0, 1fr);
+}
+.side-index ul {
+  display: grid;
+  gap: var(--ink-space-1);
+  grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+}
+.side-index a {
+  border-inline-start: 3px solid transparent;
+  border-radius: 0;
+}
+.side-index a[aria-current] {
+  border-color: var(--ink-color-primary);
+  background: var(--ink-color-primary-soft);
+  color: var(--ink-color-primary-soft-foreground);
+}
+.side-index a .ink-icon:last-child {
+  margin-inline-start: auto;
+}
+@container (width >= 600px) {
+  .side-index {
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: var(--ink-space-10);
+  }
+}
+
+.bed-content dl {
+  margin: 0;
+  font: 400 14px/1.6 var(--ink-font-body);
+}
+.bed-content dl > div {
+  display: grid;
+  grid-template-columns: 38% 1fr;
+  padding-block: var(--ink-space-3);
+  gap: var(--ink-space-2);
+  border-block-start: 1px solid var(--ink-color-border);
+}
+.bed-content dt {
+  font-weight: 600;
+}
+.bed-content dd {
+  margin: 0;
+  color: var(--ink-color-muted-foreground);
+}
+
+.prototype-controls {
+  position: fixed;
+  inset: auto 0 var(--ink-space-3);
+  margin-inline: auto;
+  width: fit-content;
+  max-width: calc(100% - 16px);
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0 var(--ink-space-3);
+  padding: var(--ink-space-2) var(--ink-space-3);
+  background: var(--ink-color-sidebar);
+  color: var(--ink-color-sidebar-accent-foreground);
+  border: 1px solid var(--ink-color-sidebar-foreground);
+  border-radius: var(--ink-radius-card);
+  box-shadow: var(--ink-shadow-floating);
+  font: 600 13px/18px var(--ink-font-body);
+}
+.prototype-controls div,
+.prototype-controls label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ink-space-1);
+}
+.prototype-controls label {
+  min-height: var(--ink-size-touch);
+  padding-inline: var(--ink-space-1);
+  cursor: pointer;
+}
+.prototype-controls input {
+  accent-color: var(--ink-color-sidebar-primary);
+}
+.prototype-controls small {
+  display: block;
+  color: var(--ink-color-sidebar-primary);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.prototype-controls span {
+  width: 108px;
+  text-align: center;
+}
+.prototype-controls button,
+.prototype-controls select {
+  min-height: var(--ink-size-touch);
+  padding-inline: var(--ink-space-1);
+  cursor: pointer;
+  border-radius: var(--ink-radius-input);
+  background: var(--ink-color-sidebar-accent);
+  color: inherit;
+  font: inherit;
+}
+.prototype-controls button {
+  font-size: 20px;
+  width: var(--ink-size-touch);
+  border-radius: var(--ink-radius-pill);
+}
+.prototype-controls :focus-visible {
+  outline: 2px solid var(--ink-color-sidebar-ring);
+}
+.prototype-controls button:hover {
+  color: var(--ink-color-sidebar-primary);
+}
+
+/* Leave focused links above the prototype controls, even with six long names. */
+html:has(.prototype-controls) {
+  scroll-padding-block-end: 180px;
+}
+@media (width >= 680px) {
+  html:has(.prototype-controls) {
+    scroll-padding-block-end: 96px;
+  }
+}
+@media (forced-colors: active) {
+  .tiles a[aria-current] {
+    border: 2px solid currentColor;
+  }
+  .side-index a:not([aria-current]) {
+    border-color: Canvas;
+  }
+}

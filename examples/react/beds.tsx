@@ -26,4 +26,13 @@ function Beds(): ReactElement {
   );
 }
 
-show(<Beds />);
+if (import.meta.env.MODE === "prototype") {
+  const { PageNavigationPrototype } = await import("./page-navigation-prototype.tsx");
+  show(
+    <Signed page="beds.html">
+      <PageNavigationPrototype />
+    </Signed>,
+  );
+} else {
+  show(<Beds />);
+}
