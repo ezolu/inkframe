@@ -40,3 +40,31 @@ for (const version of versions) {
     }
   });
 }
+
+// Only HTML apps update the chart by editing its table directly.
+test("HTML clears and restores the plot as readings change", async ({ page }) => {
+  await openExample(page, "bar-chart", "html", { width: 320 });
+  await page.getByRole("button").click();
+  const body = page.locator("tbody");
+  const row = await body.evaluateHandle((body) => {
+    const row = (body as HTMLTableSectionElement).rows[0]!;
+    body.replaceChildren();
+    return row;
+  });
+  await expect(page.getByRole("slider")).toHaveCount(0);
+  await expect(page.getByRole("button")).toHaveCount(0);
+  await expect(page.getByRole("table")).toHaveCount(0);
+  await expect(page.getByText("No readings yet")).toBeVisible();
+
+  const label = "MonthlyReadingsForAllProductsOverThePreviousThreeYears";
+  await body.evaluate(
+    (body, { row, label }) => {
+      row.cells[0]!.textContent = label;
+      body.append(row);
+    },
+    { row, label },
+  );
+  await expect(page.getByRole("slider")).toHaveAttribute("aria-valuetext", label + " · 12 L");
+  await expect(page.getByRole("rowheader")).toBeInViewport();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+});

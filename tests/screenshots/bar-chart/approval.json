@@ -49,19 +49,19 @@
   },
   "state-focus-dark.png": {
     "design": "awaiting design approval",
-    "sha256": "9c07a7cd1316403430eefc1592e3b243ba2d7609fa6fdfa5b70971a18f7455a8"
+    "sha256": "b73def2d7ce8a3fe7c3d7408a3a582d699ac20da53295da579c9f79fe31731c2"
   },
   "state-focus-light.png": {
     "design": "awaiting design approval",
-    "sha256": "ed90525e4b3d63e759b459f8b97ac4d388c68b83b32b152cbf845e42adb02384"
+    "sha256": "2e1ccf5029e3e1595117421ecb1eb9c3141f7db7bd78d99cc6f1fd320131ae69"
   },
   "state-hover-dark.png": {
     "design": "awaiting design approval",
-    "sha256": "308e0cdcde80eca436d957ad5995b1102f3e788e3408298336a1f04997102ab1"
+    "sha256": "32eb602b742ac375072c634e2318ee65440a9d34780406fb54122b48b0a9af82"
   },
   "state-hover-light.png": {
     "design": "awaiting design approval",
-    "sha256": "c554acec9d770d9181636f02d20eeea51dc7d6a715b65ee249d46f560f0c2f15"
+    "sha256": "08402e7747f17987cc0ec6417c03dd795fe406e7ced624c2bac32b0edfeaba9c"
   },
   "state-table-dark.png": {
     "design": "awaiting design approval",

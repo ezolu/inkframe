@@ -49,6 +49,13 @@
 .ink-bar-chart-data {
   grid-column: 1/-1;
 }
+.ink-bar-chart-data .ink-table :is(th, td) {
+  overflow-wrap: anywhere;
+}
+.ink-bar-chart-data:not(:has(tbody tr)),
+.ink-bar-chart:has(tbody tr) > p {
+  display: none;
+}
 .ink-bar-chart > button {
   grid-area: 1/3;
 }

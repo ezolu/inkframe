@@ -1,8 +1,8 @@
 // The caption and rows are the source of both the plot and its spoken readings.
 export function drawBarChart(root: HTMLElement) {
   const table = root.querySelector("table");
-  const rows = table?.tBodies[0]?.rows;
-  if (!table || !rows?.length) return;
+  if (!table) return;
+  const rows = () => table.tBodies[0]?.rows;
   const drawing = document.createElement("div");
   drawing.className = "ink-bar-chart-drawing";
   const reading = document.createElement("bdi");
@@ -19,21 +19,26 @@ export function drawBarChart(root: HTMLElement) {
   ends.className = "ink-bar-chart-ends";
   ends.setAttribute("aria-hidden", "true");
   drawing.append(reading, scale, plot, ends);
-  root.prepend(drawing);
   let index = 0;
   const rtl = () => getComputedStyle(plot).direction === "rtl";
   function inspect(next: number) {
     plot.children[index]?.removeAttribute("data-current");
     index = Math.max(0, Math.min(next, plot.childElementCount - 1));
     plot.children[index]?.setAttribute("data-current", "");
-    const cells = rows![index]?.cells;
+    const cells = rows()?.[index]?.cells;
     if (!cells) return;
     reading.textContent = cells[0]!.textContent.trim() + " · " + cells[1]!.textContent.trim();
     plot.ariaValueNow = String(index);
     plot.ariaValueText = reading.textContent;
   }
   function draw() {
-    const values = Array.from(rows!, (row) => Number(row.cells[1]!.dataset.value));
+    const intervals = rows();
+    if (!intervals?.length) {
+      drawing.remove();
+      return;
+    }
+    if (!drawing.parentElement) root.prepend(drawing);
+    const values = Array.from(intervals, (row) => Number(row.cells[1]!.dataset.value));
     const peak = Math.max(...values);
     const number = new Intl.NumberFormat(
       root.closest("[lang]")?.getAttribute("lang") || undefined,
@@ -49,7 +54,7 @@ export function drawBarChart(root: HTMLElement) {
     ends.replaceChildren(
       ...(values.length === 1 ? [0] : [0, values.length - 1]).map((position) => {
         const label = document.createElement("bdi");
-        label.textContent = rows![position]!.cells[0]!.textContent.trim();
+        label.textContent = intervals[position]!.cells[0]!.textContent.trim();
         return label;
       }),
     );

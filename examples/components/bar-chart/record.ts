@@ -22,7 +22,7 @@ export default {
       name: "empty",
       type: "string",
       use: "Shown for an empty array",
-      html: "A paragraph instead of the table and button",
+      html: "A paragraph inside .ink-bar-chart, shown only when the table has no readings or is absent",
     },
     {
       name: "compact",
