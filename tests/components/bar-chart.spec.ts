@@ -1,0 +1,42 @@
+import { expect, openExample, test, versions } from "../support/example.ts";
+
+test.use({ hasTouch: true });
+
+// The record cannot target a particular column or inspect its spoken value.
+// Both the HTML script and React must keep the plot in step with the table.
+for (const version of versions) {
+  test(`${version}: inspect the supplied order from either reading edge`, async ({ page }) => {
+    for (const language of ["en", "ar"] as const) {
+      await openExample(page, "bar-chart", version, { language, width: 320 });
+      const plot = page.getByRole("slider");
+      const rtl = language === "ar";
+      await plot.press("Home");
+      await expect(plot).toHaveAttribute(
+        "aria-valuetext",
+        rtl ? "١ يونيو · ١٢ لتر" : "1 June · 12 L",
+      );
+      await plot.press(rtl ? "ArrowLeft" : "ArrowRight");
+      await expect(plot).toHaveAttribute(
+        "aria-valuetext",
+        rtl ? "٢ يونيو · ٠ لتر" : "2 June · 0 L",
+      );
+      await plot.press("End");
+      await expect(plot).toHaveAttribute(
+        "aria-valuetext",
+        rtl ? "٧ يونيو · ٨ لتر" : "7 June · 8 L",
+      );
+      // A zero bar has no ink. Its entire column must still accept a tap.
+      const { width } = (await plot.boundingBox())!;
+      await plot.tap({ position: { x: (width * (rtl ? 5.5 : 1.5)) / 7, y: 4 } });
+      await expect(plot).toHaveAttribute(
+        "aria-valuetext",
+        rtl ? "٢ يونيو · ٠ لتر" : "2 June · 0 L",
+      );
+      await plot.hover({ position: { x: rtl ? width - 3 : 3, y: 4 } });
+      await expect(plot).toHaveAttribute(
+        "aria-valuetext",
+        rtl ? "١ يونيو · ١٢ لتر" : "1 June · 12 L",
+      );
+    }
+  });
+}
