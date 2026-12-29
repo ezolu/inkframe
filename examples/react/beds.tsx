@@ -26,4 +26,13 @@ function Beds(): ReactElement {
   );
 }
 
-show(<Beds />);
+if (import.meta.env.MODE === "prototype") {
+  const { BarChartPrototype } = await import("./bar-chart-prototype.tsx");
+  show(
+    <Signed page="beds.html">
+      <BarChartPrototype />
+    </Signed>,
+  );
+} else {
+  show(<Beds />);
+}
