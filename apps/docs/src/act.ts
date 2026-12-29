@@ -10,8 +10,12 @@ const pseudo = ["hover", "active", "focus-visible"] as const;
 type Pseudo = (typeof pseudo)[number];
 const attribute = "data-catalogue-state";
 
-export async function act(steps: readonly Step[]): Promise<void> {
+export async function act(
+  steps: readonly Step[],
+  localize: (name: string) => string,
+): Promise<void> {
   if (steps.length === 0) return;
+  const find = ({ role, name }: Part) => findPart({ role, name: localize(name) });
   forceable(document);
   for (const step of steps) {
     if ("press" in step) press(step.press);
@@ -29,8 +33,10 @@ export async function act(steps: readonly Step[]): Promise<void> {
 export const moment = () => new Promise((done) => setTimeout(done, 50));
 
 /** The part a screen reader would name so: shown, with that role and that name. */
-function find({ role, name }: Part): HTMLElement {
+function findPart({ role, name }: Part): HTMLElement {
   for (const element of document.body.querySelectorAll<HTMLElement>("*")) {
+    if (role === "summary" && element.matches("summary") && element.innerText.trim() === name)
+      return element;
     if (getRole(element) === role && computeAccessibleName(element) === name) return element;
   }
   throw new Error(`There is no ${role} named ${name} to bring this state about`);

@@ -3,6 +3,8 @@ import type { Part, Step } from "../../examples/component-record.ts";
 import { settled } from "./example.ts";
 
 export function find(page: Page, { role, name }: Part): Locator {
+  // Native summaries have no ARIA role for getByRole. Keep their browser semantics.
+  if (role === "summary") return page.locator("summary").and(page.getByText(name, { exact: true }));
   return page.getByRole(role as Parameters<Page["getByRole"]>[0], { name, exact: true });
 }
 

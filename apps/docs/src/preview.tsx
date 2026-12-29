@@ -38,7 +38,11 @@ try {
     }
     await document.fonts.ready;
     await moment();
-    await act(state.do);
+    await act(state.do, (name) => {
+      const translation = record?.text[name];
+      if (shown.long && translation?.long) return translation.long[shown.language];
+      return shown.language === "en" ? name : (translation?.[shown.language] ?? name);
+    });
   }
 } catch (error) {
   showProblem(error);
