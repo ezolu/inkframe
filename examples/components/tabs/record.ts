@@ -125,7 +125,7 @@ export default {
     "Two to six tabs, the one that is needed most first.",
   ],
   mistakes: [
-    "Tabs that lead to other pages. Those are links: use a navigation.",
+    "Tabs that lead to separate URLs. Use PageNavigation for those pages.",
     "Steps that have to be done in order, or parts that a person has to compare. Put them under each other.",
     "One form over several panels without keepMounted on each TabPanel in React. What is not in the page is not sent.",
     "A panel that takes long to load. The arrow keys show every tab on their way.",
