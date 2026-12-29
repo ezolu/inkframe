@@ -1,0 +1,58 @@
+<article class="ink-message-bubble" id="gate" aria-label="Mina" tabindex="-1">
+  <div class="ink-message-avatar" aria-hidden="true">
+    <span class="ink-avatar" data-size="compact" aria-hidden="true"><span>M</span></span>
+  </div>
+  <div class="ink-message-piece">
+    <strong><bdi>Mina</bdi></strong>
+    <div class="ink-message-body"><div dir="auto">Meet at بوابة 3?</div></div>
+    <div class="ink-message-details"><time dir="ltr">09:12</time></div>
+  </div>
+</article>
+<article class="ink-message-bubble" aria-label="Mina" tabindex="-1" data-continuation>
+  <div class="ink-message-piece">
+    <div class="ink-message-body">
+      <div dir="auto">Here is the map.</div>
+      <div class="ink-message-attachment"><bdi dir="ltr">garden-3.pdf</bdi></div>
+    </div>
+    <div class="ink-message-details"><span>Edited</span><time dir="ltr">09:13</time></div>
+  </div>
+</article>
+<article class="ink-message-bubble" aria-label="You" tabindex="-1" data-outgoing>
+  <div class="ink-message-piece">
+    <strong><bdi>You</bdi></strong>
+    <div class="ink-message-body">
+      <button
+        type="button"
+        id="quote"
+        class="ink-message-quote"
+        aria-description="Jump to message from Mina"
+      >
+        <strong><bdi>Mina</bdi></strong
+        ><bdi>Meet at بوابة 3?</bdi>
+      </button>
+      <div dir="auto">See you there!</div>
+    </div>
+    <div class="ink-message-details">
+      <time dir="ltr">09:14</time
+      ><span role="status" data-delivery="sent"
+        ><span aria-hidden="true">✓</span><bdi>Sent</bdi></span
+      >
+    </div>
+  </div>
+  <div class="ink-message-actions">
+    <button type="button" id="like" aria-pressed="false">
+      <span aria-hidden="true">♥</span> Like <span id="count">2</span>
+    </button>
+  </div>
+</article>
+<script type="module">
+  document
+    .getElementById("quote")
+    .addEventListener("click", () => document.getElementById("gate").focus());
+  const like = document.getElementById("like");
+  like.addEventListener("click", () => {
+    const liked = like.getAttribute("aria-pressed") !== "true";
+    like.setAttribute("aria-pressed", String(liked));
+    document.getElementById("count").textContent = liked ? "3" : "2";
+  });
+</script>
