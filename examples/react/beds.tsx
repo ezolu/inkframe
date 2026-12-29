@@ -26,4 +26,13 @@ function Beds(): ReactElement {
   );
 }
 
-show(<Beds />);
+if (import.meta.env.MODE === "prototype") {
+  const { StepsPrototype } = await import("./steps-prototype.tsx");
+  show(
+    <Signed page="beds.html">
+      <StepsPrototype />
+    </Signed>,
+  );
+} else {
+  show(<Beds />);
+}

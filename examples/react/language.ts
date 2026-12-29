@@ -10,6 +10,10 @@ const place = "tansy-lane-language";
 const listeners = new Set<() => void>();
 
 function picked(): Language {
+  if (import.meta.env.MODE === "prototype") {
+    const lang = new URLSearchParams(location.search).get("lang");
+    return languages.find((item) => item === lang) ?? "en";
+  }
   const kept = localStorage.getItem(place);
   return languages.find((language) => language === kept) ?? "en";
 }

@@ -1,0 +1,285 @@
+.prototype-controls {
+  position: fixed;
+  inset: auto 0 var(--ink-space-3);
+  margin-inline: auto;
+  width: fit-content;
+  max-width: calc(100% - 16px);
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--ink-space-1) var(--ink-space-3);
+  padding: var(--ink-space-2) var(--ink-space-3);
+  background: var(--ink-color-sidebar);
+  color: var(--ink-color-sidebar-accent-foreground);
+  border: 1px solid var(--ink-color-sidebar-foreground);
+  border-radius: var(--ink-radius-card);
+  box-shadow: var(--ink-shadow-floating);
+  font: 600 13px/18px var(--ink-font-body);
+}
+.prototype-controls div {
+  display: flex;
+  align-items: center;
+  gap: var(--ink-space-1);
+}
+.prototype-controls small {
+  display: block;
+  color: var(--ink-color-sidebar-primary);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.prototype-controls span {
+  width: 108px;
+  text-align: center;
+}
+.prototype-controls button,
+.prototype-controls select {
+  min-height: var(--ink-size-touch);
+  padding-inline: var(--ink-space-1);
+  cursor: pointer;
+  border-radius: var(--ink-radius-input);
+  background: var(--ink-color-sidebar-accent);
+  color: inherit;
+  font: inherit;
+}
+.prototype-controls button {
+  font-size: 20px;
+  width: var(--ink-size-touch);
+  border-radius: var(--ink-radius-pill);
+}
+.prototype-controls :focus-visible {
+  outline: 2px solid var(--ink-color-sidebar-ring);
+}
+.prototype-controls button:hover {
+  color: var(--ink-color-sidebar-primary);
+}
+
+@media (width < 410px) {
+  .prototype-controls {
+    font-size: 12px;
+    padding-inline: var(--ink-space-1);
+  }
+  .prototype-controls div {
+    justify-content: space-between;
+    width: 100%;
+  }
+}
+html:has(.prototype-controls) {
+  scroll-padding-block-end: 136px;
+}
+.steps-prototype {
+  container-type: inline-size;
+  padding-block-end: 108px;
+  overflow-wrap: anywhere;
+}
+.steps-prototype header {
+  display: grid;
+  gap: var(--ink-space-4);
+  align-items: center;
+}
+.steps-prototype ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.steps-prototype li {
+  min-width: 0;
+}
+.step-marker {
+  display: inline-grid;
+  place-content: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border: 1px solid currentColor;
+  border-radius: var(--ink-radius-pill);
+  color: var(--ink-color-muted-foreground);
+  font: 700 14px/1 var(--ink-font-body);
+}
+[data-state="done"] .step-marker {
+  background: var(--ink-color-success-soft);
+  color: var(--ink-color-success);
+  border-color: transparent;
+}
+[data-state="current"] .step-marker {
+  background: var(--ink-color-primary);
+  color: var(--ink-color-primary-foreground);
+  border-color: transparent;
+}
+.step-guide .ink-badge {
+  margin-inline-start: var(--ink-space-2);
+  background: var(--ink-color-primary-soft);
+  color: var(--ink-color-primary-soft-foreground);
+  vertical-align: 2px;
+}
+.step-track {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--ink-space-2);
+  font: 500 14px/22px var(--ink-font-body);
+  color: var(--ink-color-muted-foreground);
+}
+.step-track li {
+  display: flex;
+  align-items: center;
+  gap: var(--ink-space-2);
+}
+.step-track li[aria-current] {
+  font-weight: 700;
+  color: var(--ink-color-foreground);
+}
+.step-track .step-marker {
+  width: 24px;
+  height: 24px;
+  font-size: 13px;
+}
+@container (width >= 660px) {
+  .steps-prototype header {
+    grid-template-columns: 1fr minmax(440px, 48%);
+  }
+}
+@container (width < 440px) {
+  .step-track li {
+    flex-direction: column;
+    text-align: center;
+    gap: var(--ink-space-1);
+  }
+}
+
+/* A continuous line, horizontal for stages and vertical for instructions. */
+[data-variant="A"] .step-track li {
+  position: relative;
+  flex-direction: column;
+  text-align: center;
+  gap: var(--ink-space-1);
+}
+[data-variant="A"] .step-track li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 11px;
+  inset-inline-start: calc(50% + 18px);
+  width: calc(100% - 28px);
+  border-block-start: 2px solid var(--ink-color-border);
+}
+[data-variant="A"] section,
+[data-variant="C"] section {
+  background: var(--ink-color-card);
+  color: var(--ink-color-card-foreground);
+  border: 1px solid var(--ink-color-border);
+  border-radius: var(--ink-radius-card);
+  padding: clamp(16px, 4cqi, 28px);
+}
+[data-variant="A"] .step-guide li {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: var(--ink-space-3);
+  position: relative;
+  padding-block-start: 2px;
+}
+[data-variant="A"] .step-guide li:not(:last-child) {
+  padding-block-end: var(--ink-space-6);
+}
+[data-variant="A"] .step-guide li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  inset-block: 34px 2px;
+  inset-inline-start: 13px;
+  border-inline-start: 2px solid var(--ink-color-border);
+}
+[data-variant="A"] :is(.step-guide, .step-track) li[data-state="done"]::after {
+  border-color: var(--ink-color-success);
+}
+[data-variant="A"] .step-guide h3 {
+  padding-block-start: 2px;
+}
+.step-guide .ink-text {
+  max-width: 62ch;
+}
+
+/* The three columns become a stack when there is no room for three tasks. */
+[data-variant="B"] .step-track li {
+  border-block-start: 4px solid var(--ink-color-border);
+  padding-block-start: var(--ink-space-2);
+}
+[data-variant="B"] .step-track [data-state="done"] {
+  border-color: var(--ink-color-success);
+}
+[data-variant="B"] .step-track [aria-current] {
+  border-color: var(--ink-color-primary);
+}
+[data-variant="B"] section {
+  border-block-start: 1px solid var(--ink-color-border);
+  padding-block-start: var(--ink-space-6);
+}
+[data-variant="B"] .step-guide {
+  display: grid;
+  gap: var(--ink-space-4);
+}
+@container (width >= 720px) {
+  [data-variant="B"] .step-guide {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+[data-variant="B"] .ink-card {
+  height: 100%;
+}
+[data-variant="B"] [aria-current] .ink-card {
+  border-color: var(--ink-color-primary);
+  box-shadow: inset 0 0 0 1px var(--ink-color-primary);
+}
+
+/* A compact summary and independently readable instructions. */
+[data-variant="C"] .step-track {
+  display: flex;
+  flex-wrap: wrap;
+}
+[data-variant="C"] .step-track li {
+  flex-direction: row;
+  text-align: start;
+}
+[data-variant="C"] .step-track .step-marker {
+  background: none;
+  color: inherit;
+  width: auto;
+  border: 0;
+}
+[data-variant="C"] .step-track [data-state="done"] .step-marker {
+  color: var(--ink-color-success);
+}
+[data-variant="C"] .step-track [aria-current] > span:last-child {
+  text-decoration: underline 2px;
+  text-underline-offset: 4px;
+}
+.step-guide details {
+  border-block-start: 1px solid var(--ink-color-border);
+  padding-block: var(--ink-space-2);
+}
+.step-guide summary {
+  list-style: none;
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--ink-space-3);
+  min-height: var(--ink-size-touch);
+  font: 700 16px/1.5 var(--ink-font-heading);
+}
+.step-guide summary::-webkit-details-marker {
+  display: none;
+}
+.step-guide details[open] summary > svg {
+  transform: rotate(180deg);
+}
+.step-guide details > .ink-stack {
+  padding-inline-start: 40px;
+  padding-block: var(--ink-space-1) var(--ink-space-4);
+}
+.step-guide summary:focus-visible {
+  outline: 2px solid var(--ink-color-ring);
+}
+@media (forced-colors: active) {
+  .steps-prototype [aria-current] .step-marker {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}
