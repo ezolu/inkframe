@@ -1,7 +1,7 @@
 import type { ComponentRecord, Part } from "../../component-record.ts";
 
-const gift: Part = { role: "summary", name: "Gift options" };
-const delivery: Part = { role: "summary", name: "Delivery notes" };
+const gift: Part = { role: "button", name: "Gift options" };
+const delivery: Part = { role: "button", name: "Delivery notes" };
 export default {
   category: "Layout",
   use: "Show optional fields or details in place while the rest of the page stays available.",

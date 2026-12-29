@@ -161,7 +161,6 @@ export interface Outcome {
 
 /** Something on the page, as a screen reader names it. */
 export interface Part {
-  /** Use "summary" for a native details trigger, which has no equivalent ARIA role. */
   role: string;
   name: string;
 }

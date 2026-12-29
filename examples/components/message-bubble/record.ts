@@ -200,6 +200,8 @@ export default {
     "garden-3.pdf": { ar: "garden-3.pdf", ur: "garden-3.pdf" },
     "Jump to message from Mina": { ar: "انتقل إلى رسالة مينا", ur: "مینا کا پیغام دیکھیں" },
     Like: { ar: "إعجاب", ur: "پسند" },
+    "Like 2": { ar: "إعجاب 2", ur: "پسند 2" },
+    "Like 3": { ar: "إعجاب 3", ur: "پسند 3" },
     Sent: { ar: "أُرسلت", ur: "بھیج دیا گیا" },
     Mina: { ar: "مينا", ur: "مینا" },
     You: { ar: "أنت", ur: "آپ" },

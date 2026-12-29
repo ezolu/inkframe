@@ -46,8 +46,6 @@ A component is its record, as `examples/component-record.ts` describes it in `Ge
 | `examples`      | Each example: `id`, what it `shows`, whether it `fillsScreen`, its accessibility `tree`, and its source, `html` and `react`, as tested                           |
 | `text`          | Each text of the examples in Arabic (`ar`) and Urdu (`ur`), and some in a `long` form                                                                            |
 
-A step that names a part by `role` uses `summary` for the native trigger of a disclosure. Match the visible label on the `summary` element. It has no equivalent ARIA role.
-
 A state's `kind` is one of `default`, `hover`, `active`, `focus`, `disabled`, `loading`, `selected`, `empty`, `error` and `success`: the kind its record gives, or else the one its name says, or its name's last word, where `rest` is `default`, `invalid` is `error` and `no-results` is `empty` (`docs/adr/0012-a-states-kind-is-read-from-its-name.md`). A state of no kind has no `kind`. A state's `example` is `example` when it is left out, and its `size`, `phone` or `desktop`, is `desktop`. An example's `fillsScreen` is `true` when it takes a whole window, as a page's layout does, and is absent otherwise.
 
 The source of an example is the file that the checks of that release ran, word for word. An example's `react` imports from `@ezolu/inkframe-react` and, for icons, `@ezolu/inkframe-react/icons`.

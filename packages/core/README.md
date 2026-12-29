@@ -1,6 +1,6 @@
 # @ezolu/inkframe
 
-InkFrame for HTML: the tokens, the prebuilt styles, the fonts, the icons and the optional scripts of all 64 components, under the MIT licence. An app serves every file itself, and nothing comes from a third party.
+InkFrame for HTML: the tokens, the prebuilt styles, the fonts, the icons and the optional scripts of every component, under the MIT licence. An app serves every file itself, and nothing comes from a third party.
 
 ```bash
 npm install --save-exact @ezolu/inkframe

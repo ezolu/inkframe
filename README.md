@@ -1,6 +1,6 @@
 # InkFrame
 
-InkFrame is an MIT-licensed design system for web apps. Its 64 components share one design across plain HTML and React. The [catalogue](https://inkframe.ezolu.com) shows each one with tested examples, keyboard behavior, accessibility guidance and a theme builder. The two starters demonstrate a complete sign-in and onboarding flow in English, Arabic and Urdu.
+InkFrame is an MIT-licensed design system for web apps. Its components share one design across plain HTML and React. The [catalogue](https://inkframe.ezolu.com) shows each one with tested examples, keyboard behavior, accessibility guidance and a theme builder. The two starters demonstrate a complete sign-in and onboarding flow in English, Arabic and Urdu.
 
 ## Install
 

@@ -35,7 +35,11 @@ export const moment = () => new Promise((done) => setTimeout(done, 50));
 /** The part a screen reader would name so: shown, with that role and that name. */
 function findPart({ role, name }: Part): HTMLElement {
   for (const element of document.body.querySelectorAll<HTMLElement>("*")) {
-    if (role === "summary" && element.matches("summary") && element.innerText.trim() === name)
+    if (
+      role === "button" &&
+      element.matches("details > summary") &&
+      element.innerText.trim() === name
+    )
       return element;
     if (getRole(element) === role && computeAccessibleName(element) === name) return element;
   }
@@ -86,7 +90,23 @@ function hover(element: HTMLElement): void {
   unmark("hover");
   mark(element, "hover", true);
   element.dispatchEvent(new PointerEvent("pointerover", pointer));
-  element.dispatchEvent(new PointerEvent("pointerenter", { ...pointer, bubbles: false }));
+  // Enter descendants at the centre too. A preview frame may still be shorter
+  // than the example, so elementFromPoint can miss a part below the fold.
+  const { x, y, width, height } = element.getBoundingClientRect();
+  const clientX = x + width / 2;
+  const clientY = y + height / 2;
+  for (const part of [element, ...element.querySelectorAll("*")]) {
+    const rect = part.getBoundingClientRect();
+    if (
+      clientX >= rect.left &&
+      clientX < rect.right &&
+      clientY >= rect.top &&
+      clientY < rect.bottom
+    )
+      part.dispatchEvent(
+        new PointerEvent("pointerenter", { ...pointer, clientX, clientY, bubbles: false }),
+      );
+  }
   element.dispatchEvent(new MouseEvent("mouseover", mouse));
   element.dispatchEvent(new MouseEvent("mouseenter", { ...mouse, bubbles: false }));
   element.dispatchEvent(new PointerEvent("pointermove", pointer));
