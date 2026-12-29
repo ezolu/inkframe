@@ -18,6 +18,11 @@ import account from "../app/account.json" with { type: "json" };
 import { Said, useTitle, useWords } from "./language.ts";
 import { Preferences, show, Signed } from "./parts.tsx";
 
+const Prototype =
+  import.meta.env.MODE === "prototype"
+    ? (await import("./disclosure-prototype.tsx")).DisclosurePrototype
+    : null;
+
 function Settings(): ReactElement {
   const t = useWords();
   const showToast = useToast();
@@ -43,12 +48,16 @@ function Settings(): ReactElement {
             size="comfortable"
           />
         </Field>
-        <Field
-          label={t("Weekly summary")}
-          help={t("An email on Mondays with what needs doing in your beds")}
-        >
-          <Switch name="summary" />
-        </Field>
+        {Prototype ? (
+          <Prototype />
+        ) : (
+          <Field
+            label={t("Weekly summary")}
+            help={t("An email on Mondays with what needs doing in your beds")}
+          >
+            <Switch name="summary" />
+          </Field>
+        )}
         <Button type="submit" size="comfortable">
           {t("Save changes")}
         </Button>

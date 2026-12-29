@@ -1,0 +1,186 @@
+/* Only the throwaway settings build imports these styles. */
+.disclosure-prototype {
+  --edge: clamp(var(--ink-space-4), (100% - 320px) * 999, var(--ink-space-6));
+}
+
+.disclosure-prototype details.ink-card {
+  padding: 0;
+}
+
+.disclosure-prototype summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ink-space-2);
+  min-block-size: var(--ink-size-touch);
+  border-radius: var(--ink-radius-input);
+  cursor: pointer;
+  font: 600 14px/1.5 var(--ink-font-body);
+  overflow-wrap: anywhere;
+  list-style: none;
+}
+
+.disclosure-prototype summary::-webkit-details-marker {
+  display: none;
+}
+
+.disclosure-prototype summary:focus-visible {
+  outline: var(--ink-border-focus) solid var(--ink-color-ring);
+  outline-offset: var(--ink-border-focus);
+}
+
+.disclosure-prototype summary:hover {
+  color: var(--ink-color-link);
+}
+
+.disclosure-prototype summary:active {
+  color: var(--ink-color-link-hover);
+}
+
+.disclosure-prototype .ink-icon {
+  color: var(--ink-color-link);
+  transition: rotate var(--ink-motion-feedback);
+}
+
+.disclosure-prototype details[open] > summary .ink-icon {
+  rotate: 180deg;
+}
+
+.disclosure-prototype .prototype-body {
+  padding-block: var(--ink-space-3);
+}
+
+.disclosure-prototype details.ink-card > summary {
+  padding: var(--ink-space-4) var(--edge);
+  border-radius: var(--ink-radius-card);
+}
+
+.disclosure-prototype details.ink-card > .prototype-body {
+  margin-inline: var(--edge);
+  padding-block: var(--ink-space-1) var(--edge);
+}
+
+/* A. Keep the arrow by its label and indent the fields under the label. */
+.disclosure-prototype[data-variant="A"] summary {
+  justify-content: start;
+}
+
+.disclosure-prototype[data-variant="A"] details[open] > summary .ink-icon {
+  rotate: 90deg;
+}
+
+[dir="rtl"] .disclosure-prototype[data-variant="A"] details[open] > summary .ink-icon {
+  rotate: -90deg;
+}
+
+.disclosure-prototype[data-variant="A"] .prototype-body {
+  padding-inline-start: calc(var(--ink-size-icon-comfortable) + var(--ink-space-2));
+}
+
+/* B. The full row previews what is inside, until it opens. */
+.disclosure-prototype[data-variant="B"] details:not(.ink-card),
+.disclosure-prototype[data-variant="B"] details > .prototype-body {
+  border-block-start: var(--ink-border-fine) solid var(--ink-color-border);
+  padding-block-start: var(--ink-space-4);
+}
+
+.disclosure-prototype[data-variant="B"] details:not(.ink-card) {
+  padding-block-start: var(--ink-space-2);
+}
+
+.disclosure-prototype[data-variant="B"] details:not(.ink-card) > summary {
+  padding-block: var(--ink-space-3);
+}
+
+.disclosure-prototype[data-variant="B"] summary small {
+  display: block;
+  color: var(--ink-color-muted-foreground);
+  font: 400 13px/1.6 var(--ink-font-body);
+}
+
+.disclosure-prototype[data-variant="B"] details[open] summary small {
+  display: none;
+}
+
+/* C. A text action and a recessed group of fields. */
+.prototype-action {
+  display: flex;
+  align-items: center;
+  gap: var(--ink-space-1);
+  padding: var(--ink-space-1-5) var(--ink-space-3);
+  background: var(--ink-color-primary-soft);
+  color: var(--ink-color-primary-soft-foreground);
+  border-radius: var(--ink-radius-pill);
+  font-size: 13px;
+}
+
+.prototype-action .ink-icon {
+  color: inherit;
+}
+
+details[open] > summary .prototype-action span:first-child,
+details:not([open]) > summary .prototype-action span:nth-child(2) {
+  display: none;
+}
+
+.disclosure-prototype[data-variant="C"] .prototype-body {
+  margin-block-start: var(--ink-space-2);
+  padding: var(--ink-space-5) var(--ink-space-4);
+  border-radius: var(--ink-radius-input);
+  background: var(--ink-color-muted);
+}
+
+.disclosure-prototype[data-variant="C"] details.ink-card > .prototype-body {
+  margin-block: 0 var(--edge);
+}
+
+html:has(.prototype-switcher) {
+  scroll-padding-block-end: var(--ink-space-24);
+}
+
+body:has(.prototype-switcher) .ink-simple-layout-content {
+  padding-block-end: var(--ink-space-24);
+}
+
+.prototype-switcher {
+  position: fixed;
+  z-index: 5;
+  inset-block-end: var(--ink-space-4);
+  inset-inline: 0;
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  inline-size: min(272px, 94%);
+  padding: var(--ink-space-1);
+  background: var(--ink-color-foreground);
+  color: var(--ink-color-background);
+  border-radius: var(--ink-radius-pill);
+  box-shadow: var(--ink-shadow-floating);
+  text-align: center;
+  font: 600 14px/20px var(--ink-font-body);
+}
+
+.prototype-switcher small {
+  display: block;
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.prototype-switcher button {
+  inline-size: var(--ink-size-touch);
+  block-size: var(--ink-size-touch);
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 20px;
+}
+
+.prototype-switcher button:hover {
+  background: var(--ink-color-background);
+  color: var(--ink-color-foreground);
+}
+
+.prototype-switcher button:focus-visible {
+  outline: var(--ink-border-focus) solid currentColor;
+  outline-offset: -4px;
+}
