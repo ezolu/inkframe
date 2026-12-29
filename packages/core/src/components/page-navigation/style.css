@@ -1,0 +1,65 @@
+.ink-page-navigation ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ink-space-1) var(--ink-space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-block-end: 1px solid var(--ink-color-border);
+}
+
+.ink-page-navigation li {
+  display: flex;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.ink-page-navigation-link {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--ink-space-2);
+  min-width: var(--ink-size-touch);
+  min-height: var(--ink-size-touch);
+  padding: var(--ink-space-2) var(--ink-space-1);
+  border-radius: var(--ink-space-1);
+  color: var(--ink-color-link);
+  font: 600 14px/1.6 var(--ink-font-body);
+  letter-spacing: normal;
+  text-align: start;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.ink-page-navigation-link[aria-current]:not([aria-current="false"]) {
+  font-weight: 700;
+  color: var(--ink-color-foreground);
+}
+
+/* Each row can have its own height. The mark travels with the link. */
+.ink-page-navigation-link[aria-current]:not([aria-current="false"])::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  border-block-end: 3px solid var(--ink-color-primary);
+}
+
+@media (hover: hover) {
+  .ink-page-navigation-link:hover {
+    background: var(--ink-color-accent);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+}
+
+.ink-page-navigation-link:active {
+  background: var(--ink-color-secondary-active);
+  color: var(--ink-color-secondary-foreground);
+}
+
+.ink-page-navigation-link:focus-visible {
+  outline: var(--ink-border-focus) solid var(--ink-color-ring);
+  outline-offset: var(--ink-border-focus);
+}
