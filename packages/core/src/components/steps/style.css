@@ -1,0 +1,116 @@
+.ink-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ink-color-foreground);
+  overflow-wrap: anywhere;
+}
+.ink-steps > li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: var(--ink-space-3);
+  padding-block-start: 2px;
+}
+.ink-steps > li:not(:last-child) {
+  padding-block-end: var(--ink-space-6);
+}
+.ink-steps > li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  inset-block: 34px 2px;
+  inset-inline-start: 13px;
+  border-inline-start: 2px solid var(--ink-color-border);
+}
+.ink-steps-marker {
+  box-sizing: border-box;
+  display: grid;
+  place-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--ink-radius-pill);
+  border: 1px solid currentColor;
+  color: var(--ink-color-muted-foreground);
+  font: 700 14px/1 var(--ink-font-body);
+}
+.ink-steps > li[data-done] > .ink-steps-marker {
+  background: var(--ink-color-success-soft);
+  color: var(--ink-color-success);
+  border-color: transparent;
+}
+.ink-steps > li[aria-current]:not([aria-current="false"]) > .ink-steps-marker {
+  background: var(--ink-color-primary);
+  color: var(--ink-color-primary-foreground);
+  border-color: transparent;
+}
+.ink-steps-title {
+  padding-block: 2px var(--ink-space-1);
+  font: 700 16px/24px var(--ink-font-heading);
+}
+.ink-steps-title > .ink-badge {
+  max-width: calc(100% - var(--ink-space-2));
+  margin-inline-start: var(--ink-space-2);
+  vertical-align: 2px;
+}
+.ink-steps > li[aria-current]:not([aria-current="false"]) > div > .ink-steps-title > .ink-badge {
+  background: var(--ink-color-primary-soft);
+  color: var(--ink-color-primary-soft-foreground);
+}
+.ink-steps-description {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+/* Each column owns the line from its marker to the next, in reading order. */
+.ink-steps[data-layout="track"] {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: var(--ink-space-2);
+}
+.ink-steps[data-layout="track"] > li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--ink-space-1);
+  padding: 0;
+  text-align: center;
+}
+.ink-steps[data-layout="track"] > li:not(:last-child)::after {
+  inset-block: 11px auto;
+  inset-inline-start: calc(50% + 18px);
+  width: calc(100% - 28px);
+  border-inline-start: 0;
+  border-block-start: 2px solid var(--ink-color-border);
+}
+.ink-steps > li[data-done]:not(:last-child)::after {
+  border-color: var(--ink-color-success);
+}
+.ink-steps[data-layout="track"] > li > .ink-steps-marker {
+  width: 24px;
+  height: 24px;
+  font-size: 13px;
+}
+.ink-steps[data-layout="track"] > li > .ink-steps-title {
+  padding: 0;
+  color: var(--ink-color-muted-foreground);
+  font: 500 14px/22px var(--ink-font-body);
+}
+.ink-steps[data-layout="track"] > li[aria-current]:not([aria-current="false"]) > .ink-steps-title {
+  font-weight: 700;
+  color: var(--ink-color-foreground);
+}
+.ink-steps[data-layout="track"] > li > .ink-steps-title > .ink-badge {
+  max-width: 100%;
+  display: flex;
+  width: fit-content;
+  margin-inline: auto;
+}
+@media (forced-colors: active) {
+  .ink-steps > li[aria-current]:not([aria-current="false"]) > .ink-steps-marker {
+    outline: 2px solid Highlight;
+  }
+}
