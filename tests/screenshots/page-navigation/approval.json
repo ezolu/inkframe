@@ -1,0 +1,58 @@
+{
+  "example-desktop-dark.png": {
+    "design": "awaiting design approval",
+    "sha256": "69d5fe9f3e107bb2d28184828739a45dee96e42109e146588dc25e383ea413b5"
+  },
+  "example-desktop-light.png": {
+    "design": "awaiting design approval",
+    "sha256": "5d831db0ea9e2b128c268fe8103d9affc9b415802384e6fa830172d24530af07"
+  },
+  "example-phone-dark.png": {
+    "design": "awaiting design approval",
+    "sha256": "5a96e5cb2866013df5792c3aecc4beea0e95333f71a63e08b8df2867e2bac22e"
+  },
+  "example-phone-light.png": {
+    "design": "awaiting design approval",
+    "sha256": "a9121cc33d8a8e327b06b7e25694220555f792d14482f6178d51696c77251d84"
+  },
+  "pair-desktop-dark.png": {
+    "design": "awaiting design approval",
+    "sha256": "721cd4e32c2eff6882005667537875af0220b370a2d1661b23b9a6cd83fe4cb4"
+  },
+  "pair-desktop-light.png": {
+    "design": "awaiting design approval",
+    "sha256": "7d67ecf462e749d94f910ff669b92568124c9debc90bc11e0057d25d85f68d88"
+  },
+  "pair-phone-dark.png": {
+    "design": "awaiting design approval",
+    "sha256": "3a3fc2a4e169c6638ac92f9eb31e6ba31e8282aeff1f07e461844f2c6cadcc80"
+  },
+  "pair-phone-light.png": {
+    "design": "awaiting design approval",
+    "sha256": "83d3acadefa8efa003f3e42c1827ff82a4d1662bf73abc4068dade9d264b55e4"
+  },
+  "state-active-dark.png": {
+    "design": "awaiting design approval",
+    "sha256": "2b3bcbfa73e46d194eff2a592dedb6f72c735add7d90b72251759f713eb4c35d"
+  },
+  "state-active-light.png": {
+    "design": "awaiting design approval",
+    "sha256": "84c922e45833546b35979d8ab59e6f88dab0370c4b2ccf5331f8300f372f9d37"
+  },
+  "state-focus-dark.png": {
+    "design": "awaiting design approval",
+    "sha256": "d3058627e7df322a72deafa7c2ce8f0c485a999d0d855cedd4c6f4b665ce3b45"
+  },
+  "state-focus-light.png": {
+    "design": "awaiting design approval",
+    "sha256": "15fdcc67620a805faf05004d3a728b99cbe4d085b9237344d3170c57738448dc"
+  },
+  "state-hover-dark.png": {
+    "design": "awaiting design approval",
+    "sha256": "c96ef872d311c505184dc172e2a002a780b6c534380f00c90dc2ce624fad9d90"
+  },
+  "state-hover-light.png": {
+    "design": "awaiting design approval",
+    "sha256": "3d70e325b7c4e4598889ad9a547f42f1d48a2f944793e21d0712fa170d23f189"
+  }
+}
