@@ -3,7 +3,11 @@ import type { Part, Step } from "../../examples/component-record.ts";
 import { settled } from "./example.ts";
 
 export function find(page: Page, { role, name }: Part): Locator {
-  return page.getByRole(role as Parameters<Page["getByRole"]>[0], { name, exact: true });
+  const part = page.getByRole(role as Parameters<Page["getByRole"]>[0], { name, exact: true });
+  // Playwright does not match native disclosure buttons by role.
+  if (role === "button")
+    return part.or(page.locator("details > summary").and(page.getByText(name, { exact: true })));
+  return part;
 }
 
 /** Presses a key. Safari takes Tab to every control only with Option, unless a setting is changed. */

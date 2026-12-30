@@ -1,0 +1,164 @@
+.ink-message-bubble {
+  display: flex;
+  align-items: start;
+  gap: 8px;
+  container-type: inline-size;
+  margin-block-start: 14px;
+
+  color: var(--ink-color-foreground);
+  font: 400 15px/1.5 var(--ink-font-body);
+  overflow-wrap: anywhere;
+  scroll-margin-block: 24px;
+  border-radius: 8px;
+}
+.ink-message-bubble[data-continuation] {
+  margin-block-start: 4px;
+}
+.ink-message-avatar {
+  inline-size: 32px;
+  flex: none;
+}
+.ink-message-piece {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  min-inline-size: 0;
+  max-inline-size: min(75%, 48ch);
+  gap: 4px;
+}
+.ink-message-piece > strong {
+  color: var(--ink-color-link);
+  font-size: 14px;
+  padding-inline: 4px;
+}
+.ink-message-body {
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  padding: 9px 14px;
+  background: var(--ink-color-card);
+  color: var(--ink-color-card-foreground);
+  border: var(--ink-border-fine) solid var(--ink-color-border);
+  border-radius: 20px;
+  border-end-start-radius: 5px;
+}
+.ink-message-body > [dir="auto"] {
+  white-space: pre-wrap;
+}
+.ink-message-bubble[data-continuation] .ink-message-body {
+  border-start-start-radius: 5px;
+}
+.ink-message-bubble[data-outgoing] {
+  flex-direction: row-reverse;
+}
+.ink-message-bubble[data-outgoing] .ink-message-piece {
+  align-items: end;
+}
+.ink-message-bubble[data-outgoing] .ink-message-body {
+  color: var(--ink-color-primary-foreground);
+  background: var(--ink-color-primary);
+  border-color: transparent;
+  border-end-start-radius: 20px;
+  border-end-end-radius: 5px;
+}
+.ink-message-bubble[data-outgoing][data-continuation] .ink-message-body {
+  border-start-start-radius: 20px;
+  border-start-end-radius: 5px;
+}
+.ink-message-details,
+.ink-message-actions,
+.ink-message-details [role="status"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--ink-color-muted-foreground);
+}
+.ink-message-details {
+  margin-inline: 4px;
+  column-gap: 8px;
+}
+.ink-message-details time {
+  font: inherit;
+}
+.ink-message-bubble[data-outgoing] .ink-message-details {
+  justify-content: end;
+}
+.ink-message-attachment {
+  margin-block-start: 6px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 13px;
+  background: var(--ink-color-muted);
+  color: var(--ink-color-foreground);
+}
+.ink-message-actions {
+  align-self: center;
+  min-inline-size: 44px;
+  max-inline-size: 40%;
+}
+.ink-message-actions button,
+.ink-message-quote {
+  box-sizing: border-box;
+  min-block-size: var(--ink-size-touch);
+  min-inline-size: var(--ink-size-touch);
+  max-inline-size: 100%;
+  padding: 6px;
+  border: 0;
+  border-radius: var(--ink-radius-pill);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.ink-message-actions [aria-pressed="true"] {
+  background: var(--ink-color-muted);
+  color: var(--ink-color-foreground);
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+.ink-message-quote {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  inline-size: 100%;
+  text-align: start;
+  padding-inline: 10px;
+  margin-block-end: 6px;
+  border-inline-start: 3px solid;
+  border-radius: 6px;
+  background: color-mix(in srgb, currentColor 6%, transparent);
+  font-size: 13px;
+}
+.ink-message-bubble:focus,
+.ink-message-actions button:focus-visible,
+.ink-message-quote:focus-visible {
+  outline: var(--ink-border-focus) solid var(--ink-color-ring);
+  outline-offset: 2px;
+}
+.ink-message-quote:focus-visible {
+  outline-color: currentColor;
+}
+@container (width <= 400px) {
+  .ink-message-avatar {
+    display: none;
+  }
+  .ink-message-actions {
+    flex-direction: column;
+  }
+}
+
+@container (width > 400px) {
+  .ink-message-bubble:not([data-outgoing]) > .ink-message-piece:first-child {
+    margin-inline-start: 40px;
+  }
+}
+.ink-message-details [data-delivery="failed"] {
+  color: var(--ink-color-destructive);
+  font-weight: 600;
+}
+.ink-message-actions button:not([aria-pressed]) {
+  color: var(--ink-color-link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

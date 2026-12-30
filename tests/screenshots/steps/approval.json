@@ -1,0 +1,58 @@
+{
+  "complete-desktop-dark.png": {
+    "design": "approved",
+    "sha256": "84e81f082c1e444d9fb9dbbb541515bd3b98388fc918564881e80d64fdeda7cf"
+  },
+  "complete-desktop-light.png": {
+    "design": "approved",
+    "sha256": "e026e54c7f0c971b53876cf4980dc6934c5c35cc05da93f0ff73ddef36950148"
+  },
+  "complete-phone-dark.png": {
+    "design": "approved",
+    "sha256": "fac4ea5efbe87823b00d9918918d1dc473fb4b512a55141fe8bde677d376f23e"
+  },
+  "complete-phone-light.png": {
+    "design": "approved",
+    "sha256": "26b76cbfaf22cca17834cc483c54338d74b566a3b418d35f58ffc57070c05e23"
+  },
+  "example-desktop-dark.png": {
+    "design": "approved",
+    "sha256": "97c88afb28c14b7805c308c316883e5c46ced741c5c8df3835aa146297f0f530"
+  },
+  "example-desktop-light.png": {
+    "design": "approved",
+    "sha256": "ca4e691baa907927ecdab452c8023869294c4694fb3324934e024069747401f3"
+  },
+  "example-phone-dark.png": {
+    "design": "approved",
+    "sha256": "99f0f1962250cc8521186c49ca63a02e1961b83372ff21cab93a1ed5d82b46e4"
+  },
+  "example-phone-light.png": {
+    "design": "approved",
+    "sha256": "3efaa93d302a30cae6baa8d111f0117c278aa58eb3232724cce4cb27061c5ffd"
+  },
+  "state-action-focus-dark.png": {
+    "design": "approved",
+    "sha256": "382e153ea5e02fc246d374a8c34ee4f4e5ad27e078079e959e624aac0022a74c"
+  },
+  "state-action-focus-light.png": {
+    "design": "approved",
+    "sha256": "1704644c36de04429c7b46c60c736772143f89a77b37e0b7b0a7d612dd074a01"
+  },
+  "track-desktop-dark.png": {
+    "design": "approved",
+    "sha256": "e983e4e2fd9cc50ef636c54c35f067a4139c5984615524a8d80c1381690727af"
+  },
+  "track-desktop-light.png": {
+    "design": "approved",
+    "sha256": "d78a1fc7f6063b7e25d823163ba99b1bb4a5106679896085751f614f9fa69da0"
+  },
+  "track-phone-dark.png": {
+    "design": "approved",
+    "sha256": "dcb4272cbc9e002e537001010f7e6f50f0c10f042aec5e7dfd03258920991be0"
+  },
+  "track-phone-light.png": {
+    "design": "approved",
+    "sha256": "c13f68d72c6467c2ab62dc5cda5006a8a9c7c571a626c656a64cd08d7f1d2cf8"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "delivery-desktop-dark.png": {
+    "design": "approved",
+    "sha256": "2ab0a4f4ae0e51dde4d4a83b6f62e6028ed92213338e1c64a2b984fcdc15fd11"
+  },
+  "delivery-desktop-light.png": {
+    "design": "approved",
+    "sha256": "6b0e79c5b032fb98e85b42a6fc338e70c3d75647e3c9111b0214c86cc66d0218"
+  },
+  "delivery-phone-dark.png": {
+    "design": "approved",
+    "sha256": "b8cd1db726da635ad6a3d52da6fe8bf48bbba4aba48efdd1a0a7ae32c02a6703"
+  },
+  "delivery-phone-light.png": {
+    "design": "approved",
+    "sha256": "d0acc408401b1a1c5dd607739c4d15734b668cc6e7d9400e1b30a8a4d9248aee"
+  },
+  "example-desktop-dark.png": {
+    "design": "approved",
+    "sha256": "1e5f9ece9aa3a674ee29ad8dadad62dd7af21fc2a13e889b8d76624bd65111aa"
+  },
+  "example-desktop-light.png": {
+    "design": "approved",
+    "sha256": "e9159b6f82262c6e360030a463740c5351d960d963ae0ffdd8371f269b9ecb86"
+  },
+  "example-phone-dark.png": {
+    "design": "approved",
+    "sha256": "47cf4b40d9d227210c147985414f1611d93fb4cc85115a73966587184a7d14bf"
+  },
+  "example-phone-light.png": {
+    "design": "approved",
+    "sha256": "ccaeb76a9343feab89301724664a0c59d31f765256a209f9640ec8789531080d"
+  },
+  "state-focus-dark.png": {
+    "design": "approved",
+    "sha256": "e68007f2e598a271b8e3217de1c64df52b0be6bcc2bad809925bfcce6140ee29"
+  },
+  "state-focus-light.png": {
+    "design": "approved",
+    "sha256": "bf821ea52e3a97ba5504b3010d5d8881e7bed0c704216ef8ce64caedc209ae3f"
+  },
+  "state-selected-dark.png": {
+    "design": "approved",
+    "sha256": "311a4bc389b66883ca42a5fa7bf3e44510f0cef5e65ce45b6d64e7dfcf77adf6"
+  },
+  "state-selected-light.png": {
+    "design": "approved",
+    "sha256": "fca01da2050f3af490c7abfdea3f02b44ad27c695bcecf4a0b6c40de16ed4fd1"
+  },
+  "state-sent-dark.png": {
+    "design": "approved",
+    "sha256": "d01922f07f47359d1bdf40c5bc1cec15a75456fa4eea6923d1250e211f0c3012"
+  },
+  "state-sent-light.png": {
+    "design": "approved",
+    "sha256": "5f2ea5cec31079ebf25b80dd4e30d961d3b3ce80f29e1b77869771b0119f899f"
+  }
+}

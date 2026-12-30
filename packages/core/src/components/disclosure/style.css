@@ -1,0 +1,74 @@
+.ink-disclosure > summary {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--ink-space-2);
+  min-block-size: var(--ink-size-touch);
+  border-radius: var(--ink-radius-input);
+  cursor: pointer;
+  font: 600 14px/1.5 var(--ink-font-body);
+  overflow-wrap: anywhere;
+  list-style: none;
+}
+
+.ink-disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+
+.ink-disclosure > summary:hover {
+  color: var(--ink-color-link);
+}
+
+.ink-disclosure > summary:active {
+  color: var(--ink-color-link-hover);
+}
+
+.ink-disclosure > summary:focus-visible {
+  outline: var(--ink-border-focus) solid var(--ink-color-ring);
+  outline-offset: var(--ink-border-focus);
+}
+
+.ink-disclosure > summary > .ink-icon {
+  color: var(--ink-color-link);
+  transition: rotate var(--ink-motion-feedback);
+}
+
+/* The directional icon already points along the line when closed. */
+.ink-disclosure[open] > summary > .ink-icon {
+  rotate: 90deg;
+}
+
+.ink-disclosure[open]
+  > summary
+  > .ink-icon:where([dir="rtl"] *):not(:where([dir="rtl"] [dir="ltr"] *)) {
+  rotate: -90deg;
+}
+
+.ink-disclosure > div {
+  padding-block: var(--ink-space-3);
+  padding-inline-start: calc(var(--ink-size-icon-comfortable) + var(--ink-space-2));
+}
+
+.ink-disclosure.ink-card {
+  --ink-disclosure-edge: clamp(var(--ink-space-4), (100% - 320px) * 999, var(--ink-space-6));
+  padding: 0;
+}
+
+.ink-disclosure.ink-card > summary {
+  padding: var(--ink-space-4) var(--ink-disclosure-edge);
+  border-radius: var(--ink-radius-card);
+}
+
+.ink-disclosure.ink-card > div {
+  margin-inline: var(--ink-disclosure-edge);
+  padding-block: var(--ink-space-1) var(--ink-disclosure-edge);
+}
+
+@media (forced-colors: active) {
+  .ink-disclosure > summary:is(:hover, :active) {
+    text-decoration: underline;
+  }
+  .ink-disclosure > summary:active {
+    text-decoration-style: double;
+  }
+}

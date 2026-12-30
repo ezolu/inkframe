@@ -1,0 +1,58 @@
+{
+  "example-desktop-dark.png": {
+    "design": "approved",
+    "sha256": "cdca82de1c4b390e714c8d7a571daedadf471a7440ff7ed416f2a16dc33af9fc"
+  },
+  "example-desktop-light.png": {
+    "design": "approved",
+    "sha256": "33af3f6db52846ba3d666f23724c04541ace1a72984fdae7c340a3e939757131"
+  },
+  "example-phone-dark.png": {
+    "design": "approved",
+    "sha256": "e8720ee7949ef6f47f50ae36b6350eeaf43614f8d4f53ab556b5ba5cba14daf2"
+  },
+  "example-phone-light.png": {
+    "design": "approved",
+    "sha256": "dfcd7890fd55d1ddd143c289ddea352c411f860cb5ba10876f8aaf660a923581"
+  },
+  "state-active-dark.png": {
+    "design": "approved",
+    "sha256": "053bee943e0977fb418e415ae41ad436041b7a0795f1a1ca63be765b3cb5b61d"
+  },
+  "state-active-light.png": {
+    "design": "approved",
+    "sha256": "97ddd41c32c79f289feba5961d9f1e95d86b40a0bd8486b444ecac363f1f3fc2"
+  },
+  "state-closed-dark.png": {
+    "design": "approved",
+    "sha256": "dff93308e62721d867193bc4dca2940eef3783e6bb76593403a4472597df9bc5"
+  },
+  "state-closed-light.png": {
+    "design": "approved",
+    "sha256": "155b105539687172d598c5f824b40e3bf2704a7c12d7328f79c488d0ca8e0f14"
+  },
+  "state-focus-dark.png": {
+    "design": "approved",
+    "sha256": "73ad5874e47397546f0eabd043f76ac16b8b634c18ca2e9a63980d0a1144753e"
+  },
+  "state-focus-light.png": {
+    "design": "approved",
+    "sha256": "b7363924efbd86d90f21ea9d0300950d4d6bd393ca484c63f2ef82281179fe25"
+  },
+  "state-hover-dark.png": {
+    "design": "approved",
+    "sha256": "4d1ca472b1479075a504cfe34cd98f386e21f7b31ac89fcb4662d0db07401ae2"
+  },
+  "state-hover-light.png": {
+    "design": "approved",
+    "sha256": "06ca319d0ea955d7930da01ead586b83f8205ffb663ed168d65f5eafb21c3ca6"
+  },
+  "state-open-dark.png": {
+    "design": "approved",
+    "sha256": "c4545f3408c318a30f9df064ea558941a6af3da3bbfc59c37b4e081a52ce38b7"
+  },
+  "state-open-light.png": {
+    "design": "approved",
+    "sha256": "d125d976a201ad203f8a1280cb4987bcabe9decdb8ed2b5dd732bdea2f7fd171"
+  }
+}

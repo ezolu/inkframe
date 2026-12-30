@@ -1,6 +1,6 @@
 # @ezolu/inkframe-react
 
-InkFrame for React: typed components over the styles of `@ezolu/inkframe`, for all 64 components, under the MIT licence. Install both packages, at the same exact version:
+InkFrame for React: typed components over the styles of `@ezolu/inkframe`, under the MIT licence. Install both packages, at the same exact version:
 
 ```bash
 npm install --save-exact @ezolu/inkframe @ezolu/inkframe-react

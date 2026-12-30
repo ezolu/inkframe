@@ -1,0 +1,60 @@
+<article class="ink-message-bubble" aria-label="Mina" tabindex="-1">
+  <div class="ink-message-piece">
+    <strong><bdi>Mina</bdi></strong>
+    <div class="ink-message-body"><em>Message deleted</em></div>
+    <div class="ink-message-details"><time dir="ltr">10:21</time></div>
+  </div>
+</article>
+<article class="ink-message-bubble" aria-label="You" tabindex="-1" data-outgoing>
+  <div class="ink-message-piece">
+    <strong><bdi>You</bdi></strong>
+    <div class="ink-message-body"><div dir="auto">I found the gate.</div></div>
+    <div class="ink-message-details">
+      <time dir="ltr">10:22</time
+      ><span role="status" data-delivery="read"
+        ><span aria-hidden="true">✓✓</span><bdi>Read</bdi></span
+      >
+    </div>
+  </div>
+</article>
+<article
+  class="ink-message-bubble"
+  aria-label="You"
+  tabindex="-1"
+  data-outgoing
+  data-continuation
+  id="invitation"
+>
+  <div class="ink-message-piece">
+    <div class="ink-message-body"><div dir="auto">Come inside.</div></div>
+    <div class="ink-message-details">
+      <time dir="ltr">10:23</time
+      ><span id="state" role="status" data-delivery="failed"
+        ><span aria-hidden="true">!</span><bdi>Failed</bdi></span
+      >
+    </div>
+  </div>
+  <div class="ink-message-actions"><button type="button" id="retry">Retry</button></div>
+</article>
+<article class="ink-message-bubble" aria-label="You" tabindex="-1" data-outgoing data-continuation>
+  <div class="ink-message-piece">
+    <div class="ink-message-body"><div dir="auto">By the pond.</div></div>
+    <div class="ink-message-details">
+      <time dir="ltr">10:24</time
+      ><span role="status" data-delivery="sending"
+        ><span aria-hidden="true">…</span><bdi>Sending</bdi></span
+      >
+    </div>
+  </div>
+</article>
+<script type="module">
+  const retry = document.getElementById("retry");
+  retry.addEventListener("click", () => {
+    document.getElementById("invitation").focus();
+    const status = document.getElementById("state");
+    status.dataset.delivery = "sent";
+    status.querySelector("span").textContent = "✓";
+    status.querySelector("bdi").textContent = "Sent";
+    retry.parentElement.remove();
+  });
+</script>

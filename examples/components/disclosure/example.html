@@ -1,0 +1,62 @@
+<div class="ink-stack" style="max-width: 400px">
+  <div class="ink-card">
+    <details class="ink-disclosure">
+      <summary>
+        <svg
+          class="ink-icon"
+          data-size="comfortable"
+          data-directional=""
+          aria-hidden="true"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          width="20"
+          height="20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="m9 18 6-6-6-6" /></svg
+        >Gift options
+      </summary>
+      <div>
+        <div class="ink-field">
+          <label class="ink-field-label" for="message">Gift message</label
+          ><input class="ink-input" id="message" name="message" />
+        </div>
+      </div>
+    </details>
+  </div>
+  <details class="ink-disclosure ink-card" id="notes" open>
+    <summary>
+      <svg
+        class="ink-icon"
+        data-size="comfortable"
+        data-directional=""
+        aria-hidden="true"
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        width="20"
+        height="20"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="m9 18 6-6-6-6" /></svg
+      >Delivery notes
+    </summary>
+    <div>
+      <div class="ink-field">
+        <label class="ink-field-label" for="instructions">Delivery instructions</label
+        ><input class="ink-input" id="instructions" name="instructions" />
+      </div>
+    </div>
+  </details>
+</div>
+<script type="module">
+  const notes = document.getElementById("notes");
+  notes.addEventListener("toggle", () => console.info("Delivery notes", notes.open));
+</script>
