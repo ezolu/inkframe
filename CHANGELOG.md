@@ -2,7 +2,7 @@
 
 What each version of InkFrame changes for an app, newest first. `make release-private` takes a version's release notes from here.
 
-## Unreleased
+## 1.1.2
 
 Light stays light in a browser that forces dark mode.
 
