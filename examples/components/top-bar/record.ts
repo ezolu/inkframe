@@ -27,6 +27,10 @@ export default {
       html: "class, after ink-top-bar",
     },
   ],
+  variables: {
+    "--ink-color-scheme-on-ink":
+      "The colour scheme of what is on it. base.css sets it in Light, so that a browser that forces dark mode leaves a menu here light",
+  },
   events: [],
   states: [
     { name: "rest", means: "The name at the start, and the actions at the end" },

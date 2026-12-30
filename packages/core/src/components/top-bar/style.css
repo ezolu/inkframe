@@ -18,7 +18,7 @@
   );
   background: var(--ink-color-sidebar);
   color: var(--ink-color-sidebar-accent-foreground);
-  color-scheme: dark;
+  color-scheme: var(--ink-color-scheme-on-ink, dark);
   font: 500 14px/20px var(--ink-font-body);
   letter-spacing: normal;
   text-align: start;

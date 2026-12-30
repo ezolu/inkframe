@@ -2,6 +2,14 @@
 
 What each version of InkFrame changes for an app, newest first. `make release-private` takes a version's release notes from here.
 
+## Unreleased
+
+Light stays light in a browser that forces dark mode.
+
+- When someone chooses Light, `base.css` now gives the page `color-scheme: only light`, and a menu in the sidebar or the top bar stays light with it. Dark and the system's choice are unchanged.
+
+Update both npm packages together or replace the HTML archive as a unit. Existing apps need no code or theme changes.
+
 ## 1.1.1
 
 The catalogue now includes 69 components. Five new components share styles and examples across HTML and React.
