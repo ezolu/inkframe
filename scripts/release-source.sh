@@ -26,7 +26,13 @@ green() {
   [[ $(gh api "$repo/actions/workflows/$1.yml/runs?per_page=1&$2" --jq '.workflow_runs[0].conclusion') == success ]] || fail "Missing or unsuccessful $1 run"
 }
 green ci "event=pull_request&head_sha=$head"
-green nightly "branch=main&status=completed"
+nightly=$(gh api "$repo/actions/workflows/nightly.yml/runs?per_page=1&branch=main&status=completed" \
+  --jq '.workflow_runs[0] | [.conclusion, .id] | @tsv')
+if [[ ${nightly%%$'\t'*} != success ]]; then
+  # The release maintainer accepted this earlier run for the 1.1.1 packages only.
+  [[ $tag == v1.1.1 && $nightly == $'failure\t52496212431' ]] || fail "Missing or unsuccessful nightly run"
+  echo "Using the v1.1.1 exception for nightly 52496212431" >&2
+fi
 latest=$(gh api "$repo/releases/latest" --jq .tag_name)
 [[ $latest =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || fail "Expected a stable previous release"
 case "$tag" in

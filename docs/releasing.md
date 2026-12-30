@@ -11,7 +11,7 @@ A maintainer creates one protected tag on the tested head of `main`. This author
 
 1. For a new version, set the root and every workspace manifest to the same version, run `make clean-app-lock` and put the notes under `## X.Y.Z` in `CHANGELOG.md`. Include migration steps when needed. For a presentation update, leave all versions and distributed sources alone.
 2. Run `make check` and the affected journeys. Review new design baselines, [manual accessibility results](manual-review.md), rights, licences and package ownership where applicable. Scan the outgoing files for secrets and private terms. Merge through a pull request with a successful hosted `check`. Keep the branch up to date so the tested and merged trees match.
-3. Release from a clean, up-to-date `main`. Resolve a failed nightly or incomplete publication first. Check the tag before pushing. For example, these commands prepare and validate a stable release. For a presentation update append `-catalogue.$(git rev-parse HEAD)` to the tag before validation.
+3. Release from a clean, up-to-date `main`. Resolve a failed nightly or incomplete publication first. The maintainer accepted [nightly 52496212431](https://github.com/ezolu/inkframe/actions/runs/52496212431) for the stable 1.1.1 tag alone after the Firefox field test passed 40 consecutive local runs. A different failure still blocks that tag. Check the tag before pushing. For example, these commands prepare and validate a stable release. For a presentation update append `-catalogue.$(git rev-parse HEAD)` to the tag before validation.
 
 ```sh
 tag="v$(node -p 'require("./package.json").version')"

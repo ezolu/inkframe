@@ -273,6 +273,9 @@ test.each([
   ["missing pull request", false],
   ["failed check", false],
   ["red nightly", false],
+  ["approved nightly", true],
+  ["different failure", false],
+  ["missing nightly", false],
   ["old version", false],
   ["package change", false],
   ["forged presentation tag", false],
@@ -282,7 +285,11 @@ test.each([
   const presentation = ["catalogue", "package change", "forged presentation tag"].includes(
     scenario,
   );
-  const version = presentation ? "1.1.0" : "1.2.0";
+  const version = ["approved nightly", "different failure", "missing nightly"].includes(scenario)
+    ? "1.1.1"
+    : presentation
+      ? "1.1.0"
+      : "1.2.0";
   writeFileSync(join(root, "package.json"), JSON.stringify({ version }));
   const fake = (name: string, source: string) =>
     writeFileSync(join(root, name), "#!/bin/bash\nset -eu\n" + source, { mode: 0o755 });
@@ -293,7 +300,13 @@ test.each([
     */pulls) [[ $CASE != "missing pull request" ]] && echo "$GITHUB_SHA" || echo "" ;;
     */git/commits/*) echo tree ;;
     */ci.yml/*) [[ $CASE == "failed check" ]] && echo failure || echo success ;;
-    */nightly.yml/*) [[ $CASE == "red nightly" ]] && echo failure || echo success ;;
+    */nightly.yml/*)
+      case "$CASE" in
+        "red nightly"|"approved nightly") printf 'failure\\t52496212431' ;;
+        "different failure") printf 'failure\\t52496212432' ;;
+        "missing nightly") echo "" ;;
+        *) printf 'success\\t123' ;;
+      esac ;;
     */releases/latest) [[ $CASE == "old version" ]] && echo v1.2.0 || echo v1.1.0 ;;
     *) exit 1 ;;
   esac`,
