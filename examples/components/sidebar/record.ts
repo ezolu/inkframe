@@ -56,6 +56,10 @@ export default {
       html: "class, after ink-sidebar",
     },
   ],
+  variables: {
+    "--ink-color-scheme-on-ink":
+      "The colour scheme of what is on it. base.css sets it in Light, so that a browser that forces dark mode leaves a menu here light",
+  },
   events: [
     {
       when: "A section is clicked, tapped or followed with a key",

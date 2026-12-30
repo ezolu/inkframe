@@ -4,9 +4,12 @@
   color-scheme: light dark;
 }
 
-/* The browser's own parts, such as a scrollbar or a list of options. */
+/* The browser's own parts, such as a scrollbar or a list of options. "only" keeps
+   a browser that forces dark mode from darkening a page that was chosen Light. */
 :root[data-ink-appearance="light"] {
-  color-scheme: light;
+  color-scheme: only light;
+  /* The same for what is on the ink of the sidebar and the top bar, such as a menu. */
+  --ink-color-scheme-on-ink: only dark;
 }
 
 :root[data-ink-appearance="dark"] {
