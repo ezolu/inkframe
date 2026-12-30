@@ -43,6 +43,14 @@ for (const version of versions) {
 
 // Only HTML apps update the chart by editing its table directly.
 test("HTML clears and restores the plot as readings change", async ({ page }) => {
+  for (const example of ["compact", "zero"]) {
+    await openExample(page, "bar-chart", "html", { example, width: 320 });
+    await expect(page.getByRole("slider")).toBeVisible();
+    await page.locator("tbody").evaluate((body) => body.replaceChildren());
+    await expect(page.getByRole("slider")).toHaveCount(0);
+    await expect(page.getByText("No readings yet")).toBeVisible();
+  }
+
   await openExample(page, "bar-chart", "html", { width: 320 });
   await page.getByRole("button").click();
   const body = page.locator("tbody");
