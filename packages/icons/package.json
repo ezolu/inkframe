@@ -1,6 +1,6 @@
 {
   "name": "@ezolu/inkframe-icons",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "private": true,
   "description": "InkFrame's icons, for React and as local SVG",
   "license": "MIT",

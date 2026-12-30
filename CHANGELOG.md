@@ -2,6 +2,17 @@
 
 What each version of InkFrame changes for an app, newest first. `make release-private` takes a version's release notes from here.
 
+## 1.1.1
+
+The catalogue now includes 69 components. Five new components share styles and examples across HTML and React.
+
+- Use Disclosure for optional details and PageNavigation for links between related pages.
+- Show a guide or a compact progress track with Steps.
+- Inspect a single series with BarChart, including zero readings and an optional data table.
+- Present incoming and outgoing messages, replies, attachments and delivery states with MessageBubble.
+
+Update both npm packages together to 1.1.1 or replace the HTML archive as a unit. Existing apps need no code or theme changes. The catalogue metadata stays at format 1.
+
 ## 1.1.0
 
 The catalogue opens with an illustrated gallery of all 64 components. Filter by category, switch between grid and list views, or press Control+K or Command+K to find a component, example, guide or token.
