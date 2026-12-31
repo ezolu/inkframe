@@ -1,0 +1,240 @@
+<!doctype html>
+<!-- Throwaway comparison for the offline build only. The same Members page runs at both widths. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>InkFrame · Sidebar and dock prototype</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f0f1ee;
+        color: #202621;
+        font:
+          14px/1.5 system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 1560px;
+        margin: auto;
+        padding: 20px clamp(12px, 2vw, 40px) 90px;
+      }
+      header,
+      nav,
+      section,
+      .controls,
+      h2 {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      header,
+      h2 {
+        justify-content: space-between;
+        flex-wrap: wrap;
+      }
+      header {
+        padding-block-end: 18px;
+        border-block-end: 1px solid #d0d4ce;
+      }
+      h1 {
+        font-size: 20px;
+        letter-spacing: -0.035em;
+        margin: 0;
+      }
+      small,
+      h2 {
+        font-size: 12px;
+        font-weight: 600;
+        color: #536159;
+      }
+      h2 {
+        margin: 14px 0 8px;
+      }
+      h2 span {
+        font-weight: 400;
+      }
+      section {
+        align-items: start;
+        gap: clamp(16px, 2vw, 36px);
+      }
+      article {
+        min-inline-size: 0;
+        flex: 1;
+      }
+      article:first-child {
+        flex: none;
+        inline-size: min(100%, 390px);
+      }
+      .screen {
+        overflow: auto;
+        border-radius: 16px;
+        box-shadow:
+          0 1px 3px #16231920,
+          0 10px 24px #1623190d;
+      }
+      iframe {
+        display: block;
+        border: none;
+        inline-size: 100%;
+        block-size: clamp(500px, 100dvh - 222px, 860px);
+      }
+      #desk {
+        min-inline-size: 768px;
+      }
+      button,
+      select {
+        font: inherit;
+        font-weight: 550;
+        color: inherit;
+        cursor: pointer;
+        border: 1px solid #c8cec9;
+        background: white;
+        border-radius: 10px;
+        padding: 8px 12px;
+      }
+      button:hover,
+      select:hover {
+        background: #e0ebe5;
+      }
+      nav {
+        position: fixed;
+        inset-block-end: 16px;
+        inset-inline: 0;
+        width: fit-content;
+        margin: auto;
+        padding: 6px;
+        border-radius: 32px;
+        background: #152721;
+        color: white;
+        box-shadow: 0 4px 20px #142f2440;
+      }
+      nav button {
+        border: 0;
+        border-radius: 50%;
+        inline-size: 44px;
+        block-size: 44px;
+        background: #ffffff17;
+        font-size: 20px;
+        padding: 0;
+      }
+      nav button:hover {
+        background: #ffffff30;
+      }
+      output {
+        text-align: center;
+        min-inline-size: 138px;
+        font-weight: 600;
+      }
+      output small {
+        display: block;
+        color: #9fdace;
+        font-size: 11px;
+      }
+      @media (max-width: 780px) {
+        section {
+          flex-direction: column;
+          gap: 80px;
+          align-items: center;
+        }
+        article:last-child {
+          width: 100%;
+        }
+        main {
+          padding-block-start: 12px;
+        }
+        .controls {
+          gap: 6px;
+        }
+        iframe {
+          block-size: clamp(380px, 100dvh - 235px, 740px);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Sidebar &amp; dock</h1>
+        <div class="controls">
+          <select aria-label="Language and direction" id="language">
+            <option value="en">English · LTR</option>
+            <option value="ar">العربية · RTL</option>
+            <option value="ur">اردو · RTL</option>
+          </select>
+          <select aria-label="Appearance" id="appearance">
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </div>
+      </header>
+      <section aria-label="Compare navigation">
+        <article>
+          <h2>Phone <span>Reopen More from the dock</span></h2>
+          <div class="screen"><iframe id="phone" title="Phone with dock"></iframe></div>
+        </article>
+        <article>
+          <h2>Desktop <span>Try switching gardens</span></h2>
+          <div class="screen" id="wide">
+            <iframe id="desk" title="Desktop with sidebar"></iframe>
+          </div>
+        </article>
+      </section>
+    </main>
+    <nav aria-label="Prototype switcher">
+      <button aria-label="Previous variant">←</button>
+      <output><small>InkFrame prototype</small><span></span></output>
+      <button aria-label="Next variant">→</button>
+    </nav>
+    <script type="module">
+      const preview = "PREVIEW_SOURCE";
+      const query = new URLSearchParams(location.search);
+      const language = document.querySelector("#language");
+      const appearance = document.querySelector("#appearance");
+      const variant = () => (query.get("variant") === "B" ? "B" : "A");
+      function draw() {
+        document.querySelector("output span").textContent =
+          variant() === "A" ? "A · Side drawer" : "B · Bottom sheet";
+        language.value = ["ar", "ur"].includes(query.get("lang")) ? query.get("lang") : "en";
+        appearance.value = query.get("theme") === "dark" ? "dark" : "light";
+        document.querySelector("#wide").dir = language.value === "en" ? "ltr" : "rtl";
+      }
+      function change(key, value) {
+        query.set(key, value);
+        history.replaceState(null, "", "?" + query);
+        draw();
+        window.dispatchEvent(new Event("previewchange"));
+      }
+      function cycle() {
+        change("variant", variant() === "A" ? "B" : "A");
+      }
+      function arrows(event) {
+        if (
+          event.defaultPrevented ||
+          event.metaKey ||
+          event.altKey ||
+          event.ctrlKey ||
+          event.shiftKey ||
+          event.target.isContentEditable ||
+          event.target.closest?.("input,textarea,select,[role=menu]")
+        )
+          return;
+        if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+        event.preventDefault();
+        cycle();
+      }
+      language.onchange = () => change("lang", language.value);
+      appearance.onchange = () => change("theme", appearance.value);
+      for (const button of document.querySelectorAll("nav button")) button.onclick = cycle;
+      window.addEventListener("keydown", arrows);
+      draw();
+      for (const frame of document.querySelectorAll("iframe")) {
+        frame.onload = () => frame.contentWindow.addEventListener("keydown", arrows);
+        frame.srcdoc = preview;
+      }
+    </script>
+  </body>
+</html>

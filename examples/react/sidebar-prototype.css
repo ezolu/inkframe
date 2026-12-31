@@ -1,0 +1,70 @@
+/* A drawing only. Both placements use the existing dialog and sidebar colours. */
+.ink-sidebar > .garden-menu {
+  margin-inline: 0;
+}
+.garden-switch {
+  border: var(--ink-border-fine) solid var(--ink-color-sidebar-border);
+  background: var(--ink-color-sidebar-accent);
+  color: var(--ink-color-sidebar-accent-foreground);
+  font-weight: 600;
+}
+.garden-switch span {
+  flex: 1;
+  min-inline-size: 0;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.garden-switch .ink-icon:first-child {
+  color: var(--ink-color-sidebar-primary);
+}
+.garden-menu .ink-menu {
+  inline-size: 17rem;
+  font-size: 14px;
+}
+.garden-menu .ink-menu-item {
+  justify-content: space-between;
+  overflow-wrap: anywhere;
+}
+.garden-menu [aria-current] {
+  font-weight: 700;
+}
+.garden-groups h2 {
+  color: var(--ink-color-sidebar-foreground);
+  margin: 0 var(--ink-space-3) var(--ink-space-1);
+  font: 700 12px/20px var(--ink-font-body);
+}
+.garden-groups h2:lang(en) {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.garden-groups h2:not(:lang(en)) {
+  font-size: 14px;
+  line-height: 24px;
+}
+.garden-groups ul + h2 {
+  margin-block-start: var(--ink-space-5);
+}
+dialog.garden-more {
+  background: var(--ink-color-sidebar);
+  color: var(--ink-color-sidebar-accent-foreground);
+  border-color: var(--ink-color-sidebar-border);
+  --ink-color-secondary: var(--ink-color-sidebar-accent);
+  --ink-color-secondary-hover: var(--ink-color-sidebar-border);
+  --ink-color-secondary-active: var(--ink-color-sidebar-border);
+  --ink-color-secondary-foreground: var(--ink-color-sidebar-accent-foreground);
+  --ink-color-ring: var(--ink-color-sidebar-ring);
+}
+dialog.garden-more[data-placement="start"] {
+  inline-size: min(100% - var(--ink-space-12), 18rem);
+}
+.garden-more .ink-dialog-header {
+  padding-block: var(--ink-space-3);
+}
+.garden-more .ink-dialog-body {
+  padding: 0;
+}
+.garden-more .ink-sidebar {
+  inline-size: 100%;
+  padding-block: var(--ink-space-1) max(var(--ink-space-5), env(safe-area-inset-bottom));
+}

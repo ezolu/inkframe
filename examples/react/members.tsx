@@ -312,4 +312,13 @@ function Page(): ReactElement {
   );
 }
 
-show(<Page />);
+if (import.meta.env.MODE === "prototype") {
+  const { SidebarPrototype } = await import("./sidebar-prototype.tsx");
+  show(
+    <SidebarPrototype>
+      <Members />
+    </SidebarPrototype>,
+  );
+} else {
+  show(<Page />);
+}

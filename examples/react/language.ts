@@ -10,7 +10,10 @@ const place = "tansy-lane-language";
 const listeners = new Set<() => void>();
 
 function picked(): Language {
-  const kept = localStorage.getItem(place);
+  const kept =
+    import.meta.env.MODE === "prototype"
+      ? new URLSearchParams(parent.location.search).get("lang")
+      : localStorage.getItem(place);
   return languages.find((language) => language === kept) ?? "en";
 }
 
@@ -20,6 +23,12 @@ function turnPage(): void {
   document.documentElement.dir = picked() === "en" ? "ltr" : "rtl";
 }
 turnPage();
+if (import.meta.env.MODE === "prototype") {
+  parent.addEventListener("previewchange", () => {
+    turnPage();
+    for (const tell of listeners) tell();
+  });
+}
 
 export function pick(language: Language): void {
   localStorage.setItem(place, language);
