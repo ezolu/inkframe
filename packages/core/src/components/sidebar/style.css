@@ -113,3 +113,76 @@
 .ink-sidebar-item:is(:lang(ar), :lang(ur)) {
   line-height: 24px;
 }
+
+/* The next list takes its accessible name from this heading. */
+.ink-sidebar-heading {
+  margin: 0 var(--ink-space-3) var(--ink-space-1);
+  color: var(--ink-color-sidebar-foreground);
+  font: 700 12px/20px var(--ink-font-body);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  overflow-wrap: anywhere;
+}
+
+.ink-sidebar-heading:is(:lang(ar), :lang(ur)) {
+  font-size: 14px;
+  line-height: 24px;
+  letter-spacing: normal;
+}
+
+.ink-sidebar-nav > ul + .ink-sidebar-heading {
+  margin-block-start: var(--ink-space-5);
+}
+
+.ink-sidebar > .ink-sidebar-switcher {
+  margin-inline: 0;
+}
+
+.ink-sidebar-switcher > .ink-sidebar-item {
+  border: var(--ink-border-fine) solid var(--ink-color-sidebar-border);
+  background: var(--ink-color-sidebar-accent);
+  color: var(--ink-color-sidebar-accent-foreground);
+  font-weight: 600;
+}
+
+.ink-sidebar-switcher > .ink-sidebar-item > .ink-icon:first-child {
+  color: var(--ink-color-sidebar-primary);
+}
+
+/* Only the name yields space. The menu shows each name in full. */
+.ink-sidebar-switcher > .ink-sidebar-item > span {
+  flex: 1;
+  min-inline-size: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.ink-sidebar-switcher > .ink-menu {
+  padding-block: var(--ink-space-4);
+  inline-size: 17rem;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.ink-sidebar-switcher .ink-menu-item {
+  min-block-size: var(--ink-space-12);
+}
+
+.ink-sidebar-switcher .ink-menu-item[aria-current]:not([aria-current="false"]) {
+  font-weight: 700;
+}
+
+/* A tick beside the current choice stays visible in forced colours. */
+.ink-sidebar-switcher .ink-menu-item[aria-current]:not([aria-current="false"])::after {
+  content: "";
+  flex: none;
+  box-sizing: border-box;
+  width: 7px;
+  height: 11px;
+  margin-inline-start: auto;
+  margin-inline-end: var(--ink-space-1);
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}

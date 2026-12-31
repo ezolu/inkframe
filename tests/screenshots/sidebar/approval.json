@@ -15,6 +15,22 @@
     "design": "approved",
     "sha256": "47123eebd1c2d53077b2d6a17529c658ff65eaebfa9a2a1bf4c3cc9c1fbf21f4"
   },
+  "grouped-desktop-dark.png": {
+    "design": "approved",
+    "sha256": "9557f3f662c3171831d3d612ed445c349ff4ee3df36b47fabdbed09c55f641ee"
+  },
+  "grouped-desktop-light.png": {
+    "design": "approved",
+    "sha256": "9f33fde2bea377b1aab5487127074faf09cd8c5875c09e7d3935c93038f96920"
+  },
+  "grouped-phone-dark.png": {
+    "design": "approved",
+    "sha256": "2579038e541fe05cb221492e4d2c05c077c206155729ac4effbc4c51e2727b8c"
+  },
+  "grouped-phone-light.png": {
+    "design": "approved",
+    "sha256": "0b8dbdb61f6400aa45892ac94b7022868237c2906925590e93c801b9ba7139e3"
+  },
   "state-focus-action-dark.png": {
     "design": "approved",
     "sha256": "f20453a0d837e204c77123ee02d59b8281ff6a90cc770535dc86c32be5057ce9"
@@ -38,5 +54,21 @@
   "state-hover-light.png": {
     "design": "approved",
     "sha256": "7d1dd987ce4d02b4c7b98f9317c98341f98c1e7f048d0fcef3dd08f53e620c60"
+  },
+  "state-switcher-dark.png": {
+    "design": "approved",
+    "sha256": "a37a9461b16549fff2cd9cebc489d42d2b80525ca3098c38f12c3169d11cf82e"
+  },
+  "state-switcher-focus-dark.png": {
+    "design": "approved",
+    "sha256": "ee139ffeaf4e632db0e7a23202a97d99bc7cc66f70ba07327d51f09234f73a42"
+  },
+  "state-switcher-focus-light.png": {
+    "design": "approved",
+    "sha256": "05bd5e5a28ec52a931446f6bfb81f5a75a6dde8f6fd3d3588d984c3041975e2b"
+  },
+  "state-switcher-light.png": {
+    "design": "approved",
+    "sha256": "8f42ec6d9088879f6bd0ac0125995cae0f17ff608527f289c56002549230d70a"
   }
 }

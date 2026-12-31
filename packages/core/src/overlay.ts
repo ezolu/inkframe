@@ -31,7 +31,32 @@ export function openModal(
   dialog.addEventListener("close", release, { once: true });
   dialog.addEventListener("close", keepToastsOnTop, { once: true });
   dialog.showModal();
+  if (dialog.matches(".ink-dock-more")) followDock(dialog);
   keepToastsOnTop();
+}
+
+/** A hidden dock must never leave an invisible modal over the desktop page. */
+function followDock(dialog: HTMLDialogElement): void {
+  const dock = dialog.closest(".ink-dock");
+  const observer = new ResizeObserver(() => {
+    if (!dialog.getClientRects().length) dialog.close();
+  });
+  if (dock) observer.observe(dock);
+
+  // A router or a link to part of this page may keep the same document.
+  const navigate = (event: MouseEvent) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if ((event.target as Element).closest("a.ink-sidebar-item[href]")) dialog.close();
+  };
+  dialog.addEventListener("click", navigate);
+  dialog.addEventListener(
+    "close",
+    () => {
+      observer.disconnect();
+      dialog.removeEventListener("click", navigate);
+    },
+    { once: true },
+  );
 }
 
 /**

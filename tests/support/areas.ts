@@ -73,7 +73,24 @@ export function partsOf(page: Page): Promise<Parts> {
         const large = size >= 24 || (size >= 18.66 && Number(style.fontWeight) >= 700);
         const range = document.createRange();
         range.selectNodeContents(node);
-        const lines = [...range.getClientRects()].filter((line) => seen(parent, line));
+        // A range includes the text beyond an ellipsis. Measure the painted part when
+        // the label clips it, still checking that the label fits inside its control.
+        const clip =
+          style.textOverflow === "ellipsis" && style.overflowX === "hidden"
+            ? parent.getBoundingClientRect()
+            : null;
+        const lines = [...range.getClientRects()]
+          .map((line) => {
+            if (!clip) return line;
+            const start = Math.max(line.left, clip.left);
+            return new DOMRect(
+              start,
+              line.y,
+              Math.min(line.right, clip.right) - start,
+              line.height,
+            );
+          })
+          .filter((line) => seen(parent, line));
         parts.text.push(...lines.map((line) => ({ ...box(line), what, large })));
 
         const control = parent.closest(controls);
