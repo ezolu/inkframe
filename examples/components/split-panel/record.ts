@@ -6,7 +6,7 @@ const interest: Part = { role: "textbox", name: "What you would like to see" };
 export default {
   showcase: "Account settings",
   category: "Layout",
-  use: "Shows two panes side by side, and one under the other where there is no room for that.",
+  use: "Shows two panes side by side. In a narrow space they stack, or a list gives way to its detail.",
   properties: [
     {
       name: "children",
@@ -20,6 +20,19 @@ export default {
       default: "both as wide as each other",
       use: "Which pane is twice as wide as the other",
       html: 'data-wider="end"',
+    },
+    {
+      name: "listDetail",
+      type: '"list" | "detail"',
+      default: "stack both panes below 640px",
+      use: "Which pane to show below 816px of panel width. Put the list first and the detail second. At 816px and above both panes show",
+      html: 'data-list-detail="list" or data-list-detail="detail"',
+    },
+    {
+      name: "data-back",
+      type: "attribute",
+      use: "On the link back to the list, a direct child of the detail pane. The panel hides it when both panes show",
+      html: "data-back on the link",
     },
     {
       name: "gap",
@@ -55,6 +68,24 @@ export default {
       means: "It has less than 640px: the first pane is above the second",
       do: [{ focus: phone }],
     },
+    {
+      name: "list",
+      example: "list",
+      size: "phone",
+      means: "Only the list is shown before a record is chosen",
+    },
+    {
+      name: "detail",
+      example: "detail",
+      size: "phone",
+      means: "Only the chosen record and the link back to the list are shown",
+    },
+    {
+      name: "both",
+      example: "detail",
+      kind: "selected",
+      means: "The current row is marked beside its detail and there is no link back",
+    },
   ],
   keyboard: [
     {
@@ -70,13 +101,30 @@ export default {
       does: "Goes the same way when the panes are under each other",
       then: { focus: interest },
     },
+    {
+      keys: "Tab",
+      example: "detail",
+      size: "phone",
+      does: "Goes straight to the link back, skipping the hidden list",
+      then: { focus: { role: "link", name: "Back to members" } },
+    },
+    {
+      keys: "Tab",
+      example: "detail",
+      from: { role: "link", name: "Lena Park" },
+      does: "Leaves the panel after the last member when both panes show",
+      then: { focus: "nothing" },
+    },
   ],
   accessibility: [
     "The first pane is read first, and is at the start of the line: at the right in Arabic and Urdu. Write first what is needed first.",
     "A pane with a heading is a section. A list that leads to what the other pane shows is a nav.",
+    "Set aria-current on the chosen link and mark the row in words too. A hidden pane is out of the reading and tab order.",
+    "When changing the view in place, move focus to the new heading and return it to the chosen row on the way back.",
   ],
   recommended: [
-    'A list and what is chosen in it, with wider="end". A text and the form it is about.',
+    'Use listDetail="list" on the list page and listDetail="detail" on a record page. Give the links your own page addresses. The server can render either page without a script.',
+    'Give the detail more room with wider="end". Leave listDetail out for a text beside a form.',
     "Panes that are cards, stacks or any other element. The panel itself draws nothing.",
     "It looks at the room it has and not at the screen, so it also works in a narrow column of a wide page.",
   ],
@@ -108,8 +156,89 @@ export default {
 - textbox "Full name"
 - button "Book a visit"`,
     },
+    list: {
+      shows: "A list of members before a choice is made",
+      tree: `
+- navigation "Members":
+  - heading "Owing" [level=2]
+  - list:
+    - listitem:
+      - paragraph:
+        - link "Tomás Reyes":
+          - /url: /members/tomas
+      - text: £45.50
+  - heading "Paid" [level=2]
+  - list:
+    - listitem:
+      - paragraph:
+        - link "Amina Yusuf":
+          - /url: /members/amina
+      - text: £120.00
+    - listitem:
+      - paragraph:
+        - link "Lena Park":
+          - /url: /members/lena
+      - text: £1,080.00
+- heading "Choose a member" [level=2]
+- paragraph: Select a name to see their payments.`,
+    },
+    detail: {
+      shows: "The selected member and a way back on a narrow screen",
+      tree: `
+- navigation "Members":
+  - heading "Owing" [level=2]
+  - list:
+    - listitem:
+      - paragraph:
+        - link "Tomás Reyes":
+          - /url: /members/tomas
+        - text: Current
+      - text: £45.50
+  - heading "Paid" [level=2]
+  - list:
+    - listitem:
+      - paragraph:
+        - link "Amina Yusuf":
+          - /url: /members/amina
+      - text: £120.00
+    - listitem:
+      - paragraph:
+        - link "Lena Park":
+          - /url: /members/lena
+      - text: £1,080.00
+- heading "Tomás Reyes" [level=2]
+- paragraph: Joined 14 January 2025
+- paragraph: Paid this year £45.50`,
+    },
   },
   text: {
+    Members: { ar: "الأعضاء", ur: "اراکین" },
+    "Choose a member": { ar: "اختر عضوًا", ur: "رکن منتخب کریں" },
+    "Select a name to see their payments.": {
+      ar: "اختر اسمًا للاطلاع على مدفوعاته.",
+      ur: "ادائیگیاں دیکھنے کے لیے نام منتخب کریں۔",
+    },
+    "Back to members": { ar: "العودة إلى الأعضاء", ur: "اراکین پر واپس جائیں" },
+    "Paid this year": { ar: "المدفوع هذا العام", ur: "اس سال ادا شدہ" },
+    Current: { ar: "الحالي", ur: "موجودہ" },
+    Owing: { ar: "مستحق", ur: "واجب الادا" },
+    "Amina Yusuf": {
+      ar: "أمينة يوسف",
+      ur: "امینہ یوسف",
+      long: {
+        en: "Amina Yusuf Abdullahi-Okonkwo",
+        ar: "أمينة يوسف عبد الله أوكونكوو",
+        ur: "امینہ یوسف عبداللہی اوکونکوو",
+      },
+    },
+    "Tomás Reyes": { ar: "توماس رييس", ur: "ٹوماس ریئس" },
+    "Lena Park": { ar: "لينا بارك", ur: "لینا پارک" },
+    AY: { ar: "أي", ur: "اي" },
+    TR: { ar: "تر", ur: "ٹر" },
+    LP: { ar: "لب", ur: "لپ" },
+
+    "Joined 14 January 2025": { ar: "انضم في 14 يناير 2025", ur: "14 جنوری 2025 کو شامل ہوئے" },
+    Paid: { ar: "مدفوع", ur: "ادا شدہ" },
     "About you": { ar: "عنك", ur: "آپ کے بارے میں" },
     "Full name": { ar: "الاسم الكامل", ur: "پورا نام" },
     "Phone number": { ar: "رقم الهاتف", ur: "فون نمبر" },

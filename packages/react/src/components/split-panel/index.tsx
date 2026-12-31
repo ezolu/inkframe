@@ -8,12 +8,15 @@ export interface SplitPanelProps extends Omit<useRender.ComponentProps<"div">, "
   children: [ReactNode, ReactNode];
   /** The pane that is twice as wide as the other. Left out, they are as wide as each other. */
   wider?: "start" | "end";
+  /** Below 816px show just this pane. Put data-back on the detail pane's direct link back. */
+  listDetail?: "list" | "detail";
   gap?: Gap;
 }
 
-/** Two panes side by side, and one under the other where there is no room for that. */
+/** Two panes that stack by default, or show one at a time in a narrow space. */
 export function SplitPanel({
   wider,
+  listDetail,
   gap,
   render,
   className,
@@ -23,6 +26,7 @@ export function SplitPanel({
     render,
     props: {
       "data-wider": wider,
+      "data-list-detail": listDetail,
       "data-gap": gap,
       ...props,
       className: classNames("ink-split-panel", className),
