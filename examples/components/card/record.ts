@@ -5,6 +5,12 @@ export default {
   use: "A surface that holds what belongs together, such as one thing out of several.",
   properties: [
     {
+      name: "aria-current",
+      type: "boolean",
+      use: "Mark the current card in a set. Give it a visible word such as Current too",
+      html: 'aria-current="true" on one card',
+    },
+    {
       name: "render",
       type: "ReactElement",
       default: "<div />",
@@ -19,7 +25,14 @@ export default {
     },
   ],
   events: [],
-  states: [{ name: "rest", means: "A fine line round it, and no shadow: it lies on the page" }],
+  states: [
+    { name: "rest", means: "A fine line round it, and no shadow: it lies on the page" },
+    {
+      name: "current",
+      example: "current",
+      means: "A line at the start edge marks the current item, even in forced colours",
+    },
+  ],
   keyboard: [
     {
       keys: "Tab",
@@ -28,7 +41,7 @@ export default {
     },
   ],
   accessibility: [
-    "A card says nothing to a screen reader. Give it a heading, and let cards of one kind be the items of a list.",
+    "Give each card a heading and make cards of one kind items of a list. Mark only one as current and say it in words so that colour is never the only cue.",
     "Its line is too faint to show that something can be clicked. Put a link or a button in the card.",
   ],
   recommended: [
@@ -48,8 +61,31 @@ export default {
 - paragraph: Bring the seeds you have left over, and take home something new.
 - button "Save my place"`,
     },
+    current: {
+      shows: "The current season in a list of cards",
+      tree: `
+- list:
+  - listitem:
+    - heading "Spring" [level=2]
+    - button "View spring"
+  - listitem:
+    - heading "Summer" [level=2]
+    - text: Current`,
+    },
   },
   text: {
+    Spring: { ar: "الربيع", ur: "بہار" },
+    "View spring": { ar: "عرض الربيع", ur: "بہار دیکھیں" },
+    Summer: {
+      ar: "الصيف",
+      ur: "گرمی",
+      long: {
+        en: "Summer in the community garden",
+        ar: "الصيف في الحديقة المجتمعية",
+        ur: "مشترکہ باغ میں گرمی کا موسم",
+      },
+    },
+    Current: { ar: "الحالي", ur: "موجودہ" },
     "Seed swap": {
       ar: "تبادل البذور",
       ur: "بیجوں کا تبادلہ",

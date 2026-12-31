@@ -13,13 +13,21 @@ export function Chip({ render, className, ...props }: ChipProps): ReactElement {
   });
 }
 
-export type ChipListProps = useRender.ComponentProps<"ul">;
+export type ChipListProps = useRender.ComponentProps<"ul"> & {
+  /** A wrapping row, or a column of links for an index. */
+  direction?: "row" | "column";
+};
 
-/** Chips side by side. Put each in an <li>. */
-export function ChipList({ render, className, ...props }: ChipListProps): ReactElement {
+/** A list of chips. Put each in an <li>. */
+export function ChipList({ direction, render, className, ...props }: ChipListProps): ReactElement {
   return useRender({
     defaultTagName: "ul",
     render,
-    props: { role: "list", ...props, className: classNames("ink-chip-list", className) },
+    props: {
+      role: "list",
+      ...props,
+      "data-direction": direction,
+      className: classNames("ink-chip-list", className),
+    },
   });
 }

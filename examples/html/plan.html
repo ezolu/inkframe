@@ -11,7 +11,8 @@
     <!-- Made once from theme/theme.json, with inkframe/theme-cli.js, or without Node.js
          by downloading it from the theme builder of the catalogue. -->
     <link rel="stylesheet" href="theme/theme.css" />
-    <link rel="stylesheet" href="app.css" />
+    <link rel="stylesheet" href="app/plan.css" />
+    <script type="module" src="plan.js"></script>
     <script type="module" blocking="render" src="language.js"></script>
   </head>
   <body>
@@ -38,21 +39,121 @@
       <main id="content" tabindex="-1" class="ink-simple-layout-content">
         <div class="ink-stack" data-gap="6">
           <h1 class="ink-heading">Plan and billing</h1>
-          <div class="ink-grid">
-            <div class="ink-card ink-stat-card">
-              <p class="ink-stat-card-label">Plan</p>
-              <p class="ink-stat-card-value"><bdi>Allotment</bdi></p>
-              <p class="ink-stat-card-detail">Up to 40 members</p>
-            </div>
-            <div class="ink-card ink-stat-card">
-              <p class="ink-stat-card-label">Next payment</p>
-              <p class="ink-stat-card-value"><bdi dir="ltr">£6.40</bdi></p>
-              <p class="ink-stat-card-detail"><bdi dir="ltr">2027-01-14</bdi></p>
-            </div>
-          </div>
           <p class="ink-text" data-tone="muted">
             This is an example: no card is asked for and nothing is charged.
           </p>
+          <div class="ink-stack">
+            <h2 class="ink-heading" data-size="section">Compare plans</h2>
+            <ul class="ink-grid plans" role="list">
+              <li
+                class="ink-card ink-stack"
+                data-align="start"
+                data-justify="between"
+                data-gap="2"
+                tabindex="-1"
+              >
+                <div class="ink-stack" data-gap="2">
+                  <h3 class="ink-heading" id="plan-0"><bdi>Window box</bdi></h3>
+                  <p class="ink-text">
+                    <strong class="ink-heading" data-size="section"
+                      ><bdi dir="ltr">£2.00</bdi></strong
+                    >
+                    a month
+                  </p>
+                  <p class="ink-text" data-size="small" data-tone="muted">Up to 8 members</p>
+                </div>
+                <button
+                  type="button"
+                  class="ink-button"
+                  data-variant="quiet"
+                  data-size="comfortable"
+                  id="choose-0"
+                  aria-labelledby="choose-0 plan-0"
+                >
+                  Choose
+                </button>
+              </li>
+              <li
+                class="ink-card ink-stack"
+                data-align="start"
+                data-justify="between"
+                data-gap="2"
+                tabindex="-1"
+                aria-current="true"
+              >
+                <div class="ink-stack" data-gap="2">
+                  <h3 class="ink-heading" id="plan-1"><bdi>Allotment</bdi></h3>
+                  <p class="ink-text">
+                    <strong class="ink-heading" data-size="section"
+                      ><bdi dir="ltr">£6.40</bdi></strong
+                    >
+                    a month
+                  </p>
+                  <p class="ink-text" data-size="small" data-tone="muted">Up to 40 members</p>
+                </div>
+                <button
+                  type="button"
+                  class="ink-button"
+                  data-variant="quiet"
+                  data-size="comfortable"
+                  id="choose-1"
+                  aria-labelledby="choose-1 plan-1"
+                >
+                  Choose
+                </button>
+                <strong class="ink-stack plan-current" data-direction="row" data-gap="1">
+                  <svg
+                    class="ink-icon"
+                    aria-hidden="true"
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    width="16"
+                    height="16"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg>
+                  Current
+                </strong>
+              </li>
+              <li
+                class="ink-card ink-stack"
+                data-align="start"
+                data-justify="between"
+                data-gap="2"
+                tabindex="-1"
+              >
+                <div class="ink-stack" data-gap="2">
+                  <h3 class="ink-heading" id="plan-2"><bdi>Orchard</bdi></h3>
+                  <p class="ink-text">
+                    <strong class="ink-heading" data-size="section"
+                      ><bdi dir="ltr">£12.00</bdi></strong
+                    >
+                    a month
+                  </p>
+                  <p class="ink-text" data-size="small" data-tone="muted">Up to 100 members</p>
+                </div>
+                <button
+                  type="button"
+                  class="ink-button"
+                  data-variant="quiet"
+                  data-size="comfortable"
+                  id="choose-2"
+                  aria-labelledby="choose-2 plan-2"
+                >
+                  Choose
+                </button>
+              </li>
+            </ul>
+            <p class="ink-text ink-stack" data-direction="row" data-gap="2" role="status">
+              <span>Next payment</span> <bdi id="next-payment" dir="ltr">£6.40</bdi>
+              <bdi dir="ltr">2027-01-14</bdi>
+            </p>
+          </div>
           <h2 class="ink-heading" data-size="section">Invoices</h2>
           <div class="ink-table-scroll" role="region" tabindex="0" aria-label="Invoices">
             <table class="ink-table">

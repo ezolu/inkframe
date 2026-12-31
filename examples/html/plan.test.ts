@@ -13,7 +13,10 @@ const text = (html: string) =>
 
 test("the HTML plan page shows the billing that the React one reads", () => {
   const [cards = "", table = ""] = page.split('aria-label="Invoices"');
-  expect(text(cards)).toContain(`Plan ${billing.plan}`);
+  const current = [...cards.matchAll(/<li\s[^>]*aria-current="true"[^>]*>(.*?)<\/li>/gs)];
+  expect(current).toHaveLength(1);
+  expect(text(current[0]![1]!)).toContain(`${billing.plan} ${billing.next.amount} a month`);
+  expect(text(current[0]![1]!)).toContain("Current");
   expect(text(cards)).toContain(`Next payment ${billing.next.amount} ${billing.next.date}`);
   const rows = [...table.matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map(([, row]) => text(row!));
   expect(rows.slice(1)).toEqual(

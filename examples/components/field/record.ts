@@ -115,6 +115,7 @@ export default {
     'An input of type email, tel or url is written from left to right in every language, and stands where the page starts. Give dir="ltr" to another input whose value is such, as a code is.',
   ],
   recommended: [
+    'To disable a whole form while it is being sent, wrap its fields and submit button in <fieldset class="ink-field" disabled>. In React use <fieldset className="ink-field" disabled={sending}>.',
     "Around every input, textarea and select, and around a checkbox or a switch that stands alone.",
     "An error that says how to put it right: Enter a full email address, such as sofia@example.com.",
     "In React, inside Form. It stops a form that is not valid, and its errors property takes what a server found wrong, by the name of each control.",

@@ -15,6 +15,22 @@
     "design": "approved",
     "sha256": "e5af35c274f9f2d5ded0ae91f426673c1ba3821c2b9b8403e661f8a4a6c788a1"
   },
+  "hidden-desktop-dark.png": {
+    "design": "approved",
+    "sha256": "d20b24d456bfc1a4975778c3bdbe05d31d62b4fd0e9ad25d4a40a76c1588a27a"
+  },
+  "hidden-desktop-light.png": {
+    "design": "approved",
+    "sha256": "a1bf3bc403e32ba0925a5cc5a691b1802c15d0a972a43176d5c7dcd9bf12ca92"
+  },
+  "hidden-phone-dark.png": {
+    "design": "approved",
+    "sha256": "aa74d0d0d9e8e8685314bb3caede92e9c2956745f1a58705203481a695c32052"
+  },
+  "hidden-phone-light.png": {
+    "design": "approved",
+    "sha256": "b6447e92222678b81f36da41062c86fc96cb06ff0d63a56ee61e7d9690ab56df"
+  },
   "left-to-right-desktop-dark.png": {
     "design": "approved",
     "sha256": "94d073bf6fe0fb131171a596c2de17b9643dde821a2328102e2dd07a5302c572"

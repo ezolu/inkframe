@@ -56,7 +56,8 @@
   overflow-wrap: break-word;
 }
 
-.ink-table .ink-badge {
+.ink-table :is(.ink-badge, .ink-button) {
+  overflow-wrap: normal;
   white-space: nowrap;
 }
 
@@ -116,5 +117,22 @@
   .ink-table tbody tr:has(> * > :is(.ink-checkbox:checked, .ink-checkbox[aria-checked="true"])) {
     outline: 2px solid Highlight;
     outline-offset: -2px;
+  }
+}
+
+/* Mark the heading and the cells under it, including in a wide comparison. */
+.ink-table th[scope="col"][aria-current]:not([aria-current="false"]),
+.ink-table :is(th, td)[data-marked] {
+  --ink-color-ring: var(--ink-color-primary-soft-foreground);
+
+  border-inline-start: 3px solid var(--ink-color-primary);
+  background: var(--ink-color-primary-soft);
+  color: var(--ink-color-primary-soft-foreground);
+}
+
+@media (forced-colors: active) {
+  .ink-table th[scope="col"][aria-current]:not([aria-current="false"]),
+  .ink-table :is(th, td)[data-marked] {
+    border-inline-start: 3px double Highlight;
   }
 }

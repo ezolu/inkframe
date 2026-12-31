@@ -13,3 +13,16 @@
   list-style: none;
   overflow-wrap: break-word;
 }
+
+/* The current item in a set. Its text also says which one it is. */
+.ink-card[aria-current]:not([aria-current="false"]) {
+  border-inline-start: 3px solid var(--ink-color-primary);
+  background: var(--ink-color-primary-soft);
+  color: var(--ink-color-primary-soft-foreground);
+}
+
+@media (forced-colors: active) {
+  .ink-card[aria-current]:not([aria-current="false"]) {
+    border-inline-start: 3px double Highlight;
+  }
+}

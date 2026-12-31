@@ -4,7 +4,7 @@ import { execFileSync } from "node:child_process";
 import { copyFileSync, cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { componentsWith } from "../../../scripts/component-folders.ts";
-import { inLayer } from "./layers.ts";
+import { componentLayer } from "./layers.ts";
 
 const source = new URL("../src/", import.meta.url);
 const dist = new URL("../dist/", import.meta.url);
@@ -26,5 +26,5 @@ for (const file of ["appearance-head.js", "generated/catalogue.json"]) {
 for (const name of componentsWith("style.css", new URL("components/", source))) {
   const css = readFileSync(new URL(`components/${name}/style.css`, source), "utf8");
   mkdirSync(new URL(`components/${name}/`, dist), { recursive: true });
-  writeFileSync(new URL(`components/${name}/style.css`, dist), inLayer("components", css));
+  writeFileSync(new URL(`components/${name}/style.css`, dist), componentLayer(css));
 }
