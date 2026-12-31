@@ -26,7 +26,7 @@ export default {
     {
       name: "action",
       type: "ReactNode",
-      use: "The next step, which the product supplies with its permissions",
+      use: "The next step, such as a button or a short Form",
       html: "inside ink-empty-state-actions",
     },
     {
@@ -45,8 +45,19 @@ export default {
       example: "no-results",
       means: "Nothing matches, with a way back to every record",
     },
+    {
+      name: "form",
+      example: "form",
+      means: "A short form starts at the writing edge and grows to 24rem",
+    },
   ],
   keyboard: [
+    {
+      keys: "Tab",
+      example: "form",
+      does: "Reaches the email field before the submit button",
+      then: { focus: { role: "textbox", name: "Email address" } },
+    },
     {
       keys: "Tab",
       does: "Moves to its action",
@@ -54,6 +65,7 @@ export default {
     },
   ],
   accessibility: [
+    "Give each field a visible label. Put the short form directly in the action slot so labels follow the writing direction.",
     "Its heading says what is the matter, so a screen reader finds it among the page's headings.",
     "When it takes the place of results, say so with announce() and leave the focus where it was.",
   ],
@@ -79,8 +91,20 @@ export default {
 - paragraph: Try another name, or clear the filters.
 - button "Clear filters"`,
     },
+    form: {
+      shows: "Invite the first member by email",
+      tree: `
+- heading "No members yet" [level=2]
+- paragraph: Members you add appear here.
+- group:
+  - text: Email address
+  - textbox "Email address" [required]
+  - button "Send invitation"`,
+    },
   },
   text: {
+    "Email address": { ar: "البريد الإلكتروني", ur: "ای میل پتہ" },
+    "Send invitation": { ar: "إرسال الدعوة", ur: "دعوت بھیجیں" },
     "No members yet": { ar: "لا أعضاء بعد", ur: "ابھی کوئی رکن نہیں" },
     "Members you add appear here.": {
       ar: "يظهر هنا الأعضاء الذين تضيفهم.",

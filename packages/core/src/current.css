@@ -1,0 +1,24 @@
+/* A current record or a marked comparison column. Its label says why. */
+.ink-card[aria-current]:not([aria-current="false"]),
+.ink-list-item:has(
+  > .ink-list-item-body > .ink-list-item-title a[aria-current]:not([aria-current="false"])
+),
+.ink-table th[scope="col"][aria-current]:not([aria-current="false"]),
+.ink-table :is(th, td)[data-marked] {
+  --ink-color-ring: var(--ink-color-primary-soft-foreground);
+
+  border-inline-start: 3px solid var(--ink-color-primary);
+  background: var(--ink-color-primary-soft);
+  color: var(--ink-color-primary-soft-foreground);
+}
+
+@media (forced-colors: active) {
+  .ink-card[aria-current]:not([aria-current="false"]),
+  .ink-list-item:has(
+    > .ink-list-item-body > .ink-list-item-title a[aria-current]:not([aria-current="false"])
+  ),
+  .ink-table th[scope="col"][aria-current]:not([aria-current="false"]),
+  .ink-table :is(th, td)[data-marked] {
+    border-inline-start: 3px double Highlight;
+  }
+}

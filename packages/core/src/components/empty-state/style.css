@@ -35,3 +35,13 @@
   gap: var(--ink-space-2);
   margin-block-start: var(--ink-space-3);
 }
+
+.ink-empty-state-actions:has(> form) {
+  align-self: stretch;
+}
+
+.ink-empty-state-actions > form {
+  min-inline-size: 0;
+  inline-size: min(100%, 24rem);
+  text-align: start;
+}

@@ -7,6 +7,12 @@ export default {
   use: "Records one under another, each on a row that says what it is, with its state and its actions at the end.",
   properties: [
     {
+      name: "aria-current",
+      type: 'AriaAttributes["aria-current"]',
+      use: "On the link in the title of the current ListItem",
+      html: 'aria-current="true" on the link in ink-list-item-title',
+    },
+    {
       name: "density",
       type: '"default" | "compact"',
       default: '"default"',
@@ -43,8 +49,19 @@ export default {
     { name: "rest", means: "Rows of 56px, a fine line between them" },
     { name: "action-focus", means: "A row's action has the focus", do: [{ press: "Tab" }] },
     { name: "compact", example: "compact", means: "Rows of 44px" },
+    {
+      name: "current",
+      example: "current",
+      means: "The row with the current link has a line at the start edge",
+    },
   ],
   keyboard: [
+    {
+      keys: "Tab",
+      example: "current",
+      does: "Goes to the first member link",
+      then: { focus: { role: "link", name: "Tomás Reyes" } },
+    },
     {
       keys: "Tab",
       does: "Goes to the first row's action",
@@ -58,6 +75,7 @@ export default {
     },
   ],
   accessibility: [
+    "Put aria-current on one title link. Say Current beside it so the mark is clear without colour.",
     "Each row's action names its record, as Edit Amina Yusuf, since a screen reader may reach it alone.",
     "An avatar beside a name is decorative, so that the name is heard once.",
     "A row is not a control. To open a record, put a link on its title.",
@@ -111,8 +129,34 @@ export default {
     - text: Due soon
     - button "Edit Lena Park"`,
     },
+    current: {
+      shows: "Members grouped by payment status, with the current record marked",
+      tree: `
+- heading "Owing" [level=2]
+- list:
+  - listitem:
+    - paragraph:
+      - link "Tomás Reyes":
+        - /url: "#tomas"
+      - text: Current
+    - text: £45.50
+- heading "Paid" [level=2]
+- list:
+  - listitem:
+    - paragraph:
+      - link "Amina Yusuf":
+        - /url: "#amina"
+    - text: £120.00
+  - listitem:
+    - paragraph:
+      - link "Lena Park":
+        - /url: "#lena"
+    - text: £1,080.00`,
+    },
   },
   text: {
+    Current: { ar: "الحالي", ur: "موجودہ" },
+    Owing: { ar: "مستحق", ur: "واجب الادا" },
     "Amina Yusuf": {
       ar: "أمينة يوسف",
       ur: "امینہ یوسف",

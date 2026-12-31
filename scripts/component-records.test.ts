@@ -149,3 +149,16 @@ test.each<[string, Record<string, string>, string]>([
 test("every component of this repo is whole", async () => {
   expect(await componentProblems(new URL("../", import.meta.url))).toEqual([]);
 });
+
+test("the catalogue includes tokens read by a shared component rule", async () => {
+  const [found] = await readRecords(
+    repoWith({
+      ...button,
+      "packages/core/src/components/button/style.css": '@import "../../current.css";',
+      "packages/core/src/current.css": ".item { outline-color: var(--ink-color-ring); }",
+    }),
+  );
+  expect(found?.variables).toEqual([
+    { name: "--ink-color-ring", use: "The outline of what has focus" },
+  ]);
+});

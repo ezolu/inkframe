@@ -1,3 +1,5 @@
+@import "../../current.css";
+
 /* Records one under another, each on a row with a line between them. */
 .ink-list {
   box-sizing: border-box;
@@ -63,4 +65,11 @@
   font: 400 13px/18px var(--ink-font-body);
   font-variant-numeric: tabular-nums;
   unicode-bidi: isolate;
+}
+
+.ink-list-item:has(
+  > .ink-list-item-body > .ink-list-item-title a[aria-current]:not([aria-current="false"])
+) {
+  padding-inline: var(--ink-space-3);
+  border-radius: var(--ink-radius-input);
 }

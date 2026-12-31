@@ -1,0 +1,12 @@
+/* Read in the flow of the page without taking up space. */
+.ink-steps-description,
+.ink-shortcut-said,
+.ink-spinner-label,
+.ink-text[data-visually-hidden] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

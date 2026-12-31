@@ -5,6 +5,13 @@ export default {
   use: "Sets a paragraph, or any other words that are no heading, label or control.",
   properties: [
     {
+      name: "visuallyHidden",
+      type: "boolean",
+      default: "false",
+      use: "Keep words in the accessibility tree without taking up space. Render a span inside a button",
+      html: "data-visually-hidden on ink-text",
+    },
+    {
       name: "size",
       type: '"small" | "default" | "large"',
       default: '"default"',
@@ -42,8 +49,15 @@ export default {
       example: "left-to-right",
       means: "A part that runs from left to right in every language",
     },
+    { name: "hidden", example: "hidden", means: "Only a screen reader reads these words" },
   ],
   keyboard: [
+    {
+      keys: "Tab",
+      example: "hidden",
+      does: "Reaches the button with the member’s name",
+      then: { focus: { role: "button", name: "View Amina Yusuf" } },
+    },
     {
       keys: "Tab",
       does: "Passes it by. Only a link or a control in the text is a stop",
@@ -56,6 +70,7 @@ export default {
     },
   ],
   accessibility: [
+    "Use visually hidden text to complete a short visible label. Keep controls and essential instructions visible.",
     'An email address, a phone number or a web address has dir="ltr", in a bdi element. Otherwise its parts change places in an Arabic or Urdu page.',
     'Words that a person wrote may be in any language: give them dir="auto", and lang where you know it.',
     "Text in another language than its page has its own lang, so that it is read out, and set, as that language.",
@@ -88,8 +103,27 @@ export default {
       shows: "A phone number that stays as it is in a right-to-left page",
       tree: "- paragraph: Call us on +44 20 7946 0018",
     },
+    hidden: {
+      shows: "Each View button names the member it opens",
+      tree: `
+- paragraph: Amina Yusuf
+- button "View Amina Yusuf"
+- paragraph: Tomás Reyes
+- button "View Tomás Reyes"`,
+    },
   },
   text: {
+    "Amina Yusuf": {
+      ar: "أمينة يوسف",
+      ur: "امینہ یوسف",
+      long: {
+        en: "Amina Yusuf Abdullahi-Okonkwo",
+        ar: "أمينة يوسف عبد الله أوكونكوو",
+        ur: "امینہ یوسف عبداللہی اوکونکوو",
+      },
+    },
+    "Tomás Reyes": { ar: "توماس رييس", ur: "ٹوماس ریئس" },
+    View: { ar: "عرض", ur: "دیکھیں" },
     "We send every order within": {
       ar: "نرسل كل طلب خلال",
       ur: "ہر آرڈر بھیجنے میں لگتے ہیں",

@@ -1,3 +1,5 @@
+@import "../../visually-hidden.css";
+
 .ink-steps {
   margin: 0;
   padding: 0;
@@ -55,14 +57,6 @@
 .ink-steps > li[aria-current]:not([aria-current="false"]) > div > .ink-steps-title > .ink-badge {
   background: var(--ink-color-primary-soft);
   color: var(--ink-color-primary-soft-foreground);
-}
-.ink-steps-description {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
 }
 /* Each column owns the line from its marker to the next, in reading order. */
 .ink-steps[data-layout="track"] {

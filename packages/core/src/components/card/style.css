@@ -1,3 +1,5 @@
+@import "../../current.css";
+
 /* A surface that lies on the page: a fine line round it, and no shadow. */
 .ink-card {
   box-sizing: border-box;

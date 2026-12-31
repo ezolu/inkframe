@@ -1,0 +1,33 @@
+.plans {
+  grid-template-columns: repeat(3, 1fr);
+}
+.plans .ink-card:focus-visible {
+  outline: 2px solid var(--ink-color-ring);
+  outline-offset: 2px;
+}
+.plan-current {
+  font-size: 14px;
+}
+.plans [aria-current="true"] button {
+  display: none;
+}
+@media (width < 760px) {
+  .plans {
+    grid-template-columns: 1fr;
+    gap: var(--ink-space-2);
+  }
+  .plans .ink-card {
+    flex-flow: row wrap;
+    align-items: center;
+    padding: var(--ink-space-3) var(--ink-space-4);
+  }
+  .plans .ink-card > div {
+    gap: 0;
+    flex: 1 1 8rem;
+  }
+}
+@media (width < 375px) {
+  .plans .ink-card {
+    padding-block: var(--ink-space-2);
+  }
+}

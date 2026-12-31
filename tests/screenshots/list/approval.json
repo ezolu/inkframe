@@ -15,6 +15,22 @@
     "design": "approved",
     "sha256": "eaa12c8d2e01c4cce4ab27d7895bc31cc5ea78a502ee2bdae1d404aec2a7e8ce"
   },
+  "current-desktop-dark.png": {
+    "design": "approved",
+    "sha256": "b24706191cc98e0034316f481e032afcadd2098761e636efa3071d20dd21e7b9"
+  },
+  "current-desktop-light.png": {
+    "design": "approved",
+    "sha256": "dda3680a0ae472d502e63e44d2d0bf7b2a983cb8c86289eea21f2b67ae9dff3c"
+  },
+  "current-phone-dark.png": {
+    "design": "approved",
+    "sha256": "ba495a486170e2cc0c270483c1693c238b15e717be212fd6172eb2d75f0a5eac"
+  },
+  "current-phone-light.png": {
+    "design": "approved",
+    "sha256": "e59b3c5cca1b8e4307b7b50c2764b3325e8ec2d91b861e41a63182d63d014571"
+  },
   "example-desktop-dark.png": {
     "design": "approved",
     "sha256": "b706d4c737152afdafe030500757b2a15f1935f2f6bee287d8ee9afb06c03ab0"

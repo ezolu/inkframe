@@ -1,3 +1,5 @@
+@import "../../visually-hidden.css";
+
 /* Three quarters of a ring, which says that something is on its way. The ring and
    its turning are the loading button's, in the button's stylesheet. Its label is
    for a screen reader alone. It is a block, so that its height is its own and not
@@ -7,13 +9,4 @@
   width: var(--ink-size-icon-comfortable);
   height: var(--ink-size-icon-comfortable);
   color: var(--ink-color-muted-foreground);
-}
-
-.ink-spinner-label {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
 }

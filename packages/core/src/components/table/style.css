@@ -1,3 +1,5 @@
+@import "../../current.css";
+
 /* Records in rows, and what each one holds in columns. A table wider than its
    place scrolls inside it, so that the page itself never does. */
 .ink-table-scroll {
@@ -56,7 +58,8 @@
   overflow-wrap: break-word;
 }
 
-.ink-table .ink-badge {
+.ink-table :is(.ink-badge, .ink-button) {
+  overflow-wrap: normal;
   white-space: nowrap;
 }
 

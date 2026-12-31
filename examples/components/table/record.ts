@@ -10,6 +10,12 @@ export default {
   use: "Records in rows, with what each holds in columns, to compare and to pick some out.",
   properties: [
     {
+      name: "data-marked",
+      type: "string",
+      use: "Mark one comparison column from its heading to its last cell",
+      html: "data-marked on each cell. Use aria-current on the heading when it names the current item",
+    },
+    {
       name: "aria-label",
       type: "string",
       use: "The table's name, which is also its caption's. One of this and aria-labelledby is needed",
@@ -43,6 +49,7 @@ export default {
       do: [{ click: tomas }],
     },
     { name: "compact", example: "compact", means: "Rows of 44px" },
+    { name: "comparison", example: "comparison", means: "A line runs down the marked column" },
   ],
   keyboard: [
     {
@@ -71,6 +78,7 @@ export default {
     },
   ],
   accessibility: [
+    "Mark every cell in one column. Explain the mark in the heading in words. For the current column, mark the heading with aria-current and the cells below it with data-marked.",
     "Give it a caption, and the same name: the region that scrolls is called by it.",
     'Each column\'s heading is a th with scope="col", and each row\'s name a th with scope="row", so that a screen reader says them as it moves.',
     "A row is selected by its checkbox, named after the row. The tint only helps: the tick is what says it.",
@@ -78,6 +86,7 @@ export default {
     "Mark cells of numbers, amounts and dates data-numeric: they end on one line and keep their own order in Arabic and Urdu.",
   ],
   recommended: [
+    "Keep button labels short. Like badges, they stay on one line as the table scrolls.",
     "For records that people compare across columns, such as what each member has paid.",
     "Compact for many rows that people scan; the default otherwise. Either keeps 44px for a finger.",
     "Few columns on a phone. What does not fit scrolls inside the table, and never the page.",
@@ -167,8 +176,45 @@ export default {
         - cell "Edit Lena Park":
           - button "Edit Lena Park"`,
     },
+    comparison: {
+      shows: "Compare each member’s payments with the current member’s",
+      tree: `
+- region "Member payments":
+  - table "Member payments":
+    - caption: Member payments
+    - rowgroup:
+      - row "Name Amina Yusuf Current Tomás Reyes Lena Park":
+        - columnheader "Name"
+        - columnheader "Amina Yusuf Current"
+        - columnheader "Tomás Reyes"
+        - columnheader "Lena Park"
+    - rowgroup:
+      - row "Paid this year £120.00 £45.50 £1,080.00":
+        - rowheader "Paid this year"
+        - cell "£120.00"
+        - cell "£45.50"
+        - cell "£1,080.00"
+      - row "Status Paid Overdue Due soon":
+        - rowheader "Status"
+        - cell "Paid"
+        - cell "Overdue"
+        - cell "Due soon"
+      - row "Details Current View info for Tomás Reyes View info for Lena Park":
+        - rowheader "Details"
+        - cell "Current"
+        - cell "View info for Tomás Reyes":
+          - button "View info for Tomás Reyes"
+        - cell "View info for Lena Park":
+          - button "View info for Lena Park"`,
+    },
   },
   text: {
+    Current: { ar: "الحالي", ur: "موجودہ" },
+    "Member payments": { ar: "مدفوعات الأعضاء", ur: "اراکین کی ادائیگیاں" },
+    Details: { ar: "التفاصيل", ur: "تفصیلات" },
+    "View info": { ar: "عرض التفاصيل", ur: "تفصیلات دیکھیں" },
+    "for Tomás Reyes": { ar: "عن توماس رييس", ur: "ٹوماس ریئس کی" },
+    "for Lena Park": { ar: "عن لينا بارك", ur: "لینا پارک کی" },
     Members: { ar: "الأعضاء", ur: "اراکین" },
     Name: { ar: "الاسم", ur: "نام" },
     Status: { ar: "الحالة", ur: "حالت" },
