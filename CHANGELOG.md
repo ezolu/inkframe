@@ -2,6 +2,29 @@
 
 What each version of InkFrame changes for an app, newest first. `make release-private` takes a version's release notes from here.
 
+## 1.2.0
+
+New options for marking what is current, grouping a sidebar and showing a list with its detail. All are opt-in and work the same in HTML and React.
+
+- **Text:** `visuallyHidden` (`data-visually-hidden` in HTML) keeps words for a screen reader without showing them.
+- **List and Card:** the current one is marked with a line at the start edge. Put `aria-current` on the link in the row's title, or on the card. Say "Current" in words too.
+- **Table:** mark a column with `aria-current` on its heading and `data-marked` on each cell below it.
+- **Empty state:** a short form placed directly in the actions reads from the start of the line and is at most 24rem wide.
+- **Chip:** a chip that is a link with an `href` has an underline, a focus ring and at least 44px to press. `direction="column"` on `ChipList` (`data-direction="column"`) stacks the links as an index.
+- **Sidebar:** `SidebarGroup` puts a heading over a list of sections, inside a `SidebarNav` with `grouped`. `SidebarSwitcher` shows the open workspace and a menu of the others. In HTML use `ink-sidebar-heading` and `ink-sidebar-switcher`, with the menu script.
+- **Dock:** `DockMore` opens the switcher and the remaining sections in a bottom sheet. In HTML it is a dialog with the class `ink-dock-more`, with the dialog script. A menu of links under More still works.
+- **Split panel:** `listDetail="list"` or `listDetail="detail"` (`data-list-detail`) shows one pane at a time when the panel is narrower than 816px. The link back, marked `data-back` directly inside the detail pane, goes away when both panes show. No script is needed.
+- **Field:** its page now says how to disable a whole form at once, with a `fieldset` that has the class `ink-field`. This already worked.
+
+Update both npm packages together to 1.2.0 or replace the HTML archive as a unit. Existing apps need no code or theme changes. Four things may look different after the update:
+
+- A button in a table keeps its label on one line. A wide table scrolls within its container.
+- A card, a list row's title link or a table column heading that already has `aria-current` is now marked.
+- A chip that is already a link takes the new link style and is taller.
+- A form already placed directly in an empty state's actions takes the new width and alignment.
+
+The catalogue metadata stays at format 1.
+
 ## 1.1.2
 
 Light stays light in a browser that forces dark mode.
