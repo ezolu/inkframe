@@ -16,6 +16,7 @@ import {
   Table,
   Text,
 } from "@ezolu/inkframe-react";
+import { CheckIcon } from "@ezolu/inkframe-react/icons";
 import { useEffect, useState } from "react";
 import billing from "../app/billing.json" with { type: "json" };
 import { type Language, pick, useLanguage, useTitle, useWords } from "./language.ts";
@@ -30,6 +31,9 @@ const plans = [
 const words = {
   en: {
     current: "Current",
+    perMonth: "a month",
+    capacity: "Up to {n} members",
+    pick: "Choose",
     monthly: "Monthly cost",
     limit: "Member limit",
     choose: "Choose plan",
@@ -44,6 +48,9 @@ const words = {
   },
   ar: {
     current: "الحالية",
+    perMonth: "شهريًا",
+    capacity: "عدد الأعضاء حتى {n}",
+    pick: "اختر",
     monthly: "التكلفة الشهرية",
     limit: "الحد الأقصى للأعضاء",
     choose: "اختر الخطة",
@@ -54,10 +61,13 @@ const words = {
     add: "أضف البريد",
     edit: "تعديل البريد",
     saved: "تمت إضافة بريد الفواتير",
-    note: "جرّب خطة أخرى. لن تُخصم أي رسوم ولن يُرسل أي بريد.",
+    note: "لن تُخصم رسوم ولن يُرسل أي بريد.",
   },
   ur: {
     current: "موجودہ",
+    perMonth: "ماہانہ",
+    capacity: "{n} ارکان تک",
+    pick: "منتخب کریں",
     monthly: "ماہانہ لاگت",
     limit: "ارکان کی حد",
     choose: "منصوبہ منتخب کریں",
@@ -68,7 +78,7 @@ const words = {
     add: "ای میل شامل کریں",
     edit: "ای میل بدلیں",
     saved: "ای میل شامل ہو گئی",
-    note: "دوسرا منصوبہ آزمائیں۔ کوئی رقم نہیں لی جائے گی اور کوئی پیغام نہیں بھیجا جائے گا۔",
+    note: "کوئی رقم نہیں لی جائے گی اور کوئی پیغام نہیں بھیجا جائے گا۔",
   },
 };
 
@@ -140,10 +150,10 @@ function PlanAction({ name, current, choose }: Omit<Choice, "query"> & { name: s
 export function VariantB(props: Choice) {
   const w = words[useLanguage()];
   return (
-    <div className="plan-cards">
+    <ul className="plan-cards" role="list">
       {plans.map(({ name, price, members }) => (
-        <Card key={name} render={<article />} aria-current={name === props.current}>
-          <Stack align="start" gap={3}>
+        <Card key={name} render={<li />} tabIndex={-1} aria-current={name === props.current}>
+          <div className="plan-details">
             <Heading level={3}>
               <bdi>{name}</bdi>
             </Heading>
@@ -151,16 +161,32 @@ export function VariantB(props: Choice) {
               <strong>
                 <bdi dir="ltr">{price}</bdi>
               </strong>{" "}
-              · {w.monthly}
+              {w.perMonth}
             </Text>
-            <Text tone="muted">
-              {w.limit} · {members}
+            <Text size="small" tone="muted">
+              {w.capacity.replace("{n}", String(members))}
             </Text>
-            <PlanAction name={name} {...props} />
-          </Stack>
+          </div>
+          {name === props.current ? (
+            <span className="plan-current">
+              <CheckIcon />
+              {w.current}
+            </span>
+          ) : (
+            <Button
+              variant="quiet"
+              onClick={(event) => {
+                event.currentTarget.closest("li")?.focus({ preventScroll: true });
+                props.choose(name);
+              }}
+            >
+              {w.pick}
+              <Hidden>{" " + name}</Hidden>
+            </Button>
+          )}
         </Card>
       ))}
-    </div>
+    </ul>
   );
 }
 
@@ -287,7 +313,7 @@ export function CurrentPlanPrototype() {
   const w = words[language];
   const [query, setQuery] = useState(() => new URLSearchParams(location.search));
   const key = query.get("variant");
-  const variant: Variant = key === "B" || key === "C" ? key : "A";
+  const variant: Variant = key === "A" || key === "C" ? key : "B";
   const Layout = { A: VariantA, B: VariantB, C: VariantC }[variant];
   const current = plans.find((p) => p.name === query.get("plan")) ?? plans[1]!;
   const dark = query.get("theme") === "dark";
@@ -322,7 +348,7 @@ export function CurrentPlanPrototype() {
         <Stack>
           <Heading level={2}>{w.compare}</Heading>
           <Layout current={current.name} choose={(plan) => change("plan", plan)} query={query} />
-          <Text role="status">
+          <Text role="status" data-visually-hidden={variant === "B" ? "" : undefined}>
             {w.current} · <bdi>{current.name}</bdi> · {w.monthly}{" "}
             <bdi dir="ltr">{current.price}</bdi>
           </Text>

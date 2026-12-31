@@ -35,4 +35,4 @@ writeFileSync(
     )
     .replace(/<link rel="stylesheet"[^>]*>/, () => `<style>${styles}</style>`),
 );
-console.log(`Open ${pathToFileURL(file).href}?variant=A`);
+console.log(`Open ${pathToFileURL(file).href}?variant=B`);

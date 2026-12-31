@@ -1,5 +1,5 @@
 // Included only in the throwaway build.
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 const names = { A: "List", B: "Cards", C: "Table" };
 export type Variant = keyof typeof names;
@@ -19,6 +19,7 @@ export function PrototypeSwitcher({
   locked: boolean;
   reveal: boolean;
 }) {
+  const [options, setOptions] = useState(false);
   function move(step: number) {
     const keys = Object.keys(names);
     change("variant", keys[(keys.indexOf(variant) + step + keys.length) % keys.length]!);
@@ -61,6 +62,16 @@ export function PrototypeSwitcher({
         <button aria-label="Next variant" onClick={() => move(1)}>
           →
         </button>
+        <button
+          className="prototype-options"
+          aria-expanded={options}
+          aria-controls="options"
+          onClick={() => setOptions(!options)}
+        >
+          Options
+        </button>
+      </div>
+      <div id="options" data-open={options}>
         <label title="Show the extra words that a screen reader hears">
           <input
             type="checkbox"
@@ -69,8 +80,6 @@ export function PrototypeSwitcher({
           />
           Hidden text
         </label>
-      </div>
-      <div>
         <select
           aria-label="Language and direction"
           value={language}
