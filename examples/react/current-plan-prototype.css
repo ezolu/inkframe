@@ -1,0 +1,183 @@
+/* Throwaway options. The links and cards carry aria-current. The column
+   repeats its mark on each cell. Each has the word "Current" in view too. */
+.plan-prototype[data-reveal="true"] [data-visually-hidden] {
+  color: var(--ink-color-primary-soft-foreground);
+  background: var(--ink-color-primary-soft);
+  outline: 1px dashed currentColor;
+  margin-inline: var(--ink-space-1);
+  font: inherit;
+}
+.plan-prototype[data-reveal="true"] .ink-list-item-title a {
+  flex-wrap: wrap;
+}
+.plan-prototype[data-reveal="false"] [data-visually-hidden] {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.plan-prototype .ink-list-item {
+  padding-inline: var(--ink-space-3);
+}
+
+.plan-prototype
+  :is(
+    .ink-list-item:has(.ink-list-item-title > a[aria-current="true"]),
+    .ink-card[aria-current="true"],
+    [data-marked]
+  ) {
+  border-inline-start: 3px solid var(--ink-color-primary);
+  background: var(--ink-color-primary-soft);
+  color: var(--ink-color-primary-soft-foreground);
+}
+
+.plan-prototype .ink-table .ink-button {
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+
+.plan-prototype .ink-empty-state-actions:has(> form) {
+  align-self: stretch;
+}
+
+.plan-prototype .ink-empty-state-actions > form {
+  inline-size: min(100%, 24rem);
+  text-align: start;
+}
+
+.plan-prototype a.ink-chip {
+  min-block-size: var(--ink-size-touch);
+  min-inline-size: var(--ink-size-touch);
+  color: var(--ink-color-link);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.plan-prototype a.ink-chip:focus-visible {
+  outline: var(--ink-border-focus) solid var(--ink-color-ring);
+  outline-offset: var(--ink-border-focus);
+}
+
+@media (forced-colors: active) {
+  .plan-prototype
+    :is(
+      .ink-list-item:has(.ink-list-item-title > a[aria-current="true"]),
+      .ink-card[aria-current="true"],
+      [data-marked]
+    ) {
+    border-inline-start-color: Highlight;
+    border-inline-start-style: double;
+  }
+}
+
+.plan-prototype {
+  padding-block-end: 110px;
+}
+.plan-layout,
+.plan-cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ink-space-6);
+  align-items: start;
+}
+.plan-layout > * {
+  min-inline-size: 0;
+}
+.plan-cards {
+  gap: var(--ink-space-4);
+  align-items: stretch;
+}
+@media (min-width: 760px) {
+  .plan-prototype[data-variant="A"] .plan-layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .plan-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.plan-cards strong {
+  font: 700 24px/32px var(--ink-font-heading);
+  letter-spacing: -0.02em;
+}
+.plan-prototype .ink-list-item-title a {
+  display: flex;
+  align-items: center;
+  min-block-size: var(--ink-size-touch);
+}
+.plan-prototype .ink-list-item-end {
+  color: var(--ink-color-foreground);
+}
+.plan-prototype .ink-table th {
+  white-space: nowrap;
+}
+.plan-prototype .ink-table th:first-child {
+  white-space: normal;
+}
+.plan-prototype :is(input, button, a, #invoice, .ink-table-scroll) {
+  scroll-margin-block-end: 132px;
+}
+.prototype-switcher {
+  position: fixed;
+  z-index: 20;
+  inset-block-end: var(--ink-space-3);
+  inset-inline: 0;
+  margin-inline: auto;
+  inline-size: fit-content;
+  max-inline-size: calc(100% - var(--ink-space-4));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 var(--ink-space-4);
+  padding: var(--ink-space-1) var(--ink-space-3);
+  border: 1px solid var(--ink-color-sidebar-border);
+  border-radius: var(--ink-radius-card);
+  background: var(--ink-color-sidebar);
+  color: var(--ink-color-sidebar-foreground);
+  box-shadow: 0 4px 20px #0003;
+  font: 500 13px/18px var(--ink-font-body);
+}
+.prototype-switcher > div,
+.prototype-switcher label {
+  display: flex;
+  align-items: center;
+  gap: var(--ink-space-2);
+  min-block-size: var(--ink-size-touch);
+}
+.prototype-switcher label {
+  gap: var(--ink-space-1);
+  cursor: pointer;
+}
+.prototype-switcher span {
+  min-inline-size: 70px;
+  font-weight: 700;
+  text-align: center;
+}
+.prototype-switcher small {
+  display: block;
+  font: 500 11px/14px var(--ink-font-body);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.prototype-switcher button,
+.prototype-switcher select {
+  min-block-size: var(--ink-size-touch);
+  min-inline-size: var(--ink-size-touch);
+  border: 1px solid transparent;
+  border-radius: var(--ink-radius-input);
+  background: var(--ink-color-sidebar-accent);
+  color: var(--ink-color-sidebar-accent-foreground);
+  font: inherit;
+  cursor: pointer;
+}
+.prototype-switcher button {
+  font-size: 22px;
+}
+.prototype-switcher select {
+  padding-inline: var(--ink-space-1);
+}
+.prototype-switcher :focus-visible {
+  outline: 2px solid currentColor;
+}

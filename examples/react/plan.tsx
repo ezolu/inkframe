@@ -62,4 +62,13 @@ function Plan(): ReactElement {
   );
 }
 
-show(<Plan />);
+if (import.meta.env.MODE === "prototype") {
+  const { CurrentPlanPrototype } = await import("./current-plan-prototype.tsx");
+  show(
+    <Signed page="plan.html">
+      <CurrentPlanPrototype />
+    </Signed>,
+  );
+} else {
+  show(<Plan />);
+}

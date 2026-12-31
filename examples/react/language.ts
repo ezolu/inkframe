@@ -9,7 +9,13 @@ export type Words = keyof typeof words;
 const place = "tansy-lane-language";
 const listeners = new Set<() => void>();
 
+let previewLanguage: Language | undefined;
 function picked(): Language {
+  if (import.meta.env.MODE === "prototype") {
+    if (previewLanguage) return previewLanguage;
+    const lang = new URLSearchParams(location.search).get("lang");
+    return languages.find((item) => item === lang) ?? "en";
+  }
   const kept = localStorage.getItem(place);
   return languages.find((language) => language === kept) ?? "en";
 }
@@ -22,7 +28,8 @@ function turnPage(): void {
 turnPage();
 
 export function pick(language: Language): void {
-  localStorage.setItem(place, language);
+  if (import.meta.env.MODE === "prototype") previewLanguage = language;
+  else localStorage.setItem(place, language);
   turnPage();
   for (const tell of listeners) tell();
 }
