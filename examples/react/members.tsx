@@ -312,4 +312,13 @@ function Page(): ReactElement {
   );
 }
 
-show(<Page />);
+if (import.meta.env.MODE === "prototype") {
+  const { MemberOptionsPrototype } = await import("./member-options-prototype.tsx");
+  show(
+    <Signed page="members.html">
+      <MemberOptionsPrototype />
+    </Signed>,
+  );
+} else {
+  show(<Page />);
+}

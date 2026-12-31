@@ -90,3 +90,8 @@ catalogue-check: test-packed ## Exercise the presentation with the current metad
 rehearse: generate ## Exercise release checks and isolated destinations
 	@node --test scripts/delivery.test.mjs
 	@$(VP) test run scripts/release.test.ts scripts/version-checks.test.ts
+
+.PHONY: prototype
+prototype: generate ## Compare five throwaway UI options on the Members page
+	@node packages/core/src/theme-cli.ts examples/theme/theme.json
+	@cd examples && node member-options-prototype.mjs
