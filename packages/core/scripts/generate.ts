@@ -23,8 +23,10 @@ const tokensCss = inLayer(
   `${read(new URL("tokens.css", tokens))}\n${rule(inkSurfaces.join(", "), onInk)}`,
 );
 const fonts = inLayer("theme", fontsCss());
+// The component introductions stay with the standalone sheets. Keep licence notices
+// (/*! ... */) in the full bundle as well.
 const styles = componentsWith("style.css", components).map((name) =>
-  read(new URL(`${name}/style.css`, components)),
+  read(new URL(`${name}/style.css`, components)).replace(/^\/\*(?!!).*?\*\/\s*/s, ""),
 );
 writeFileSync(new URL("tokens.css", out), tokensCss);
 writeFileSync(new URL("fonts.css", out), fonts);

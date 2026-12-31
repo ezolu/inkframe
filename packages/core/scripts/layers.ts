@@ -1,12 +1,23 @@
 import { readFileSync } from "node:fs";
 
-const hidden = readFileSync(new URL("../src/visually-hidden.css", import.meta.url), "utf8");
-
-/** Keep the shared rule in each standalone sheet and only once in the full bundle. */
+/** Inline shared rules once, whether building a single component or the whole bundle. */
 export function componentLayer(...sheets: string[]): string {
-  const css = sheets.join("\n");
-  const shared = '@import "../../visually-hidden.css";';
-  return inLayer("components", css.includes(shared) ? hidden + css.replaceAll(shared, "") : css);
+  return inLayer(
+    "components",
+    withSharedRules(sheets.join("\n"), new URL("../src/", import.meta.url)),
+  );
+}
+
+/** The catalogue and the published CSS must see the same imported rules. */
+export function withSharedRules(css: string, source: URL): string {
+  for (const file of ["visually-hidden.css", "current.css"]) {
+    const directive = `@import "../../${file}";`;
+    if (css.includes(directive)) {
+      const rules = readFileSync(new URL(file, source), "utf8");
+      css = rules + css.replaceAll(directive, "");
+    }
+  }
+  return css;
 }
 
 // Tailwind's layers, in its order, so that one file serves an app with Tailwind

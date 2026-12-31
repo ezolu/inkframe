@@ -4,6 +4,7 @@
 // the focus is. These are the journeys that every version of the library has to pass.
 import type { Page } from "@playwright/test";
 import type { Language } from "../../examples/component-record.ts";
+import billing from "../../examples/app/billing.json" with { type: "json" };
 import { signedInPages } from "../../examples/pages.ts";
 import {
   type App,
@@ -189,6 +190,15 @@ for (const app of apps) {
         "aria-current",
         "page",
       );
+      const current = page.getByRole("listitem").filter({ hasText: "Current" });
+      await expect(current).toHaveAttribute("aria-current", "true");
+      await expect(current).toContainText(billing.plan);
+      await expect(current).toContainText(billing.next.amount);
+      await button(page, "Choose Orchard").press("Enter");
+      await expect(current).toHaveAttribute("aria-current", "true");
+      await expect(current).toContainText("Orchard");
+      await expect(current).toBeFocused();
+      await expect(page.getByRole("status")).toContainText("£12.00");
       const invoices = page.getByRole("region", { name: "Invoices" });
       await expect(invoices.locator("tbody tr")).toHaveCount(3);
       await expect(page.getByRole("main")).toContainText(

@@ -8,7 +8,7 @@ export default {
   properties: [
     {
       name: "aria-current",
-      type: "boolean | 'page'",
+      type: 'AriaAttributes["aria-current"]',
       use: "On the link in the title of the current ListItem",
       html: 'aria-current="true" on the link in ink-list-item-title',
     },

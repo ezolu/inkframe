@@ -1,3 +1,5 @@
+@import "../../current.css";
+
 /* Records one under another, each on a row with a line between them. */
 .ink-list {
   box-sizing: border-box;
@@ -65,23 +67,9 @@
   unicode-bidi: isolate;
 }
 
-/* A link in the title identifies the current record, even in a compact row. */
 .ink-list-item:has(
   > .ink-list-item-body > .ink-list-item-title a[aria-current]:not([aria-current="false"])
 ) {
-  --ink-color-ring: var(--ink-color-primary-soft-foreground);
-
   padding-inline: var(--ink-space-3);
-  border-inline-start: 3px solid var(--ink-color-primary);
   border-radius: var(--ink-radius-input);
-  background: var(--ink-color-primary-soft);
-  color: var(--ink-color-primary-soft-foreground);
-}
-
-@media (forced-colors: active) {
-  .ink-list-item:has(
-    > .ink-list-item-body > .ink-list-item-title a[aria-current]:not([aria-current="false"])
-  ) {
-    border-inline-start: 3px double Highlight;
-  }
 }

@@ -6,7 +6,7 @@ export default {
   properties: [
     {
       name: "aria-current",
-      type: "boolean",
+      type: 'AriaAttributes["aria-current"]',
       use: "Mark the current card in a set. Give it a visible word such as Current too",
       html: 'aria-current="true" on one card',
     },

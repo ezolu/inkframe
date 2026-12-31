@@ -6,6 +6,7 @@ import {
   type GeneratedRecord,
   kindOf,
 } from "../examples/component-record.ts";
+import { withSharedRules } from "../packages/core/scripts/layers.ts";
 import { readTokens } from "../packages/tokens/src/read.ts";
 import { componentsWith } from "./component-folders.ts";
 
@@ -118,7 +119,8 @@ const tokenUses = new Map<string, string>(
 );
 
 function customProperties(name: string, repo: URL): string[] {
-  const css = read(new URL(`packages/core/src/components/${name}/style.css`, repo));
+  const source = new URL("packages/core/src/", repo);
+  const css = withSharedRules(read(new URL(`components/${name}/style.css`, source)), source);
   return [...new Set(css.match(/--ink-[\w-]+/g))].toSorted();
 }
 

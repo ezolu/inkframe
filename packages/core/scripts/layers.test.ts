@@ -18,12 +18,19 @@ test.each([`@import "other.css";`, `@layer late {\n}\n`])("styles cannot hold %s
   expect(() => inLayer("components", css)).toThrow(/cannot hold/);
 });
 
-test("a standalone sheet keeps the hidden labels that the full bundle shares", () => {
-  const text = '@import "../../visually-hidden.css";\n.ink-text { margin: 0; }';
-  const spinner = '@import "../../visually-hidden.css";\n.ink-spinner { display: block; }';
-  expect(componentLayer(text)).toContain(".ink-text[data-visually-hidden]");
-  expect(componentLayer(spinner)).toContain(".ink-spinner-label");
-  const bundle = componentLayer(text, spinner);
-  expect(bundle.match(/clip-path: inset\(50%\)/g)).toHaveLength(1);
-  expect(bundle).not.toContain("@import");
+test.each([
+  ["visually-hidden.css", "clip-path: inset(50%)"],
+  ["current.css", "border-inline-start: 3px double Highlight"],
+])("a standalone sheet and a bundle each include %s once", (file, declaration) => {
+  const shared = `@import "../../${file}";`;
+  const first = `${shared}\n.a { margin: 0; }`;
+  const second = `${shared}\n.b { display: block; }`;
+  for (const css of [
+    componentLayer(first),
+    componentLayer(second),
+    componentLayer(first, second),
+  ]) {
+    expect(css.split(declaration)).toHaveLength(2);
+    expect(css).not.toContain("@import");
+  }
 });
