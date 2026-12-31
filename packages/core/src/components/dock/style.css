@@ -110,3 +110,28 @@
 .ink-dock-item:is(:lang(ar), :lang(ur)) {
   line-height: 18px;
 }
+
+/* The same ink as the sidebar, all the way to the bottom safe area. */
+.ink-dialog.ink-dock-more {
+  background: var(--ink-color-sidebar);
+  color: var(--ink-color-sidebar-accent-foreground);
+  border-color: var(--ink-color-sidebar-border);
+  --ink-color-secondary: var(--ink-color-sidebar-accent);
+  --ink-color-secondary-hover: var(--ink-color-sidebar-border);
+  --ink-color-secondary-active: var(--ink-color-sidebar-border);
+  --ink-color-secondary-foreground: var(--ink-color-sidebar-accent-foreground);
+  --ink-color-ring: var(--ink-color-sidebar-ring);
+}
+
+.ink-dock-more .ink-dialog-header {
+  padding-block: var(--ink-space-3);
+}
+
+.ink-dock-more .ink-dialog-body {
+  padding: 0;
+}
+
+.ink-dock-more .ink-sidebar {
+  inline-size: 100%;
+  padding-block: var(--ink-space-1) max(var(--ink-space-5), env(safe-area-inset-bottom));
+}

@@ -31,6 +31,22 @@
     "design": "approved",
     "sha256": "5b8c2dbe63f4ed428bcc8f6678fa83160f609cc5ead0ef50c5106a72520bf768"
   },
+  "sheet-desktop-dark.png": {
+    "design": "approved",
+    "sha256": "fce120a33bfa2032626bbafb067f2c920765df5a36e23b64f180e90c16e6e25e"
+  },
+  "sheet-desktop-light.png": {
+    "design": "approved",
+    "sha256": "61b8c902d70c57bdff53b2508034cf29ac114eb61feca7e47632a3aef106c456"
+  },
+  "sheet-phone-dark.png": {
+    "design": "approved",
+    "sha256": "c048f72711dfaa5f9acf7511eedf11465562408b15d019019bc56cc299a8f745"
+  },
+  "sheet-phone-light.png": {
+    "design": "approved",
+    "sha256": "0a85a30f06173afba0e72d1d4b70397998c963125ab6de424ae74ee9c183054d"
+  },
   "state-focus-dark.png": {
     "design": "approved",
     "sha256": "5c1219c83dddcc78b71432acb4cc16ab8bd4f3343b169496f64a01a27a56a733"
@@ -46,5 +62,13 @@
   "state-hover-light.png": {
     "design": "approved",
     "sha256": "51070e2b151c5243bfd0496dfa8a3452eb18222cc2ef3c7869c01513f6678cb8"
+  },
+  "state-sheet-dark.png": {
+    "design": "approved",
+    "sha256": "8f8370ee7e38c7417072d1e2b2434437a2d00c326b92758dca4b8b8366d36fd6"
+  },
+  "state-sheet-light.png": {
+    "design": "approved",
+    "sha256": "5a04b979e54b437502f763ab4c3efb22d70efd463127b742799f5dc152c0f95a"
   }
 }
