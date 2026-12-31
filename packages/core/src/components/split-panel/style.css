@@ -53,3 +53,22 @@
 .ink-split-panel[data-gap="12"] {
   gap: var(--ink-space-12);
 }
+
+/* The page chooses the pane for a narrow space. Measure only panels that
+   opt in, so ordinary panels keep stacking and need no containment. */
+.ink-split-panel[data-list-detail] {
+  container: ink-list-detail / inline-size;
+}
+
+@container ink-list-detail (width < 816px) {
+  .ink-split-panel[data-list-detail="list"] > :last-child:not(:only-child),
+  .ink-split-panel[data-list-detail="detail"] > :first-child:not(:only-child) {
+    display: none;
+  }
+}
+
+@container ink-list-detail (width >= 816px) {
+  .ink-split-panel[data-list-detail] > :last-child > [data-back] {
+    display: none;
+  }
+}
