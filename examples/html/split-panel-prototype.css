@@ -1,0 +1,138 @@
+/* Throwaway. The outer container is the simulated screen. The inner one
+   measures the actual split panel after the frame has taken its space. */
+.screen {
+  container: screen / inline-size;
+  margin-inline: auto;
+  color: var(--ink-color-foreground);
+  background: var(--ink-color-sidebar);
+  border-radius: var(--ink-radius-card);
+  overflow: clip;
+  font: 400 14px/20px var(--ink-font-body);
+}
+.frame {
+  display: flex;
+}
+.sheet {
+  flex: 1;
+  min-inline-size: 0;
+  background: var(--ink-color-background);
+}
+.frame > .ink-sidebar {
+  display: none;
+}
+main.ink-container {
+  padding-block: var(--ink-space-6) var(--ink-space-8);
+}
+@container screen (width >= 768px) {
+  .rail .ink-sidebar {
+    display: flex;
+  }
+  .rail .ink-top-navigation {
+    display: none;
+  }
+  .rail .sheet {
+    margin-block: var(--ink-space-2);
+    margin-inline-end: var(--ink-space-2);
+    border-radius: var(--ink-radius-sheet);
+  }
+}
+
+.panel {
+  container: panel / inline-size;
+}
+.panel > nav {
+  align-self: flex-start;
+}
+.panel .picked,
+.panel article:not(:target),
+.panel:has(:target) .ink-empty-state,
+.panel .back {
+  display: none;
+}
+.panel .ink-empty-state {
+  border: 0;
+  margin-block: auto;
+}
+.panel .ink-card {
+  display: flex;
+  flex-direction: column;
+}
+.panel article {
+  outline: none;
+}
+.panel article,
+#members {
+  scroll-margin-block-start: 180px;
+}
+.panel .ink-list-item {
+  position: relative;
+  padding-inline: var(--ink-space-3);
+}
+.panel .ink-link[data-standalone]:not(.back) {
+  position: static;
+}
+.panel .ink-list-item .ink-link::before {
+  inset: 0;
+}
+.panel .ink-list-item:has(.ink-link:hover) {
+  outline: 1px solid var(--ink-color-input);
+  border-radius: var(--ink-radius-input);
+}
+.panel .ink-list-item-title {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ink-space-1);
+  align-items: center;
+}
+.panel .ink-list-item-title a {
+  overflow-wrap: anywhere;
+}
+.panel .back {
+  align-self: flex-start;
+}
+.panel dl > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  column-gap: var(--ink-space-3);
+  padding-block: var(--ink-space-3);
+  border-block-start: var(--ink-border-fine) solid var(--ink-color-border);
+}
+.panel dt {
+  color: var(--ink-color-muted-foreground);
+}
+.panel dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-weight: 600;
+}
+
+/* A opens a wide detail early. B waits and gives both panes equal room.
+   C keeps the wide detail and switches with the panel itself. */
+@container screen (width < 1024px) {
+  .screen[data-variant="A"] .panel:not(:has(:target)) > section,
+  .screen[data-variant="A"] .panel:has(:target) > nav {
+    display: none;
+  }
+  .screen[data-variant="A"] .back {
+    display: inline-block;
+  }
+}
+@container screen (width < 1152px) {
+  .screen[data-variant="B"] .panel:not(:has(:target)) > section,
+  .screen[data-variant="B"] .panel:has(:target) > nav {
+    display: none;
+  }
+  .screen[data-variant="B"] .back {
+    display: inline-block;
+  }
+}
+@container panel (width < 816px) {
+  .screen[data-variant="C"] .panel:not(:has(:target)) > section,
+  .screen[data-variant="C"] .panel:has(:target) > nav {
+    display: none;
+  }
+  .screen[data-variant="C"] .back {
+    display: inline-block;
+  }
+}
